@@ -124,11 +124,13 @@ class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\In
    */
   public function jsonSerialize()
   {
-    $parameter = $this->getParameter();
+    $text = $this->name;
+    if( $parameter = $this->getParameter() )
+      $text = $parameter->value;
 
     return [
       'id' => $this->id,
-      'text' => $parameter->value,
+      'text' => $text,
       'basketData' => Yii::app()->controller->basket->ui->prepareInputData($this, true),
       'price' => $this->getPrice(),
       'oldPrice' => $this->getPriceOld(),

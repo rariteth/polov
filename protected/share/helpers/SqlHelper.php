@@ -16,7 +16,7 @@ class SqlHelper
     $criteria->addCondition(self::createFastInCondition($field, $idList, $fieldType));
   }
 
-  public static function createFastInCondition($field, array $idList, $fieldType)
+  public static function createFastInCondition($field, array $idList, $fieldType, $not = false)
   {
     array_walk($idList, function(&$element) use($fieldType)
     {
@@ -32,7 +32,9 @@ class SqlHelper
       }
     });
 
-    return !empty($idList) ? $field.' IN ('.implode(', ', $idList).')' : 'false';
+    $notCondition = $not ? ' NOT' : '';
+
+    return !empty($idList) ? $field.$notCondition.' IN ('.implode(', ', $idList).')' : 'false';
   }
 
   public static function getCacheKeyByCriteria(CDbCriteria $criteria, $withoutSorting = false)

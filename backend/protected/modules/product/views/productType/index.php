@@ -17,6 +17,7 @@ $this->widget('BGridView', [
     ['name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false],
     ['name' => 'name'],
     ['name' => 'facetAlias', 'class' => 'OnFlyEditField', 'header' => 'Алиас фильтра', 'htmlOptions' => ['class' => 'span2'], 'filter' => false],
+    ['name' => 'partition_id', 'header' => 'Основной раздел','filter' => BProductPartition::listData(), 'value' => '$data->getPartition()'],
     ['class' => 'BParentSelector'],
     [
       'name' => 'BProductGroup',

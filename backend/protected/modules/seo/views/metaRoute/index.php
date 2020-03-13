@@ -15,6 +15,7 @@ $this->widget('BGridView', array(
     array('name' => 'id', 'class' => 'BPkColumn'),
     array('name' => 'route'),
     array('name' => 'title'),
+    array('class' => 'JToggleColumn', 'name' => 'noindex'),
     array('class' => 'JToggleColumn', 'name' => 'visible'),
     array('class' => 'BButtonColumn'),
   ),

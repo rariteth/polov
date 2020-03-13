@@ -7,7 +7,7 @@
  */
 namespace argilla\deliveryCalculator\interfaces;
 
-use argilla\order\domains\Order;
+use argilla\order\entity\Order;
 
 interface IOrderDeliveryCalculator
 {

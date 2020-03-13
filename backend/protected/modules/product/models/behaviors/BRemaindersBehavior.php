@@ -39,6 +39,9 @@ class BRemaindersBehavior extends SActiveRecordBehavior
     return $this->remainderManager;
   }
 
+  /**
+   * @return RemainderList
+   */
   public function getRemainderList()
   {
     if( is_null($this->remainderList) )

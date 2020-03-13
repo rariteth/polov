@@ -34,17 +34,14 @@ class ProductListFactory
     $productList->autoloadOffers = true;
 
      $productList->sortingRange = [
-      'default' => 'archive ASC, dump DESC, position ASC,  price ASC',
-      'popular_up' => 'archive ASC, dump DESC, position ASC, price ASC',
-      'price_up' => 'archive ASC, dump DESC, price ASC',
-      'price_down' => 'archive ASC, dump DESC, price DESC',
-      'sale_down' => 'archive ASC, dump DESC, price_old DESC, price ASC',
-      'name_up' => 'archive ASC, dump DESC, name ASC',
-      'name_down' => 'archive ASC, dump DESC, name DESC',
+      //'default' => 'dump DESC, position ASC,  price DESC',
+      'popular_up' => 'dump DESC, position ASC, price DESC',
+      'price_up' => 'dump DESC, price ASC',
+      'price_down' => 'dump DESC, price DESC',
+      'sale_down' => 'dump DESC, price_old DESC, price ASC',
+      'name_up' => 'dump DESC, name ASC',
+      'name_down' => 'dump DESC, name DESC',
     ];
-
-    // Сортировка для эластика
-    $productList->sortingRange = [];
 
     $this->fillSchemaRelatedData($productList, $isTable);
 

@@ -175,7 +175,7 @@ class RbacCommand extends CConsoleCommand
        */
       $module = new $moduleClass($moduleName, null);
 
-      if( !$module->enabled )
+      if( !isset($module->enabled) || !$module->enabled )
         echo "Модуль $moduleLabel отключен\n";
 
       if( empty($module->controllerMap) )

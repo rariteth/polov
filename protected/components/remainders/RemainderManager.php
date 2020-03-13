@@ -21,15 +21,22 @@ class RemainderManager
 
   protected $remaindersCache;
 
+  /**
+   * Поле савязи торгового предложения с таблицей остатков (например: offer->sync_id => remainder->offer_sync_id)
+   * @var
+   */
+  protected $offerIdField;
+
   public function __construct()
   {
     $this->dao = new DaoWarehouse();
     $this->remainderList = new RemainderList();
     $this->warehousesList = $this->setWarehouses();
+    $this->offerIdField = \argilla\modules\remainder\RemainderConfig::getInstance()->offerIdField;
   }
 
   /**
-   * @return Warehouse[]
+   * @return argilla\modules\remainder\models\Warehouse[]
    */
   public function getWarehouses()
   {
@@ -46,7 +53,7 @@ class RemainderManager
   {
     $remainderList = new RemainderList();
 
-    $this->fillRemainderList($remainderList, $offers, $refresh);
+    $this->fillRemainderList($remainderList, $offers, $refresh, true);
 
     return $remainderList;
   }
@@ -71,18 +78,27 @@ class RemainderManager
     $this->getRemainders($offers);
   }
 
-  protected function fillRemainderList(RemainderList $remainderList, $offers, $refresh)
+  protected function fillRemainderList(RemainderList $remainderList, $offers, $refresh, $onlyAvailable = false)
   {
     $remaindersGroup = $this->getRemainders($offers, $refresh);
 
     foreach($offers as $offer)
     {
-      if( !($remainders = Arr::get($remaindersGroup, $offer->sync_id)) )
+
+      if( !($remainders = Arr::get($remaindersGroup, $offer->{$this->offerIdField})) )
         continue;
+
+      $remainders = !Arr::isNested($remainders) ? [$remainders] : $remainders;
 
       foreach($remainders as $remainder)
       {
-        $remainderList->add(new Remainder($remainder['amount'], $offer, $this->warehousesList[$remainder['warehouse_sync_id']]));
+        if( $warehouse = Arr::get($this->warehousesList, $remainder['warehouse_sync_id']) )
+        {
+          if( $onlyAvailable && floatval($remainder['amount']) == 0 )
+            continue;
+
+          $remainderList->add(new Remainder($remainder['amount'], $offer, $warehouse));
+        }
       }
     }
   }
@@ -92,7 +108,7 @@ class RemainderManager
     if( is_null($this->remaindersCache) || $refresh )
     {
       $criteria = new CDbCriteria();
-      $criteria->addInCondition('offer_sync_id', array_keys(Arr::indexBy($offers, 'sync_id', Arr::ALWAYS_ARRAY_INDEX_TYPE)));
+      $criteria->addInCondition('offer_sync_id', array_keys(Arr::indexBy($offers, $this->offerIdField, Arr::ALWAYS_ARRAY_INDEX_TYPE)));
       $this->remaindersCache = $this->dao->getRemaindersByCriteria($criteria, true, 'offer_sync_id');
     }
 
@@ -102,15 +118,15 @@ class RemainderManager
   protected function setWarehouses()
   {
     $warehousesList = array();
-    foreach($this->dao->getWarehousesByAttributes(array()) as $warehouseData)
+    foreach(\argilla\modules\remainder\models\Warehouse::model()->findAll() as $warehouse)
     {
-      $warehouse = new Warehouse(
+/*      $warehouse = new Warehouse(
         $warehouseData['sync_id'],
         $warehouseData['name'],
         $warehouseData['name_site'],
-        $warehouseData['show_on_user_table']
-      );
-      $warehousesList[$warehouse->getId()] = $warehouse;
+        $warehouseData['show_for_user']
+      );*/
+      $warehousesList[$warehouse->sync_id] = $warehouse;
     }
 
     return $warehousesList;

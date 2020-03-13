@@ -1,10 +1,4 @@
 <?php
-/**
- * @author Alexey Tatarinov <tatarinov@shogo.ru>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2016 Shogo
- * @license http://argilla.ru/LICENSE
- */
 namespace argilla\order\entity;
 
 use argilla\order\factory\ConfigurationTrait;
@@ -31,6 +25,15 @@ class Buyer
 
   /** @var string */
   protected $guid;
+
+  public function __construct()
+  {
+    $this->setId(null);
+    $this->setName('');
+    $this->setEmail('');
+    $this->setPhone('');
+    $this->setIp(0);
+  }
 
   /**
    * @return int

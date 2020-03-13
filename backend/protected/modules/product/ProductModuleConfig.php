@@ -89,6 +89,7 @@ class ProductModuleConfig
   /**
    * Возвращает название раздела для заданного элемента $element
    * Для получения в множественном числе нужно указать $plural = true
+   *
    * @param $element
    * @param bool $plural
    *
@@ -116,5 +117,31 @@ class ProductModuleConfig
   public function getParameterFilterChain()
   {
     return $this->parameterFilterChain;
+  }
+
+  public function getModule()
+  {
+    if( Yii::app()->hasModule('product') )
+      return Yii::app()->getModule('product');
+
+    Yii::import('backend.modules.product.ProductModule');
+
+    $id = 'product';
+    $config = ['class' => 'ProductModule'];
+    $class = $config['class'];
+    unset($config['class'], $config['enabled']);
+
+    if( $this === Yii::app() )
+      $module = Yii::createComponent($class, $id, null, $config);
+    else
+      $module = Yii::createComponent($class, $id.'/'.$id, $this, $config);
+
+    // Возможно нужно кэшировать
+    return $module;
+  }
+
+  public function getThumbnailsSettings($section = 'product')
+  {
+    return $this->getModule()->getThumbsSettings()[$section];
   }
 }

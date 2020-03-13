@@ -28,17 +28,18 @@ class SearchDocumentIterator extends ProductDocumentIterator implements Document
   {
     $source = [
       'name' => $product['name'],
-      'name_ex' => [$product['name']],
       'description' => $product['notice'].' '.$product['content'],
       'parameter' => [],
-      //'all' => $product['name']
       'all' => '',
-      'keywords' => []
+      'keywords' => [],
+      'all_with_parts' => ''
     ];
 
     $this->setAssignmentData($source, $product);
     $this->setProductData($source, $product);
     $this->setParameterData($source, $product);
+
+    $source['all_with_parts'] = $source['all'];
 
     return $source;
   }
@@ -71,7 +72,6 @@ class SearchDocumentIterator extends ProductDocumentIterator implements Document
 
       if( !empty($value) )
       {
-        $source['name_ex'][] = $value;
         $source['all'] .= ' '.$value;
         $source['keywords'][] = $value;
       }

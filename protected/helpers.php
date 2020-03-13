@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Gets the value of an environment variable
  * @link http://php.net/manual/en/function.getenv.php

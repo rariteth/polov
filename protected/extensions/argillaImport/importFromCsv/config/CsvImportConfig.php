@@ -32,12 +32,12 @@ class CsvImportConfig extends AbstractImportConfig
       'type_id' => 'section_id',
     ));
 
-    $writerConfig->setUniqueAttribute('id');
+    $writerConfig->setUniqueAttribute('sync_id');
     $writerConfig->addAllowedUpdateAttribute('notice');
-   /*  $writerConfig->addAllowedUpdateAttribute('name');
+    $writerConfig->addAllowedUpdateAttribute('name');
 
     $writerConfig->addAllowedUpdateAttribute('visible');
-    $writerConfig->addAllowedUpdateAttribute('notice');
+   /* $writerConfig->addAllowedUpdateAttribute('notice');
     $writerConfig->addAllowedUpdateAttribute('content');
     $writerConfig->addAllowedUpdateAttribute('url');
     $writerConfig->addAllowedUpdateAttribute('articul');
@@ -51,7 +51,7 @@ class CsvImportConfig extends AbstractImportConfig
   {
     $readerConfig = new CsvReaderConfig();
     $readerConfig->setPartSize(1000);
-    $readerConfig->setCsvDelimiter(',');
+    $readerConfig->setCsvDelimiter(';');
     $readerConfig->setImportDirectory('f/import_csv');
     $readerConfig->setHeaderRowIndex(1);
     $readerConfig->setSkipTopRowAmount(1);

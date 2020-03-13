@@ -7,6 +7,7 @@
  */
 
 Yii::import('frontend.extensions.promoCode.PromoCodeWidget');
+Yii::import('backend.modules.order.models.Merchant');
 
 class OrderController extends FController
 {
@@ -17,10 +18,18 @@ class OrderController extends FController
    */
   private $orderService;
 
+  /**
+   * @throws CException
+   * @throws ErrorException
+   */
   public function init()
   {
     parent::init();
+
+    $logger = new \argilla\core\logger\Logger('order_errors.log');
     $this->orderService = new OrderService($this->basket);
+    $this->orderService->paymentUrlOnThirdStep = true;
+    $this->orderService->setLogger($logger);
   }
 
   /**
@@ -28,7 +37,6 @@ class OrderController extends FController
    * для актвации в routes.php нужно перед orderFirstStep длобавить строку, вот так (orderFirstStep не коментировать):
    * 'orderOrder' => array('order/order', 'pattern' => 'order_first_step'),
    * 'orderFirstStep' => array('order/firstStep', 'pattern' => 'order_first_step'),
-   *
    * @throws CException
    */
   public function actionOrder()
@@ -76,8 +84,8 @@ class OrderController extends FController
   }
 
   /**
-   * @throws CDbException
    * @throws CException
+   * @throws ErrorException
    */
   public function actionSecondStep()
   {
@@ -85,6 +93,12 @@ class OrderController extends FController
       Yii::app()->request->redirect($this->createUrl('order/firstStep'));
 
     $form = $this->orderService->createForm();
+
+    $pickpointManager = new \argilla\modules\remainder\components\PickpointManager();
+    $this->orderService->setPickpointManager($pickpointManager);
+
+    $form->getDeliveryForm()->model->delivery_type_id = \argilla\order\entity\Delivery::TYPE_SELF;
+
     $this->orderService->listenOrderForm($form);
 
     $this->breadcrumbs = ['Ваши контакты'];
@@ -92,7 +106,9 @@ class OrderController extends FController
     $data = [
       'form' => $form,
       'deliveryJsonData' => json_encode($this->orderService->getDeliveryList($form)),
-      //'pickPointList' => json_encode($this->orderService->getPickPointList()),
+      'selectedPickpoint' => $this->orderService->getSelectedPickpoint(),
+      'pickPointList' => $this->orderService->getPickPointList(),
+      'needWaitDelivery' => $pickpointManager->isNeedWaitDelivery()
     ];
 
     $this->render('second_step', $data);
@@ -112,15 +128,24 @@ class OrderController extends FController
     $orderRepository = new argilla\order\repository\OrderRepository();
     $order = $orderRepository->getOrderById($orderId);
 
+    if( $order->getPayment()->isCredit() )
+    {
+      $credit = new argilla\modules\poscredit\PosCredit();
+      $credit->pay($order);
+    }
+
+    $paymentUrl = Yii::app()->session->get('paymentUrl');
     Yii::app()->session->remove('orderId');
     Yii::app()->session->remove('orderSuccess');
+    Yii::app()->session->remove('paymentUrl');
 
     $this->breadcrumbs = ['Заказ оформлен'];
 
     $this->render('third_step', array(
       'orderId' => $orderId,
       'order' => $order,
-      'username' => $order->getBuyer()->getName()
+      'username' => $order->getBuyer()->getName(),
+      'paymentUrl' => $paymentUrl
     ));
   }
 }

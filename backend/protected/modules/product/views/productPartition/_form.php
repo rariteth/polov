@@ -21,6 +21,10 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'name'); ?>
 
+    <?php if( !$model->isNewRecord ) echo $form->textFieldRow($model, 'seoHeader', ['label' => 'h1']); ?>
+
+    <?php if( !$model->isNewRecord ) echo $form->textFieldRow($model, 'seoTemplate', ['label' => 'шаблон h1']); ?>
+
     <?php echo $form->urlRow($model, 'url'); ?>
 
     <?php echo $form->textFieldRow($model, 'sync_id'); ?>

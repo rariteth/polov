@@ -15,6 +15,20 @@ class Status
   use ConfigurationTrait;
   use GetSetTrait;
 
+  const EXPORT_STATUS_NOT_READY = 'notReady';
+
+  const EXPORT_STATUS_WAITING = 'waiting';
+
+  const EXPORT_STATUS_PROCESSING = 'processing';
+
+  const EXPORT_STATUS_EXPORTED = 'exported';
+
+  const ORDER_STATUS_CANCEL = 6;
+
+  const ORDER_STATUS_DELIVERY = 5;
+
+  const ORDER_STATUS_COMPLETE = 7;
+
   /** @var  bool */
   protected $deleted;
 
@@ -35,6 +49,14 @@ class Status
 
   /** @var boolean */
   protected $visible;
+
+  public function __construct()
+  {
+    $this->setDeleted(false);
+    $this->setId(1);
+    $this->setStatusExport(self::EXPORT_STATUS_WAITING);
+    $this->setStatusForUser('');
+  }
 
   /**
    * @return boolean

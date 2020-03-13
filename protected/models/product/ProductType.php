@@ -1,10 +1,11 @@
 <?php
-
-use argilla\components\url\interfaces\HasUrlInterface;
-use argilla\components\url\interfaces\UrlInterface;
-use argilla\components\url\Url;
-
 /**
+ * @author Sergey Glagolev <glagolev@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2014 Shogo
+ * @license http://argilla.ru/LICENSE
+ * @package frontend.models.product
+ *
  * @property string  $id
  * @property integer $position
  * @property string  $url
@@ -23,7 +24,7 @@ use argilla\components\url\Url;
  * @mixin SingleImageBehavior
  * @mixin TagBehavior
  */
-class ProductType extends SActiveRecord implements HasUrlInterface
+class ProductType extends SActiveRecord
 {
   public function defaultScope()
   {
@@ -52,10 +53,5 @@ class ProductType extends SActiveRecord implements HasUrlInterface
       'assignment' => array(self::HAS_ONE, 'ProductTreeAssignment', 'src_id', 'condition' => 'src="type"'),
       'section' => array(self::HAS_ONE, 'ProductSection', 'dst_id', 'condition' => 'dst="section"', 'through' => 'assignment'),
     );
-  }
-
-  public function getUrl(bool $absolutely = false): UrlInterface
-  {
-    return new Url('product/type', ['type' => $this->url], $absolutely);
   }
 }

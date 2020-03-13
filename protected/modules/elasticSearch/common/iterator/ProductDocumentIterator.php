@@ -18,6 +18,11 @@ Yii::import('frontend.share.components.dao.DaoParameter');
 
 class ProductDocumentIterator extends ProductSqlIterator implements DocumentIteratorInterface
 {
+  /**
+   * @var array Своиство для хранени данных выбранны через обработчики события onFetchData
+   */
+  public $customData = [];
+
   protected $assignments;
 
   protected $parameters;
@@ -66,6 +71,9 @@ class ProductDocumentIterator extends ProductSqlIterator implements DocumentIter
   public function current()
   {
     $product = parent::current();
+    // Прокидываем данные в $product, для доступа к ним в eval_code
+    $product['customData'] = Arr::get(Arr::get($this->customData, 'availableCityIdList', []), $product['id'], []);
+
 
     if( !$this->availableByAssignment($product) )
       return null;
@@ -117,6 +125,7 @@ class ProductDocumentIterator extends ProductSqlIterator implements DocumentIter
   {
     $this->assignments = [];
     $this->parameters = [];
+    $this->customData = [];
   }
 
   public function count(): int
@@ -224,9 +233,9 @@ class ProductDocumentIterator extends ProductSqlIterator implements DocumentIter
       unset($source[$fieldData['parameter']]);
   }
 
-  protected function formatValue($value, $type, $fieldData = null, $product = [])
+  protected function formatValue($value, $type, $fieldData = null, $product = [], $blockRecursiveCallThroughEvalCode = false)
   {
-    if( !empty($fieldData['eval_code']) )
+    if( !empty($fieldData['eval_code']) && !$blockRecursiveCallThroughEvalCode )
     {
       try
       {
@@ -263,7 +272,7 @@ class ProductDocumentIterator extends ProductSqlIterator implements DocumentIter
       $formatValue = [];
       foreach($value as $valueItem)
       {
-        $formatValue[] = $this->formatValue($valueItem, $type, $fieldData, $product);
+        $formatValue[] = $this->formatValue($valueItem, $type, $fieldData, $product, !empty($fieldData['eval_code']) ? true : false);
       }
 
       return $formatValue;

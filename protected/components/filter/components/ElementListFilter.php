@@ -85,11 +85,11 @@ class ElementListFilter
     return $this;
   }
 
-  public function byIdList($idList)
+  public function byIdList($idList, $checkActive = true)
   {
-    $this->filterChain[] = function ($elements) use ($idList) {
-      $filteredElements =  array_filter($elements, function(FilterElement $element) use ($idList) {
-        return in_array($element->id, $idList) && $this->isActiveElement($element);
+    $this->filterChain[] = function ($elements) use ($idList, $checkActive) {
+      $filteredElements =  array_filter($elements, function(FilterElement $element) use ($idList, $checkActive) {
+        return in_array($element->id, $idList) && ($checkActive ? $this->isActiveElement($element) : 1);
       });
 
       return $filteredElements;

@@ -1,0 +1,32 @@
+#!/usr/bin/env php
+<?php
+$projectPath = realpath(__DIR__.'/../');
+$projectName = basename($projectPath);
+chdir($projectPath.'/protected/tests/');
+
+echo PHP_EOL;
+echo '+ Starting unit tests'.PHP_EOL;
+
+$command = [
+  'phpUnit' => $projectPath.'/vendor/bin/phpunit',
+  'config' => '--configuration '.$projectPath.'/protected/tests/phpunit.xml',
+ // 'testPath' => $projectPath.'/protected/modules/sberbankPayment/*'
+];
+
+exec(implode(' ', $command), $testSummary, $returnCode);
+
+if ($returnCode !== 0)
+{
+  echo $projectName." Test Summary: ".PHP_EOL;
+  for($i = 6; $i < count($testSummary); $i++)
+  {
+    echo $testSummary[$i].PHP_EOL;
+  }
+  echo PHP_EOL."ABORTING COMMIT!".PHP_EOL.PHP_EOL;
+  exit(1);
+}
+else
+{
+  echo 'Testing result: '.$testSummary[6].PHP_EOL;
+}
+exit(0);

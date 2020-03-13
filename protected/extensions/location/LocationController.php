@@ -21,6 +21,13 @@ class LocationController extends FController
   {
     $address = Yii::app()->request->getPost('address');
     Yii::app()->location->setLocationByAddress($address);
+    Yii::app()->location->confirm();
   }
-  //public function getA
+
+  public function actionSetById($id)
+  {
+    Yii::app()->location->setLocationById($id);
+    Yii::app()->location->confirm();
+    $this->redirect(Yii::app()->user->getReturnUrl('/'));
+  }
 }

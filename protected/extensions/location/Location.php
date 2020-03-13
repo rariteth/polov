@@ -40,25 +40,11 @@ class Location extends CApplicationComponent
    */
   private $storage;
 
-  /**
-   * @var SafeMode
-   */
-  private $safeMode;
-
   public function init()
   {
     parent::init();
 
-    $this->safeMode = new SafeMode();
-
-    if( $this->safeMode->isOn() )
-    {
-      $this->currentLocation = $this->safeMode->getLocation();
-    }
-    else
-    {
-      $this->currentLocation = $this->getStorage()->loadLocation();
-    }
+    $this->currentLocation = $this->getStorage()->loadLocation();
 
     if( is_null($this->currentLocation) )
     {
@@ -69,8 +55,7 @@ class Location extends CApplicationComponent
       }
       catch(Exception $e)
       {
-        $this->safeMode->on();
-        $this->currentLocation = $this->safeMode->getLocation();
+        $this->setDefaultLocation();
       }
     }
   }
@@ -87,25 +72,15 @@ class Location extends CApplicationComponent
    * @return LocationObject[]
    * @throws CException
    */
-  public function getPopularCityList()
+  public function getLocationList()
   {
-    Yii::import('frontend.models.geoip.City');
-    $cityList = [];
-
-    foreach(\City::model()->defaultCityScope()->findAll() as $item)
-    {
-      $location = new LocationObject();
-      $location->setCity($item->name);
-
-      $cityList[] = $location;
-    }
-
-    return $cityList;
+    return $this->getResolverLocation()->getLocationList();
   }
 
   public function confirm()
   {
     $this->getStorage()->confirm();
+    $this->setCookieConfirm();
   }
 
   public function setLocationByAddress($address)
@@ -121,7 +96,24 @@ class Location extends CApplicationComponent
     }
     catch(Exception $e)
     {
-      $this->safeMode->on();
+      $this->setDefaultLocation();
+    }
+  }
+
+  public function setLocationById($id)
+  {
+    try
+    {
+      if( $location = $this->getResolverLocation()->getById($id) )
+      {
+        $this->currentLocation = $location;
+        $this->getStorage()->save($this->currentLocation);
+        $this->getStorage()->confirm();
+      }
+    }
+    catch(Exception $e)
+    {
+      $this->setDefaultLocation();
     }
   }
 
@@ -131,11 +123,6 @@ class Location extends CApplicationComponent
   public function isConfirmed()
   {
     return $this->getStorage()->isConfirmed();
-  }
-
-  public function isSafeMode()
-  {
-    return $this->safeMode->isOn();
   }
 
   /**
@@ -173,8 +160,21 @@ class Location extends CApplicationComponent
     return $this->storage;
   }
 
-  private function setSafeMode()
+  private function setDefaultLocation()
   {
-    $this->safeMode = true;
+    $this->currentLocation = $this->getResolverLocation()->getDefaultLocation($this->defaultLocationId);
+    $this->getStorage()->save($this->currentLocation);
   }
+
+  private function setCookieConfirm()
+  {
+    Yii::app()->request->getCookies()->add('CITY_SELECTED', new \CHttpCookie(
+      'CITY_SELECTED',
+      true,
+      [
+        'expire' => time() + 60 * 60 * 24 * 14
+      ]
+    ));
+  }
+
 }

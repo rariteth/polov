@@ -20,7 +20,7 @@ class RelatedProductData
   }
 
   /**
-   * @return \argilla\order\domains\Product[]
+   * @return \argilla\order\entity\Product[]
    */
   public function getCompanions()
   {

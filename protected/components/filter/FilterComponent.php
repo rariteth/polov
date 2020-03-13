@@ -3,6 +3,8 @@ namespace argilla\filter;
 
 use argilla\filter\components\ElementFactory;
 
+use argilla\filter\components\Filter;
+use argilla\filter\components\interfaces\FilterMiddleWareInterface;
 use RuntimeException;
 use Yii, CApplicationComponent;
 
@@ -16,6 +18,8 @@ class FilterComponent extends CApplicationComponent
   public $counterType = 'facet';
 
   public $type = 'url';
+
+  public $middleware = [];
 
   public function createCommon($filterKey = null)
   {
@@ -64,6 +68,8 @@ class FilterComponent extends CApplicationComponent
     if( count($filter->elements()->getAll()) == 0 )
       return null;
 
+    $this->applyMiddleware($filter);
+
     return $filter;
   }
 
@@ -76,5 +82,15 @@ class FilterComponent extends CApplicationComponent
       return null;
 
     return $filter;
+  }
+
+  private function applyMiddleware(Filter $filter)
+  {
+    foreach($this->middleware as $middlewareItem)
+    {
+      /** @var FilterMiddleWareInterface $middleware */
+      $middleware = new $middlewareItem;
+      $middleware->run($filter);
+    }
   }
 }

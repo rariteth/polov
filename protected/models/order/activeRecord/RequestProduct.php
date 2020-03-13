@@ -17,6 +17,11 @@ class RequestProduct extends Order
     return [
       ['phone', 'required'],
       ['phone', 'match', 'pattern' => '/^[+\d()\-\s]+$/'],
+      ['phone', 'length', 'min' => 18, 'max' => 18,
+        'message' => 'Пожалуйста, введите правильный телефонный номер',
+        'tooShort' => 'Пожалуйста, введите правильный телефонный номер',
+        'tooLong' => 'Пожалуйста, введите правильный телефонный номер'
+      ],
       ['email', 'email'],
       ['name, phone', 'length', 'min' => 3, 'max' => 255],
     ];

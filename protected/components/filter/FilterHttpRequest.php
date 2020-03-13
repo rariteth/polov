@@ -23,6 +23,9 @@ class FilterHttpRequest extends CHttpRequest
    */
   public $autoRedirectToAlias = false;
 
+  /** @var \argilla\core\arr\ArraySortInterface */
+  public $sortClass;
+
   protected $_requestUri;
 
   protected $rawRequestUri;
@@ -37,6 +40,9 @@ class FilterHttpRequest extends CHttpRequest
   public function init()
   {
     $this->urlCoder = new UrlFilterCoderWithAlias();
+    if( !empty($this->sortClass) )
+      $this->urlCoder->setSortClass(new $this->sortClass);
+
     $this->replaceFilterData();
     $this->redirectToAlias();
     parent::init();

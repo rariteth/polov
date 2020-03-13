@@ -12,14 +12,14 @@ interface IOrderRepository
   /**
    * @param integer $orderId
    *
-   * @return \argilla\order\domains\Order
+   * @return \argilla\order\entity\Order
    */
   public function getOrderById($orderId);
 
   /**
    * @param \argilla\order\entity\Order $order
    *
-   * @return \argilla\order\domains\Order
+   * @return \argilla\order\entity\Order
    */
   public function createOrder(\argilla\order\entity\Order $order);
 

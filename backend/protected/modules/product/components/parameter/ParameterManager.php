@@ -1,4 +1,7 @@
 <?php
+Yii::import('backend.modules.product.ProductModuleConfig');
+Yii::import('backend.modules.product.components.parameter.ParameterFilter');
+
 class ParameterManager
 {
   private $structure;

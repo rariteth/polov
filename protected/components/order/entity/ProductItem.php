@@ -32,6 +32,16 @@ class ProductItem
 
   protected $value;
 
+  public function __construct()
+  {
+    $this->setPk('');
+    $this->setName('');
+    $this->setType('');
+    $this->setAmount('');
+    $this->setPrice('');
+    $this->setValue('');
+  }
+
   /**
    * @return mixed
    */

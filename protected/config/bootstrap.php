@@ -14,12 +14,20 @@ if (!file_exists($composerAutoload)) {
 }
 require $composerAutoload;
 
+//Подключаем загрузчик composer для модулей
+$composerModuleAutoload = __DIR__ . '/../modules/autoload.php';
+if (!file_exists($composerModuleAutoload)) {
+  require $composerModuleAutoload;
+}
+
 //Подключаем конфигурацию переменных окружения
 $dotEnvConf = __DIR__ . '/.env';
 if (!file_exists($dotEnvConf)) {
   throw new DomainException('Отсутствует файл конфигурации /protected/config/.env');
 }
+
 $env = new \Symfony\Component\Dotenv\Dotenv();
+$env->populate(['APP_PATH' => realpath(__DIR__.'/../..')]);
 $env->load(__DIR__ . '/.env');
 
 defined('YII_DEBUG') or define('YII_DEBUG', env('APP_DEBUG', false));

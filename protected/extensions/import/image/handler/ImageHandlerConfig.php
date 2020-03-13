@@ -27,6 +27,10 @@ class ImageHandlerConfig
    */
   private $logger;
 
+  private $idColumnIndex = 0;
+
+  private $imageColumnIndex = 1;
+
   public function __construct()
   {
     $this->logger = new DummyLogger();
@@ -101,6 +105,38 @@ class ImageHandlerConfig
   public function setLogger(ILogger $logger)
   {
     $this->logger = $logger;
+  }
+
+  /**
+   * @return int
+   */
+  public function getIdColumnIndex()
+  {
+    return $this->idColumnIndex;
+  }
+
+  /**
+   * @param int $idColumnIndex
+   */
+  public function setIdColumnIndex($idColumnIndex)
+  {
+    $this->idColumnIndex = $idColumnIndex;
+  }
+
+  /**
+   * @return int
+   */
+  public function getImageColumnIndex()
+  {
+    return $this->imageColumnIndex;
+  }
+
+  /**
+   * @param int $imageColumnIndex
+   */
+  public function setImageColumnIndex($imageColumnIndex)
+  {
+    $this->imageColumnIndex = $imageColumnIndex;
   }
 
   /**

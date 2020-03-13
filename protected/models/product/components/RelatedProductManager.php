@@ -87,7 +87,7 @@ class RelatedProductManager
 
     foreach($this->dao->getProductsByAttributes(['id' => $relatedProductIdList]) as $data)
     {
-      $product = new \argilla\order\domains\Product();
+      $product = new \argilla\order\entity\Product();
 
       $product->setId($data['id']);
       $product->setName($data['name']);

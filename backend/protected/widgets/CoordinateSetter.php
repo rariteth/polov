@@ -8,6 +8,7 @@
  */
 class CoordinateSetter extends CWidget
 {
+  /** @var SActiveRecord */
   public $model;
 
   public $attribute;
@@ -29,7 +30,13 @@ class CoordinateSetter extends CWidget
      * @var BActiveForm|TbActiveForm $form
      */
     $form = $this->owner->form;
-    $url = Yii::app()->controller->createUrl('coordinates', array('popup' => true, 'id' => $this->model->id, 'attribute' => $this->attribute));
+
+    if( method_exists($this->model, 'getId'))
+      $id = $this->model->getId();
+    else
+      $id = $this->model->id;
+
+    $url = Yii::app()->controller->createUrl('coordinates', array('popup' => true, 'primaryKey' => $id, 'attribute' => $this->attribute));
 
     echo CHtml::tag('div', array(
       'class' => 'coordinateSetter btn btn-default btn-sm fa fa-map-o',

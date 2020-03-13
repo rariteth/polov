@@ -15,7 +15,7 @@ class CallbackController extends FController
     if( $this->callbackForm->save() )
     {
       $lastProductsList = Yii::app()->controller->widget('FMenu', ['items' => $this->getLastProducts()], true);
-      $this->callbackForm->sendNotificationBackend(['fields' => ['Просмотренные товары' => $lastProductsList]]);
+      $this->callbackForm->sendNotificationBackend(['fields' => ['Просмотренныйе товары' => $lastProductsList]]);
       $callbackModel = $this->callbackForm->model;
 
       Yii::app()->eventManager->trigger(EventManager::CALLBACK_SAVE, $callbackModel);

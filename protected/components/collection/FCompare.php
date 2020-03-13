@@ -28,7 +28,7 @@ class FCompare extends CollectionManager
   /**
    * @var string $groupRelation - Релейшн по которому будут группироваться товары
    */
-  public $groupRelation = 'section';
+  public $groupRelation = 'partition';
 
   protected $groups;
 

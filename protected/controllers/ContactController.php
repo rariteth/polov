@@ -10,7 +10,7 @@ class ContactController extends FController
 {
   public function actionIndex()
   {
-    $model = Contact::model()->findByAttributes(['sysname' => 'base']);
+    $model = Contact::model()->findByAttributes(['sysname' => 'contacts']);
     $this->breadcrumbs = ['Контакты'];
 
     $this->render('index', ['model' => $model]);

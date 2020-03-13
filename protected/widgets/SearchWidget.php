@@ -47,15 +47,13 @@ class SearchWidget extends CWidget
 
     Yii::app()->clientScript->registerScript('PredictiveSearchScript#'.$this->id, "
       $(function() {
-        if ( $(window).width() <= 480 ) return;
-
         autocompletePatch();
 
         $('#".$this->id."').autocomplete({
           minLength: 2,
           delay: 300,
           search: '',
-          position: { my : 'left top', collision: 'flip flip' },
+          position: { my : 'left top+4', collision: 'flip flip' },
           source: function(query, setData) {
             var array = [];
             $.post('".$this->url."', {'query' : query.term}, function(resp) {
@@ -79,7 +77,8 @@ class SearchWidget extends CWidget
           open: function(event, ui) {
             $(this).autocomplete('widget').css({
               width: $( event.target ).outerWidth()
-            }).perfectScrollbar();
+            });
+            new PerfectScrollbar($(this)[0]);
           }
         });
       });

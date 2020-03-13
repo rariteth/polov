@@ -78,6 +78,7 @@ class FControllerBehavior extends SBehavior
       $this->basket->ui->classAlreadyInCollection = 'active';
       $this->basket->ui->collectionUrl = Yii::app()->createUrl('order/firstStep');
       $this->basket->collection->collectionItemsForSum = argilla\collection\components\FCollection::COLLECTION_ITEMS_ROOT;
+      $this->basket->ui->addThroughButtonAjaxUrl = Yii::app()->createUrl('choosePickpoint/choosePickpoint');
     }
 
     return $this->basket;

@@ -8,6 +8,8 @@ class OfferBehavior extends SActiveRecordBehavior
 {
   protected $offers;
 
+  protected $presetOffer;
+
   /**
    * @param bool $filterNotAvailable
    *
@@ -54,13 +56,21 @@ class OfferBehavior extends SActiveRecordBehavior
     }
   }
 
+  public function setPresetOffer(ProductOffer $offer)
+  {
+    $this->presetOffer = $offer;
+  }
+
   /**
    * @return ProductOffer
    */
   public function getSomeOffer()
   {
+    if( !is_null($this->presetOffer) )
+      return $this->presetOffer;
+
     $offers = $this->getOffers(false);
-    uasort($offers, SortingHelper::sortBy(['dump' => SortingHelper::DESC]));
+    uasort($offers, SortingHelper::sortBy(['dump' => SortingHelper::DESC, 'price' => SortingHelper::ASC]));
 
     return empty($offers) ? null : Arr::reset($offers);
   }

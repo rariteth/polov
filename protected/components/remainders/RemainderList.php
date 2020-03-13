@@ -1,4 +1,6 @@
 <?php
+use \argilla\modules\remainder\models\Warehouse;
+
 class RemainderList
 {
   public $defaultEmptyAmount = '';
@@ -11,7 +13,7 @@ class RemainderList
   /**
    * @var Warehouse[]
    */
-  protected $warehouses;
+  protected $warehouses = [];
 
   /**
    * @var ProductOffer[]

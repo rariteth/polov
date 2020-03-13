@@ -5,32 +5,31 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
 namespace argilla\order\factory;
 
 use argilla\deliveryCalculator\interfaces\IOrderDeliveryCalculator;
+use argilla\modules\remainder\models\Warehouse;
 use \Yii;
-use argilla\order\domains\Order;
-use argilla\order\domains\Buyer;
+use argilla\order\entity\Order;
+use argilla\order\entity\Buyer;
 use argilla\order\interfaces\IOrderDelivery;
-use argilla\order\domains\Product;
-use argilla\order\domains\ProductItem;
-use argilla\order\domains\Payment;
+use argilla\order\entity\Product;
+use argilla\order\entity\ProductItem;
+use argilla\order\entity\Payment;
 use argilla\deliveryCalculator\domains\OrderDeliveryCalculator;
 use argilla\collection\FBasket;
 use argilla\collection\components\FCollection;
 
 class BasketOrderFactory
 {
-  /**
-   * @param \Order|null $orderModel
-   * @param \OrderDelivery|null $orderDelivery
-   * @param \OrderPayment|null $orderPayment
-   * @param  FBasket $basket
-   * @param IOrderDeliveryCalculator|null $deliveryCalculator
-   *
-   * @return Order
-   */
-  public function create(\Order $orderModel = null, \OrderDelivery $orderDelivery = null, \OrderPayment $orderPayment = null, FBasket $basket, IOrderDeliveryCalculator $deliveryCalculator = null)
+  public function create(
+    \Order $orderModel = null,
+    \OrderDelivery $orderDelivery = null,
+    \OrderPayment $orderPayment = null,
+    FBasket $basket,
+    IOrderDeliveryCalculator $deliveryCalculator = null,
+    Warehouse $warehouse = null): Order
   {
     $order = new Order();
     $order->setType(Order::TYPE_BASKET);
@@ -42,7 +41,10 @@ class BasketOrderFactory
       $this->setDelivery($order->getDelivery(), $orderDelivery);
 
     if( isset($orderPayment) )
+    {
       $this->setPayment($order->getPayment(), $orderPayment);
+      $this->setPaymentSystem($order, $warehouse, $orderPayment);
+    }
 
     $this->setProducts($order, $basket);
 
@@ -117,6 +119,7 @@ class BasketOrderFactory
       $delivery->setAddress($model->address);
       $delivery->setPrice($model->deliveryType->price);
       $delivery->setDistance($model->distance);
+      $delivery->setPickpointId($model->pickpoint_id);
     }
   }
 
@@ -124,6 +127,9 @@ class BasketOrderFactory
   {
     if( isset($model->paymentType) )
     {
+      //$model->paymentType->payment_system_type_id
+      //$merchantId ?
+
       $payment->setName($model->paymentType->name);
       $payment->setTypeId($model->payment_type_id);
     }
@@ -156,6 +162,8 @@ class BasketOrderFactory
       if( isset($productModel->partition) )
         $product->setPartitionId($productModel->partition->id);
 
+      $product->setProductId($productModel->id);
+
       $image = $element->getImage();
       $product->setImage($image ? $image->pre : '');
 
@@ -164,6 +172,28 @@ class BasketOrderFactory
 
       $order->addProduct($product);
     }
+  }
+
+  public function setPaymentSystem(Order $order, Warehouse $warehouse = null, \OrderPayment $orderPayment = null)
+  {
+    $payment = $order->getPayment();
+
+    if( !$orderPayment )
+      return;
+
+    if( empty($orderPayment->paymentType->payment_system_type_id) )
+      return;
+
+    if( !$warehouse )
+      return;
+
+    if( !$merchant = $warehouse->getMerchant() )
+      return;
+
+    if( !$paymentSystem = $merchant->getPaymentSystemByTypeId($orderPayment->paymentType->payment_system_type_id) )
+      return;
+
+    $payment->setPaymentSystem($paymentSystem, $order);
   }
 
   private function calcDelivery(Order $order, IOrderDeliveryCalculator $deliveryCalculator = null)
@@ -210,7 +240,7 @@ class BasketOrderFactory
     if( empty($item) )
       return;
 
-    if ($item instanceof \CComponent && $item->asa('collectionElement') instanceof \FCollectionElementBehavior)
+    if( $item instanceof \CComponent && $item->asa('collectionElement') instanceof \FCollectionElementBehavior )
     {
       $productItem = new ProductItem();
 

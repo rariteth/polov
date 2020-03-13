@@ -35,7 +35,9 @@ Yii::import('frontend.models.product.components.RelatedProductData');
  * @property integer $sale
  * @property integer $recommendable
  * @property string $sync_id
- * @property integer $index_notice
+ * @property string $vendor_code
+ * @property string $model
+ * @property integer $day_offer
  * @property ProductPartition $partition
  * @property ProductSection $section
  * @property ProductType $type
@@ -83,11 +85,12 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
       'imagesBehavior' => array('class' => 'ActiveImageBehavior', 'imageClass' => 'ProductImage'),
       'productDumpBehavior' => array('class' => 'ProductDumpBehavior'),
       'relatedProductsBehavior' => array('class' => 'RelatedProductsBehavior', 'groupRelatedThrough' => 'type'),
-      //'tag' => array('class' => 'backend.modules.tag.behaviors.TagBehavior', 'group' => 'product'),
+      'tag' => array('class' => 'backend.modules.tag.behaviors.TagBehavior', 'group' => 'product'),
       //'featuresBehavior' => array('class' => 'backend.modules.product.modules.feature.frontend.FeatureBehavior'),
       'associationBehavior' => array('class' => 'frontend.models.behaviors.AssociationBehavior'),
       'offerBehavior' => array('class' => 'frontend.models.product.behaviors.OfferBehavior'),
-      'color' => ['class' => 'frontend.models.product.behaviors.ColorBehavior']
+      //'color' => ['class' => 'frontend.models.product.behaviors.ColorBehavior']
+      'color' => ['class' => 'frontend.models.product.behaviors.ColorByModelBehavior'],
     );
   }
 
@@ -177,7 +180,7 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
 
   public function getArticul()
   {
-    return $this->articul;
+    return $this->getCode();
   }
 
   /**
@@ -191,11 +194,6 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
     }
 
     return $this->relatedData;
-
-
-
-
-
   }
 
 }

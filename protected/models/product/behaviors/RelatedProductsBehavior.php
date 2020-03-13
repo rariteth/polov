@@ -1,6 +1,7 @@
 <?php
 
 use argilla\elasticSearch\similar\models\Similar;
+use argilla\modules\remainder\components\filters\PickpointProductFilter;
 
 /**
  * @author Alexey Tatarinov <tatarinov@shogo.ru>
@@ -27,24 +28,56 @@ class RelatedProductsBehavior extends AssociationBehavior
 {
   public $groupRelatedThrough = null;
 
+  private $availableProductsIdList;
+
   /**
-   * @param int $limit
+   * @param int|null $limit
    *
    * @return FActiveDataProvider
    */
-  public function getRelatedProducts($limit = 5)
+  public function getRelatedProducts(?int $limit = 5): FActiveDataProvider
   {
     if( !$relatedProductIds = $this->getAssociationForMe('Product')->getKeys() )
     {
-      $relatedProductIds = $this->getRelatedGroupProducts();
+      $relatedProductIds = $this->getRelatedIdListByClosestStructureEntity($this->owner);
     }
 
-    $criteria = new CDbCriteria();
-    $criteria->addInCondition('t.id', $relatedProductIds);
-    $criteria->limit = $limit;
-    $criteria->order = 't.dump DESC';
+    return $this->getRelatedProductListByIdList($relatedProductIds, $limit)->getDataProvider();
+  }
 
-    return $this->getProductList($criteria)->getDataProvider();
+  public function getFilteredRelatedHardProducts(): CDataProvider
+  {
+    $relatedProductIds = $this->getAssociationForMe('Product')->getKeys();
+
+    $productList = $this->getRelatedProductListByIdList($relatedProductIds, null);
+    $productList->parametersCriteria->addCondition('t.id = '.intval(SiteHelper::PARAM_TYPE_ID), 'OR');
+
+    $filteredProducts = $this->filterWithUniqueParameter($productList->getDataProvider()->getData(), SiteHelper::PARAM_TYPE_ID);
+
+    return new FArrayDataProvider($filteredProducts);
+  }
+
+
+  /**
+   * @param array $products
+   * @param int $parameterId
+   *
+   * @return array
+   * @throws CHttpException
+   */
+  private function filterWithUniqueParameter(array $products, int $parameterId): array
+  {
+    /** @var Product $product */
+    $filteredProducts = [];
+    foreach($products as $product)
+    {
+      if( !($parameter = $product->getParameterById($parameterId)) )
+        continue;
+
+      $filteredProducts[$parameter->variant->id] = $product;
+    }
+
+    return $filteredProducts;
   }
 
   /**
@@ -54,54 +87,89 @@ class RelatedProductsBehavior extends AssociationBehavior
    * @param string $order
    * @param int[] $exclude
    *
-   * @return FActiveDataProvider
+   * @return CDataProvider
    */
   public function getSimilarProducts($limit = 5, $order = 't.dump DESC', $exclude = [])
   {
     if( $this->owner->isNewRecord )
-      return false;
+      return new CArrayDataProvider([]);
 
     $criteria = new CDbCriteria();
     $criteria->compare('t.id', '<>'.$this->owner->id);
 
-    if (!empty($exclude))
+    $this->setAvailableProductListCondition($criteria);
+
+    if( !empty($exclude) )
     {
-        if (!is_array($exclude))
-            $exclude = [$exclude];
-        $criteria->addNotInCondition('t.id', $exclude);
+      if( !is_array($exclude) )
+        $exclude = [$exclude];
+      $criteria->addNotInCondition('t.id', $exclude);
     }
 
     $orderList = [
       'dump DESC',
       'ABS(price - '.$this->owner->getPrice().')',
     ];
+
     $orderList[] = $order;
     $criteria->order = implode(', ', $orderList);
     $criteria->limit = $limit;
 
-    if( isset($this->owner->partition) )
-      $criteria->compare('a.partition_id', $this->owner->partition->id);
-/*    if( isset($this->owner->type) )
+    /*if( isset($this->owner->partition) )
+      $criteria->compare('a.partition_id', $this->owner->partition->id);*/
+
+    if( isset($this->owner->type) )
       $criteria->compare('a.type_id', $this->owner->type->id);
+    else if( isset($this->owner->section) )
+      $criteria->compare('a.section_id', $this->owner->section->id);
+    else if( isset($this->owner->partition) )
+      $criteria->compare('a.partition_id', $this->owner->partition->id);
 
-    if( isset($this->owner->category) )
-      $criteria->compare('a.category_id', $this->owner->category->id);*/
+    /*    if( isset($this->owner->category) )
+          $criteria->compare('a.category_id', $this->owner->category->id);*/
 
-    $parameterName = $this->owner->getParameterByKey('related');
-    if ($parameterName && !empty($parameterName->values))
-    {
-      $criteria->join = 'JOIN '.ProductParameter::table().' AS param ON t.id = param.product_id AND param.param_id = ' . $parameterName['id'];
-      $ids = Arr::getColumn($parameterName->values, 'id');
-      $criteria->compare('param.variant_id', $ids);
-    }
-    else
-    {
-      $criteria->compare('t.id', 0);
-    }
+    /*    $parameterName = $this->owner->getParameterByKey('related');
+        if ($parameterName && !empty($parameterName->values))
+        {
+          $criteria->join = 'JOIN '.ProductParameter::table().' AS param ON t.id = param.product_id AND param.param_id = ' . $parameterName['id'];
+          $ids = Arr::getColumn($parameterName->values, 'id');
+          $criteria->compare('param.variant_id', $ids);
+        }
+        else
+        {
+          $criteria->compare('t.id', 0);
+        }*/
 
     $list = new ProductList($criteria, null, false);
 
     return $list->getDataProvider();
+  }
+
+  /**
+   * @param null $limit
+   *
+   * @return \argilla\core\group\GroupList
+   */
+  public function getGroupedRelatedProducts($limit = null)
+  {
+    $groupList = new \argilla\core\group\GroupList();
+    foreach($this->getRelatedProducts($limit)->getData() as $product)
+    {
+      if( !($structureEntity = $this->getStructureEntity($product)) )
+        continue;
+
+      $id = get_class($structureEntity).$structureEntity->id;
+
+      /** @var Product $product */
+      if( !($group = $groupList->getGroup($id)) )
+      {
+        $group = new \argilla\core\group\Group($structureEntity->name, $id);
+        $groupList->addGroup($group);
+      }
+      $group->addItem($product);
+    }
+
+    return $groupList;
   }
 
   /**
@@ -132,12 +200,26 @@ class RelatedProductsBehavior extends AssociationBehavior
     return $tabs;
   }
 
+  private function getRelatedProductListByIdList(array $relatedProductIds, ?int $limit = 5): ProductList
+  {
+    $criteria = new CDbCriteria();
+    $criteria->addInCondition('t.id', $relatedProductIds);
+
+    $this->setAvailableProductListCondition($criteria);
+
+    if( !empty($limit) )
+      $criteria->limit = $limit;
+    $criteria->order = 't.dump DESC';
+
+    return $this->createProductList($criteria);
+  }
+
   /**
    * @param CDbCriteria $criteria
    *
    * @return ProductList
    */
-  private function getProductList(CDbCriteria $criteria)
+  private function createProductList(CDbCriteria $criteria)
   {
     $criteria->compare('t.dump', '>'.ProductDump::NOT_AVAILABLE);
     $criteria->compare('t.id', '<>'.$this->owner->id);
@@ -145,28 +227,69 @@ class RelatedProductsBehavior extends AssociationBehavior
     return new ProductList($criteria, null, false);
   }
 
-  private function getRelatedGroupProducts()
+  private function getStructureEntity(Product $product)
   {
-    $relatedProducts = array();
+    /** @var AssociationBehavior|null $structureEntity */
+    $structureEntity = null;
 
-    try
-    {
-      Yii::import('backend.modules.product.modules.group.frontend.ProductGroup', true);
-      $associationIds = $this->getAssociationForMe('ProductGroup')->getKeys();
+    if( !empty($product->type) )
+      $structureEntity = $product->type;
+    else if( !empty($product->section) )
+      $structureEntity = $product->section;
+    else if( !empty($product->partition) )
+      $structureEntity = $product->partition;
 
-      if( empty($associationIds) && !is_null($this->groupRelatedThrough) && $this->owner->{$this->groupRelatedThrough} )
-        $associationIds = $this->owner->{$this->groupRelatedThrough}->getAssociationForMe('ProductGroup')->getKeys();
+    return $structureEntity;
+  }
 
-      /**
-       * @var ProductGroup $group
-       */
-      foreach(ProductGroup::model()->findAllByPk($associationIds) as $group)
-        $relatedProducts = CMap::mergeArray($relatedProducts, $group->getAssociationForMe('Product')->getKeys());
-    }
-    catch(CException $exception)
-    {
-    }
+  /**
+   * @param Product $product
+   *
+   * @return array
+   */
+  private function getRelatedIdListByClosestStructureEntity(Product $product)
+  {
+    $associationIds = [];
+    $relatedProducts = [];
+
+    if( !empty($product->type) )
+      $associationIds = $product->type->getAssociationForMe('ProductGroup')->getKeys();
+
+    if( empty($associationIds) && !empty($product->section) )
+      $associationIds = $product->section->getAssociationForMe('ProductGroup')->getKeys();
+
+    if( empty($associationIds) && !empty($product->partition) )
+      $associationIds = $product->partition->getAssociationForMe('ProductGroup')->getKeys();
+
+    /**
+     * @var ProductGroup $group
+     */
+    foreach(ProductGroup::model()->findAllByPk($associationIds) as $group)
+      $relatedProducts = CMap::mergeArray($relatedProducts, $group->getAssociationForMe('Product')->getKeys());
 
     return $relatedProducts;
+  }
+
+  private function getAvailableProductsIdList(): array
+  {
+    if( is_null($this->availableProductsIdList) )
+    {
+      $ppf = new PickpointProductFilter();
+      $this->availableProductsIdList = $ppf->getAvailableProductsIdList();
+    }
+
+    return $this->availableProductsIdList;
+  }
+
+  private function setAvailableProductListCondition(CDbCriteria $criteria)
+  {
+    if( $availableProductsIdList = $this->getAvailableProductsIdList() )
+    {
+      $criteria->addInCondition('t.id', $availableProductsIdList);
+    }
+    else
+    {
+      $criteria->addCondition('t.id', 0);
+    }
   }
 }

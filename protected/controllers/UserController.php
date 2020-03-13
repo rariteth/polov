@@ -6,21 +6,154 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.controllers
  */
-class UserProfileController extends FController
+class UserController extends FController
 {
+  public $layout = 'auth';
   public $pageSize = 10;
 
-  public function filters()
+  public function actionLogin()
   {
-    return ['accessControl'];
+    if( !Yii::app()->user->isGuest )
+      $this->redirect($this->createUrl('userProfile/historyOrders'), true, 200);
+
+    $this->breadcrumbs = array('Вход');
+
+    $loginForm = new FForm('LoginForm', new Login());
+    $loginForm->action = Yii::app()->controller->createUrl('user/login');
+    $loginForm->ajaxSubmit = false;
+    $loginForm->validateOnChange = false;
+    $loginForm->validateOnSubmit = false;
+    $loginForm->autocomplete = true;
+
+    if( $loginForm->process() )
+    {
+      $this->redirect(Yii::app()->user->returnUrl);
+      Yii::app()->end();
+    }
+
+    $this->render('login', array('loginForm' => $loginForm));
   }
 
-  public function accessRules()
+  /**
+   * Редирект на обычную авторизацию
+   */
+  public function actionLoginShortUrl()
   {
-    return [
-      ['allow', 'actions' => ['unsubscribe'], 'users' => ['*']],
-      ['deny', 'users' => ['?']]
-    ];
+    Yii::app()->user->setReturnUrl($this->createAbsoluteUrl('userProfile/historyOrders'));
+    $this->redirect($this->createUrl('user/login'));
+  }
+
+  public function actionLogout()
+  {
+    $returnUrl = Yii::app()->user->returnUrl;
+    Yii::app()->user->logout(false);
+    $this->redirect($returnUrl);
+    Yii::app()->end();
+  }
+
+  public function actionRegistration()
+  {
+    if( Yii::app()->user->isGuest )
+    {
+      $this->breadcrumbs = array('Регистрация');
+
+      $registrationForm = new FForm('UserRegistration', new User());
+      $registrationForm->loadFromSession = true;
+      $registrationForm->clearAfterSubmit = true;
+      $registrationForm['profile']->model = new UserProfile(User::SCENARIO_REGISTRATION);
+
+      if( Yii::app()->request->isPostRequest )
+        $registrationForm->model->email = CHtml::encode(Yii::app()->request->getParam('email', ''));
+
+      $registrationForm->ajaxValidation();
+
+      if( Yii::app()->request->isAjaxRequest && $registrationForm->save() )
+      {
+        Yii::app()->notification->send(
+          'UserRegistration',
+          array(
+            'model' => $registrationForm->model,
+            'profile' => $registrationForm['profile']->model
+          ),
+          $registrationForm->model->email
+        );
+
+        Yii::app()->notification->send(
+          'UserRegistrationBackend',
+          array(
+            'model' => $registrationForm->model,
+            'profile' => $registrationForm['profile']->model
+          ),
+          null,
+          'backend'
+        );
+
+        echo CJSON::encode(array(
+          'status' => 'ok',
+          'messageForm' => $this->textBlockRegister(
+            'Успешная регистрация',
+            'Регистрация успешно завершена'
+          ),
+          'removeElements' => array('registration-text')
+        ));
+        Yii::app()->end();
+      }
+
+      $this->render('registration', array('registrationForm' => $registrationForm));
+    }
+    else
+    {
+      $this->render('registration');
+    }
+  }
+
+  public function actionRestore()
+  {
+    $this->breadcrumbs = array('Восстановление пароля');
+
+    $userManager = new UserManager();
+    $model = new RestorePassword();
+    $model->setUserManager($userManager);
+
+    $restoreForm = new FForm('UserRestore', $model);
+    $restoreForm->validateOnChange = false;
+    $restoreForm->setUserData = false;
+    $restoreForm->ajaxValidation();
+
+    if( Yii::app()->request->isAjaxRequest && $restoreForm->process() )
+    {
+      if( !empty($model->email) )
+      {
+        $userManager->generateUrlForRestore($model->getUserId());
+        $restoreForm->responseSuccess(Yii::app()->controller->textBlockRegister(
+          'Email успешно отправлен',
+          'Вам на E-mail отправлены дальнейшие инструкции'
+        ));
+      }
+      else
+      {
+        $userManager->restorePasswordThroughPhone($model->phone, $model->getUserId());
+        $restoreForm->responseSuccess(Yii::app()->controller->textBlockRegister(
+          'Sms восстановления паролья успешно отправлено',
+          'На ваш номер телофона отправлено sms с новым паролем'
+        ));
+      }
+    }
+    else
+      $this->render('restore', array('restoreForm' => $restoreForm));
+  }
+
+  public function actionRestorePasswordByHash($hash)
+  {
+    $this->breadcrumbs = array('Восстановление пароля');
+
+    if( !($user = User::model()->findByAttributes(['restore_code' => $hash])) )
+      $this->redirect(['user/restore']);
+
+    $userManager = new UserManager();
+    $userManager->restorePasswordThroughEmail($user->id);
+
+    $this->render('restore', ['restoreForm' => 'Новый пароль выслан на ваш E-mail.']);
   }
 
   public function actionProfile()
@@ -192,14 +325,14 @@ class UserProfileController extends FController
     return $menu;
   }
 
-  public function actionUnsubscribe($hash)
-  {
-    if( !($userProfile = UserProfile::model()->findByAttributes(['unsubscribe_notification_hash' => $hash])) )
-      throw new Http404Exception();
+  /*  public function actionUnsubscribe($hash)
+    {
+      if( !($userProfile = UserProfile::model()->findByAttributes(['unsubscribe_notification_hash' => $hash])) )
+        throw new Http404Exception();
 
-    $userProfile->not_send_notification = 1;
-    $userProfile->save();
+      $userProfile->not_send_notification = 1;
+      $userProfile->save();
 
-    $this->render('unsubscribe', ['message' => 'Вы успешно отписались от рассылки уведомлений']);
-  }
+      $this->render('unsubscribe', ['message' => 'Вы успешно отписались от рассылки уведомлений']);
+    }*/
 }

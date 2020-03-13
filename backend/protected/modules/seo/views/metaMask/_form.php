@@ -21,7 +21,11 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'url_mask'); ?>
 
+  <?php echo $form->textFieldRow($model, 'priority'); ?>
+
   <?php echo $form->textFieldRow($model, 'header'); ?>
+
+  <?php echo $form->textFieldRow($model, 'notice'); ?>
 
   <?php echo $form->textFieldRow($model, 'title'); ?>
 

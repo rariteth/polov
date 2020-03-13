@@ -35,9 +35,18 @@ class ModuleManager
 
   public function initializeModules()
   {
-    foreach(Yii::app()->getModules() as $moduleId => $moduleData)
+    try
     {
-      Yii::app()->getModule($moduleId);
+      foreach(Yii::app()->getModules() as $moduleId => $moduleData)
+      {
+        @Yii::app()->getModule($moduleId);
+      }
+    }
+    catch(\Exception $exception)
+    {
+    }
+    catch(\Error $exception)
+    {
     }
   }
 
@@ -83,6 +92,11 @@ class ModuleManager
       if( preg_match("/\w+/", basename($moduleDirectory)) )
       {
         $moduleName = basename($moduleDirectory);
+
+        // Пропускаем сгенерированную папку composer
+        if( $moduleName == 'composer' )
+          continue;
+
         $modules[$moduleName] = [];
 
         // Использует только для постраенмя rbac

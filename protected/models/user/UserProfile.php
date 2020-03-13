@@ -19,6 +19,7 @@
  * @property string $score
  * @property integer $not_send_notification
  * @property string $unsubscribe_notification_hash
+ * @property string $sex
  */
 class UserProfile extends SActiveRecord
 {
@@ -28,6 +29,7 @@ class UserProfile extends SActiveRecord
       array('name', 'required', 'except' => User::SCENARIO_REGISTRATION),
       array('name, last_name, patronymic, address, birthday, phone', 'safe'),
       array('not_send_notification', 'safe'),
+      array('sex', 'safe'),
       array('not_send_notification', 'generateHash')
     );
   }
@@ -64,7 +66,8 @@ class UserProfile extends SActiveRecord
       'bicycle' => 'Модель велосипеда',
       'birthday' => 'Дата рождения',
       'discount' => 'Персональная скидка',
-      'not_send_notification' => 'Не присылать уведомления'
+      'not_send_notification' => 'Не присылать уведомления',
+      'sex' => 'Пол'
     ));
   }
 }

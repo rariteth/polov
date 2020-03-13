@@ -5,23 +5,31 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
 namespace argilla\order\repository;
 
+use argilla\core\db\dbConnectionBridge\YiiDbConnection;
+use argilla\modules\paymentSystem\dataMapper\PaymentSystemDataMapper;
+use argilla\modules\paymentSystem\repository\MerchantRepository;
+use argilla\modules\remainder\RemainderConfig;
+use argilla\modules\remainder\RemainderModule;
 use argilla\order\entity\Order;
-use argilla\order\domains\Buyer;
-use argilla\order\domains\Delivery;
+use argilla\order\entity\Buyer;
+use argilla\order\entity\Delivery;
 use argilla\order\entity\Payment;
-use argilla\order\domains\Product;
-use argilla\order\domains\ProductItem;
-use argilla\order\domains\Status;
+use argilla\order\entity\Product;
+use argilla\order\entity\ProductItem;
+use argilla\order\entity\Status;
 use argilla\order\interfaces\IOrderRepository;
 use argilla\order\mapper\OrderDataMapper;
 
 use Yii, EventManager;
 use DaoOrder, CurrentTransaction;
+use Arr;
 
 Yii::import('frontend.share.components.CurrentTransaction');
 Yii::import('frontend.share.components.dao.DaoOrder');
+Yii::import('share.helpers.Arr');
 
 class OrderRepository implements IOrderRepository
 {
@@ -53,44 +61,48 @@ class OrderRepository implements IOrderRepository
     return $this->daoOrder->getOrder(['id' => $orderId], true) ? true : false;
   }
 
-    /**
-     * @param \CDbCriteria|array $criteria
-     * @return \argilla\order\domains\Order
-     */
-    public function getOrder($criteria)
+  /**
+   * @param \CDbCriteria|array $criteria
+   *
+   * @return \argilla\order\entity\Order
+   */
+  public function getOrder($criteria)
+  {
+    $orderData = $this->daoOrder->getOrder($criteria, false);
+
+    return $this->buildOrder($orderData);
+  }
+
+  /**
+   * @param \CDbCriteria|array $criteria
+   *
+   * @return \argilla\order\entity\Order[]
+   */
+  public function getOrderList($criteria)
+  {
+    $ret = [];
+    foreach($this->daoOrder->getOrderList($criteria, false) as $orderData)
     {
-        $orderData = $this->daoOrder->getOrder($criteria, false);
-        return $this->buildOrder($orderData);
+      $ret[] = $this->buildOrder($orderData);
     }
 
-    /**
-     * @param \CDbCriteria|array $criteria
-     * @return \argilla\order\domains\Order[]
-     */
-    public function getOrderList($criteria)
-    {
-        $ret = [];
-        foreach ($this->daoOrder->getOrderList($criteria, false) as $orderData)
-        {
-            $ret[] = $this->buildOrder($orderData);
-        }
+    return array_filter($ret);
+  }
 
-        return array_filter($ret);
-    }
-
-    /**
-     * @param \CDbCriteria|array $criteria
-     * @return int
-     */
-    public function getOrdersCount($criteria)
-    {
-        return $this->daoOrder->getOrdersCount($criteria);
-    }
+  /**
+   * @param \CDbCriteria|array $criteria
+   *
+   * @return int
+   */
+  public function getOrdersCount($criteria)
+  {
+    return $this->daoOrder->getOrdersCount($criteria);
+  }
 
   /**
    * @param $orderId
    *
-   * @return \argilla\order\domains\Order|Order
+   * @return \argilla\order\entity\Order|Order
    */
   public function getOrderById($orderId)
   {
@@ -100,7 +112,7 @@ class OrderRepository implements IOrderRepository
   /**
    * @param $guid
    *
-   * @return \argilla\order\domains\Order|Order
+   * @return \argilla\order\entity\Order|Order
    */
   public function getOrderByExternalId($guid)
   {
@@ -108,9 +120,19 @@ class OrderRepository implements IOrderRepository
   }
 
   /**
+   * @param $retailCrmId
+   *
+   * @return Order|null
+   */
+  public function getOrderByRetailCrmId($retailCrmId)
+  {
+    return $this->getOrder(['retail_crm_id' => $retailCrmId]);
+  }
+
+  /**
    * @param Order $order
    *
-   * @return \argilla\order\domains\Order|Order
+   * @return \argilla\order\entity\Order|Order
    * @throws \CDbException
    */
   public function createOrder(Order $order)
@@ -140,8 +162,60 @@ class OrderRepository implements IOrderRepository
 
     $this->updateDelivery($order);
     $this->updateProducts($order, $oldOrder);
+    $this->updatePayment($order->getPayment());
 
     $this->transaction->commitTransaction();
+  }
+
+  public function updatePayment(Payment $payment)
+  {
+    if( empty($payment->getOrderId()) ) // если занчение пустрое, то выберутся все данные
+      return;
+    $this->transaction->beginTransaction();
+
+    $paymentData = $this->mapper->getPaymentValues($payment);
+    $this->daoOrder->updatePayment($paymentData, ['order_id' => $payment->getOrderId()]);
+
+    $this->transaction->commitTransaction();
+  }
+
+  /**
+   * @param $orderId
+   *
+   * @return \argilla\order\entity\Payment|null
+   */
+  private function getPayment($orderId, Order $order)
+  {
+    if( !($paymentData = $this->daoOrder->getOrderPayment(['order_id' => $orderId])) )
+      return null;
+
+    $payment = new \argilla\order\entity\Payment();
+    if( !empty($paymentData['payment_type_id']) )
+    {
+      $paymentTypesData = $this->daoOrder->getOrderPaymentTypes([], false, 'id');
+      $paymentType = Arr::get($paymentTypesData, $paymentData['payment_type_id']);
+      $payment->setName($paymentType['name']);
+
+      $payment->setTypeId($paymentData['payment_type_id']);
+      $payment->setId($paymentData['id']);
+      $payment->setSystem($paymentData['system_id']);
+      $payment->setStatus($paymentData['status']);
+      $payment->setDetails(empty($paymentData['details']) ? [] : json_decode($paymentData['details'], true));
+      $payment->setPaymentId($paymentData['payment_id']);
+      $payment->setAmount($paymentData['amount']);
+      $payment->setOrderId($paymentData['order_id']);
+      $payment->setPaidAt($paymentData['paid_at'] !== '0000-00-00 00:00:00' ? \DateTime::createFromFormat('Y-m-d H:i:s', $paymentData['paid_at']) : null);
+      $payment->setComment($paymentData['comment']);
+
+      if( !empty($paymentData['merchant_id']) && !empty($paymentData['system_payment_type_id']) )
+      {
+        $paymentSystemDataMapper = new PaymentSystemDataMapper(new YiiDbConnection(RemainderConfig::getInstance()->getDbConnection()));
+        $paymentSystem = $paymentSystemDataMapper->getByMerchantIdAndPaymentSystemTypeId($paymentData['merchant_id'], $paymentData['system_payment_type_id']);
+        $payment->setPaymentSystem($paymentSystem, $order);
+      }
+    }
+
+    return $payment;
   }
 
   protected function createDelivery(Order $order)
@@ -159,8 +233,9 @@ class OrderRepository implements IOrderRepository
     if( $order->getPayment()->isEmpty() )
       return;
 
+    $order->getPayment()->setOrderId($order->getId());
     $paymentData = $this->mapper->getPaymentValues($order->getPayment());
-    $paymentData['order_id'] = $order->getId();
+
     $this->daoOrder->insertPayment($paymentData);
   }
 
@@ -236,8 +311,8 @@ class OrderRepository implements IOrderRepository
 
   protected function updateProductItems(Product $product)
   {
-   $this->daoOrder->deleteProductItems(['order_product_id' => $product->getId()]);
-   $this->createProductItems($product);
+    $this->daoOrder->deleteProductItems(['order_product_id' => $product->getId()]);
+    $this->createProductItems($product);
   }
 
   private function getProducts($orderId)
@@ -262,6 +337,7 @@ class OrderRepository implements IOrderRepository
         $product->setImage($productsHistoryData[$orderProductId]['img']);
         $product->setArticul($productsHistoryData[$orderProductId]['articul']);
         $product->setGuid($productsHistoryData[$orderProductId]['external_id']);
+        $product->setProductId($productsHistoryData[$orderProductId]['product_id']);
       }
 
       $products[$orderProductId] = $product;
@@ -288,17 +364,18 @@ class OrderRepository implements IOrderRepository
 
   /**
    * @param array $orderData
-   * @return \argilla\order\domains\Order
+   *
+   * @return \argilla\order\entity\Order
    */
   protected function buildOrder($orderData)
   {
-    if (!$orderData)
-        return null;
+    if( !$orderData )
+      return null;
 
-    $order = new \argilla\order\domains\Order();
+    $order = new \argilla\order\entity\Order();
     $order->setId($orderData['id']);
     $order->setExternalId($orderData['external_id']);
-
+    $order->setRetailCrmId($orderData['retail_crm_id']);
     $order->setType($orderData['type']);
     $order->setSum($orderData['sum']);
     $order->setCreatedAt(\DateTime::createFromFormat('Y-m-d H:i:s', $orderData['date_create']));
@@ -332,6 +409,7 @@ class OrderRepository implements IOrderRepository
       $delivery->setAddress($deliveryData['address']);
       $delivery->setPrice($deliveryData['delivery_price']);
       $delivery->setDistance($deliveryData['distance']);
+      $delivery->setPickpointId($deliveryData['pickpoint_id']);
 
       if( !empty($deliveryData['delivery_type_id']) ) // Если выбрана доставка
       {
@@ -341,16 +419,8 @@ class OrderRepository implements IOrderRepository
     }
     $order->setDelivery($delivery);
 
-    $payment = new \argilla\order\domains\Payment();
-    if( $paymentData = $this->daoOrder->getOrderPayment(['order_id' => $orderData['id']]) )
-    {
-      if( !empty($paymentData['payment_type_id']) )
-      {
-        $payment->setTypeId($paymentData['payment_type_id']);
-        $paymentTypesData = $this->daoOrder->getOrderPaymentTypes([], false, 'id');
-        $payment->setName($paymentTypesData[$paymentData['payment_type_id']]['name']);
-      }
-    }
+    if( !($payment = $this->getPayment($orderData['id'], $order)) )
+      $payment = new \argilla\order\entity\Payment();
 
     $order->setPayment($payment);
 

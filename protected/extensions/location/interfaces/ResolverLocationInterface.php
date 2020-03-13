@@ -39,4 +39,13 @@ interface ResolverLocationInterface
    * @return LocationObject
    */
   public function getById($id);
+
+  /**
+   * @param $defaultLocationId
+   *
+   * @return LocationObject
+   */
+  public function getDefaultLocation($defaultLocationId);
+
+  public function getLocationList(): array ;
 }

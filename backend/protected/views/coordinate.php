@@ -13,11 +13,11 @@
     <input class="form-control" type="text" id="coordinates" value="<?php echo $coordinates?>" style="width: 300px" />
   </div>
 
-  <div>
+<!--  <div>
     <label for="coordinates" style="display: block;">Адрес:</label>
-    <input class="form-control" type="text" id="address" value="<?php echo strip_tags(str_replace('<br />', ' ', $address))?>" style="width: 300px" />
+    <input class="form-control" type="text" id="address" value="<?php /*echo strip_tags(str_replace('<br />', ' ', $address))*/?>" style="width: 300px" />
     <a class="btn btn-primary btn-flat btn-alone update fa fa-map-pin" id="getAddress" href="#"></a>
-  </div>
+  </div>-->
 </div>
 
 <div class="text_container">

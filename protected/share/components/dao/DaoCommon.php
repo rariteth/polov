@@ -94,4 +94,11 @@ class DaoCommon extends AbstractDao
   {
     return parent::insertData($this->table, $data);
   }
+
+  public function update($keys, $data)
+  {
+    $criteria = parent::createCriteriaByAttributes($keys);
+
+    return parent::updateData($this->table, $data, $criteria);
+  }
 }

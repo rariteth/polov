@@ -7,7 +7,7 @@
  */
 namespace backend\order\widgets;
 
-use argilla\order\domains\Order;
+use argilla\order\entity\Order;
 use argilla\order\repository\OrderRepository;
 use backend\dashboard\IDashboardWidget;
 

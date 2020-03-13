@@ -33,10 +33,9 @@ class TemplateController extends FController
   public function actionBasket($step)
   {
     $this->basket->clear();
-    $this->basket->collection->add(array('type' => 'product', 'id' => 1));
-    $this->basket->collection->add(array('type' => 'product', 'id' => 2));
-    $this->basket->collection->add(array('type' => 'product', 'id' => 3));
-    $this->basket->collection->add(array('type' => 'product', 'id' => 4));
+    $this->basket->collection->add(array('type' => 'product', 'id' => 6));
+    $this->basket->collection->add(array('type' => 'product', 'id' => 7));
+    $this->basket->collection->add(array('type' => 'product', 'id' => 8));
 
     switch( $step )
     {
@@ -64,6 +63,7 @@ class TemplateController extends FController
     $login->login = Yii::app()->request->getParam('empty', false) ? 'test2' : 'test';
     $login->password = '123';
     $login->authenticate(null, null);
+
 
     switch( $url )
     {

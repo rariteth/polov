@@ -6,7 +6,6 @@
  */
 class ColorBehavior extends SActiveRecordBehavior
 {
-
   private $colors;
 
   public function init()

@@ -32,7 +32,11 @@ class TagBehavior extends CBehavior
     $criteria->with = array('tag');
     $criteria->order = 'tag.name';
 
-    return CHtml::listData(TagItem::model()->findAll($criteria), 'tag_id', 'tag');
+    $filtered = array_filter(TagItem::model()->findAll($criteria), function (TagItem $tagItem) {
+      return $tagItem->tag;
+    });
+
+    return CHtml::listData($filtered, 'tag_id', 'tag');
   }
 
   /**

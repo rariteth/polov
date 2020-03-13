@@ -23,8 +23,6 @@
  */
 class OrderPayment extends SActiveRecord
 {
-  const STATUS_SUCCESSFUL = 'successful';
-
   public function behaviors()
   {
     return [
@@ -35,7 +33,7 @@ class OrderPayment extends SActiveRecord
   public function rules()
   {
     return [
-      //['payment_type_id', 'required'],
+      ['payment_type_id', 'required'],
       ['payment_type_id, system_payment_type_id', 'safe'],
     ];
   }
@@ -82,10 +80,5 @@ class OrderPayment extends SActiveRecord
       'payment_type_id' => 'Метод оплаты',
       'system_payment_type_id' => ''
     ]);
-  }
-
-  public function isPayed()
-  {
-    return $this->status == static::STATUS_SUCCESSFUL;
   }
 }

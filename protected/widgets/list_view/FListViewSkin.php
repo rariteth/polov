@@ -63,7 +63,7 @@ class FListViewSkin extends CWidget
       echo CHtml::link('', '#', CMap::mergeArray($options, $link));
 
     Yii::app()->clientScript->registerScript('skinHandlerScript', "
-    $('body #content').on('click', '.{$this->itemClass}' ,function(e) {
+    $('body').on('click', '.{$this->itemClass}' ,function(e) {
       e.preventDefault();
       if( $(this).hasClass('is-active') )
         return;

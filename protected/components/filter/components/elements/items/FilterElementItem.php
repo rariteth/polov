@@ -60,7 +60,7 @@ class FilterElementItem extends CComponent
 
   public function getLabel()
   {
-    if( !isset($this->label) )
+    if( $this->label == null )
     {
       $this->setLabel(Arr::get($this->parent->getItemLabels(), $this->id, self::UNDEFINED_NAME));
     }

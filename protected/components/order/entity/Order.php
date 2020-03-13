@@ -7,6 +7,9 @@
  */
 namespace argilla\order\entity;
 
+use argilla\order\entity\Payment;
+use argilla\order\entity\Product;
+use argilla\order\entity\Status;
 use argilla\order\factory\ConfigurationTrait;
 use argilla\order\interfaces\IOrderDelivery;
 
@@ -22,7 +25,7 @@ use Arr;
  * @property \DateTime $createdAt
  * @property string $comment
  * @property string $managerComment
- * @property \argilla\order\domains\Product[] $products
+ * @property \argilla\order\entity\Product[] $products
  * @property Buyer $buyer
  * @property IOrderDelivery $delivery
  * @property Payment $payment
@@ -33,7 +36,7 @@ use Arr;
  * @property string $paymentStatus
  * @property string $deliveryInfo
  */
-class Order
+class Order implements \JsonSerializable
 {
   use ConfigurationTrait;
   use GetSetTrait;
@@ -45,6 +48,8 @@ class Order
   const TYPE_REQUEST = 'request';
 
   const TYPE_BASKET = 'basket';
+
+  const TYPE_RETAIL = 'retail';
 
   /** @var integer */
   protected $id;
@@ -67,7 +72,7 @@ class Order
   /** @var string */
   protected $managerComment;
 
-  /** @var \argilla\order\domains\Product[] */
+  /** @var \argilla\order\entity\Product[] */
   protected $products;
 
   /** @var Buyer */
@@ -84,6 +89,107 @@ class Order
 
   /** @var array $customFields - набор произвольныех полей по которым не требуется выборка */
   protected $customFields;
+
+  /** @var string */
+  protected $retailCrmId;
+
+  public function __construct()
+  {
+    $this->id = null;
+    $this->setExternalId('');
+    $this->setRetailCrmId('');
+    $this->setType(static::TYPE_BASKET);
+    $this->setSum(0);
+    $this->setCreatedAt(new \DateTime());
+    $this->setComment('');
+    $this->setManagerComment('');
+
+    $this->setStatus(new Status());
+    $this->setDelivery(new Delivery());
+    $this->setPayment(new Payment());
+    $this->setBuyer(new Buyer());
+    $this->setProducts([]);
+    $this->setCustomFields([]);
+  }
+
+  public function calcSum()
+  {
+    $sum = array_reduce($this->getProducts(), function ($sum, Product $product) {
+      $sum += ($product->getPrice() - $product->getDiscount()) * $product->getCount();
+      return $sum;
+    }, 0);
+
+    $this->setSum($sum);
+  }
+
+  public function getTotalSum()
+  {
+    return $this->getSum() + $this->getDelivery()->getPrice();
+  }
+
+  public function setExternal($type, $id)
+  {
+    return $this->setType($type)->setExternalId($id);
+  }
+
+  public function isExternalOrder()
+  {
+    return !empty($this->getExternalId());
+  }
+
+  public function isDelivery()
+  {
+    return (int)$this->getStatus()->getId() == Status::ORDER_STATUS_DELIVERY;
+  }
+
+  public function isCanceled()
+  {
+    return (int)$this->getStatus()->getId() === Status::ORDER_STATUS_CANCEL;
+  }
+
+  public function isCompleted()
+  {
+    return (int)$this->getStatus()->getId() === Status::ORDER_STATUS_COMPLETE;
+  }
+
+  public function delete()
+  {
+    $this->getStatus()->setStatusDeleted(1);
+  }
+
+  public function cancel()
+  {
+    $this->getStatus()->setId(Status::ORDER_STATUS_CANCEL);
+  }
+
+  public function complete()
+  {
+    $this->getStatus()->setId(Status::ORDER_STATUS_COMPLETE);
+  }
+
+  /**
+   * @return float
+   */
+  public function getDiscount()
+  {
+    $discount = 0;
+    foreach($this->getProducts() as $product)
+    {
+      $discount += $product->getDiscount() * $product->getCount();
+    }
+
+    return $discount;
+  }
+
+  public function jsonSerialize()
+  {
+    return [
+      'id' => $this->getId(),
+      'type' => $this->getType(),
+      'sum' => $this->getTotalSum(),
+      'products' => $this->getProducts()
+    ];
+  }
 
   /**
    * @return int
@@ -126,7 +232,7 @@ class Order
   }
 
   /**
-   * @return \argilla\order\domains\Product[]
+   * @return \argilla\order\entity\Product[]
    */
   public function getProducts()
   {
@@ -256,7 +362,7 @@ class Order
   }
 
   /**
-   * @return \argilla\order\domains\Payment
+   * @return \argilla\order\entity\Payment
    */
   public function getPayment()
   {
@@ -340,6 +446,26 @@ class Order
   public function setCustomField($field, $value)
   {
     $this->customFields[$field] = $value;
+
+    return $this;
+  }
+
+  /**
+   * @return string
+   */
+  public function getRetailCrmId(): string
+  {
+    return $this->retailCrmId;
+  }
+
+  /**
+   * @param string $retailCrmId
+   *
+   * @return Order
+   */
+  public function setRetailCrmId(string $retailCrmId): Order
+  {
+    $this->retailCrmId = $retailCrmId;
 
     return $this;
   }

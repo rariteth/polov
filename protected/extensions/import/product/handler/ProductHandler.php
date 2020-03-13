@@ -61,10 +61,10 @@ class ProductHandler implements IHandler
     $this->urlMap = new UrlMap();
     $this->urlMap->buildUrlMap($this->repository->getAllUrls());
 
-    $this->productDictionaryRepository = new ProductDictionaryRepository();
+    //$this->productDictionaryRepository = new ProductDictionaryRepository();
     $this->productDataStorage = new ProductDataStorage();
-    $this->productDataStorage->setData($this->productDictionaryRepository->getUnits());
-    $this->productDataStorage->setData($this->productDictionaryRepository->getSizeDictionary());
+    //$this->productDataStorage->setData($this->productDictionaryRepository->getUnits());
+    //$this->productDataStorage->setData($this->productDictionaryRepository->getSizeDictionary());
     $currencyRepository = new CurrencyRepository();
     $this->productDataStorage->setData($currencyRepository->getCurrency());
 

@@ -4,10 +4,10 @@
  */
 namespace argilla\order\factory;
 
-use argilla\order\domains\Buyer;
-use argilla\order\domains\Delivery;
-use argilla\order\domains\Product;
-use argilla\order\domains\Order;
+use argilla\order\entity\Buyer;
+use argilla\order\entity\Delivery;
+use argilla\order\entity\Product;
+use argilla\order\entity\Order;
 use argilla\ext\activizm\Client;
 
 

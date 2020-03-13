@@ -20,6 +20,14 @@ return array(
       'placeholder' => 'Адрес доставки'
     ),
 
+
+    'pickpoint_id' => array(
+      'type' => 'text',
+      'required' => true,
+      'style' => 'display: none'
+    ),
+
+
     /*    'distance' => array(
           'type' => 'text',
           'class' => 'inp delivery-distance-inp',

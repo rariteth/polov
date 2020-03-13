@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.extensions.argillaImport.importAssociation.config.ImportAssociationConfig');
+Yii::import('ext.argillaImport.importFromCsv.components.aggregate.CsvReader');
 
 class ImportAssociation extends AbstractImport
 {

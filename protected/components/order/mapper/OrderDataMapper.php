@@ -2,6 +2,7 @@
 /**
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  */
+
 namespace argilla\order\mapper;
 
 use argilla\order\interfaces\IOrderDelivery;
@@ -19,6 +20,7 @@ class OrderDataMapper
   {
     $values = [
       'external_id' => $order->getExternalId(),
+      'retail_crm_id' => $order->getRetailCrmId(),
       'user_id' => $order->getBuyer()->getId(),
       'name' => $order->getBuyer()->getName(),
       'email' => $order->getBuyer()->getEmail(),
@@ -34,7 +36,7 @@ class OrderDataMapper
       'deleted' => $order->getStatus()->isDeleted(),
       'status_export' => $order->getStatus()->getStatusExport(),
       'status_for_user' => $order->getStatus()->getStatusForUser(),
-      'custom_fields' => json_encode($order->getCustomFields())
+      'custom_fields' => json_encode($order->getCustomFields()),
     ];
 
     return $values;
@@ -47,7 +49,8 @@ class OrderDataMapper
       'delivery_price' => $delivery->getPrice(),
       'address' => $delivery->getAddress(),
       'free_delivery' => $delivery->isFree(),
-      'distance' => $delivery->getDistance()
+      'distance' => $delivery->getDistance(),
+      'pickpoint_id' => $delivery->getPickpointId()
     ];
   }
 
@@ -73,14 +76,24 @@ class OrderDataMapper
       'articul' => $product->getArticul(),
       'external_id' => $product->getGuid(),
       'partition_id' => $product->getPartitionId(),
+      'product_id' => $product->getProductId()
     ];
   }
 
   public function getPaymentValues(Payment $payment)
   {
     return [
+      'order_id' => $payment->getOrderId(),
       'payment_type_id' => $payment->getTypeId(),
       'status' => $payment->getStatus(),
+      'payment_id' => $payment->getPaymentId(),
+      'system_id' => $payment->getSystem(),
+      'details' => !empty($payment->getDetails()) ? json_encode($payment->getDetails()) : '',
+      'amount' => $payment->getAmount(),
+      'paid_at' => $payment->getPaidAt() ? $payment->getPaidAt()->format('Y-m-d H:i:s') : '0000-00-00 00:00:00',
+      'comment' => $payment->getComment(),
+      'system_payment_type_id' => $payment->getPaymentSystem() ? $payment->getPaymentSystem()->getTypeId() : 0,
+      'merchant_id' => $payment->getPaymentSystem() ? $payment->getPaymentSystem()->getMerchantId() : 0
     ];
   }
 
@@ -94,6 +107,7 @@ class OrderDataMapper
       'ip' => empty($data['ip']) ? null : $data['ip'],
     ];
     $buyer = Buyer::createFromArray($data);
+
     return $buyer;
   }
 
@@ -103,9 +117,11 @@ class OrderDataMapper
       'typeId' => empty($data['delivery_type_id']) ? null : $data['delivery_type_id'],
       'address' => empty($data['address']) ? null : $data['address'],
       'price' => empty($data['sum']) ? null : $data['sum'],
-      'free' => empty($data['free_delivery']) ? null : $data['free_delivery']
+      'free' => empty($data['free_delivery']) ? null : $data['free_delivery'],
+      'pickpointId' => empty($data['pickpoint_id']) ? null : $data['pickpoint_id']
     ];
     $delivery = Delivery::createFromArray($data);
+
     return $delivery;
   }
 
@@ -122,12 +138,14 @@ class OrderDataMapper
     ];
 
     $status = Status::createFromArray($data);
+
     return $status;
   }
 
   public function getProduct($data)
   {
     $product = Product::createFromArray($data);
+
     return $product;
   }
 
@@ -156,6 +174,7 @@ class OrderDataMapper
     ];
     $order = new Order();
     $order->load($data);
+
     return $order;
   }
 

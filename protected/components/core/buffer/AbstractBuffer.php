@@ -11,7 +11,7 @@ abstract class AbstractBuffer implements InterfaceBuffer
 {
   protected $maxSize;
 
-  protected $data;
+  protected $data = [];
 
   protected $callback;
 
@@ -30,7 +30,15 @@ abstract class AbstractBuffer implements InterfaceBuffer
       $this->raiseEventOnFull();
   }
 
-  public final function setOnFullEventHandler($callback, $callbackParameters = array())
+  public final function addList(array $data)
+  {
+    foreach($data as $datum)
+    {
+      $this->add($datum);
+    }
+  }
+
+  public final function setOnFullEventHandler($callback, $callbackParameters = [])
   {
     $this->callback = $callback;
     $this->callbackParameters = $callbackParameters;
@@ -48,7 +56,7 @@ abstract class AbstractBuffer implements InterfaceBuffer
 
   protected final function clear()
   {
-    $this->data = array();
+    $this->data = [];
   }
 
   protected abstract function isFull();

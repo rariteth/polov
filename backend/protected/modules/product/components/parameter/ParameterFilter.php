@@ -104,6 +104,7 @@ class ParameterFilter
     $criteria->with = ['assignment'];
     $criteria->compare('t.id', '<>'.BProductParamName::ROOT_ID);
     $criteria->compare('t.parent', BProductParamName::ROOT_ID);
+    $criteria->order = 'IF(t.position=0, 1, 0), t.position ASC, t.name ASC';
 
     return $criteria;
   }
@@ -176,14 +177,25 @@ class ParameterFilter
 
   private function setCommonCondition(CDbCriteria $criteria, $operator = 'AND')
   {
-    $condition = [];
+    $criteria->addCondition('
 
+     (
+      assignment.param_id IS NULL 
+      OR (
+        assignment.partition_id = 0 
+        AND assignment.section_id = 0 
+        AND assignment.type_id  = 0 
+        AND assignment.category_id = 0 
+        AND assignment.collection_id = 0
+        )
+     )');
+    //$criteria->addCondition('t.id = 2');
+/*  $condition = [];
     foreach(AssignmentHelper::arrayTypeToField($this->structure) as $field)
     {
       $condition["{$this->tablePrefix}.{$field}"] = 0;
     }
-
-    $criteria->addColumnCondition($condition, 'AND', $operator);
+    $criteria->addColumnCondition($condition, 'AND', $operator);*/
   }
 
   private function setAssignmentCondition(CDbCriteria $criteria, $valueList, $operator = 'AND')

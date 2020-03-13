@@ -7,13 +7,17 @@
  */
 namespace argilla\ext\retailCrm\components\api;
 
+use argilla\ext\retailCrm\components\api\elements\Store;
+use argilla\ext\retailCrm\components\RetailCrmHelper;
 use argilla\ext\retailCrm\components\RetailCrmLogger;
 use argilla\ext\retailCrm\components\api\elements\Prices;
-use argilla\order\domains\Order;
-use argilla\order\domains\Status;
+use argilla\order\entity\Order;
+use argilla\order\entity\Status;
+use argilla\order\entity\Payment;
 use argilla\order\repository\OrderRepository;
 
 use Utils, CException, Yii, Arr, RuntimeException, Callback, Exception;
+use DateTime;
 
 Yii::import('frontend.share.helpers.Utils');
 Yii::import('frontend.share.helpers.Arr');
@@ -24,6 +28,8 @@ class RetailCrmApi
    * @var RetailCrmLogger
    */
   protected $logger;
+
+  protected $loggerDumpPrice;
 
   /**
    * @var RetailCrmApiConfig
@@ -40,11 +46,34 @@ class RetailCrmApi
    */
   protected $client;
 
-  public function __construct($catchErrors = false)
+  private $lastRequestTime;
+
+  private $requestCounter;
+
+  /**
+   * @var RetailCrmHelper
+   */
+  private $helper;
+
+  /**
+   * RetailCrmApi constructor.
+   *
+   * @param bool $catchErrors
+   * @param bool $showDisplayErrors - выводить ошибки в выходной поток, а не только в лог
+   *
+   * @throws CException
+   */
+  public function __construct($catchErrors = false, $showDisplayErrors = true)
   {
     $this->logger = new RetailCrmLogger('retail_crm.log', $catchErrors, false);
+    $this->logger->showLog = $showDisplayErrors;
+
+    $this->loggerDumpPrice = new RetailCrmLogger('retail_crm_dump_price.log', $catchErrors, false);
+    $this->loggerDumpPrice->showLog = $showDisplayErrors;
+
     $this->config = new RetailCrmApiConfig();
     $this->dataManager = new RetailCrmDataManager();
+    $this->dataManager->idPrefix = $this->config->getIdPrefix();
 
     $client = new \RetailCrm\ApiClient(
       $this->config->getUrl(),
@@ -52,6 +81,7 @@ class RetailCrmApi
     );
 
     $this->client = $client->request;
+    $this->helper = new RetailCrmHelper();
   }
 
   public function setDataManager($dataManager)
@@ -59,6 +89,11 @@ class RetailCrmApi
     $this->dataManager = $dataManager;
   }
 
+  /**
+   * @param Order $order
+   *
+   * @throws CException
+   */
   public function createOrder(Order $order)
   {
     if( $this->config->isDisabled() )
@@ -79,6 +114,7 @@ class RetailCrmApi
     $this->setCustomerData($data);
     if( $retailCrmOrderId = $this->sendOrder($data, $order) )
     {
+      $order->setRetailCrmId($retailCrmOrderId);
       //$this->updateOrderStatus($order, Status::ORDER_STATUS_COMPLETE);
       $this->setRetailCrmUrl('{{order}}', $order->getId(), $retailCrmOrderId);
     }
@@ -110,28 +146,31 @@ class RetailCrmApi
 
   public function updateRemainders(array $offers)
   {
+    $logger = $this->loggerDumpPrice;
+    $this->senderLimit();
     try
     {
       $result = $this->client->storeInventoriesUpload($offers, $this->config->getSite());
-      $this->logger->log('Данных для записи в retailCrm '.count($offers), true);
+      //$this->trace($offers, $logger);
+      $logger->log('Данных для записи в retailCrm '.count($offers), true);
       $resultText = print_r($result, true);
 
       if( strpos($resultText, "error") !== false )
       {
-        $this->logger->error('Ответ от storeInventoriesUpload: '.$resultText, true);
+        $logger->error('Ответ от storeInventoriesUpload: '.$resultText, true);
       }
       else if( strpos($resultText, "notFound") !== false || strpos($resultText, "warning") !== false)
       {
-        $this->logger->warning('Ответ от storeInventoriesUpload: '.$resultText, true);
+        $logger->warning('Ответ от storeInventoriesUpload: '.$resultText, true);
       }
       else
       {
-        $this->logger->log('Ответ от storeInventoriesUpload: '.$resultText, true);
+        $logger->log('Ответ от storeInventoriesUpload: '.$resultText, true);
       }
     }
     catch(CException $e)
     {
-      $this->logger->error('Ошибка в данных об остатках в RetailCrm. '.$e->getMessage());
+      $logger->error('Ошибка в данных об остатках в RetailCrm. '.$e->getMessage());
     }
   }
 
@@ -281,35 +320,57 @@ class RetailCrmApi
   }
 
   /**
+   * Возвращает количество остатков
+   * @param array $filter
+   * @param int $page
+   */
+  public function getRemainders($filter = [], $page = 1)
+  {
+    $result = $this->client->storeInventories($filter, $page, null);
+    $this->checkResponse($result);
+    $resultText = print_r($result, true);
+  }
+
+  public function getProducts($filter = [], $page = 1)
+  {
+    $result = $this->client->storeProducts($filter, $page, null);
+    $this->checkResponse($result);
+    $resultText = print_r($result, true);
+  }
+
+  /**
    * @param Prices[] $prices
+   * api/v5/store/prices/upload
    */
   public function updatePrice(array $prices)
   {
+    $logger = $this->loggerDumpPrice;
+
+    $this->senderLimit();
+
     try
     {
       $result = $this->client->storePricesUpload($prices, $this->config->getSite());
-      $this->logger->log('Передано '.count($prices).' цен', true);
+      $logger->log('Передано '.count($prices).' цен', true);
       $resultText = print_r($result, true);
 
       if( strpos($resultText, "error") !== false )
       {
-        $this->logger->error('Ответ от storePricesUpload: '.$resultText, true);
+        $logger->error('Ответ от storePricesUpload: '.$resultText, true);
       }
       else if( strpos($resultText, "notFound") !== false || strpos($resultText, "warning") !== false)
       {
-        $this->logger->warning('Ответ от storePricesUpload: '.$resultText, true);
+        $logger->warning('Ответ от storePricesUpload: '.$resultText, true);
       }
       else
       {
-        $this->logger->log('Ответ от storePricesUpload: '.$resultText, true);
+        $logger->log('Ответ от storePricesUpload: '.$resultText, true);
       }
     }
     catch(CException $e)
     {
-      $this->logger->error('Ошибка в данных о ценах RetailCrm. '.$e->getMessage());
+      $logger->error('Ошибка в данных о ценах RetailCrm. '.$e->getMessage());
     }
-
-    ///api/v5/store/prices/upload
   }
 
   /**
@@ -318,6 +379,76 @@ class RetailCrmApi
   public function getLogger()
   {
     return $this->logger;
+  }
+
+  public function checkSite()
+  {
+    $result = $this->client->sitesList();
+
+    if( !$result->isSuccessful() || !isset($result['sites']))
+      throw new RuntimeException('Ошибка! Не удалось получить список магазинов.');
+
+    foreach($result['sites'] as $shop)
+    {
+      if( $shop['code'] == $this->config->getSite() )
+        return true;
+    }
+
+    throw new RuntimeException('Ошибка! В списке магазинов отсутствует магазин с символьным кодом '.$this->config->getSite().'. Проверьтье настроики .env RETAILCRM_SITE и настройки '.env('RETAILCRM_URL').'/admin/sites');
+  }
+
+  public function setWarehouse(Store $store)
+  {
+    $this->senderLimit();
+    $result = $this->client->storesEdit((array) $store);
+
+    $this->checkResponse($result);
+  }
+
+  public function getWarehouseList()
+  {
+    $result = $this->client->storesList();
+    $this->checkResponse($result);
+
+    return Arr::get($result, 'stores', []);
+  }
+
+  public function createPayment(Payment $payment)
+  {
+    $paymentData = $this->dataManager->getPaymentData($payment);
+
+    $this->trace($paymentData);
+    $result = $this->client->ordersPaymentCreate($paymentData, $this->config->getSite());
+    $this->checkResponse($result);
+  }
+
+  public function updatePaymentByExternalId(Payment $payment)
+  {
+    throw new RuntimeException('Обращение к палтежам по externalId запрешено, это парамета больше не передается для избежания кофликтов');
+
+    $paymentData = $this->dataManager->getPaymentData($payment);
+
+    $this->trace($paymentData);
+    $result = $this->client->ordersPaymentEdit($paymentData, 'externalId', $this->config->getSite());
+    $this->checkResponse($result);
+  }
+
+  public function updatePaymentByRetailCrmOrderId($retailCrmOrderId, Payment $payment)
+  {
+    if( !($orders = $this->getOrders(['ids' => [$retailCrmOrderId]])) )
+      throw new RuntimeException('Не найден заказ c retailCrm id = '.$retailCrmOrderId);
+
+    $order = reset($orders);
+    $retailPayment = reset($order['payments']);
+    if( empty($retailPayment['id']) )
+      throw new RuntimeException('Не найден платеж в заказе с retailCrm id = '.$retailCrmOrderId);
+
+    $paymentData = $this->dataManager->getPaymentData($payment);
+    $paymentData['id'] = $retailPayment['id'];
+
+    $this->trace($paymentData);
+    $result = $this->client->ordersPaymentEdit($paymentData, 'id', $this->config->getSite());
+    $this->checkResponse($result);
   }
 
   /**
@@ -389,6 +520,11 @@ class RetailCrmApi
   }
 
   /**
+   * Проверяет соответствие символьного кода мигазина RetailCRM и значение переменно окружения RETAILCRM_SITE
+   * @return bool
+   */
+
+  /**
    * @param array $data
    * @param Order|Callback $model
    *
@@ -409,7 +545,8 @@ class RetailCrmApi
 
     try
     {
-      $response = $this->client->ordersCreate($data);
+      $this->trace($data);
+      $response = $this->client->ordersCreate($data, $this->config->getSite());
     }
     catch(\RetailCrm\Exception\CurlException $e)
     {
@@ -478,4 +615,64 @@ class RetailCrmApi
       $command->execute();
     }
   }
+
+  /**
+   * При обращении к API разрешается обращаться не чаще 10 запросов в секунду с одного IP.
+   *
+   * @param int $operationOnSecond
+   */
+  private function senderLimit($operationOnSecond = 10)
+  {
+    $currentTime = microtime(true);
+
+    if( ($this->requestCounter + 1) == $operationOnSecond)
+    {
+      $delta = $currentTime - $this->lastRequestTime;
+
+      if( $delta > 1 )
+      {
+        $this->requestCounter = 0;
+        $this->lastRequestTime = $currentTime;
+      }
+      else
+      {
+        $sleep = (1 - $delta) * 1000000;
+        usleep($sleep);
+      }
+    }
+
+    $this->requestCounter++;
+
+    if( is_null($this->lastRequestTime) )
+      $this->lastRequestTime = $currentTime;
+  }
+
+  /**
+   * @param  \RetailCrm\Response\ApiResponse $response
+   */
+  private function checkResponse($response)
+  {
+    if( $response->isSuccessful() )
+      return;
+
+    $responseText = print_r($response, true);
+    $calls = debug_backtrace(0, 2);
+    $message = 'Ошибка в методе '.$calls[1]['function'].' классы '.__CLASS__;
+    $message .= PHP_EOL.$responseText;
+
+    $this->logger->error($message);
+
+    throw new RuntimeException($message);
+  }
+
+  private function trace($data, RetailCrmLogger $logger = null)
+  {
+
+    if( !$this->config->isTrace() )
+      return;
+
+    $logger = is_null($logger) ? $this->logger : $logger;
+    $logger->log(print_r($data, true));
+  }
+
 }

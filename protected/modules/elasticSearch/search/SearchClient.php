@@ -5,6 +5,7 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
 namespace argilla\elasticSearch\search;
 
 use argilla\elasticSearch\common\components\ElasticQueryBuilder;
@@ -18,13 +19,45 @@ class SearchClient extends ElasticClient
   {
     if( !($productIdList = $this->simpleSearch($query, $offset, $size)) )
     {
-      if( !($productIdList = $this->fuzzySearch($query, 1, $offset, $size)) )
+      if( !($productIdList = $this->partCompareSearch($query, 0, $offset, $size)) )
       {
-        $productIdList = $this->fuzzySearch($query, 2, $offset, $size);
+        if( !($productIdList = $this->fuzzySearch($query, 1, $offset, $size)) )
+        {
+          $productIdList = $this->fuzzySearch($query, 2, $offset, $size);
+        }
       }
     }
 
+
     return $productIdList;
+  }
+
+
+  public function partCompareSearch($query, $fuzzy = 'auto', $offset = 0, $size = 100)
+  {
+    /*   $searchQuery = [
+          'simple_query_string' => [
+            'query' => $query,
+            'fields' => [
+              'keywords_with_parts',
+            ],
+            'default_operator' => 'and',
+          ]
+        ];*/
+
+    $searchQuery = [
+      'match' => [
+        'all_with_parts' => [
+          'query' => $query,
+          'fuzziness' => $fuzzy, // 0, 1, 2
+          'operator' => 'and',
+          //'prefix_length' => sizeof($query),
+          //'max_expansions' => 100
+        ]
+      ]
+    ];
+
+    return $this->doSearch($searchQuery, $offset, $size);
   }
 
   public function simpleSearch($query, $offset = 0, $size = 100)
@@ -40,6 +73,29 @@ class SearchClient extends ElasticClient
         'default_operator' => 'and'
       ]
     ];
+
+    //https://alexeykalina.github.io/technologies/elasticsearch-fulltextsearch.html
+    /*$searchQuery = [
+      "bool" => [
+        "should" => [
+          [
+            "match_phrase" => [
+              "all_with_parts" => [
+                "query" => $query,
+                "boost" => 2
+              ]
+            ]
+          ],
+          [
+            "match" => [
+              "all_with_parts" => [
+                "query" => $query
+              ]
+            ]
+          ],
+        ]
+      ]
+    ];*/
 
     return $this->doSearch($searchQuery, $offset, $size);
   }

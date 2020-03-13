@@ -141,6 +141,8 @@ class ImportDataProcessor
     if( is_array($value) )
       return $value;
 
+    $valueDelimiter = strtr($valueDelimiter, ['"' => '']);
+
     if( !empty($valueDelimiter) )
     {
       $values = explode($valueDelimiter, $value);

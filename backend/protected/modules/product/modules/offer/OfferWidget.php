@@ -55,6 +55,7 @@ class OfferWidget extends CWidget
     $updateButtonClass = 'edit_offer_button';
 
     $offerColumns = array(
+      array('name' => 'id', 'header' => '#'),
       array(
         'name' => 'position',
         'class' => 'OnFlyEditField',

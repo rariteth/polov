@@ -58,11 +58,11 @@ class User extends SActiveRecord
   public function rules()
   {
     return array(
-      array('login, email', 'filter', 'filter' => array('User', 'clear'), 'on' => self::SCENARIO_REGISTRATION),
-      array('login, email, password, confirmPassword', 'required', 'on' => self::SCENARIO_REGISTRATION),
+      array('login, email', 'filter', 'filter' => array('User', 'clear'), 'on' => [self::SCENARIO_REGISTRATION, self::SCENARIO_CHANGE_PASSWORD]),
+      array('email, password, confirmPassword', 'required', 'on' => self::SCENARIO_REGISTRATION),
       array('login, email', 'unique', 'on' => self::SCENARIO_REGISTRATION),
       array('email', 'email', 'on' => self::SCENARIO_REGISTRATION),
-
+      array('email', 'setLogin', 'on' => [self::SCENARIO_REGISTRATION, self::SCENARIO_CHANGE_PASSWORD]),
       array('email', 'email', 'on' => self::SCENARIO_CHANGE_EMAIL),
       array('email', 'filter', 'filter' => array('User', 'clear'), 'on' => self::SCENARIO_CHANGE_EMAIL),
       array('email', 'unique', 'on' => self::SCENARIO_CHANGE_EMAIL),
@@ -83,7 +83,15 @@ class User extends SActiveRecord
       ),
 
       array('password', 'doHashPassword', 'on' => array(self::SCENARIO_REGISTRATION, self::SCENARIO_CHANGE_PASSWORD)),
+
+      ['subscribed', 'numerical', 'on' => self::SCENARIO_REGISTRATION]
+
     );
+  }
+
+  public function setLogin()
+  {
+    $this->login = $this->email;
   }
 
   public function attributeLabels()

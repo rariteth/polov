@@ -74,12 +74,15 @@ class PopupUI
    */
   public function button($model, $text = '', $htmlOptions = array(), $formData = array())
   {
+    //Отслеживаем использование торговых предложений
+    $basketObject = is_object($model) && $model->asa('offerBehavior') ? $model->getBasketObject() : $model;
+
     $this->collectionUI->appendHtmlOption($htmlOptions, $this->classShowButton);
 
     if( !empty($formData) )
       $this->collectionUI->appendHtmlOption($htmlOptions, CJSON::encode($formData), 'data-form-data');
 
-    return CHtml::link($text, '#', CMap::mergeArray($this->collectionUI->prepareInputData($model), $htmlOptions));
+    return CHtml::link($text, '#', CMap::mergeArray($this->collectionUI->prepareInputData($basketObject), $htmlOptions));
   }
 
   /**

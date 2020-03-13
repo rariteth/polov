@@ -38,4 +38,8 @@ interface IOrderDelivery extends IDelivery
   public function getDistance();
 
   public function setDistance($distance);
+
+  public function setPickpointId($id);
+
+  public function getPickpointId();
 }

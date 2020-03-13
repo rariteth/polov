@@ -41,6 +41,34 @@ class Delivery implements IOrderDelivery
 
   protected $maxPeriod;
 
+  protected $pickpointId;
+
+  public function __construct()
+  {
+    $this->setTypeId(0);
+    $this->setAddress('');
+    $this->setPrice(0);
+    $this->setFree(false);
+    $this->setName('');
+    $this->setDistance(0);
+    $this->setPickpointId(0);
+    $this->valid();
+  }
+
+  /**
+   * Показывать ли доставку
+   * @return bool
+   */
+  public function isShow()
+  {
+    if( $this->isEmpty() )
+      return false;
+
+    if( !$this->isFree() && empty($this->getPrice()) )
+      return false;
+    return true;
+  }
+
   /**
    * @return string
    */
@@ -196,5 +224,21 @@ class Delivery implements IOrderDelivery
   public function valid()
   {
     $this->valid = true;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getPickpointId()
+  {
+    return $this->pickpointId;
+  }
+
+  /**
+   * @param mixed $id
+   */
+  public function setPickpointId($id)
+  {
+    $this->pickpointId = $id;
   }
 }

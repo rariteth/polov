@@ -68,12 +68,13 @@ class ElementList
 
   /**
    * @param $key
+   * @param bool $checkActive
    *
    * @return FilterElement|null
    */
-  public function getByKey($key)
+  public function getByKey($key, $checkActive = true)
   {
-    return $this->filter()->byIdList([$key])->getOne();
+    return $this->filter()->byIdList([$key], $checkActive)->getOne();
   }
 
   /**

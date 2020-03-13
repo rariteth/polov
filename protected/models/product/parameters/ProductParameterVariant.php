@@ -43,7 +43,7 @@ class ProductParameterVariant extends SActiveRecord
     $alias = $this->getTableAlias(false, false);
 
     return array(
-      'order' => "IF({$alias}.position=0, 1, 0), {$alias}.position ASC, {$alias}.name  + 0"
+      'order' => "IF({$alias}.position=0, 1, 0), {$alias}.position ASC, {$alias}.name + 0"
     );
   }
 

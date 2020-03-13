@@ -10,7 +10,6 @@ return [
     'share' => 'frontend.share',
     'ext' => 'frontend.extensions',
     'nestedset' => 'frontend.extensions.nested-set-behavior',
-
   ],
 
   'preload' => [
@@ -30,12 +29,40 @@ return [
   ],
 
   'modules' => [
-    'elasticSearch' =>  [
+    'elasticSearch' => [
       'class' => argilla\elasticSearch\ElasticSearchModule::class,
     ],
-    'news' =>  [
+    'news' => [
       'class' => argilla\modules\news\NewsModule::class,
     ],
+    'contentSync' => [
+      'class' => argilla\modules\contentSync\ContentSyncModule::class,
+    ],
+    'offerGenerator' => [
+      'class' => argilla\modules\offerGenerator\OfferGeneratorModule::class,
+    ],
+    'remainder' => [
+      'class' => argilla\modules\remainder\RemainderModule::class,
+    ],
+    'imageImportByDirTree' => [
+      'class' => \argilla\modules\imageImportByDirTree\ImageImportByDirTreeModule::class,
+    ],
+    'region' => [
+      'class' => \argilla\modules\region\RegionModule::class
+    ],
+    'menuAssignment' => [
+      'class' => argilla\modules\menuAssignment\MenuAssignmentModule::class,
+    ],
+    'rbkMoney' => [
+      'class' => \argilla\modules\rbkMoney\RbkMoneyModule::class
+    ],
+    'qiwi' => [
+      'class' => \argilla\modules\qiwi\QiwiModule::class
+    ],
+    'sberbankPayment' => [
+      'class' => \argilla\modules\sberbankPayment\SberbankPaymentModule::class
+    ],
+    'jsBuilder' => ['class' => \argilla\modules\jsBuilder\JsBuilderModule::class],
   ],
 
   'components' => [
@@ -53,7 +80,7 @@ return [
 
     'dbGeoIp' => [
       'class' => 'system.db.CDbConnection',
-      'connectionString' => 'sqlite:/usr/local/share/geoip/sng.sqlite3',
+      'connectionString' => 'sqlite:'.env('GEOIP_DB_PATH', '/usr/local/share/geoip/sng.sqlite3'),
       'charset' => 'utf8',
     ],
 

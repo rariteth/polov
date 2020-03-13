@@ -32,6 +32,8 @@ Yii::import('backend.modules.product.components.FilterData');
  * @property integer $empty_missing;
  * @property string $groups_json;
  * @property string $multiselect;
+ * @property integer $collapsed;
+ * @property BFacetVariant[] $items
  */
 class BFacetParameter extends FacetParameter
 {
@@ -53,6 +55,13 @@ class BFacetParameter extends FacetParameter
 
   protected $data;
 
+  public function relations()
+  {
+    return [
+      'items' => [self::HAS_MANY, 'BFacetVariant', ['parameter' => 'parameter'], 'order' =>  'IF(position=0, 1, 0), position ASC'],
+    ];
+  }
+
   public function tableName()
   {
     return '{{faceted_parameter}}';
@@ -65,10 +74,10 @@ class BFacetParameter extends FacetParameter
       ['parameter, alias, name', 'length', 'max' => 255],
       ['field_type, data_type, default_value', 'length', 'max' => 10],
       ['notice, groups_json', 'safe'],
-      ['multiselect, visible, position, use_custom_items, hidden, show_popular, show_one, slider_step, slider_border_range, empty_missing, parent, sorting_type', 'numerical', 'integerOnly' => true],
+      ['multiselect, visible, position, use_custom_items, hidden, show_popular, show_one', 'numerical', 'integerOnly' => true],
+      ['slider_step, slider_border_range, empty_missing, parent, sorting_type, collapsed', 'numerical', 'integerOnly' => true],
       ['eval_code', 'checkEvalCode'],
       ['alias', 'sliderPrefixValidator'],
-
     ];
   }
 
@@ -148,7 +157,7 @@ class BFacetParameter extends FacetParameter
       'name' => 'Название',
       'default_value' => 'Значение по умолчанию',
       'hidden' => 'Скрытый',
-      'show_popular' => 'Показывть сначала популянное',
+      'show_popular' => 'Показывать сначала популярное',
       'position' => 'Позиция',
       'show_one' => 'Показывать если доступно одно значение',
       'notice' => 'Подсказка',
@@ -158,7 +167,8 @@ class BFacetParameter extends FacetParameter
       'parent' => 'Родительски элемент',
       'sorting_type' => 'Сортировка',
       'groups_json' => 'Группа',
-      'multiselect' => 'Множественный выбор'
+      'multiselect' => 'Множественный выбор',
+      'collapsed' => 'Свернутый'
     ]);
   }
 

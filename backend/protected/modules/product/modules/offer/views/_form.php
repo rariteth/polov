@@ -1,7 +1,7 @@
 <?php
 /**
- * @var BProductOfferController $this
- * @var BProductOffer $model
+ * @var BOfferController $this
+ * @var BOffer $model
  */
 ?>
 
@@ -48,18 +48,19 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 $columns = array();
 if( $model->asa('remainderBehavior') )
 {
-  foreach($model->getRemainderManager()->getWarehouses() as $key => $warehouse)
-  {
-    $columns[] = array('name' => 'remainderList', 'value' => '$data->getRemainder("'.$warehouse->getId().'")', 'header' => $warehouse->getName(), 'filter' => false);
-  }
-}
-
-$this->widget('BGridView', array(
-  'template' => "{items}\n{scripts}",
-  'dataProvider' => new CArrayDataProvider(array($model)),
-  'columns' => $columns,
-));
-?>
+  $remainderList = $model->getRemainderList();
+  $warehousesNoEmpty = $remainderList->getWarehouses();
+  $warehouseList = $warehousesNoEmpty;
+ ?>
+  <div class="block-remainders">
+    <?php foreach($warehouseList as $key => $warehouse) { ?>
+      <div class="item">
+        <div class="item__label"><?php echo $warehouse->name;?></div>
+        <div class="item__value"><?php echo $model->getRemainder($warehouse->getId());?></div>
+      </div>
+    <?php }?>
+  </div>
+  <?php } ?>
 
 <?php $this->widget('backend.modules.product.widgets.ParametersWidget', [
     'model' => $model,

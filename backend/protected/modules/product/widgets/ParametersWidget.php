@@ -49,6 +49,10 @@ class ParametersWidget extends CWidget
       $this->model->section_id = $parent->section_id;
     }*/
 
+
+      if( $this->model->getIsNewRecord() )
+        return;
+
     $parameterManager = new ParameterManager(ProductModuleConfig::getInstance()->getParameterFilterChain());
 
     if( $this->model instanceof BProduct )

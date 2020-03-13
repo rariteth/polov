@@ -39,6 +39,7 @@ class ItemUrlUi implements ItemUiInterface
       $paramList[$element->id] = [$this->item->id => $this->item->id];
     }
 
+
     return $this->renderUrl($template, $this->getUrlByParams($paramList), $hintTemplate, $labelOptions);
   }
 
@@ -47,7 +48,7 @@ class ItemUrlUi implements ItemUiInterface
     if( $this instanceof FilterElementItemSelected )
       return '';
 
-    if( $this->item->getParent()->getDefault() )
+    if( $this->item->getParent()->isHideDefaultValue() && $this->item->getParent()->getDefault() )
       return '';
 
     return $this->renderUrl($template, $this->getUrlRemoveItem(), $hintTemplate, $labelOptions);

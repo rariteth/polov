@@ -159,7 +159,7 @@ class CanonicalUrlManager
       }
     }
 
-    if( Yii::app()->request instanceof FilterHttpRequest && Yii::app()->request->getUrlParams() > 0 )
+    if( Yii::app()->request instanceof FilterHttpRequest && count(Yii::app()->request->getUrlParams()) > 0 )
     {
       $paramIndex += count(Yii::app()->request->getUrlParams());
       $paramIndex +=1; // префикс

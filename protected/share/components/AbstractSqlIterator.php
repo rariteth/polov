@@ -9,9 +9,9 @@ Yii::import('frontend.share.components.SqlIterator');
 
 abstract class AbstractSqlIterator extends SqlIterator
 {
-  public function __construct(CDbCriteria $criteria, $table, $chunkSize)
+  public function __construct(CDbCriteria $criteria, $table, $chunkSize, CDbConnection $dbConnection = null)
   {
-    parent::__construct($criteria, $table, $chunkSize);
+    parent::__construct($criteria, $table, $chunkSize, $dbConnection);
 
     $this->init();
   }

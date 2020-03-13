@@ -23,7 +23,7 @@ class CsvConfigurator
 
   public function loadConfig(InterfaceCsvAggregatorConfig $aggregatorConfig)
   {
-    $config = parse_ini_file($this->configFile, true);
+    $config = parse_ini_file($this->configFile, true, INI_SCANNER_RAW);
     $configSections = $aggregatorConfig->getConfigSections();
 
     foreach($config as $sectionName => $attributes)

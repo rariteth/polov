@@ -79,6 +79,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->checkBoxRow($model, 'visible');?>
 
+    <?php echo $form->checkBoxRow($model, 'collapsed');?>
+
     <?php echo $form->checkBoxListRow($model, 'groups_json', BFacetGroup::listData('group', 'name'));?>
 
     <?php /* echo $this->widget('RelatedItemsWidget', [

@@ -6,12 +6,14 @@
  * @license http://argilla.ru/LICENSE
  * @link http://www.retailcrm.ru/docs/%D0%A0%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%87%D0%B8%D0%BA%D0%B8/%D0%A1%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%D0%BE%D0%B2APIV3
  */
+
 namespace argilla\ext\retailCrm\components\api;
 
-use argilla\order\domains\Order;
-use argilla\order\domains\Delivery;
-use argilla\order\domains\Product;
-use argilla\order\domains\Payment;
+use argilla\ext\retailCrm\components\RetailCrmHelper;
+use argilla\order\entity\Order;
+use argilla\order\entity\Delivery;
+use argilla\order\entity\Product;
+use argilla\order\entity\Payment;
 
 use Yii, ViewHelper, Callback, Arr;
 
@@ -59,12 +61,13 @@ class RetailCrmDataManager
   public function getOrderData(Order $order)
   {
     $data = [];
+    $data['externalId'] = $order->getId();
     $data['call'] = false;
     $data['contragentType'] = 'individual';
     $data['orderMethod'] = $this->getOrderMethod($order);
     $data['createdAt'] = $order->getCreatedAt()->format('Y-m-d H:i:s');
     $data['status'] = 'new';
-    $data['number'] = $this->idPrefix.$this->orderPrefix.$order->getId();
+    $data['number'] = $this->createOrderNumberById($order->getId());
 
     $data['firstName'] = !empty($order->getBuyer()->getName()) ? $order->getBuyer()->getName() : 'Имя не указанно';
     $data['phone'] = ViewHelper::getClearPhone($order->getBuyer()->getPhone());
@@ -87,15 +90,24 @@ class RetailCrmDataManager
 
       if( $onTimeDeliveryPrice = $order->getCustomField('onTimeDeliveryPrice') )
         $data['delivery']['netCost'] = $onTimeDeliveryPrice;
+
+      $data['shipmentStore'] = $order->getDelivery()->getPickpointId();
     }
 
     if( !$order->getPayment()->isEmpty() )
     {
-      $data['payments'] = [];
-      $data['payments'][] = [
-        'externalId' => $order->getPayment()->getId(),
-        'type' => $this->getPaymentCode($order),
-      ];
+      if( $paymentCode = $this->getPaymentType($order->getPayment()) )
+      {
+        $payment = [
+          'type' => $paymentCode,
+          //'externalId' => $order->getPayment()->getId(),
+          'comment' => $order->getPayment()->getComment()
+        ];
+        if( $order->getPayment()->getStatus() )
+          $payment['status'] = $this->getPaymentStatus($order->getPayment());
+
+        $data['payments'] = [$payment];
+      }
     }
 
     if( $roistatId = $order->getCustomField('roistat') )
@@ -104,6 +116,59 @@ class RetailCrmDataManager
     $data['items'] = $this->getProductsData($order->getProducts());
 
     return $data;
+  }
+
+  public function getPaymentType(Payment $payment)
+  {
+    $paymentCodeList = [
+      //Payment::TYPE_CASH => 'cash',
+      Payment::NON_CASH => 'shop-payment',
+      Payment::TYPE_ECASH => 'e-money',
+      Payment::TYPE_CARD => 'bank-card',
+      Payment::BUY_ON_CREDIT => 'credit',
+    ];
+
+    return Arr::get($paymentCodeList, $payment->getTypeId());
+  }
+
+  public function getPaymentStatus(Payment $payment)
+  {
+    $retailStatuses = [
+      Payment::STATUS_NO_PAID => 'not-paid',
+      Payment::STATUS_HOLD => 'hold',
+      Payment::STATUS_PAID => 'paid',
+      Payment::STATUS_ERROR => 'fail',
+      Payment::STATUS_REFUND => 'not-paid' // to-do: поменять на статус возврате после дбавление его в retailCrm
+    ];
+
+    return Arr::get($retailStatuses, $payment->getStatus());
+  }
+
+  public function getPaymentData(Payment $payment)
+  {
+    $paymentData = [
+      'amount' => $payment->getAmount(),
+      'type' => $this->getPaymentType($payment),
+      'status' => $this->getPaymentStatus($payment),
+      //'externalId' => $payment->getId(),
+      'order' => [
+        'number' => $this->createOrderNumberById($payment->getOrderId()),
+        //'externalId' => $payment->getOrderId(),
+      ],
+    ];
+
+    if( $payment->getPaidAt() )
+      $paymentData['paidAt'] = $payment->getPaidAt()->format('Y-m-d H:i:s');
+
+    if( $payment->getComment() )
+      $paymentData['comment'] = $payment->getComment();
+
+    return $paymentData;
+  }
+
+  public function createOrderNumberById($orderId)
+  {
+    return $this->idPrefix.$this->orderPrefix.$orderId;
   }
 
   /**
@@ -119,10 +184,14 @@ class RetailCrmDataManager
     foreach($products as $product)
     {
       $productData[$index]['id'] = $product->getId();
+      if( $product->getType() == 'ProductOffer')
+        $externalId = RetailCrmHelper::getInstance()->createOfferId($product->getOwnerId());
+      else
+        $externalId = RetailCrmHelper::getInstance()->createProductId($product->getOwnerId());
+
       $productData[$index]['offer'] = [
-        //'id' => $product->getOwnerId(),
-        'xmlId' => $product->getGuid(),
-        'externalId' => $product->getOwnerId()
+        'externalId' => $externalId
+        //'xmlId' => $product->getGuid()
       ];
       $productData[$index]['initialPrice'] = round($product->getPrice());
       $productData[$index]['discountManualAmount'] = $product->getDiscount();
@@ -144,7 +213,8 @@ class RetailCrmDataManager
    */
   protected function setParameters(&$parameters, Product $product)
   {
-    if( $articul = $product->getArticul() )
+    //if( $articul = $product->getArticul() )
+    if( $articul = $product->getOwnerId() )
     {
       $parameters['article'] = [
         'code' => 'article',
@@ -167,6 +237,15 @@ class RetailCrmDataManager
       'name' => 'Id в заказе',
       'value' => $product->getId()
     ];
+
+    if( !empty($product->getProductId()) )
+    {
+      $parameters['productId'] = [
+        'code' => 'productId',
+        'name' => 'Id товара',
+        'value' => $product->getProductId()
+      ];
+    }
   }
 
   /**
@@ -206,25 +285,12 @@ class RetailCrmDataManager
     return Arr::get($deliverCodeList, $order->getDelivery()->getTypeId(), '');
   }
 
-  private function getPaymentCode(Order $order)
-  {
-    if( $order->getPayment()->isEmpty() )
-      return '';
-
-    $paymentCodeList = [
-      Payment::TYPE_CASH => 'cash',
-      Payment::NON_CASH => 'bank-transfer',
-      Payment::TYPE_ECASH => 'bank-card-site',
-    ];
-
-    return Arr::get($paymentCodeList, $order->getPayment()->getId(), '');
-  }
-
   private function getOrderMethod(Order $order)
   {
     $orderMethods = [
       Order::TYPE_BASKET => 'shopping-cart',
       Order::TYPE_FAST => 'one-click',
+      Order::TYPE_REQUEST => 'request',
     ];
 
     return Arr::get($orderMethods, $order->getType(), $order->getType());

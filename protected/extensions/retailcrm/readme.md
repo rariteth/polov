@@ -27,7 +27,7 @@
     new argilla\ext\retailCrm\handlers\RetailCrmCallbackEventHandler
   ],
 
-  EventManager::FAST_ORDER_AFTER_RENDER => [
+  EventManager::FAST_ORDER_CREATED_ENDED_RENDER => [
     new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler
   ],
 

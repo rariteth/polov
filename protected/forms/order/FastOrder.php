@@ -3,17 +3,31 @@ $fastOrder = Yii::app()->controller->basket->ui->getFastOrderUI();
 return array(
   'id' => $fastOrder->formId,
 
-  'class' => 'form fast-order-form',
+  'class' => 'form one-column-form fast-order-form',
+
+  'elementsLayout' => '<div class="form-row"><div class="form-field">{input}{error}<div class="form-field-hint">{hint}</div></div></div>',
 
   'elements' => array(
-   'name' => array('type' => 'text'),
+    '<div class="fast-order-form__caption">Контактная информация*</div>',
 
-   'phone' => array('type' => 'tel', 'class' => 'inp js-autofocus-inp'),
+   'name' => array(
+      'type' => 'text',
+      'placeholder' => 'Имя',
+    ),
 
-   'email' => array('type' => 'text'),
+   'phone' => array(
+      'type' => 'tel',
+      'class' => 'inp js-autofocus-inp',
+      'placehoder' => 'Телефон',
+    ),
+
+   'email' => array(
+      'type' => 'text',
+      'placeholder' => 'Email',
+    ),
 
     '<div class="form-hint">',
-      'Нажимая на кнопку Заказать звонок, я подтверждаю, что ознакомлен и согласен с Политикой конфиденциальности и даю письменое согласие на обработку своих персональных данных.',
+      'Нажимая на кнопку «Оформить заказ», я подтверждаю, что ознакомлен и согласен с <a href="/politika_konfidencialnosti/" class="nowrap" target="_blank">Политикой конфиденциальности</a> и <a href="/publichnaya_oferta/" target="_blank" target="_blank">Публичной офертой</a> и даю письменое согласие на обработку своих персональных данных.',
     '</div>'
   ),
 

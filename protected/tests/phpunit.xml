@@ -11,4 +11,12 @@
         <server name="REQUEST_URI" value="/"/>
     </php>
 
+    <testsuites>
+        <testsuite name="Main">
+            <directory>../modules/paymentSystem/tests</directory>
+            <directory>../modules/sberbankPayment/tests</directory>
+            <directory>actual</directory>
+        </testsuite>
+    </testsuites>
+
 </phpunit>

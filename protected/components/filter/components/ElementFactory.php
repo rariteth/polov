@@ -98,6 +98,11 @@ class ElementFactory
       if( is_null($element) )
         continue;
 
+      if(1)
+      {
+        //$element
+      }
+
       if( $parentElementId = Arr::get($elementData, 'parent') )
       {
         $parentParameter = Arr::get($elementList[$parentElementId], 'parameter');
@@ -251,6 +256,8 @@ class ElementFactory
       foreach($groups as $group)
         $element->addToGroup($group);
     }
+
+    $element->setCollapsed(boolval($elementData['collapsed']));
   }
 
   protected function getExtendedData(&$elementList)

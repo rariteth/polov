@@ -15,6 +15,10 @@ class SeoBehavior extends CBehavior
    */
   public function getCounters()
   {
+    // Возможность отключения счетчиков на сервере разработки
+    if( env('APP_ENV') == 'dev' && env('APP_COUNTERS_DISABLE', false) )
+      return [];
+
     $criteria = new CDbCriteria();
 
     if( !($this->owner->action->id === $this->owner->id && $this->owner->id === 'index') )

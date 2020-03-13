@@ -15,45 +15,44 @@ class PaymentController extends FController
     );
   }
 
+  /**
+   * @throws CException
+   * @throws Http404Exception
+   */
   public function actionSuccess()
   {
     $this->breadcrumbs = ['Оплата успешно произведена'];
 
-    try
-    {
-      $paymentSystem = new AssistSystem();
-      $paymentSystem->successPaymentResult();
-    }
-    catch(CException $exception)
-    {
-      throw new CHttpException(404, $exception->getMessage());
-    }
+    if( !($orderId = Yii::app()->request->getParam('orderId')) )
+     throw new Http404Exception();
+
+    $repository = new \argilla\order\repository\OrderRepository();
+    if( !($order = $repository->getOrderById($orderId)) )
+      throw new Http404Exception();
 
     $this->render('success', array(
-      'order' => Order::model()->findByPk($paymentSystem->getOrderId()),
+      'order' => $order,
     ));
   }
 
+  /**
+   * @throws CException
+   * @throws Http404Exception
+   */
   public function actionFailure()
   {
     $this->breadcrumbs = ['Оплата не произведена'];
 
-    try
-    {
-      $paymentSystem = new AssistSystem();
-      $error = $paymentSystem->failurePaymentResult();
-    }
-    catch(CException $exception)
-    {
-      throw new CHttpException(404, $exception->getMessage());
-    }
+    if( !($orderId = Yii::app()->request->getParam('orderId')) )
+      throw new Http404Exception();
+
+    $repository = new \argilla\order\repository\OrderRepository();
+    if( !($order = $repository->getOrderById($orderId)) )
+      throw new Http404Exception();
 
     $this->render('failure', array(
-      'order' => Order::model()->findByPk($paymentSystem->getOrderId()),
-      'textBlock' => strtr(
-        $this->textBlockRegister('Оплата не произведена', 'Оплата не произведена.', array('class' => 'success-message bb center red')),
-        array('{error}' => $error)
-      ),
+      'order' => $order,
+      'textBlock' => $this->textBlockRegister('Оплата не произведена', 'Оплата не произведена.', array('class' => 'success-message bb center red')),
     ));
   }
 

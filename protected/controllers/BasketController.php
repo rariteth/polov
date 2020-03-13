@@ -39,8 +39,8 @@ class BasketController extends FController
       $repository->createOrder($order);
       $order = $repository->getOrderById($order->getId());
 
-      Yii::app()->eventManager->trigger(EventManager::FAST_ORDER_AFTER_CREATE, $order);
-      Yii::app()->eventManager->triggerEndRequest(EventManager::FAST_ORDER_AFTER_RENDER, $order);
+      Yii::app()->eventManager->trigger(EventManager::FAST_ORDER_CREATED, $order);
+      Yii::app()->eventManager->triggerEndRequest(EventManager::FAST_ORDER_CREATED_ENDED_RENDER, $order);
 
       Yii::app()->notification->send('FastOrderBackend', ['order' => $order], null, 'backend');
       Yii::app()->notification->send('FastOrder', ['model' => $order], $order->getBuyer()->getEmail());
@@ -71,8 +71,8 @@ class BasketController extends FController
       $repository->createOrder($order);
       $order = $repository->getOrderById($order->getId());
 
-      Yii::app()->eventManager->trigger(EventManager::FAST_ORDER_AFTER_CREATE, $order);
-      Yii::app()->eventManager->triggerEndRequest(EventManager::REQUEST_ORDER_AFTER_RENDER, $order);
+      Yii::app()->eventManager->trigger(EventManager::FAST_ORDER_CREATED, $order);
+      Yii::app()->eventManager->triggerEndRequest(EventManager::ORDER_REQUESTED_ENDED_RENDER, $order);
 
       Yii::app()->notification->send('RequestProductBackend', ['order' => $order], null, 'backend');
       Yii::app()->notification->send('RequestProductOrder', ['model' => $order], $order->getBuyer()->getEmail());
@@ -196,7 +196,7 @@ class BasketController extends FController
       $this->renderPartial('/panel/panel');
   }
 
-  private function extendOrderData(\argilla\order\domains\Order $order)
+  private function extendOrderData(\argilla\order\entity\Order $order)
   {
     if( $roistatCookie = Yii::app()->request->cookies['roistat_visit'] )
     {

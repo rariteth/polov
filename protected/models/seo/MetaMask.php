@@ -29,7 +29,7 @@ class MetaMask extends SActiveRecord
 
     return array(
       'condition' => $alias.'.visible=1',
-      'order' => $alias.'.url_mask DESC'
+      'order' => $alias.'.priority DESC, '.$alias.'.url_mask DESC'
     );
   }
 

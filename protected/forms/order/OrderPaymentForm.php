@@ -8,7 +8,7 @@ return array(
   'elements' => array(
 
     'payment_type_id' => array(
-      'layout' => '<div class="form-row">{input}{error}</div>',
+      'layout' => '<div class="form-row"><div class="form-field form-field--radio">{input}{error}</div></div>',
       'separator' => '',
       'type' => 'radiolist',
       'items' => CHtml::listData(OrderPaymentType::model()->findAll(), 'id', 'name'),

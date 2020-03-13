@@ -10,7 +10,7 @@ namespace argilla\order\entity;
 class ProductItemCollection
 {
   /**
-   * @var \argilla\order\domains\ProductItem[] $items
+   * @var \argilla\order\entity\ProductItem[] $items
    */
   protected $items = [];
 
@@ -22,7 +22,7 @@ class ProductItemCollection
   /**
    * @param bool $withHidden
    *
-   * @return \argilla\order\domains\ProductItem[]
+   * @return \argilla\order\entity\ProductItem[]
    */
   public function getItems($withHidden = false)
   {
@@ -93,7 +93,7 @@ class ProductItemCollection
   /**
    * @param string|array $exclude
    *
-   * @return \argilla\order\domains\ProductItem[]
+   * @return \argilla\order\entity\ProductItem[]
    */
   public function getFilteredItems($exclude)
   {

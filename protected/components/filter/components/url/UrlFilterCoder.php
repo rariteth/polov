@@ -7,6 +7,8 @@
  */
 namespace argilla\filter\components\url;
 
+use argilla\core\arr\ArrayFilterInterface;
+use argilla\core\arr\ArraySortInterface;
 use Yii, Arr, Utils;
 
 Yii::import('frontend.share.helpers.Arr');
@@ -20,6 +22,8 @@ class UrlFilterCoder
 
   protected $valueDelimiter = '-and-';
 
+  protected $sortClass;
+
   public $findDelimiterOnRight = false;
 
   public function encode($uri, $filterKey, $params)
@@ -32,7 +36,7 @@ class UrlFilterCoder
     $url = $uri.$filterKey.$this->filerSuffix;
     $page = Arr::cut($params, 'page');
 
-    ksort($params);
+    $this->sort($params);
 
     $counter = 0;
     foreach($params as $key => $value)
@@ -74,6 +78,19 @@ class UrlFilterCoder
     $url = $this->concatGetParams($uri, $get);
 
     return [$url, $filterParams];
+  }
+
+  public function setSortClass(ArraySortInterface $sortClass)
+  {
+    $this->sortClass = $sortClass;
+  }
+
+  protected function sort(array &$params)
+  {
+   ksort($params);
+
+    if( $this->sortClass instanceof  ArraySortInterface )
+      $this->sortClass->sort($params);
   }
 
   protected function cutGetParams($url)

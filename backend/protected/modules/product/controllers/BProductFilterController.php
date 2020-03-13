@@ -10,7 +10,7 @@ Yii::import('backend.modules.product.components.filterAttributesHelper.FilterAtt
 
 class BProductFilterController extends BController
 {
-  public $position = 500;
+  public $position = 250;
 
   public $name = 'Фильтр продуктов';
 
@@ -35,4 +35,35 @@ class BProductFilterController extends BController
     $this->redirect('/backend/product/productFilter/index');
   }
 
+  public function actionFilterItemsEdit($id)
+  {
+    $interactor = new FilterItemsInteractor();
+
+    try
+    {
+      $interactor->run($id, Yii::app()->request->getPost('BFacetVariant'));
+    }
+    catch(Exception $exception)
+    {
+      Yii::app()->user->setFlash('error', $exception->getMessage());
+    }
+
+    $data = $interactor->get();
+
+    $this->render('_items', $data);
+  }
+
+  public function actionDeleteRelated()
+  {
+    if( Yii::app()->request->getPost('relation') != 'items')
+    {
+      $defaultAction = new BRelatedActionDelete($this, $this->id);
+      $defaultAction->run();
+    }
+    else
+    {
+      $interactor = new FilterItemsInteractor();
+      $interactor->delete(Yii::app()->request->getPost('id'));
+    }
+  }
 }

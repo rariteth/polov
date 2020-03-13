@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.product.filter
  */
+
 namespace argilla\filter\components;
 
 use argilla\filter\components\count\AbstractFilterCounter;
@@ -157,7 +158,21 @@ class Filter
       {
         if( $element = $this->elements()->getByKey($elementKey) )
         {
-          if( !isset($element->getItems()[$item]) )
+          if( $element->isSlider() ) // проверяем значения слайдера на допустимость
+          {
+            /*
+            list($minVal, $maxVal) = explode('-', $paramList[$elementKey][$item]);
+
+            if( !(
+                  $minVal >= $element->getMinValue(0)
+                  && $minVal <= $element->getMaxValue(0)
+                  && $maxVal <= $element->getMaxValue(0)
+                  && $maxVal >= $element->getMinValue(0)
+                )
+              )
+                unset($paramList[$elementKey][$item]);*/
+          }
+          else if( !isset($element->getItems()[$item]) )
             unset($paramList[$elementKey][$item]);
         }
         else
@@ -170,6 +185,7 @@ class Filter
     return $paramList;
   }
 
+
   /**
    * @param CDbCriteria $actionCriteria
    * @param FPagination|null $pagination
@@ -179,16 +195,61 @@ class Filter
    */
   public function apply(CDbCriteria $actionCriteria, $pagination = null)
   {
+    $pageSize = null;
+    $pageOffset = null;
     if( !is_null($pagination) )
     {
       $this->filterCounter->setSize($pagination->getPageSize());
       $this->filterCounter->setOffset($pagination->getOffset());
+      $pageSize = $pagination->getPageSize();
+      $pageOffset = $pagination->getOffset();
     }
+
+    list($criteria, $itemAmounts, $elements, $amountTotal) = $this->makeQuery($actionCriteria, $pageSize, $pageOffset);
+
+    if( !is_null($pagination) )
+    {
+      $pagination->setItemCount($amountTotal);
+    }
+
+    $this->sendAmountResponse($amountTotal);
+    $this->buildItems($itemAmounts);
+    $this->amount = $amountTotal;
+
+    return $criteria;
+  }
+
+  public function preliminaryCheck(CDbCriteria $actionCriteria, $pageSize = null, $pageOffset = null)
+  {
+    list($criteria, $itemAmounts, $elements, $amountTotal) = $this->makeQuery($actionCriteria, $pageSize, $pageOffset);
+
+    return $amountTotal;
+  }
+
+  /**
+   * @param CDbCriteria $actionCriteria
+   * @param null $pageSize
+   * @param null $pageOffset
+   *
+   * @return array
+   * @throws Http404Exception
+   */
+  protected function makeQuery(CDbCriteria $actionCriteria, $pageSize = null, $pageOffset = null)
+  {
 
     // Проверяем допустимость параметров для фильтра по ссылкам
     $this->checkStateParameters();
 
-    $cacheId = sha1(serialize(array($this->state->toArray(), SqlHelper::getCacheKeyByCriteria($actionCriteria, false), $this->elements()->getAll())));
+    $dataForSerialize = [
+      $this->state->toArray(),
+      SqlHelper::getCacheKeyByCriteria($actionCriteria, false),
+      $this->elements()->getAll()
+    ];
+
+    $dataForSerialize[] = $pageSize;
+    $dataForSerialize[] = $pageOffset;
+
+    $cacheId = sha1(serialize($dataForSerialize));
 
     if( $cachedData = Yii::app()->cache->get($cacheId) )
     {
@@ -209,30 +270,21 @@ class Filter
       $criteria = $this->filterCounter->getFilteredCriteria();
       $itemAmounts = $this->filterCounter->getCountList();
       $amountTotal = $this->filterCounter->getTotalCount();
+      $elements = $this->elements()->getAll();
 
       Yii::app()->cache->set(
         $cacheId,
         [
           $criteria,
           $itemAmounts,
-          $this->elements()->getAll(),
+          $elements,
           $amountTotal
         ],
         500
       );
     }
 
-    if( !is_null($pagination) )
-    {
-      $pagination->setItemCount($amountTotal);
-    }
-
-    $this->sendAmountResponse($amountTotal);
-    $this->buildItems($itemAmounts);
-    $this->amount = $amountTotal;
-
-
-    return $criteria;
+    return [$criteria, $itemAmounts, $elements, $amountTotal];
   }
 
   /**

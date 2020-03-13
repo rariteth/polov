@@ -12,7 +12,7 @@ $columns = array(
   array('name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false),
   array('name' => 'articul'),
   array('name' => 'name', 'hideColumn' => true),
-  array('name' => 'header', 'filter' => false),
+  array('name' => 'header', 'class' => 'BEditColumn', 'filter' => false),
   array('name' => 'sync_id'),
   array('name' => 'productSyncId'),
   array('name' => 'product_id', 'hideColumn' => true),
@@ -27,9 +27,9 @@ $columns = array(
   array('name' => 'price_old', 'class' => 'OnFlyEditField', 'filter' => false),
   array(
     'name' => 'dump',
-    'header' => 'В наличии',
+    'header' => 'Наличие',
     'value' => 'Arr::get(BProductDump::listData(), $data->dump, "")',
-    'filter' => array(0 => 'Нет', 1 => 'Да')
+    'filter' => BProductDump::listData()
   ),
 );
 
@@ -37,7 +37,7 @@ if( $model->asa('remainderBehavior') )
 {
   foreach($model->getRemainderManager()->getWarehouses() as $key => $warehouse)
   {
-    $columns[] = array('name' => 'remainderList', 'value' => '$data->getRemainder("'.$warehouse->getId().'")', 'header' => $warehouse->getName(), 'filter' => false);
+    $columns[] = array('name' => 'remainderList', 'value' => '$data->getRemainder("'.$warehouse->getId().'")', 'header' => $warehouse->name, 'filter' => false);
   }
 }
 

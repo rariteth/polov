@@ -113,7 +113,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 /*$columns = array();
 foreach($model->getRemainderManager()->getWarehouses() as $key => $warehouse)
 {
-  $columns[] = array('name' => 'remainderList', 'value' => '$data->getRemainder("'.$warehouse->getId().'")', 'header' => $warehouse->getName(), 'filter' => false);
+  $columns[] = array('name' => 'remainderList', 'value' => '$data->getRemainder("'.$warehouse->getId().'")', 'header' => $warehouse->name, 'filter' => false);
 }
 
 $this->widget('BGridView', array(

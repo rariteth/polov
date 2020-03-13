@@ -7,6 +7,13 @@
  */
 Yii::import('backend.components.db.traits.BackendActiveRecordTrait');
 
+/**
+ * Class BFacetVariant
+ * @property string $parameter
+ * @property string $variant
+ * @property string $alias
+ * @property int $position
+ */
 class BFacetVariant extends SActiveRecord
 {
   use BackendActiveRecordTrait;
@@ -14,5 +21,10 @@ class BFacetVariant extends SActiveRecord
   public function tableName()
   {
     return '{{faceted_variant}}';
+  }
+
+  public function getPrimaryKey()
+  {
+    return implode('-',[$this->{'parameter'}, $this->{'variant'}]);
   }
 }

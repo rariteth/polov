@@ -7,7 +7,7 @@
  */
 namespace argilla\ext\avangard\api;
 
-use argilla\order\domains\Order;
+use argilla\order\entity\Order;
 
 class Api
 {

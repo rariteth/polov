@@ -20,7 +20,7 @@ abstract class BInput extends TbInput
 
   public function run()
   {
-    switch ($this->type)
+    switch($this->type)
     {
       case 'text':
         $this->text();
@@ -90,7 +90,7 @@ abstract class BInput extends TbInput
     if( $this->hasModel() && !empty($this->attribute) && empty($this->htmlOptions['popupHint']) )
       $this->popupHintText = $this->model->getPopupHint($this->attribute);
 
-    if (isset($this->htmlOptions['class']))
+    if( isset($this->htmlOptions['class']) )
       $this->htmlOptions['class'] .= ' form-control';
     else
       $this->htmlOptions['class'] = 'form-control';
@@ -106,7 +106,7 @@ abstract class BInput extends TbInput
     if( isset($this->label) )
       $this->labelOptions['label'] = $this->label;
 
-    if($this->label !== false && !in_array($this->type, array('checkbox', 'radio')) && $this->hasModel())
+    if( $this->label !== false && !in_array($this->type, array('checkbox', 'radio')) && $this->hasModel() )
       return $this->form->labelEx($this->model, $this->attribute, $this->labelOptions);
     else if( $this->label !== null )
       return $this->label;
@@ -126,7 +126,8 @@ abstract class BInput extends TbInput
   {
     return CHtml::tag('span',
       array(
-        'rel' => 'tooltip',
+        'data-toggle' => 'tooltip',
+        //'data-html' => true, дотупно только в bootstrap 4
         'title' => $popupHint
       ),
       '<i class="fa fa-question-circle"></i>&nbsp;'.$label

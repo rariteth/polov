@@ -21,7 +21,7 @@ use argilla\order\factory\ConfigurationTrait;
  * @property float $discountPercent
  * @property string $comment
  */
-class Product
+class Product implements \JsonSerializable
 {
   use ConfigurationTrait;
   use GetSetTrait;
@@ -72,6 +72,42 @@ class Product
 
   /** @var integer */
   protected $partitionId;
+
+  protected $productId;
+
+  public function __construct()
+  {
+    $this->setId(null);
+    $this->setOrderId(null);
+    $this->setOwnerId(null);
+    $this->setType('Product');
+    $this->setSum(0);
+    $this->setName('');
+    $this->setPrice(0);
+    $this->setCount(1);
+    $this->setUrl('');
+    $this->setImage('');
+    $this->setArticul('');
+    $this->setGuid(null);
+    $this->setProductId(null);
+    $this->itemCollection = new ProductItemCollection();
+  }
+
+  public function calcSum()
+  {
+    $sum = $this->getPrice() * $this->getCount();
+    $this->setSum($sum);
+  }
+
+  public function jsonSerialize()
+  {
+    return [
+      'id' => $this->getOwnerId(),
+      'name' => $this->getName(),
+      'price' => $this->getPrice(),
+      'quantity' => $this->getCount()
+    ];
+  }
 
   /**
    * @return mixed
@@ -367,5 +403,25 @@ class Product
   public function getSumWithDiscount()
   {
     return $this->count * $this->priceWithDiscount;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getProductId()
+  {
+    return $this->productId;
+  }
+
+  /**
+   * @param mixed $productId
+   *
+   * @return Product
+   */
+  public function setProductId($productId)
+  {
+    $this->productId = $productId;
+
+    return $this;
   }
 }

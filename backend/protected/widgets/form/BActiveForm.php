@@ -288,8 +288,10 @@ class BActiveForm extends TbActiveForm
         return empty($model->{$field}) ? '' : $model->{$field};
       }, $elements));
     }
-    $dynamicDropdown = new DynamicStructureDropdown($this->getId(), CHtml::modelName($model), $elements, $selectedList);
-    $dynamicDropdown->create();
+    $id = isset($this->attributes['id']) ? $this->attributes['id'] : $this->getId();
+
+    $dynamicDropdown = new DynamicStructureDropdown($id, CHtml::modelName($model), $elements, $selectedList);
+    return $dynamicDropdown->create();
   }
 
   /**

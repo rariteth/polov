@@ -54,7 +54,7 @@ class CsvImageWriterConfig extends AbstractWriterConfig
 
   public function getUploadPath()
   {
-    return ImportHelper::createPath(GlobalConfig::instance()->rootPath, $this->uploadPath);
+    return $this->uploadPath;
   }
 
   public function setSourcePath($sourcePath)
@@ -64,7 +64,7 @@ class CsvImageWriterConfig extends AbstractWriterConfig
 
   public function getSourcePath()
   {
-    return ImportHelper::createPath(GlobalConfig::instance()->rootPath, $this->sourcePath);
+    return $this->sourcePath;
   }
 
   public function addPreview($name, $w, $h)

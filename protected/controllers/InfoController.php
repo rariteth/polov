@@ -6,8 +6,19 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.controllers
  */
+/**
+ * Class InfoController
+ * @mixin PartnerFormBehavior
+ */
 class InfoController extends FController
 {
+  public function behaviors()
+  {
+    return array_merge(parent::behaviors(), [
+      'partnerFormBehavior' => array('class' => 'PartnerFormBehavior')
+    ]);
+  }
+
   public function actionIndex($url)
   {
     $model = Info::model()->findByAttributes(array('url' => $url));

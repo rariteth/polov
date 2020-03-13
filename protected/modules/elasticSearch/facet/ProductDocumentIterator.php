@@ -7,7 +7,7 @@
  */
 namespace argilla\elasticSearch\facet;
 
-use argilla\elasticSearch\common\components\DocumentIteratorInterface;
+use argilla\elasticSearch\common\iterator\DocumentIteratorInterface;
 use argilla\elasticSearch\common\components\ESHelper;
 use YiiElasticSearch\Document;
 use Yii, CDbCriteria, ProductSqlIterator, DaoAssignment, DaoParameter;

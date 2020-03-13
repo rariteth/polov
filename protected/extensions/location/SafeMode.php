@@ -32,13 +32,4 @@ class SafeMode
 
     return $cookie && $cookie->value;
   }
-
-  public function getLocation()
-  {
-    $location = new LocationObject();
-    $location->setId('0c5b2444-70a0-4932-980c-b4dc0d3f02b5');
-    $location->setCity('Москва');
-
-    return $location;
-  }
 }

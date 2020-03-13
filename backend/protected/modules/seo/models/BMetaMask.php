@@ -9,6 +9,7 @@
  * @method static BMetaMask model(string $class = __CLASS__)
  *
  * @property integer $id
+ * @property integer $priority
  * @property string $url_mask
  * @property string $title
  * @property string $description
@@ -16,6 +17,7 @@
  * @property string $custom
  * @property string $header
  * @property integer $noindex
+ * @property string $notice
  * @property string $visible
  */
 class BMetaMask extends BActiveRecord
@@ -31,7 +33,8 @@ class BMetaMask extends BActiveRecord
       array('url_mask', 'required'),
       array('url_mask', 'unique'),
       array('url_mask, title, description, keywords, header', 'length', 'max' => 255),
-      array('noindex, visible', 'numerical', 'integerOnly' => true),
+      array('notice', 'length', 'max' => 1000),
+      array('noindex, visible, priority', 'numerical', 'integerOnly' => true),
       array('custom', 'safe'),
     );
   }
@@ -51,6 +54,8 @@ class BMetaMask extends BActiveRecord
       'title' => 'Title страницы',
       'header' => 'Заголовок h1',
       'noindex' => 'Запретить индексацию',
+      'notice' => 'Описание',
+      'priority' => 'Приоритет'
     ));
   }
 
@@ -63,6 +68,8 @@ class BMetaMask extends BActiveRecord
   {
     $criteria->compare('url_mask', $this->url_mask, true);
     $criteria->compare('visible', $this->visible);
+    $criteria->compare('notice', $this->notice, true);
+    $criteria->compare('priority', $this->priority);
 
     return $criteria;
   }

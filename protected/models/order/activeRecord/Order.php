@@ -50,10 +50,18 @@ class Order extends SActiveRecord
       array('phone', 'required', 'except' => 'fastOrder, market'),
       array('phone', 'required', 'on' => 'fastOrder'),
       array('phone', 'match', 'pattern' => '/^[+\d()\-\s]+$/'),
+      array('phone', 'length', 'min' => 18, 'max' => 18,
+        'message' => 'Пожалуйста, введите правильный телефонный номер',
+        'tooShort' => 'Пожалуйста, введите правильный телефонный номер',
+        'tooLong' => 'Пожалуйста, введите правильный телефонный номер'
+      ),
+      array('email', 'filter', 'filter' => function ($value) {
+        return trim($value);
+      }),
       array('email', 'email'),
       array('name, phone, address, comment', 'length', 'min' => 3, 'max' => 255),
       array('sum, external_id', 'safe'),
-
+      ['name', 'requiredName'],
       //array('agreementConfirmed', 'required', 'requiredValue' => 1, 'except' => 'fastOrder, market', 'message' => 'Необходимо принять пользовательское соглашение'),
       //array('agreementConfirmed', 'numerical', 'integerOnly' => true),
 
@@ -82,6 +90,14 @@ class Order extends SActiveRecord
       'delivery' => [self::HAS_ONE, 'OrderDelivery', 'order_id'],
       'payment' => [self::HAS_ONE, 'OrderPayment', 'order_id'],
     );
+  }
+
+  public function requiredName()
+  {
+    if( Yii::app()->request->getParam('OrderPayment', ['payment_type_id' => null])['payment_type_id'] == \argilla\order\entity\Payment::TYPE_CARD && empty($this->name) )
+    {
+      $this->addError('name', 'Необходимо заполнить поле «ФИО».');
+    }
   }
 
   protected function isFast()

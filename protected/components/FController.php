@@ -6,9 +6,6 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.components
  */
-
-use argilla\controllers\components\BreadcrumbsManager;
-
 /**
  * Class FController
  *
@@ -26,10 +23,11 @@ use argilla\controllers\components\BreadcrumbsManager;
  * @mixin FControllerBehavior
  * @mixin TextBlockBehavior
  * @mixin CommonBehavior
+ * @mixin UserRegistrationBehavior
  */
 class FController extends CController
 {
-  public $breadcrumbs = [];
+  public $breadcrumbs = array();
 
   /**
    * @var array $activeUrl
@@ -37,11 +35,6 @@ class FController extends CController
   public $activeUrl = array();
 
   public $pageSize;
-
-  /**
-   * @var BreadcrumbsManager
-   */
-  protected $breadcrumbsManager;
 
   /**
    * @var bool
@@ -60,6 +53,7 @@ class FController extends CController
       'controller' => array('class' => 'FControllerBehavior'),
       'textBlock' => array('class' => 'TextBlockBehavior'),
       'common' => array('class' => 'CommonBehavior'),
+      'userRegistration' => array('class' => UserRegistrationBehavior::class),
     );
   }
 
@@ -88,7 +82,6 @@ class FController extends CController
     }
 
     $this->canonicalUrlManager = new CanonicalUrlManager(Yii::app()->urlManager);
-    $this->breadcrumbsManager = new BreadcrumbsManager();
   }
 
   public function renderOverride($view, $data = null, $return = false, $processOutput = false)
@@ -293,11 +286,14 @@ class FController extends CController
       Yii::app()->eventManager->trigger('controller.beforeAction');
     }
 
+    // Регистрация мета переменных с номерами страниц
     if( $page = Arr::get($this->getActionParams(), 'page') )
     {
-      Yii::app()->meta->registerVar('page', 'страница '.$page, 'Текущая страница');
+      $template = ' - страница ';
+
+      Yii::app()->meta->registerVar('page', $template.$page, 'Текущая страница');
       if( $page > 1 )
-        Yii::app()->meta->registerVar('pageWithoutFirst', 'страница '.$page, 'Текущая страница без первой');
+        Yii::app()->meta->registerVar('pageWithoutFirst', $template.$page, 'Текущая страница без первой');
     }
 
     return true;

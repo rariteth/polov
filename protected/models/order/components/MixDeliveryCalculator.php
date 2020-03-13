@@ -22,11 +22,11 @@ class MixDeliveryCalculator implements IOrderDeliveryCalculator
   }
 
   /**
-   * @param \argilla\order\domains\Order $order
+   * @param \argilla\order\entity\Order $order
    *
    * @return void
    */
-  public function calculateDelivery(\argilla\order\domains\Order $order)
+  public function calculateDelivery(\argilla\order\entity\Order $order)
   {
     $parcel = OnTimeHelper::createParcelListByOrder($order);
     $deliveryCalculator = new argilla\deliveryCalculator\domains\OrderDeliveryCalculator();
@@ -36,11 +36,11 @@ class MixDeliveryCalculator implements IOrderDeliveryCalculator
   }
 
   /**
-   * @param \argilla\order\domains\Order $order
+   * @param \argilla\order\entity\Order $order
    *
    * @return \argilla\deliveryCalculator\domains\DeliveryRule[]
    */
-  public function getCalculatedDeliveryList(\argilla\order\domains\Order $order)
+  public function getCalculatedDeliveryList(\argilla\order\entity\Order $order)
   {
     $parcel = OnTimeHelper::createParcelListByOrder($order);
     $deliveryCalculator = new argilla\deliveryCalculator\domains\OrderDeliveryCalculator();
@@ -125,7 +125,7 @@ class MixDeliveryCalculator implements IOrderDeliveryCalculator
       $this->setOrderCustomFields($order, $onTimeDelivery, $fias);
   }
 
-  private function setOrderCustomFields(\argilla\order\domains\Order $order, \argilla\ext\onTime\api\Delivery $onTimeDelivery, $fias)
+  private function setOrderCustomFields(\argilla\order\entity\Order $order, \argilla\ext\onTime\api\Delivery $onTimeDelivery, $fias)
   {
     $period = [];
 
@@ -140,7 +140,7 @@ class MixDeliveryCalculator implements IOrderDeliveryCalculator
     $this->autoDetectDeliveryCode($order, $onTimeDelivery, $fias);
   }
 
-  private function autoDetectDeliveryCode(\argilla\order\domains\Order $order, \argilla\ext\onTime\api\Delivery $onTimeDelivery, $fias)
+  private function autoDetectDeliveryCode(\argilla\order\entity\Order $order, \argilla\ext\onTime\api\Delivery $onTimeDelivery, $fias)
   {
     // Москва и МО
     if( $onTimeDelivery->getDeliveryType()->isToA107() )
@@ -181,7 +181,7 @@ class MixDeliveryCalculator implements IOrderDeliveryCalculator
     }
   }
 
-  private function setDefaultDeliveryCode(\argilla\order\domains\Order $order)
+  private function setDefaultDeliveryCode(\argilla\order\entity\Order $order)
   {
     $order->setCustomField('retailCrmDeliveryCode', 'self-delivery-krekshino'); // Самовывоз склад Крекшино
   }

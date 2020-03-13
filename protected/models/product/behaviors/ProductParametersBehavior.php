@@ -10,7 +10,6 @@
 /**
  * Class ProductParametersBehavior
  * Поведение для работы с параметрами продукта
- *
  * @property Product $owner
  */
 class ProductParametersBehavior extends CModelBehavior
@@ -66,9 +65,24 @@ class ProductParametersBehavior extends CModelBehavior
     $criteria->addInCondition('t.id', $this->getCurrentProductParameterNameIds());
 
     $parameters = $productParamNames->search($criteria);
-
+    $groupIdList = [];
     foreach($parameters as $parameter)
+    {
+      $groupIdList[$parameter->parent] = $parameter->parent;
       $parameter->setProductId($this->owner->id);
+    }
+
+    $groupCriteria = new CDbCriteria();
+    $groupCriteria->index = 'id';
+    $groupCriteria->addInCondition('id', $groupIdList);
+    $groupList = ProductParameterName::model()->findAll($groupCriteria);
+
+    array_walk($parameters, function (ProductParameterName $item) use ($groupList) {
+      if( $group = Arr::get($groupList, $item->parent) )
+      {
+        $item->group = $group;
+      }
+    });
 
     ProductParameter::model()->setParameterValues($parameters);
 
@@ -83,6 +97,7 @@ class ProductParametersBehavior extends CModelBehavior
   public function setParameters($parameters = array())
   {
     $this->parameters = $parameters;
+
     return $this;
   }
 
@@ -125,7 +140,7 @@ class ProductParametersBehavior extends CModelBehavior
    * @return ProductParameterName|null
    * @throws CHttpException
    */
-  public function getParameterByKey($key, $notEmptyOnly = true )
+  public function getParameterByKey($key, $notEmptyOnly = true)
   {
     return $this->getParametersByAttributes(array('key' => $key), true, $notEmptyOnly);
   }
@@ -161,6 +176,70 @@ class ProductParametersBehavior extends CModelBehavior
   public function getParametersLine()
   {
     return $this->getParametersByAttributes(array('section_list' => 1));
+  }
+
+  /**
+   * @param int $limit
+   *
+   * @return ProductParameterName[]
+   * @throws CHttpException
+   */
+  public function getMainParameters($limit = 5)
+  {
+    $parameters = [];
+
+    if( !empty($this->owner->getArticul()) )
+      $parameters[] = $this->createFakeParameter('Артикул', $this->owner->getArticul());
+
+    $parameters = array_merge($parameters, $this->getParametersLine());
+
+    return array_slice($parameters, 0, $limit);
+  }
+
+  public function getTwoColumnCardParameters()
+  {
+    $parameters = [];
+
+    if( !empty($this->owner->getArticul()) )
+      $parameters[] = $this->createFakeParameter('Артикул', $this->owner->getArticul());
+
+    $parameters = array_merge($parameters, $this->getParametersLine());
+
+    return array_chunk($parameters, 2);
+  }
+
+  /**
+   * @return \argilla\core\group\GroupList
+   */
+  public function getAllGroupedParameters()
+  {
+    $daoParameter = new DaoParameter();
+    $criteria = new CDbCriteria();
+    $criteria->select = 'param_id';
+    $criteria->distinct;
+    $criteria->compare('product_id', $this->owner->id);
+    $parameterIdList = CHtml::listData($daoParameter->getParametersByCriteria($criteria, false, null), 'param_id', 'param_id');
+
+    $criteria = new CDbCriteria();
+    $criteria->addInCondition('t.id', $parameterIdList);
+    $allParameters = $this->getParametersWithoutCaching(null, $criteria);
+
+    $groupList = new \argilla\core\group\GroupList();
+
+    foreach($allParameters as $parameter)
+    {
+      $groupId = $parameter->group->id;
+
+      if( !($group = $groupList->getGroup($groupId)) )
+      {
+        $group = new \argilla\core\group\Group($parameter->group->name, $groupId);
+        $groupList->addGroup($group);
+      }
+
+      $group->addItem($parameter);
+    }
+
+    return $groupList;
   }
 
   /**
@@ -222,6 +301,7 @@ class ProductParametersBehavior extends CModelBehavior
    * @param string $name
    * @param string $value
    * @param string $key
+   * @param null $id
    *
    * @return ProductParameter|stdClass
    */

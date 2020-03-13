@@ -234,6 +234,13 @@ class DaoOrder extends AbstractDao
     return $this->insertData(self::ORDER_PRODUCT_PAYMENT_TABLE, $data);
   }
 
+  public function updatePayment($data, $attributes)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->updateData(self::ORDER_PRODUCT_PAYMENT_TABLE, $data, $criteria);
+  }
+
   public function getOrderProductItems($criteria, $useCache = false, $indexBy = null)
   {
       if (is_array($criteria))

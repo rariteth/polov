@@ -7,12 +7,12 @@
  * @package frontend.controllers
  */
 
-use argilla\share\helpers\Obj;
+use argilla\core\jsonLd\Jsonld;
 
 Yii::import('frontend.models.product.components.HeaderManager');
+
 /**
  * Class ProductController
- *
  * @mixin ProductTextBehavior
  * @mixin ProductSortingBehavior
  * @mixin TableListToggleBehavior
@@ -26,6 +26,8 @@ class ProductController extends FController
    */
   private $currentSection;
 
+  private $varProxy;
+
   public function behaviors()
   {
     return CMap::mergeArray(parent::behaviors(), array(
@@ -36,7 +38,7 @@ class ProductController extends FController
       ),
       'paginationBehavior' => array(
         'class' => 'PaginationBehavior',
-        'pageSizeRange' => [21, 33, /*PaginationBehavior::IAS => ['label' => 'Все', 'size' => 45]*/],
+        'pageSizeRange' => [24, 48, 96 /*PaginationBehavior::IAS => ['label' => 'Все', 'size' => 45]*/],
         'defaultIndex' => 1
       ),
       'tableListToggleBehavior' => array('class' => 'TableListToggleBehavior'),
@@ -48,7 +50,7 @@ class ProductController extends FController
 
   public function actionCategories()
   {
-    $this->breadcrumbsManager->addLast('Бренды');
+    $this->breadcrumbs = array('Бренды');
 
     $criteria = new CDbCriteria();
     $categories = ProductAssignment::model()->getModels('ProductCategory', $criteria);
@@ -71,12 +73,15 @@ class ProductController extends FController
      */
     $modelCategory = ProductCategory::model()->findByUrl($category);
 
-    $this->breadcrumbsManager->add(['Бренды' => $this->createUrl('product/categories')]);
+    $this->breadcrumbs = [$modelCategory->name];
 
     $criteria = new CDbCriteria();
     $criteria->compare('a.category_id', $modelCategory->id);
 
     $filter = Yii::app()->filter->createByGroups(['category']);
+
+    Yii::app()->filter->changeStorageType('session');
+
     $this->renderPage([$modelCategory], $criteria, [], $filter);
   }
 
@@ -87,21 +92,28 @@ class ProductController extends FController
      */
     $partitionModel = ProductPartition::model()->findByUrl($partition);
 
-    $this->breadcrumbsManager->addLast($partitionModel->name);
+    $this->breadcrumbs = array(
+      $partitionModel->name
+    );
 
     $this->activeUrl = array(
       array('product/partition', 'partition' => $partitionModel->url),
     );
 
-    $productList = ProductListFactory::getInstance()->createPartitionDataProvider(11, $partitionModel->id);
+    //Yii::app()->filter->changeStorageType('session');
 
-    $banners = Banner::model()->getByCurrentUrlAll('partition_rotator');
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.partition_id', $partitionModel->id);
+    $this->renderPage([$partitionModel], $criteria);
+    /*    $productList = ProductListFactory::getInstance()->createPartitionDataProvider(11, $partitionModel->id);
 
-    $this->render('partition', [
-      'banners' => $banners,
-      'partition' => $partitionModel,
-      'dataProvider' => $productList->getDataProvider()
-    ]);
+        $banners = Banner::model()->getByCurrentUrlAll('partition_rotator');
+
+        $this->render('partition', [
+          'banners' => $banners,
+          'partition' => $partitionModel,
+          'dataProvider' => $productList->getDataProvider()
+        ]);*/
   }
 
   public function actionSection($section)
@@ -111,7 +123,9 @@ class ProductController extends FController
      */
     $sectionModel = ProductSection::model()->findByUrl($section);
 
-    $this->breadcrumbsManager->addLast($sectionModel->name);
+    $this->breadcrumbs = [
+      $sectionModel->name
+    ];
 
     $this->activeUrl = array(
       array('product/section', 'section' => $sectionModel->url),
@@ -131,9 +145,13 @@ class ProductController extends FController
      */
     $typeModel = ProductType::model()->findByUrl($type);
 
-    $this->breadcrumbsManager->createByModelsList(Obj::extract(Obj::extract($typeModel, ['section']), ['partition']));
-    $this->breadcrumbsManager->createByModelsList(Obj::extract($typeModel, ['section']));
-    $this->breadcrumbsManager->addLast($typeModel->name);
+    $this->breadcrumbs = [];
+
+    if( !empty($typeModel->section->partition) )
+      $this->breadcrumbs[$typeModel->section->partition->name] = ['product/partition', 'partition' => $typeModel->section->partition->url];
+
+    $this->breadcrumbs[$typeModel->section->name] = ['product/section', 'section' => $typeModel->section->url];
+    $this->breadcrumbs[] = $typeModel->name;
 
     $this->activeUrl = array(
       array('product/type', 'type' => $typeModel->url),
@@ -154,10 +172,12 @@ class ProductController extends FController
     $typeModel = ProductType::model()->findByUrl($type);
     $categoryModel = ProductCategory::model()->findByUrl($category);
 
-    $this->breadcrumbsManager->createByModelsList(Obj::extract(Obj::extract($typeModel, ['section']), ['partition']));
-    $this->breadcrumbsManager->createByModelsList(Obj::extract($typeModel, ['section']));
-    $this->breadcrumbsManager->createByModelsList([$typeModel]);
-    $this->breadcrumbsManager->addLast($categoryModel->name);
+    $this->breadcrumbs = array(
+      $typeModel->section->partition->name => ['product/partition', 'partition' => $typeModel->section->partition->url],
+      $typeModel->section->name => array('product/section', 'section' => $typeModel->section->url),
+      $typeModel->name => array('product/type', 'type' => $typeModel->url),
+      $categoryModel->name,
+    );
 
     $this->activeUrl = array(
       array('product/type', 'type' => $typeModel->url),
@@ -179,17 +199,59 @@ class ProductController extends FController
     if( !$model )
       throw new CHttpException(404, 'Страница не найдена');
 
-    $this->breadcrumbsManager->addLast($model->header);
+    $this->breadcrumbs = [$model->header];
 
     $productIds = Product::model()->getTagProductIds($model->id);
     $criteria = new CDbCriteria();
     $criteria->addInCondition('t.id', $productIds);
 
-    $filter = $model->isSmallFilter() ? Yii::app()->filter->createByGroups(['tag']) : null;
+    Yii::app()->filter->changeStorageType('session');
+    $filter = $model->isSmallFilter() ? Yii::app()->filter->createByGroups(['tag']) : Yii::app()->filter->createCommon();
+
+    /*    if( !$filter->getState()->isEmpty() )
+        {
+          Yii::app()->meta->noindex();
+        }*/
 
     $this->renderPage([$model], $criteria, [], $filter);
   }
 
+  public function actionNovelty()
+  {
+    $this->breadcrumbs = ['Новинки'];
+
+    $criteria = new CDbCriteria();
+    $criteria->addCondition('t.novelty = 1');
+
+    $filter = Yii::app()->filter->createByGroups(['novelty_sale']);
+
+    $headerManager = new HeaderManager();
+    $headerManager->setTemplate('Новинки{%declension: бренда | брендов | брендов , {%count:{category}%}%}{category}');
+
+    $this->renderPage([], $criteria, [], $filter, $headerManager);
+  }
+
+  public function actionSale()
+  {
+    $this->breadcrumbs = ['Распродажа'];
+
+    $criteria = new CDbCriteria();
+    $criteria->addCondition('t.sale_by_price = 1');
+
+    $filter = Yii::app()->filter->createByGroups(['novelty_sale']);
+
+    $headerManager = new HeaderManager();
+    $headerManager->setTemplate('Распродажа товаров {category}');
+
+    $this->renderPage([], $criteria, [], $filter, $headerManager);
+  }
+
+  /**
+   * @param $url
+   *
+   * @throws CException
+   * @throws CHttpException
+   */
   public function actionOne($url)
   {
     /**
@@ -197,47 +259,92 @@ class ProductController extends FController
      */
     $productModel = Product::model()->visible()->findByUrl($url);
 
-    $this->breadcrumbsManager->createByModelsList(Obj::extract($productModel, [
-      'partition',
-      'section',
-      'type'
-    ]));
+    $this->breadcrumbs = [
+      $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url]
+    ];
 
-    $this->breadcrumbsManager->add(['test']);
+    if( !empty($productModel->section) )
+    {
+      $this->breadcrumbs[$productModel->section->name] = ['product/section', 'section' => $productModel->section->url];
+    }
+
+    if( isset($productModel->type) )
+      $this->breadcrumbs[$productModel->type->name] = ['product/type', 'type' => $productModel->type->url];
+
+    $this->breadcrumbs[] = $productModel->name;
+
+    if( isset($productModel->type) )
+      $this->breadcrumbs[$productModel->type->name] = ['product/type', 'type' => $productModel->type->url];
+
+    // Код нельзя опускать ниже, иначе парамтеры закэширкются без критерии в getSimilarProducts
+    $criteria = new CDbCriteria();
+    $criteria->addCondition('t.product = 1 OR t.system = 1 OR t.section_list = 1');
+    $productModel->getParameters(null, null, $criteria);
+
+    $pickPoint = new argilla\modules\remainder\components\PickpointManager();
+    $pickPointList = $pickPoint->getPickpointListByOffers($productModel->getOffers());
+    $pickpointFilter = new argilla\modules\remainder\components\filters\PickpointWithoutLocationFilter(Yii::app()->location->getCurrentLocation());
+    $pickpointFilter->filter($pickPointList);
+
+    // Исключаем цвет (уже выводятся в карточке)
+    $excludeFromRelatedList = array_map(function ($item) {
+      return $item['productId'];
+    }, $productModel->getColors());
 
     $data = array(
       'model' => $productModel,
-      'similarDataProvider' => $productModel->getSimilarProducts(12),
-      'relatedDataProvider' => $productModel->getRelatedProducts(12),
+      'similarDataProvider' => $productModel->getSimilarProducts(12, 't.dump DESC', $excludeFromRelatedList),
+      'relatedDataProvider' => $productModel->getFilteredRelatedHardProducts(),
+      'relatedGroupList' => $productModel->getGroupedRelatedProducts(),
+      'pickpointList' => $pickPointList
     );
 
     $this->registerSocialShare($productModel->getHeader(), $productModel->getImage(), $productModel->notice);
 
     if( Yii::app()->request->isAjaxRequest )
     {
-      $this->renderPartial('_product_line', array('data' => $productModel));
+      $this->renderPartial('_details', array('model' => $productModel));
     }
     else
     {
+      Jsonld::register(
+        (new argilla\core\jsonLd\Product())
+          ->setName($productModel->getName())
+          ->addImage(Yii::app()->request->hostInfo.$productModel->getImage()->big)
+          ->setDescription($productModel->content ? $productModel->content : $productModel->notice)
+          ->setBrand(!empty($productModel->category) ? $productModel->category->name : null)
+          ->addOffer(
+            (new argilla\core\jsonLd\Offer())
+              ->setUrl($this->getCurrentAbsoluteUrl())
+              ->setPrice($productModel->getPrice())
+              ->setAvailability($productModel->isAvailable() ? \argilla\core\jsonLd\Offer::AVAILABLE : \argilla\core\jsonLd\Offer::NOT_AVAILABLE)
+              ->setPriceValidUntil((new DateTime())->add(new DateInterval('P60D'))) // текущая дата + 60 дней
+          )
+      );
+
       $this->render('one/product', $data);
     }
   }
-
 
   public function isFirstPage()
   {
     return (int)Yii::app()->request->getParam('page', 1) === 1;
   }
 
-  /*  public function actionAddThroughPopup()
+  public function actionRelatedProducts()
   {
-    $model = Product::model()->findByPk(Yii::app()->request->getPost('id'));
+    $model = ProductOffer::model()->findByPk(Yii::app()->request->getParam('id'));
 
     if( !Yii::app()->request->isAjaxRequest || !$model )
       throw new CHttpException(404, 'Страница не найдена');
 
-    $this->renderPartial('one/_offers_popup', array('model' => $model, 'popup' => true));
-  }*/
+    $relatedDataProvider = $model->product->getFilteredRelatedHardProducts();
+
+    $this->renderPartial('product/_related_products_data', [
+      'offer' => $model,
+      'relatedDataProvider' => $relatedDataProvider,
+    ]);
+  }
 
   public function getShowCase($sectionId)
   {
@@ -265,6 +372,19 @@ class ProductController extends FController
     return $this->currentSection;
   }
 
+  protected function setVarProxy($vars)
+  {
+    $this->varProxy = $vars;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getVarProxy()
+  {
+    return $this->varProxy;
+  }
+
   private function setCurrentSection($models)
   {
     if( $productSection = Arr::findClass($models, 'ProductSection') )
@@ -285,7 +405,7 @@ class ProductController extends FController
    *
    * @throws CException
    */
-  private function renderPage(array $models, CDbCriteria $criteria, $renderData = [], $filter = null)
+  private function renderPage(array $models, CDbCriteria $criteria, $renderData = [], $filter = null, $headerManager = null)
   {
     if( is_null($filter) )
       $filter = Yii::app()->filter->createCommon();
@@ -297,8 +417,15 @@ class ProductController extends FController
 
     //$filter->setSelectedModels($models);
 
-    $headerManager = new HeaderManager();
-    $headerManager->setModels($models);
+    $menuAssignmentManager = new \argilla\modules\menuAssignment\components\MenuAssignmentManager();
+    $menuAssignment = $menuAssignmentManager->getMenu($models);
+
+    if( is_null($headerManager) )
+    {
+      $headerManager = new HeaderManager();
+      $headerManager->setModels($models);
+    }
+
     $headerManager->setFilter($filter);
 
     $data = CMap::mergeArray($renderData, [
@@ -308,8 +435,10 @@ class ProductController extends FController
       'dataProvider' => $dataProvider,
       'filter' => $filter,
       'banners' => Banner::model()->active()->getByCurrentUrlAll('catalog'),
+      'menuAssignment' => $menuAssignment
     ]);
 
+    $this->setVarProxy($data);
     if( Yii::app()->request->isAjaxRequest )
     {
       $this->renderPartial('content', $data);

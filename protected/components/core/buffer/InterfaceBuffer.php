@@ -13,7 +13,7 @@ interface InterfaceBuffer
 
   public function add($data);
 
-  public function setOnFullEventHandler($callback);
+  public function setOnFullEventHandler($callback, $callbackParameters = []);
 
   public function raiseEventOnFull();
 }

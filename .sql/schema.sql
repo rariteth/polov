@@ -696,6 +696,7 @@ CREATE TABLE `order` (
   `status_export` varchar(255) NOT NULL DEFAULT 'waiting',
   `status_for_user` varchar(255) NOT NULL,
   `custom_fields` mediumtext NOT NULL COMMENT 'Json',
+  `retail_crm_id` varchar(255) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `user_id` (`user_id`),
   KEY `idx_order_marketId` (`external_id`),
@@ -717,6 +718,7 @@ CREATE TABLE `order_delivery` (
   `address` varchar(255) NOT NULL,
   `distance` int(11) NOT NULL,
   `free_delivery` tinyint(1) NOT NULL,
+  `pickpoint_id` varchar(255) NOT NULL,
   PRIMARY KEY (`order_id`),
   KEY `delivery_type_id` (`delivery_type_id`),
   CONSTRAINT `order_delivery_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `order` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
@@ -1652,6 +1654,7 @@ DROP TABLE IF EXISTS `seo_meta_mask`;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `seo_meta_mask` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `priority` int(11) NOT NULL,
   `url_mask` varchar(255) NOT NULL,
   `title` varchar(255) NOT NULL,
   `description` varchar(255) NOT NULL,

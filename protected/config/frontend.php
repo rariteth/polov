@@ -182,21 +182,39 @@ $config = [
       'class' => 'argilla\\filter\\FilterComponent',
       'counterType' => 'elastic',
       //'type' => 'session'
-      'type' => 'url'
+      'type' => 'url',
+      'middleware' => [
+        argilla\ext\filterMiddleware\DumpCityMiddleware::class
+      ]
     ],
 
     'request' => [
       'class' => 'frontend.components.filter.FilterHttpRequest',
+      'sortClass' => argilla\ext\mnogotelefonov\UrlParamSort::class,
+      'autoRedirectToAlias' => true,
     ],
 
     'css' => [
       'class' => 'frontend.components.Css',
     ],
+
+/*    'location' => array(
+      'class' => \argilla\ext\location\Location::class,
+      'resolverClass' => \argilla\modules\region\components\LocationResolver::class,
+      'defaultLocationId' => 2656
+    ),*/
+
+  ],
+
+  'modules' => [
+    'choosePickpoint' => [
+      'class' => \argilla\modules\choosePickpoint\ChoosePickpointModule::class
+    ]
   ],
 
   'controllerMap' => [
-    //'retailCrm' => 'ext.retailcrm.controllers.RetailCrmController',
-    //'location' => 'argilla\\ext\\location\\LocationController',
+    'retailCrm' => 'ext.retailcrm.controllers.RetailCrmController',
+    'location' => \argilla\ext\location\LocationController::class,
   ],
 
   'params' => [

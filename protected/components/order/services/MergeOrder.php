@@ -8,7 +8,7 @@
 namespace argilla\order\services;
 
 use argilla\order\repository\OrderRepository;
-use argilla\order\domains\Order;
+use argilla\order\entity\Order;
 use Yii;
 use EventManager, CEvent;
 

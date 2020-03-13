@@ -11,6 +11,8 @@ class UploadHelper
 
   private static $TYPE_INCREMENT = 'increment';
 
+  private static $reservedNameList = [];
+
   /**
    * Добавляет случайное число после имени файла
    *
@@ -41,7 +43,7 @@ class UploadHelper
 
     if(preg_match('/(.*_)(\d+)$/', $name, $matches))
     {
-      $name = $matches[1].++$matches[2];
+      $name = $matches[1].(++$matches[2]);
     }
     else
     {
@@ -69,20 +71,34 @@ class UploadHelper
     return self::createUniqueFileName($path, $fileName, self::$TYPE_RANDOM);
   }
 
-  public static function createUniqueFileNameIncrement($path, $fileName)
+  /**
+   * @param $path
+   * @param $fileName
+   * @param bool $reservation сохраянянить уникальное имя в кэше для исключения колизий
+   *
+   * @return mixed|null|string|string[]
+   */
+  public static function createUniqueFileNameIncrement($path, $fileName, $reservation = false)
   {
-    return self::createUniqueFileName($path, $fileName, self::$TYPE_INCREMENT);
+    return self::createUniqueFileName($path, $fileName, self::$TYPE_INCREMENT, false, $reservation);
+  }
+
+  public static function cancelReservation($path, $fileName)
+  {
+    if( isset(self::$reservedNameList[$path][$fileName]) )
+      unset(self::$reservedNameList[$path][$fileName]);
   }
 
   /**
    * @param $path
    * @param $fileName
    * @param $generateNameType
-   * @param bool $checkExtension  - проверять уникальность с учетом расширения файла
+   * @param bool $checkExtension - проверять уникальность с учетом расширения файла
+   * @param bool $reservation сохраянянить уникальное имя в кэше для исключения колизий
    *
    * @return mixed|null|string|string[]
    */
-  private static function createUniqueFileName($path, $fileName, $generateNameType, $checkExtension = false)
+  private static function createUniqueFileName($path, $fileName, $generateNameType, $checkExtension = false, $reservation = false)
   {
     if( strrpos($path, DIRECTORY_SEPARATOR) != strlen($path) - 1 )
       $path .= DIRECTORY_SEPARATOR;
@@ -97,7 +113,7 @@ class UploadHelper
     {
       $fileName = $name.'.'.$ext;
 
-      while(file_exists($path.$fileName))
+      while(file_exists($path.$fileName) ||self::isReserved($path, $fileName))
       {
         $fileName = self::generateFileName($fileName, $generateNameType, true);
       }
@@ -106,13 +122,28 @@ class UploadHelper
     {
       $fileName = $name;
 
-      while(glob($path.$fileName.'.*'))
+      while(glob($path.$fileName.'.*') || self::isReserved($path, $fileName.'.'.$ext))
         $fileName = self::generateFileName($fileName, $generateNameType, false);
 
       $fileName .= '.'.$ext;
     }
 
+    if( $reservation )
+      self::$reservedNameList[$path][$fileName] = $fileName;
+
     return $fileName;
+  }
+
+  private static function isReserved($path, $fileName)
+  {
+    $result = !empty(self::$reservedNameList[$path][$fileName]);
+
+    if($result)
+    {
+      $e = 1234;
+    }
+
+    return $result;
   }
 
   private static function generateFileName($fileName, $generateNameType, $withExtension)

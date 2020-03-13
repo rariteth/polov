@@ -13,33 +13,34 @@ use CHtml, Arr, Yii;
 
 class FilterElementUi
 {
+  public $cssClassCollapseButton = 'js-toggle-filter-group';
+
   private $tag = 'div';
 
+  /** @var FilterElement  */
   private $element;
 
   private $localStorageKey = 'filter';
 
-  private $cssClassNotCollapsed = 'is-expanded';
-
-  private $cssClassCollapseButton = 'js-toggle-filters-group';
+  private $cssClassCollapsed = 'is-collapsed';
 
   public function __construct(FilterElement $element)
   {
     $this->element = $element;
   }
 
-  public function begin($class, $collapsedDefault = false)
+  public function begin($class)
   {
     $options = ['class' => $class];
 
-    if( !$collapsedDefault || $this->element->isSelected() )
+    if( !$this->element->isSelected() && $this->element->isCollapsed() )
     {
-      $options = Arr::mergeElement($options, ['class' => $this->cssClassNotCollapsed], ' ');
+      $options = Arr::mergeElement($options, ['class' => $this->cssClassCollapsed], ' ');
     }
 
     $collapseOptions = [
       'data-index' => $this->element->id,
-      'data-default-show' => intval($collapsedDefault),
+      'data-default-show' => intval($this->element->isCollapsed()),
       'data-storage-key' => $this->localStorageKey
     ];
 
@@ -59,7 +60,6 @@ class FilterElementUi
   {
     return CHtml::closeTag($this->tag);
   }
-
 
   public function dropdownList($htmlOptions = [], $firstElements = ['' => 'Все'])
   {

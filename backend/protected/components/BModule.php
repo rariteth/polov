@@ -153,10 +153,11 @@ class BModule extends \argilla\core\module\Module
       {
         $controllerName = str_replace('.php', '', basename($controllerFilePath));
         $controllerRoute = $this->getControllerRoute($controllerName);
-        $controllerClass = !empty($this->controllerNamespace) ? $this->controllerNamespace.'\\'.$controllerName : $controllerName;
 
-        if(in_array($controllerClass, $this->frontendControllerMap))
+        if( $this->isFrontendController($controllerName) )
           continue;
+
+        $controllerClass = !empty($this->controllerNamespace) ? $this->controllerNamespace.'\\'.$controllerName : $controllerName;
 
         if( empty($this->controllerMap[$controllerRoute]) )
           $this->controllerMap[$controllerRoute] = $controllerClass;
@@ -164,6 +165,15 @@ class BModule extends \argilla\core\module\Module
     }
     else
       Yii::log('Невозможно загрузить директорию контроллеров '.get_class($this).' по пути '.$this->getControllerPath());
+  }
+
+  protected function isFrontendController($controllerName)
+  {
+    $filteredFrontendControllerMap = array_filter($this->frontendControllerMap, function ($frontendController) use ($controllerName) {
+      return basename(str_replace('\\', '/', $frontendController)) == $controllerName;
+    });
+
+    return !empty($filteredFrontendControllerMap);
   }
 
   /**

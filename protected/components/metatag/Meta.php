@@ -250,9 +250,14 @@ class Meta extends CApplicationComponent
 
       if( $this->noindex )
       {
-        $clientScript->registerMetaTag('noindex, nofollow', 'robots', null, array(), 'robots');
+        $this->noindex();
       }
     }
+  }
+
+  public function noindex()
+  {
+    Yii::app()->clientScript->registerMetaTag('noindex, nofollow', 'robots', null, array(), 'robots');
   }
 
   private function setRoute()

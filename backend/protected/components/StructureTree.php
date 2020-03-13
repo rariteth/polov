@@ -205,6 +205,9 @@ class StructureTree implements JsonSerializable
       if( $treeDataItem['dst_id'] != $parent['id'] )
         continue;
 
+      if( !isset($listData[$treeDataItem['src']][$treeDataItem['src_id']]) )
+        continue;
+
       $element = $this->createElement($listData[$treeDataItem['src']][$treeDataItem['src_id']], $treeDataItem['src'], $parent);
       $this->createChildren($element, $treeData, $listData);
       $parent['children'][$element->getIndex()] = $element;

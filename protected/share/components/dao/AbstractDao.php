@@ -63,7 +63,10 @@ class AbstractDao
 
         if (!is_array($value))
         {
+          if( !is_null($value) )
             $criteria->compare($name, $value);
+          else // null Опасное значение для update, будет пустая критерия выбирающая все
+            $criteria->compare($name, 0);
         }
         else
         {

@@ -191,7 +191,7 @@ class ImportCommand extends AbstractImportCommand
 
   protected function importProductsFromCsv()
   {
-    if( $this->confirm('Вы желаете предварительно очистить базу?', false) )
+/*    if( $this->confirm('Вы желаете предварительно очистить базу?', false) )
     {
       $clearTable = new \argilla\core\db\ClearTable($this->logger);
       $clearTable->setTablesList([
@@ -216,7 +216,7 @@ class ImportCommand extends AbstractImportCommand
         //'{{product_img}}',
       ]);
       $clearTable->clear();
-    }
+    }*/
 
     $import = new ImportManager(new ImportFromCsv($this->logger));
     $import->run();

@@ -506,8 +506,6 @@ class Utils
 
   private static function getInitializationVector()
   {
-    $config = require Yii::getPathOfAlias('frontend.config.frontend').'.php';
-
-    return substr(md5($config['params']['salt']), 0, 16);
+    return substr(md5(env('APP_SALT')), 0, 16);
   }
 }

@@ -13,6 +13,9 @@ use argilla\filter\components\Filter;
 use argilla\filter\components\elements\items\FilterElementItem;
 use argilla\filter\components\ui\FilterElementUi;
 use CComponent, Yii, Arr;
+use SortingHelper;
+
+Yii::import('share.helpers.SortingHelper');
 
 /**
  * Class FilterElement
@@ -55,12 +58,15 @@ abstract class FilterElement extends CComponent
   public $items = [];
 
   /**
-   * Показывтьа если всего одно значение
+   * Показывать если всего одно значение
    * @var bool $showOne
    */
   public $showOne = false;
 
   public $collapsed = true;
+
+  /** @var bool Скрывать занчения по умолчанию */
+  protected $hideDefaultValue = false;
 
   protected $htmlOptions = [];
 
@@ -379,6 +385,26 @@ abstract class FilterElement extends CComponent
   }
 
   /**
+   * @return bool
+   */
+  public function isHideDefaultValue(): bool
+  {
+    return $this->hideDefaultValue;
+  }
+
+  /**
+   * @param bool $hideDefaultValue
+   *
+   * @return FilterElement
+   */
+  public function setHideDefaultValue(bool $hideDefaultValue): FilterElement
+  {
+    $this->hideDefaultValue = $hideDefaultValue;
+
+    return $this;
+  }
+
+  /**
    * @param $itemId
    * @param int $amount
    *
@@ -430,7 +456,13 @@ abstract class FilterElement extends CComponent
           $aPos = Arr::get($this->itemPositionList, $a->id, 0);
           $bPos = Arr::get($this->itemPositionList, $b->id, 0);
 
-          return SortingHelper::cmp($aPos, $bPos);
+          $posCompare = SortingHelper::cmp($aPos, $bPos);
+
+          if( $posCompare != 0 )
+            return $posCompare;
+
+          $nameCompare = SortingHelper::cmp($a->getLabel(), $b->getLabel());
+          return $nameCompare;
         });
       }
     }

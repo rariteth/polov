@@ -25,12 +25,21 @@ class ResponseData
 
   protected $callbacks;
 
+  protected $customData;
+
   public function addEvent($eventName, $data)
   {
     $this->events[] = [
       'eventName' => $eventName,
       'data' => $data
     ];
+
+    return $this;
+  }
+
+  public function setCustomData($data)
+  {
+    $this->customData = $data;
 
     return $this;
   }
@@ -119,6 +128,9 @@ class ResponseData
 
     if( $this->events )
       $data['events'] = $this->events;
+
+    if( $this->customData )
+      $data = array_merge($data, $this->customData);
 
     return json_encode($data);
   }

@@ -56,7 +56,7 @@ $config = [
       'generatorPaths' => ['bootstrap.gii', 'backend.gii.generators'],
       'class' => 'system.gii.GiiModule',
       'password' => '123',
-      'ipFilters' => ['192.168.*', '127.0.0.1', '::1'],
+      'ipFilters' => ['192.168.*', env('GII_ALLOWED_HOST' ,'127.0.0.1'), '::1'],
     ],
   ],
 

@@ -1,9 +1,11 @@
 <?php
-use argilla\components\url\Url;
-use argilla\components\url\interfaces\HasUrlInterface;
-use argilla\components\url\interfaces\UrlInterface;
-
 /**
+ * @author Alexey Tatarivov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2016 Shogo
+ * @license http://argilla.ru/LICENSE
+ * @package backend.modules.product.models
+ *
  * @method static ProductPartition model(string $class = __CLASS__)
  *
  * @property string $id
@@ -14,9 +16,17 @@ use argilla\components\url\interfaces\UrlInterface;
  * @property string $notice
  * @property string $content
  * @property integer $visible
+ * @mixin AssociationBehavior
  */
-class ProductPartition extends SActiveRecord implements HasUrlInterface
+class ProductPartition extends SActiveRecord
 {
+  public function behaviors()
+  {
+    return array(
+      'associationBehavior' => array('class' => 'AssociationBehavior'),
+    );
+  }
+
   public function defaultScope()
   {
     $alias = $this->getTableAlias(false, false);
@@ -33,10 +43,5 @@ class ProductPartition extends SActiveRecord implements HasUrlInterface
     $sectionIdList = CHtml::listData(ProductTreeAssignment::model()->findAllByAttributes(['dst' => 'partition', 'dst_id' => $this->id, 'src' => 'section']), 'src_id', 'src_id');
 
     return ProductSection::model()->findAllByPk($sectionIdList);
-  }
-
-  public function getUrl(bool $absolutely = false): UrlInterface
-  {
-    return new Url('product/partition', ['partition' => $this->url], $absolutely);
   }
 }

@@ -9,7 +9,7 @@ namespace argilla\core\command;
 
 abstract class AbstractCommand implements ICommand
 {
-  private $position = 0;
+  private $position = null;
 
   abstract public function execute();
 

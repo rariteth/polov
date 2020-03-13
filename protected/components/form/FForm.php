@@ -480,6 +480,12 @@ class FForm extends CForm
       $this->sessionStore->clearSession($models);
   }
 
+  public function clearField($field)
+  {
+    $this->sessionStore->clearField($this->model, $field);
+    $this->model->{$field} = null;
+  }
+
   public function ajaxValidation()
   {
     if( Yii::app()->request->isAjaxRequest && Yii::app()->request->getParam('ajax')  )

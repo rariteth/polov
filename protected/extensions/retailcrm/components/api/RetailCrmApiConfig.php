@@ -34,6 +34,8 @@ class RetailCrmApiConfig
 
   protected $site;
 
+  protected $trace;
+
   public function __construct()
   {
     $this->configure();
@@ -71,6 +73,16 @@ class RetailCrmApiConfig
     return $this->site;
   }
 
+  public function getIdPrefix()
+  {
+    return $this->idPrefix;
+  }
+
+  public function isTrace()
+  {
+    return $this->trace;
+  }
+
   protected function configure()
   {
     $this->url = env('RETAILCRM_URL', 'https://demo.retailcrm.ru');
@@ -80,31 +92,6 @@ class RetailCrmApiConfig
     $this->debug = env('RETAILCRM_DEBUG', true);
     $this->site = env('RETAILCRM_SITE', env('APP_NAME'));
     $this->enabled = env('RETAILCRM_ENABLED', false);
-
-/*    $configPath = Yii::getPathOfAlias('frontend.config.retail_crm').'.php';
-    if( file_exists($configPath) )
-    {
-      $config = require($configPath);
-      $this->url = $config['url'];
-      $this->apiKey = $config['apiKey'];
-
-      if( isset($config['idPrefix']) )
-        $this->idPrefix = $config['idPrefix'];
-
-      if( isset($config['log']) )
-        $this->log = $config['log'];
-
-      if( isset($config['debug']) )
-        $this->debug = $config['debug'];
-
-      if( isset($config['site']) )
-        $this->site = $config['site'];
-
-      $this->enabled = $config['enabled'];
-    }
-    else
-    {
-      throw new CHttpException('500', 'Не найден кофигурационный файл retail_crm.php в папке config');
-    }*/
+    $this->trace = env('RETAILCRM_TRACE', false);
   }
 }

@@ -298,6 +298,7 @@ class BInputHorizontal extends BInput
           'field' => $attribute,
         )),
         'minChars' => 1,
+        'htmlOptions' => $this->htmlOptions,
       )
     );
 
@@ -311,10 +312,9 @@ class BInputHorizontal extends BInput
    */
   protected function upload()
   {
+    $label = CHtml::label($this->model->getAttributeLabel($this->attribute), null);
     echo '<th>';
-    echo '<label>';
-    echo $this->model->getAttributeLabel($this->attribute);
-    echo '</label>';
+    echo $this->popupHint($label);
     echo '</th>';
     echo '<td>';
     echo $this->widget('UploadWidget', array('model' => $this->model,

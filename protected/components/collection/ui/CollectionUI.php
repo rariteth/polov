@@ -356,6 +356,7 @@ class CollectionUI
     $this->registerScriptInputAmountButton();
     $this->registerScriptInputAmountCollection();
     $this->registerScriptButtonAddThroughPopup();
+    Yii::app()->clientScript->registerScriptFile(Yii::app()->assetManager->publish(__DIR__.'/../js/collection_extended.js'));
   }
 
   protected function registerScriptButtonAdd()
@@ -494,19 +495,46 @@ class CollectionUI
     $this->registerScript("$(document.body).on('click', '.{$this->classAddThroughPopupButton}', function(e){
       e.preventDefault();
 
+
+      if( $(this).data('go-collection') && $(this).data('do-not-add') == 1 )
+        window.location.href = '".$this->collectionUrl."';
+
       if( $(this).data('do-not-add') == 1 || $(this).data('remove-toggle') == 1 ) return;
 
       $('.forwardElement').removeClass('forwardElement');
       $(this).addClass('forwardElement');
-
-      $.post('{$url}', {'id' : $(this).data('id')}, function(resp) {
-        var popup = $('#add-through-popup');
-        popup.find('.add-through-popup-block').replaceWith('<div class=\"add-through-popup-block product-card--sizes\">' + resp + '</div>');
-        $.overlayLoader(true, {node : popup});
-        setTimeout(function() {
-          popup.find('#{$this->popupAutofocusFieldId}').focus();
-        }, 300);
-      }, 'html');
+  
+       var self = $(this); 
+      $.post('{$url}', {'id' : $(this).data('id')}, function(resp, status, xhr) {
+        var ct = xhr.getResponseHeader(\"content-type\") || \"\";
+        if (ct.indexOf('json') > -1) 
+        {
+          if(resp.action == 'buyNow')
+          {
+            var data = self.data();
+            data['items'] = {pickpointId : resp.pickpointId};
+            addToBasket(self, data, '{$this->addButtonAjaxUrl}'); 
+          }
+          else if(resp.action == 'showPopup')
+          {
+            var popup = $(resp.selector);
+            $.overlayLoader(true, {node : popup});
+          }
+          else if(resp.action == 'changeRegion')
+          {
+            window.showFilteredRegionPopup(resp.text, resp.availableCityList);
+          }
+        }
+        else
+        {
+          var popup = $('#add-through-popup');
+          popup.find('.add-through-popup-block').replaceWith('<div class=\"add-through-popup-block\">' + resp + '</div>');
+          $.overlayLoader(true, {node : popup});
+          setTimeout(function() {
+            popup.find('#{$this->popupAutofocusFieldId}').focus();
+          }, 300);
+        }
+      });
     });");
   }
 

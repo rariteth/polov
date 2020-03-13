@@ -15,6 +15,8 @@ class SClientScript extends CClientScript
   /** @var bool Разрешет кеширование файлов скриптов */
   public $cachingScriptFile = true;
 
+  public $blockLoadMainScripts = false;
+
   /**
    * @param string $output
    *
@@ -87,7 +89,8 @@ class SClientScript extends CClientScript
     $this->scriptFiles = array();
 
     $this->prepareCoreScripts();
-    $this->prepareMainScript();
+    if( !$this->blockLoadMainScripts )
+      $this->prepareMainScript();
     $this->restoreScripts($totalScripts);
   }
 

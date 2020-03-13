@@ -25,13 +25,13 @@ class CoordinateAction extends CAction
   {
     $this->init();
 
-    $id = Yii::app()->request->getParam('id');
+    $primaryKey = Yii::app()->request->getParam('primaryKey');
     $attribute = Yii::app()->request->getParam('attribute');
     /**
      * @var BActiveRecord $model
      */
     $model = new $this->modelName;
-    $model = $model->findByPk($id);
+    $model = $model->findByPk($primaryKey);
 
     $this->controller->render('//coordinate', array(
       'coordinates' => $model->{$attribute},

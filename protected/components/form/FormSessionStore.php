@@ -48,6 +48,15 @@ class FormSessionStore
       unset(Yii::app()->session[$this->getSessionKey($model)]);
   }
 
+  public function clearField($model, $field)
+  {
+    $key = $this->getSessionKey($model);
+    $data = Yii::app()->session[$key];
+    unset($data[$field]);
+    Yii::app()->session[$key] = $data;
+
+  }
+
   public function getDataByModel(CModel $model)
   {
     $sessionKey = $this->getSessionKey($model);

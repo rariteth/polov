@@ -39,7 +39,7 @@ class DynamicStructureDropdown
         'labelAttributes' => ProductModuleConfig::getInstance()->getStructureLabels()
      ]);
 
-    echo '<tr v-for="row in rowList"><th class="">{{row.label}}</th><td>
+    $html = '<tr v-for="row in rowList"><th class="">{{row.label}}</th><td>
             <select class="form-control" v-model="selectedList[row.element]"  v-bind:name="row.name" v-bind:id="row.id">
               <option value="">Не задано</option>
               <option v-for="option in row.children" v-bind:value="option.id" v-on:change="">{{option.text}}</option>
@@ -53,5 +53,7 @@ class DynamicStructureDropdown
     Yii::app()->clientScript->registerScript(__CLASS__, "
       window.createDynamicStructureDropdownVueApp('#{$this->appId}', {$data}, '{$this->modelName}');
     ");
+
+    return $html;
   }
 }

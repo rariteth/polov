@@ -5,13 +5,16 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
+use argilla\core\template\TemplateFunctionManagerFactory;
+
 Yii::import('frontend.share.components.dao.DaoSeo');
 Yii::import('frontend.share.components.dao.DaoParameter');
 
 class HeaderManager
 {
   /**
-   * @var Filter
+   * @var \argilla\filter\components\Filter
    */
   protected $filter;
 
@@ -19,7 +22,7 @@ class HeaderManager
 
   protected $mainModel;
 
-  protected $models;
+  protected $models = [];
 
   protected $template;
 
@@ -40,11 +43,14 @@ class HeaderManager
 
   private $conformityTable;
 
+  private $templateManager;
+
   public function __construct()
   {
     $this->daoSeo = new DaoSeo();
     $this->daoParameter = new DaoParameter();
     $this->daoFacet = new DaoFacet();
+    $this->templateManager = TemplateFunctionManagerFactory::factory();
   }
 
   public function setModels($models)
@@ -68,6 +74,11 @@ class HeaderManager
     $this->filter = $filter;
   }
 
+  public function setTemplate($template)
+  {
+    $this->template = $template;
+  }
+
   public function createHeader()
   {
     if( $template = $this->getTemplate() )
@@ -80,7 +91,9 @@ class HeaderManager
 
   private function createHeaderByTemplate($template)
   {
+    $this->templateManager->extract($template);
     $replaceData = $this->getReplaceDataByKeyList($this->createKeyList());
+    $this->templateManager->apply($template, $replaceData);
     $this->excludeTwines($template, $replaceData);
     $this->fillLocation($replaceData);
 
@@ -96,6 +109,13 @@ class HeaderManager
     $location = Arr::get($replaceData, 'country');
     $location = Arr::get($replaceData, 'region', $location);
     $location = Arr::get($replaceData, 'district', $location);
+
+    // Подставляем только когда выбран город в фильтре
+    if( $this->filter )
+    {
+      if( Arr::reset(Arr::get($this->filter->getState()->toArray(), 'dump_city', [])) > 1 )
+        $replaceData['city'] = Yii::app()->location->getCurrentLocation()->getCity();
+    }
 
     if( !empty($location) )
       $replaceData['location'] = $location;
@@ -147,6 +167,9 @@ class HeaderManager
 
   private function getReplaceDataByKeyList($keyList)
   {
+    if( empty($keyList) )
+      return [];
+
     $criteria = new CDbCriteria();
 
     foreach($keyList as $key)

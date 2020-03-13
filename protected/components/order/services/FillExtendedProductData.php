@@ -7,8 +7,8 @@
  */
 namespace argilla\order\services;
 
-use argilla\order\domains\Order;
-use argilla\order\domains\Product;
+use argilla\order\entity\Order;
+use argilla\order\entity\Product;
 
 use argilla\order\entity\ProductItem;
 use Symfony\Component\Process\Process;

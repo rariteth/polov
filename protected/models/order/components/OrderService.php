@@ -1,32 +1,44 @@
 <?php
-/**
- * @author Alexey Tatarinov <tatarinov@shogo.ru>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2018 Shogo
- * @license http://argilla.ru/LICENSE
- */
+
 use argilla\collection\components\CollectionManager;
+use argilla\order\interfaces\PickpointManagerInterface;
 
 class OrderService
 {
   public $lastStepRoute = 'order/thirdStep';
+
+  /** @var bool выводить кнопку оплаты на 3-м шаге */
+  public $paymentUrlOnThirdStep = false;
 
   /**
    * argilla\deliveryCalculator\interfaces\IOrderDeliveryCalculator
    */
   private $orderDeliveryCalculator;
 
-  private $pickPointList;
-
   /** @var CollectionManager */
   private $basket;
 
   private $paymentUrl;
 
+  /** @var PickpointManagerInterface */
+  private $pikcpointManager;
+
+  /** @var \argilla\core\arr\ArrayFilterInterface|null */
+  private $paymentMethodFilter;
+
+  /** @var \argilla\core\logger\ILogger */
+  private $logger;
+
   public function __construct(CollectionManager $basket)
   {
     $this->basket = $basket;
     $this->orderDeliveryCalculator = new \argilla\deliveryCalculator\domains\OrderDeliveryCalculator(); // new MixDeliveryCalculator($this->deliveryService);
+    $this->logger = new \argilla\core\logger\DummyLogger();
+  }
+
+  public function setLogger(\argilla\core\logger\ILogger $logger)
+  {
+    $this->logger = $logger;
   }
 
   /**
@@ -41,9 +53,9 @@ class OrderService
     return $orderForm;
   }
 
-  public function setPaymentUrl($paymentUrl)
+  public function setPickpointManager(PickpointManagerInterface $pickpointManager)
   {
-    $this->paymentUrl = $paymentUrl;
+    $this->pikcpointManager = $pickpointManager;
   }
 
   public function fillAndValidateForm(FOrderForm $form)
@@ -55,12 +67,19 @@ class OrderService
    * @param FOrderForm $orderForm
    * @param CollectionManager $basket
    *
-   * @return \argilla\order\domains\Order|null
+   * @return \argilla\order\entity\Order|null
    */
   public function createOrder(FOrderForm $orderForm, CollectionManager $basket)
   {
     $orderFactory = new argilla\order\factory\BasketOrderFactory();
-    $order = $orderFactory->create($orderForm->model, $orderForm->getDeliveryForm()->model, $orderForm->getPaymentForm()->model, $basket, $this->orderDeliveryCalculator);
+    $order = $orderFactory->create(
+      $orderForm->model,
+      $orderForm->getDeliveryForm()->model,
+      $orderForm->getPaymentForm()->model,
+      $basket,
+      $this->orderDeliveryCalculator,
+      $this->getSelectedPickpoint()
+    );
 
     if( !empty(Yii::app()->user->getId()) )
     {
@@ -75,7 +94,7 @@ class OrderService
     return $order;
   }
 
-  public function autoCreateUser(\argilla\order\domains\Order $order)
+  public function autoCreateUser(\argilla\order\entity\Order $order)
   {
     if( empty(Yii::app()->user->getId()) )
     {
@@ -86,20 +105,22 @@ class OrderService
   }
 
   /**
-   * @param \argilla\order\domains\Order $order
+   * @param \argilla\order\entity\Order $order
    *
-   * @return \argilla\order\domains\Order|\argilla\order\entity\Order
+   * @return \argilla\order\entity\Order|\argilla\order\entity\Order
    * @throws CDbException
    */
-  public function saveOrder(argilla\order\domains\Order $order)
+  public function saveOrder(argilla\order\entity\Order $order)
   {
     $repository = new argilla\order\repository\OrderRepository();
     $repository->createOrder($order);
 
     $order = $repository->getOrderById($order->getId());
 
-    Yii::app()->eventManager->trigger(EventManager::ORDER_AFTER_CREATE, $order);
-    Yii::app()->eventManager->triggerEndRequest(EventManager::ORDER_AFTER_RENDER, $order);
+    Yii::app()->eventManager->trigger(EventManager::ORDER_CREATED, $order);
+
+    // Есил будет update заказа до конца рендера, то эти данные будут не актуальные, это нужно отследить и обновить данные
+    Yii::app()->eventManager->triggerEndRequest(EventManager::ORDER_CREATED_ENDED_RENDER, $order);
 
     Yii::app()->notification->send('OrderBackend', ['order' => $order], null, 'backend');
     Yii::app()->notification->send('Order', ['order' => $order], $order->getBuyer()->getEmail());
@@ -119,12 +140,27 @@ class OrderService
    */
   public function getPickPointList()
   {
-    return [];
+    if( !$this->pikcpointManager )
+      return [];
+
+    return [$this->pikcpointManager->getSelectedWarehouse()];
+    //return $this->pikcpointManager->getPickpointList();
   }
 
-  public function configureForm(FOrderForm $form, argilla\order\domains\Order $order)
+  public function getSelectedPickpoint()
   {
-    $this->fillPickPointList($form);
+    if( !$this->pikcpointManager )
+      return null;
+
+    return $this->pikcpointManager->getSelectedWarehouse();
+  }
+
+  public function configureForm(FOrderForm $form)
+  {
+    if( $this->pikcpointManager )
+      $this->pikcpointManager->fillForm($form);
+
+    $this->filterPaymentMethods($form);
   }
 
   public function listenBasket()
@@ -150,43 +186,95 @@ class OrderService
 
   /**
    * @param $form
-   *
-   * @throws CDbException
    */
   public function listenOrderForm($form)
   {
-    //$this->orderService->configureForm($form, $order);
-
+    $this->configureForm($form);
     $isSubmitAndValid = $this->fillAndValidateForm($form);
+
     if( $isSubmitAndValid )
     {
       $order = $this->createOrder($form, $this->basket);
-      $this->saveOrder($order);
+      $order = $this->saveOrder($order);
       $this->basket->clear();
-
-      // Оплата через сбербанк
-      //$sbrfService = new \argilla\ext\sbrf\SBRFService();
-      //$this->setPaymentUrl($sbrfService->getPaymentUrl($order));
 
       Yii::app()->session['orderSuccess'] = true;
       Yii::app()->session['orderId'] = $order->getId();
 
-      $responseData = new ResponseData();
-      $redirectUrl = $this->paymentUrl ? $this->paymentUrl :  Yii::app()->controller->createAbsoluteUrl($this->lastStepRoute);
-      $responseData->setRedirect($redirectUrl);
-      $responseData->addEvent('purchase', $order);
-      Yii::app()->response->json($responseData);
+      try
+      {
+        $this->paymentUrl = $this->createPaymentUrl($form, $order);
+      }
+      catch(Throwable $exception)
+      {
+        $this->logger->error($exception->getMessage().' orderId = '.$order->getId());
+      }
+
+      if( $this->paymentUrlOnThirdStep && $this->paymentUrl )
+        Yii::app()->session['paymentUrl'] = $this->paymentUrl;
+
+      $this->response($order);
     }
   }
 
-  private function fillPickPointList(FOrderForm $form)
+  protected function response(\argilla\order\entity\Order $order)
   {
-    $pickPointList = CHtml::listData($this->getPickPointList(), 'code', function ($item) {
-      return $item['address'];
+    $redirectUrl = !$this->paymentUrlOnThirdStep && $this->paymentUrl ? $this->paymentUrl : Yii::app()->createAbsoluteUrl($this->lastStepRoute);
+
+    $responseData = new ResponseData();
+    $responseData->setRedirect($redirectUrl);
+    $responseData->addEvent('purchase', $order);
+    Yii::app()->response->json($responseData);
+  }
+
+  /**
+   * refs #60043
+   */
+  protected function filterPaymentMethods(FOrderForm $form)
+  {
+    if( !($selectedPickpoint = $this->getSelectedPickpoint()) )
+      return;
+
+    $skipPaymentTypeId = [];
+
+    if( $merchant = $selectedPickpoint->getMerchant() )
+    {
+      $allowedPaymentSystemIdList = array_unique(array_map(function (\argilla\modules\paymentSystem\abstracts\PaymentSystemInterface $paymentSystem) {
+        return $paymentSystem->getTypeId();
+      }, $merchant->getPaymentSystemsList()));
+
+      $dao = new DaoOrder();
+      $criteria = new CDbCriteria();
+      $criteria->compare('payment_system_type_id', '<>0');
+      $criteria->addNotInCondition('payment_system_type_id', $allowedPaymentSystemIdList);
+      $criteria->select = 'id';
+      $skipPaymentTypeId = array_keys($dao->getOrderPaymentTypes($criteria, false, 'id'));
+
+      if( $merchant->getId() != 1 )// кредит доступен для мерчант с id = 1 ИП Коченихин С.А.
+        $skipPaymentTypeId[] = argilla\order\entity\Payment::BUY_ON_CREDIT;
+    }
+
+    $this->paymentMethodFilter = new argilla\core\arr\ArrayFilterThroughCallback(function (array &$array) use($skipPaymentTypeId) {
+      $array = array_filter($array, function ($key) use($skipPaymentTypeId) {
+        return !in_array($key, $skipPaymentTypeId);
+      }, ARRAY_FILTER_USE_KEY);
     });
 
-    asort($pickPointList);
+    if( $this->paymentMethodFilter )
+    {
+      if( isset($form->getPaymentForm()->elements['payment_type_id']->items) )
+        $this->paymentMethodFilter->filter($form->getPaymentForm()->elements['payment_type_id']->items);
+    }
+  }
 
-    $form->getDeliveryForm()->elements['pickpoint_id']->items = $pickPointList;
+  private function createPaymentUrl(FOrderForm $form, \argilla\order\entity\Order $order): ?string
+  {
+    if( !$paymentService = $order->getPayment()->getPaymentRequest() )
+      return null;
+
+    if( !($paymentUrl = $paymentService->createPaymentUrl()) )
+      return null;
+
+    return $paymentUrl;
   }
 }

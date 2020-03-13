@@ -8,19 +8,57 @@
  */
 class SearchController extends FController
 {
+  public function behaviors()
+  {
+    return CMap::mergeArray(parent::behaviors(), array(
+      'paginationBehavior' => array(
+        'class' => 'PaginationBehavior',
+        'pageSizeRange' => [24, 48, 96 /*PaginationBehavior::IAS => ['label' => 'Все', 'size' => 45]*/],
+        'defaultIndex' => 1
+      ),
+    ));
+  }
+
   public function actionIndex()
   {
     $query = Yii::app()->request->getParam('text', null);
     
     $this->breadcrumbs = array('Результаты поиска по запросу: '.CHtml::encode($query));
   
-    $dataSearch = $this->getDataElastic($query, 500);
+    //$dataSearch = $this->getDataElastic($query, 500);
     //$dataSearch = $this->getData($query);
 
-    $this->render('search', array(
-      'dataProvider' => $dataSearch,
+    //Yii::app()->filter->changeStorageType('session');
+    $filter = Yii::app()->filter->createByGroups(['search'], 'search');
+
+    try
+    {
+      $criteria = $this->createElasticCriteria($query, 500);
+      $searchOrder = $criteria->order;
+      $criteria->order = null;
+      $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, null, $filter, true);
+      $dataProvider = $productList->getDataProvider();
+      $dataProvider->criteria->order = $searchOrder;
+    }
+    catch(Exception $exception)
+    {
+      $dataProvider  = new CArrayDataProvider([]);
+    }
+
+    $data = [
+      'dataProvider' => $dataProvider,
+      'filter' => $filter,
       'query' => CHtml::encode($query),
-    ));
+    ];
+
+    if( Yii::app()->request->isAjaxRequest )
+    {
+      $this->renderPartial('search', $data);
+    }
+    else
+    {
+      $this->render('search', $data);
+    }
   }
 
   public function actionPredictive()
@@ -29,8 +67,8 @@ class SearchController extends FController
 
     if( Yii::app()->request->isAjaxRequest && !empty($query) )
     {
-      $dataSearch = $this->getData($query, 10);
-      //$dataSearch = $this->getDataElastic($query, 10);
+     // $dataSearch = $this->getData($query, 10);
+      $dataSearch = $this->getDataElastic($query, 10);
 
       $data = array();
 
@@ -95,17 +133,7 @@ class SearchController extends FController
 
   public function getDataElastic($query, $limit = 500)
   {
-    $elastic = new  argilla\elasticSearch\search\SearchClient();
-    $ids = $elastic->search($query, 0, $limit);
-
-    $criteria = new CDbCriteria();
-    $criteria->order = 't.dump DESC';
-    $criteria->limit = $limit;
-    $criteria->addInCondition('t.id', $ids);
-
-    if( !empty($ids) )
-      $criteria->order .= ', FIELD(t.id,'.implode(',', $ids).')';
-
+    $criteria = $this->createElasticCriteria($query, $limit);
     $productList = new ProductList($criteria);
     $productList->pagination = new FPagination();
     $productList->pagination->validateCurrentPage = false;
@@ -115,7 +143,33 @@ class SearchController extends FController
 
     return $dataProvider;
   }
-  
+
+  /**
+   * @param $query
+   * @param int $limit
+   *
+   * @return CDbCriteria
+   */
+  private function createElasticCriteria($query, $limit = 500)
+  {
+    $elastic = new  argilla\elasticSearch\search\SearchClient();
+    $ids = $elastic->search($query, 0, $limit);
+
+    if( empty($ids) )
+      throw new RuntimeException('Ничего не найдено');
+
+
+    $criteria = new CDbCriteria();
+    $criteria->order = 't.dump DESC';
+    $criteria->limit = $limit;
+    $criteria->addInCondition('t.id', $ids);
+
+    if( !empty($ids) )
+      $criteria->order .= ', FIELD(t.id,'.implode(',', $ids).')';
+
+    return $criteria;
+  }
+
   private function createIndexTable()
   {
     if( !isset(Yii::app()->db->schema->tables[Yii::app()->db->tablePrefix.'product_search_index']) )

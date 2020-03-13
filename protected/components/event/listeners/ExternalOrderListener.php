@@ -1,7 +1,7 @@
 <?php
 
-use argilla\order\domains\Order;
-use argilla\order\domains\Status;
+use argilla\order\entity\Order;
+use argilla\order\entity\Status;
 
 use Wikimart\MerchantAPIClient\Client as WikimartClient;
 use argilla\ext\activizm\Client as ActivizmClient;

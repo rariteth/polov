@@ -8,8 +8,8 @@
 namespace argilla\deliveryCalculator\domains;
 
 use argilla\deliveryCalculator\interfaces\IOrderDeliveryCalculator;
-use argilla\order\domains\Order;
-use argilla\order\domains\Delivery;
+use argilla\order\entity\Order;
+use argilla\order\entity\Delivery;
 
 class OrderDeliveryCalculator extends AbstractDeliveryCalculator implements IOrderDeliveryCalculator
 {

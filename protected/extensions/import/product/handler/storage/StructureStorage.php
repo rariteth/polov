@@ -31,13 +31,13 @@ class StructureStorage
   {
     $this->map = [
       'category',
-      'country',
+      //'country',
       'collection',
       'partition',
     ];
 
     $this->mapTree = [
-      'category' => 'country',
+      //'category' => 'country',
       'collection' => 'category',
     ];
 

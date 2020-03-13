@@ -5,5 +5,24 @@
  */
 class SiteHelper
 {
+  const PARAM_TYPE_ID = 19;
 
+  /**
+   * @param ProductOffer $model
+   * @param string $pickpointId
+   *
+   * @return string
+   */
+  public static function pickpointButton($model, $pickpointId)
+  {
+    return Yii::app()->controller->basket->ui->buttonAdd(
+      $model,
+      'Выбрать',
+      [
+        'class' => 'btn js-set-store',
+        'data-items' => CJSON::encode(['pickpoint' => $pickpointId])
+      ],
+      \argilla\collection\ui\BasketUI::BT_ADD_ALWAYS
+    );
+  }
 }

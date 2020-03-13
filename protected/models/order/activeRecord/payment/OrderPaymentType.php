@@ -17,6 +17,7 @@
  * @property string $notice
  * @property string $hint
  * @property bool $visible
+ * @property int $payment_system_type_id
  */
 class OrderPaymentType extends SActiveRecord
 {

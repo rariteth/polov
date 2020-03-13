@@ -27,9 +27,9 @@ class Remainder
    *
    * @param $amount
    * @param ProductOffer|BOffer $offer
-   * @param Warehouse $warehouse
+   * @param \argilla\modules\remainder\models\Warehouse $warehouse
    */
-  public function __construct($amount, $offer, Warehouse $warehouse)
+  public function __construct($amount, $offer, \argilla\modules\remainder\models\Warehouse $warehouse)
   {
     $this->amount = $amount;
     $this->offer = $offer;

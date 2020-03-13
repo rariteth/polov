@@ -15,16 +15,16 @@ class EventManager extends CApplicationComponent
   const ORDER_BEFORE_CREATE = 'order.beforeCreate';
 
   /** Событие возникает при успешном сохранении заказа */
-  const ORDER_AFTER_CREATE = 'order.afterCreate';
+  const ORDER_CREATED = 'order.created';
 
   /** Событие возникает при успешном сохранении заказа и после рендеринга*/
-  const ORDER_AFTER_RENDER = 'order.afterRender';
+  const ORDER_CREATED_ENDED_RENDER = 'order.created.afterRender';
 
-  const FAST_ORDER_AFTER_CREATE = 'fastOrder.afterCreate';
+  const FAST_ORDER_CREATED = 'fastOrder.afterCreate';
 
-  const FAST_ORDER_AFTER_RENDER = 'fastOrder.afterRender';
+  const FAST_ORDER_CREATED_ENDED_RENDER = 'fastOrder.afterRender';
 
-  const REQUEST_ORDER_AFTER_RENDER = 'requestOrder.afterRender';
+  const ORDER_REQUESTED_ENDED_RENDER = 'requestOrder.afterRender';
 
   const CALLBACK_SAVE = 'callback.save';
 

@@ -24,6 +24,16 @@ class SqlIterator extends CDataProviderIterator
   {
   }
 
+  /**
+   * Обойти все элементы, работы с порциями данных через событие onFetchData
+   */
+  public function walk()
+  {
+    foreach($this as $item)
+    {
+    }
+  }
+
   protected function fetchData(array $data)
   {
     $this->setKeys($data);

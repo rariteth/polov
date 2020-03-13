@@ -11,6 +11,7 @@ use argilla\elasticSearch\common\ElasticFactory;
 use argilla\elasticSearch\common\components\ElasticIndexer;
 use argilla\elasticSearch\common\components\IndexerInterface;
 use argilla\elasticSearch\common\iterator\ProductDocumentIterator;
+use argilla\modules\remainder\components\DumpByWarehouse;
 use Yii, DaoFacet;
 use CDbCriteria;
 
@@ -45,6 +46,11 @@ class FacetIndexer implements IndexerInterface
       $criteria->addInCondition('id', $productIdList);
 
     $docIterator = new ProductDocumentIterator($criteria);
+
+    $dumpByWarehouse = new DumpByWarehouse();
+
+    $docIterator->attachEventHandler('onFetchData', [$dumpByWarehouse, 'fetch']);
+
     $docIterator->setDocumentFields($this->getAttributesForIndexation());
 
     return $docIterator;

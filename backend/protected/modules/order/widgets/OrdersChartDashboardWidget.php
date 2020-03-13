@@ -8,7 +8,7 @@
 
 namespace backend\order\widgets;
 
-use argilla\order\domains\Order;
+use argilla\order\entity\Order;
 use argilla\order\repository\OrderRepository;
 use backend\dashboard\IDashboardWidget;
 use DateTime, DateInterval, Yii;
@@ -113,7 +113,7 @@ class OrdersChartDashboardWidget implements IDashboardWidget
    * @param DateTime $begin
    * @param DateTime $end
    *
-   * @return \argilla\order\domains\Order[]
+   * @return \argilla\order\entity\Order[]
    */
   protected function getOrderByPeriod(DateTime $begin, DateTime $end)
   {

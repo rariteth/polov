@@ -9,6 +9,7 @@
 namespace argilla\import\image\handler;
 
 use argilla\catalog\dto\ProductImage;
+use argilla\core\image\imageMaker\command\CancelFileNameReservation;
 use argilla\import\component\data\DataValidator;
 use argilla\import\component\IHandler;
 use argilla\core\command\CommandList;
@@ -98,7 +99,7 @@ class ProductImageHandler implements IHandler
       }
       else // Замена работает только для основных фото, по требованиям задачи
       {
-        $this->createUpdateCommands([$this->productImageList[$productId][self::MAIN]], $images, $commandList);
+        $this->createUpdateCommands([$this->productImageList[$productId][self::MAIN]], [reset($images)], $commandList);
       }
     }
 
@@ -130,7 +131,7 @@ class ProductImageHandler implements IHandler
 
     foreach($bundle->getItems() as $item)
     {
-      $syncId = $this->validator->clear($item[0]);
+      $syncId = $this->validator->clear($item[$this->config->getIdColumnIndex()]);
 
       if( !$productId = $this->getProductId($syncId) )
       {
@@ -139,7 +140,7 @@ class ProductImageHandler implements IHandler
         continue;
       }
 
-      $images = $this->extractImages($this->validator->clear($item[2]), $productId);
+      $images = $this->extractImages($this->validator->clear($item[$this->config->getImageColumnIndex()]), $productId);
       $this->newImagesList[$productId] = $images;
     }
   }
@@ -205,13 +206,18 @@ class ProductImageHandler implements IHandler
   protected function createImageCommandList($images)
   {
     $commandList = [];
+    $cancelReservedCommandList = [];
+
     foreach($images as $image)
     {
       $sourceFilePath = $this->config->getSrcImagePath().DIRECTORY_SEPARATOR.$image->name;
       if( empty($image->name) || !file_exists($sourceFilePath) )
         throw new \RuntimeException('Не удалсь найти файл '.$sourceFilePath);
 
-      $image->name = UploadHelper::createUniqueFileNameIncrement($this->config->getOutImagePath(), $image->name);
+      //баг при формировании уникального имени для имен заканчивающихся на _[цифра] пример: test2/1313520/planshet_apple_ipad_2_64gb_wifi_3g_chernyj_5.jpg
+      $image->name = UploadHelper::createUniqueFileNameIncrement($this->config->getOutImagePath(), $image->name,  true);
+      $cancelReservedCommandList[] = new CancelFileNameReservation($this->config->getOutImagePath(), $image->name);
+
       $outputFile = $this->config->getOutImagePath().DIRECTORY_SEPARATOR.$image->name;
 
       foreach($this->config->getTemplateCommandList() as $imageCommand)
@@ -231,6 +237,9 @@ class ProductImageHandler implements IHandler
         $commandList[] = $command;
       }
     }
+
+    if( !empty($cancelReservedCommandList) )
+      $commandList = array_merge($commandList, $cancelReservedCommandList);
 
     return $commandList;
   }
@@ -332,7 +341,7 @@ class ProductImageHandler implements IHandler
 
     foreach($bundle->getItems() as $item)
     {
-      $syncId = $this->validator->clear($item[0]);
+      $syncId = $this->validator->clear($item[$this->config->getIdColumnIndex()]);
       $syncIdList[$syncId] = $syncId;
     }
 

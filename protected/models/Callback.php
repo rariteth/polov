@@ -19,6 +19,11 @@ class Callback extends SActiveRecord
     return array(
       array('phone', 'required'),
       array('phone', 'match', 'pattern' => '/^[+\d()\-\s]+$/'),
+      array('phone', 'length', 'min' => 18, 'max' => 18,
+        'message' => 'Пожалуйста, введите правильный телефонный номер',
+        'tooShort' => 'Пожалуйста, введите правильный телефонный номер' ,
+        'tooLong' => 'Пожалуйста, введите правильный телефонный номер'
+      ),
       array('name', 'length', 'max' => 255),
       array('time, content', 'safe'),
     );

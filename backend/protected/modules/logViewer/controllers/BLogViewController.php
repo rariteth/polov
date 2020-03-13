@@ -47,6 +47,11 @@ class BLogViewController extends BController
       'file' => 'retail_crm.log',
     ],
     [
+      'name' => 'RetailCrm(цены, остатки)',
+      'path' => 'protected/runtime',
+      'file' => 'retail_crm_dump_price.log',
+    ],
+    [
       'name' => 'SBRF',
       'path' => 'protected/runtime',
       'file' => 'sbrf.log',
@@ -67,10 +72,10 @@ class BLogViewController extends BController
       'file' => 'import_product.log',
     ],
     [
-    'name' => 'Импорт колекций',
-    'path' => 'protected/runtime/import',
-    'file' => 'import_collection.log',
-  ]
+      'name' => 'Импорт колекций',
+      'path' => 'protected/runtime/import',
+      'file' => 'import_collection.log',
+    ]
     /*    [
           'name' => 'Авторегистрация',
           'path' => 'protected/runtime',
@@ -99,6 +104,36 @@ class BLogViewController extends BController
     Yii::app()->request->redirect(Yii::app()->createUrl('logViewer/logView', ['index' => $index]));
   }
 
+  public function actionDownload($index = 0)
+  {
+    $this->fileForceDownload(GlobalConfig::instance()->rootPath.'/'.$this->settings[$index]['path'].'/'.$this->settings[$index]['file']);
+  }
+
+  private function fileForceDownload($file)
+  {
+    if( file_exists($file) )
+    {
+      // сбрасываем буфер вывода PHP, чтобы избежать переполнения памяти выделенной под скрипт
+      // если этого не сделать файл будет читаться в память полностью!
+      if( ob_get_level() )
+      {
+        ob_end_clean();
+      }
+      // заставляем браузер показать окно сохранения файла
+      header('Content-Description: File Transfer');
+      header('Content-Type: application/octet-stream');
+      header('Content-Disposition: attachment; filename='.basename($file));
+      header('Content-Transfer-Encoding: binary');
+      header('Expires: 0');
+      header('Cache-Control: must-revalidate');
+      header('Pragma: public');
+      header('Content-Length: '.filesize($file));
+      // читаем файл и отправляем его пользователю
+      readfile($file);
+      exit;
+    }
+  }
+
   protected function getNavigation($currentIndex)
   {
     $tabs = [];
@@ -115,6 +150,15 @@ class BLogViewController extends BController
       'label' => CHtml::link('<i class="fa fa-refresh"></i>', $this->createUrl('clear', ['index' => $currentIndex]), [
         'onClick' => 'if( !confirm(\'Вы действительно хотите очистить лог \"'.$this->settings[$currentIndex]['name'].'\"\') ) return false;',
         'title' => 'Очистить',
+      ]),
+      'encodeLabel' => false,
+      'itemOptions' => ['class' => 'pull-right'],
+    ];
+
+    $tabs[] = [
+      'label' => CHtml::link('<i class="fa fa-download"></i>', $this->createUrl('download', ['index' => $currentIndex]), [
+        'title' => 'Скачать',
+        'target' => '_blank'
       ]),
       'encodeLabel' => false,
       'itemOptions' => ['class' => 'pull-right'],

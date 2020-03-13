@@ -45,9 +45,14 @@ class Prices implements \JsonSerializable
 
   /**
    * @param mixed $externalId
+   * @url https://help.retailcrm.ru/Developers/ApiVersion5#post--api-v5-store-inventories-upload
    */
   public function setExternalId($externalId)
   {
+    if( empty($this->site) )
+    {
+      throw new \RuntimeException('Для работы обновления цен через externalId нужно указать site (Требование API RetailCRM)!');
+    }
     $this->externalId = $externalId;
   }
 
@@ -81,6 +86,14 @@ class Prices implements \JsonSerializable
       'price' => floatval($price),
       'code' => $code
     ];
+  }
+
+  /**
+   * @param mixed $site
+   */
+  public function setSite($site)
+  {
+    $this->site = $site;
   }
 
   function jsonSerialize()

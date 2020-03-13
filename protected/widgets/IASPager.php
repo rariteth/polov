@@ -11,6 +11,10 @@
  */
 class IASPager extends FLinkPager
 {
+  const NEXT_BUTTON_DONT_SHOW = -1; //не показывать кнопку "показать еще"
+
+  const NEXT_BUTTON_SHOW_ALWAYS = 0; //показывать кнопку "показать еще" всегда
+
   public $listViewId;
 
   public $itemsContainer = '.vitrine.catalogue';
@@ -29,7 +33,8 @@ class IASPager extends FLinkPager
 
   /**
    * @var int
-   *  Показывать кнопку загрузить еще если текушая страуица меньше showButtonNextAfter, можно указать 0 и показывать кнопку всегда
+   *  Показывать кнопку загрузить еще если текушая страуица меньше showButtonNextAfter
+   *  можно указать self::NEXT_BUTTON_DONT_SHOW или self::NEXT_BUTTON_SHOW_ALWAYS
    */
   public $showButtonNextAfter = 10;
 

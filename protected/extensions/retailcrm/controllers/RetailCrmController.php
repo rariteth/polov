@@ -5,8 +5,10 @@
  * @copyright Copyright &copy; 2003-2015 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
+use argilla\core\debug\requestTracer\RequestTracer;
 use argilla\ext\retailCrm\components\RetailCrmXml;
-use argilla\ext\retailCrm\components\RetailCrmOrderWriter;
+use argilla\ext\retailCrm\components\RetailCrmOrderManager;
 use argilla\ext\retailCrm\components\api\RetailCrmApi;
 
 /**
@@ -14,8 +16,21 @@ use argilla\ext\retailCrm\components\api\RetailCrmApi;
  */
 class RetailCrmController extends FController
 {
+  /** @var RequestTracer */
+  private $tracer;
+
+  public function init()
+  {
+    parent::init();
+    $this->tracer = new RequestTracer('retailcrm_request_trace.log');
+  }
+
+
   protected function beforeAction($action)
   {
+    if( env('RETAILCRM_TRACE', false) )
+      $this->tracer->trace();
+
     return parent::beforeAction($action);
   }
 
@@ -28,22 +43,24 @@ class RetailCrmController extends FController
     $retailCrmXml->renderXml();
   }
 
+  /**
+   * @throws CException
+   */
   public function actionRefreshOrder()
   {
-    if( $id = Yii::app()->request->getParam('id') )
+    if( $retailOrderId = Yii::app()->request->getParam('id') )
     {
       $retailCrmApi = new RetailCrmApi();
       $statusList = $retailCrmApi->getStatusList();
-
-      if( $orders = $retailCrmApi->getOrders(['numbers' => [$id]]) )
+      if( $orders = $retailCrmApi->getOrders(['ids' => [$retailOrderId]]) )
       {
-        $retailCrmApi->getLogger()->log('Получены данные по заказу '.CHtml::encode($id));
+        $retailCrmApi->getLogger()->log('Получены данные по заказу '.CHtml::encode($retailOrderId));
 
         try
         {
-          $orderWriter = new RetailCrmOrderWriter();
+          $orderWriter = new RetailCrmOrderManager();
           $orderWriter->setRetailCrmStatuses($statusList);
-          $orderWriter->writeData(Arr::reset($orders));
+          $orderWriter->setOrderData(Arr::reset($orders));
         }
         catch(Exception $e)
         {

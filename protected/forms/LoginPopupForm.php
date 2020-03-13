@@ -1,15 +1,31 @@
 <?php
 return array(
-  'class' => 'form two-columns-form small-form login-form',
+  'class' => 'form one-column-form small-form auth-form',
+
+  'elementsLayout' => '<div class="form-row"><div class="form-field">{input}{error}<div class="form-field-hint">{hint}</div></div></div>',
 
   'elements' => array(
 
     'login' => array(
-      'type'   => 'text',
+      'type' => 'text',
+      'placeholder' => 'Email',
     ),
 
     'password' => array(
       'type' => 'password',
+      'placeholder' => 'Пароль',
+      'layout' => '<div class="form-row"><div class="form-field">{input}<button class="toggle-password-inp js-toggle-password"></button>{error}</div></div>',
+    ),
+
+    'rememberMe' => array(
+      'id' => 'popup_remember_me',
+      'label' => 'Запомнить меня',
+      'type' => 'checkbox',
+      'layout' => '<div class="form-row">
+          <div class="form-field">
+            <a href="'.Yii::app()->createUrl('user/restore').'">Забыли пароль? :(</a>
+          </div>
+        </div>'
     ),
 
     // 'rememberMe' => array(
@@ -28,9 +44,8 @@ return array(
   'buttons' => array(
     'submit' => array(
       'type'  => 'htmlSubmit',
-      'class' => 'submit-btn login-btn',
+      'class' => 'submit-button',
       'label' => 'Войти',
     ),
-    "<a href=\"".Yii::app()->createUrl('user/registration')."\" class=\"register-btn\">Зарегистрироваться</a>"
   ),
 );

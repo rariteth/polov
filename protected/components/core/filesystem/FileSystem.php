@@ -8,6 +8,8 @@
 namespace argilla\core\filesystem;
 
 use CFileHelper;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 
 class FileSystem
 {
@@ -38,6 +40,40 @@ class FileSystem
         continue;
 
         unlink($file);
+    }
+  }
+
+  public function getDirectoryListRecursive($dir)
+  {
+    $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir), true);
+
+    $list = [];
+    foreach ($iterator as $file)
+    {
+      if( basename($file) != '.' )
+        continue;
+
+      $list[] = rtrim($file, '/.');
+    }
+
+    return $list;
+  }
+
+  /**
+   * @param $dir
+   *
+   * @return \Generator|\SplFileInfo[]
+   */
+  public function getFileListRecursiveIterator($dir): \Generator
+  {
+    $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir), TRUE);
+
+    foreach ($iterator as $file)
+    {
+      if( in_array(basename($file), ['.', '..']) )
+        continue;
+
+      yield $file;
     }
   }
 

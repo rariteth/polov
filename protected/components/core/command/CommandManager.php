@@ -12,6 +12,7 @@ class CommandManager implements ICommandManager
 {
   protected $commands = [];
 
+  protected $positionCounter = 0;
 
   public function setCommandList(array $commandList)
   {
@@ -23,6 +24,9 @@ class CommandManager implements ICommandManager
 
   public function setCommand(ICommand $command)
   {
+    if( is_null($command->getPosition()) )
+      $command->setPosition($this->positionCounter+=10);
+
     $this->commands[] = $command;
   }
 

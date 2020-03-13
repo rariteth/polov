@@ -365,6 +365,7 @@ CREATE TABLE `faceted_parameter` (
   `empty_missing` tinyint(1) NOT NULL,
   `sorting_type` tinyint(1) NOT NULL,
   `groups_json` text NOT NULL,
+  `collapsed` tinyint(1) NOT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;

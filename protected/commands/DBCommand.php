@@ -210,6 +210,21 @@ class DBCommand extends AbstractConsoleCommand
     }
   }
 
+  public function actionBootstrap()
+  {
+    $this->actionCreateDB();
+    $this->actionApplySchema();
+
+    $runner = new CConsoleCommandRunner();
+    $runner->commands = [
+      'rbac' => ['class' => 'frontend.commands.RbacCommand'],
+      'migrate' => ['class' => 'system.cli.commands.MigrateCommand']
+    ];
+
+    $runner->run(['yiic', 'migrate', 'up', '--interactive=0']);
+    $runner->run(['yiic', 'rbac', 'reset']);
+  }
+
   protected function truncateAllTables()
   {
     $command = "SET FOREIGN_KEY_CHECKS = 0;

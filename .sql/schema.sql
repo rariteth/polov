@@ -872,6 +872,7 @@ CREATE TABLE `order_product_history` (
   `articul` varchar(255) NOT NULL,
   `external_id` varchar(255) NOT NULL,
   `paritition_id` int(10) unsigned NOT NULL,
+  `product_id` int(10) unsigned NOT NULL,
   UNIQUE KEY `order_product_id` (`order_product_id`),
   KEY `product_id` (`id`),
   CONSTRAINT `id` FOREIGN KEY (`order_product_id`) REFERENCES `order_product` (`id`) ON DELETE CASCADE ON UPDATE CASCADE

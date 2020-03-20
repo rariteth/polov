@@ -212,17 +212,20 @@ class DBCommand extends AbstractConsoleCommand
 
   public function actionBootstrap()
   {
+    Yii::app()->db->schemaCachingDuration = null;
+
     $this->actionCreateDB();
     $this->actionApplySchema();
 
-    $runner = new CConsoleCommandRunner();
-    $runner->commands = [
-      'rbac' => ['class' => 'frontend.commands.RbacCommand'],
-      'migrate' => ['class' => 'system.cli.commands.MigrateCommand']
-    ];
-
-    $runner->run(['yiic', 'migrate', 'up', '--interactive=0']);
+    $runner = $this->commandRunner;
+    $runner->run(['yiic', 'migrate', 'up', '--interactive=0', '--migrationPath=frontend.migrations']);;
     $runner->run(['yiic', 'rbac', 'reset']);
+  }
+
+  public function actionDemoContentUp()
+  {
+    $runner = $this->commandRunner;
+    $runner->run(['yiic', 'migrate', 'up', '--interactive=0', '--migrationPath=frontend.migrations.demo']);
   }
 
   protected function truncateAllTables()

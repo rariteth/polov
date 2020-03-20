@@ -38,18 +38,18 @@ return [
     'contentSync' => [
       'class' => argilla\modules\contentSync\ContentSyncModule::class,
     ],
-    'offerGenerator' => [
-      'class' => argilla\modules\offerGenerator\OfferGeneratorModule::class,
-    ],
+/*    'offerGenerator' => [
+      'class' => argilla\modules\offerGeneraor\OfferGeneratorModule::class,
+    ],*/
     'remainder' => [
       'class' => argilla\modules\remainder\RemainderModule::class,
     ],
     'imageImportByDirTree' => [
       'class' => \argilla\modules\imageImportByDirTree\ImageImportByDirTreeModule::class,
     ],
-    'region' => [
+/*    'region' => [
       'class' => \argilla\modules\region\RegionModule::class
-    ],
+    ],*/
     'menuAssignment' => [
       'class' => argilla\modules\menuAssignment\MenuAssignmentModule::class,
     ],

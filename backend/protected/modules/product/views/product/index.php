@@ -16,6 +16,13 @@ $this->widget('BProductGridView', [
   'buttonsTemplate' => 'buttons/_form_button_create',
   'columns' => [
     [
+      'name' => 'img',
+      'class' => 'BImageColumn',
+      'htmlOptions' => [
+       'style' => 'max-width:60px; max-height:60px; text-align: center'
+      ]
+    ],
+    [
       'name' => 'BProduct',
       'header' => 'Продукты',
       'class' => 'BPopupColumn',

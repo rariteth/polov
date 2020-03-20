@@ -43,6 +43,7 @@ Yii::import('share.components.dao.DaoParameter');
  * @property BAssociation[] $associations
  * @mixin BFacetedSearchBehavior
  * @mixin BOfferBehavior
+ * @mixin UploadBehavior
  */
 class BProduct extends BActiveRecord
 {
@@ -51,6 +52,8 @@ class BProduct extends BActiveRecord
    * @var array список параметров для выода в grid
    */
   public $parameterList = [];
+
+  public $previewImage;
 
   /**
    * @var DaoParameter

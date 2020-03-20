@@ -24,6 +24,7 @@ class ProductDataProviderFactory
 
     $dataProvider->attachEventHandler('onAfterFetchData', [$this, 'setFetchData']);
     $dataProvider->attachEventHandler('onAfterFetchData', [$this, 'setParameters']);
+    $dataProvider->attachEventHandler('onAfterFetchData', [$this, 'setPreviewImages']);
 
     return $dataProvider;
   }
@@ -73,6 +74,30 @@ class ProductDataProviderFactory
       {
         $product->parameterList = $parameters;
       }
+    }
+  }
+
+  public function setPreviewImages(CEvent $event)
+  {
+    /** @var BActiveDataProvider $dataProvider */
+    $dataProvider = $event->sender;
+    if( !isset($dataProvider->model->validAttributes) )
+      return;
+
+    $dao = new DaoProductImage();
+    $data = $dao->getImagesByAttributes(['parent' => $dataProvider->getKeys(), 'type' => 'main']);
+    $previewImageList = [];
+    $path = Yii::app()->getModule('product')->getUploadUrl();
+    foreach($data as $datum)
+    {
+      $previewImageList[$datum['parent']] = $path.$datum['name'];
+    }
+
+    foreach($dataProvider->getData() as $product)
+    {
+      /** @var BProduct $product  */
+      if($image = Arr::get($previewImageList, $product->id))
+        $product->previewImage = $image;
     }
   }
 }

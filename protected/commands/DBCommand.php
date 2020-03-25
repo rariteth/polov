@@ -7,94 +7,6 @@
  */
 class DBCommand extends AbstractConsoleCommand
 {
-  protected $tables = [
-    'association',
-    'banner',
-    'banner_period',
-    'callback',
-    'contact',
-    'contact_field',
-    'contact_group',
-    'contact_image',
-    'contact_textblock',
-    'faceted_parameter',
-    'faceted_search',
-    'filter',
-    'fulltext_search',
-    'gallery',
-    'gallery_image',
-    'geoip',
-    'info',
-    'info_files',
-    'menu',
-    'menu_custom_item',
-    'menu_custom_item_data',
-    'menu_item',
-    'migration',
-    'news',
-    'news_img',
-    'news_section',
-    'notification',
-    'order',
-    'order_delivery',
-    'order_delivery_type',
-    'order_delivery_type_item',
-    'order_payment',
-    'order_payment_type',
-    'order_payment_type_item',
-    'order_product',
-    'order_product_history',
-    'order_product_item',
-    'order_promo_code',
-    'order_status',
-    'order_status_history',
-    'platron_payment_type',
-    'product',
-    'product_assignment',
-    'product_assignment_content',
-    'product_category',
-    'product_collection',
-    'product_common_association',
-    'product_currency',
-    'product_dump',
-    'product_group',
-    'product_img',
-    'product_offer',
-    'product_offer_param',
-    'product_param',
-    'product_param_assignment',
-    'product_param_name',
-    'product_param_variant',
-    'product_partition',
-    'product_section',
-    'product_text',
-    'product_tree_assignment',
-    'product_type',
-    'product_unit',
-    'promo_code',
-    'promo_code_period',
-    'remainder',
-    'response',
-    'seo_canonical',
-    'seo_counters',
-    'seo_link',
-    'seo_link_block',
-    'seo_link_section',
-    'seo_meta_mask',
-    'seo_meta_route',
-    'seo_redirect',
-    'seo_sitemap_exclusion',
-    'seo_sitemap_route',
-    'settings',
-    'settings_grid',
-    'tag',
-    'tag_item',
-    'text_block',
-    'user',
-    'user_profile',
-    'user_social',
-  ];
-
   public function actionSetAutoincrement($table, $value = 1)
   {
     $this->setAutoincrement($table, $value);
@@ -108,15 +20,27 @@ class DBCommand extends AbstractConsoleCommand
     $this->setAutoincrement($table, 1);
   }
 
-  public function actionClearAllTable()
+  public function actionClearAllTables()
   {
     $this->executeSql("SET foreign_key_checks = 0");
 
-
-    foreach($this->tables as $tableName)
+    foreach(Yii::app()->db->schema->tables as $tableName => $tableObj)
     {
       if($tableData = Yii::app()->db->schema->getTable('{{'.$tableName.'}}'))
         $this->executeSql(Yii::app()->db->schema->truncateTable('{{'.$tableName.'}}'));
+    }
+
+    $this->executeSql("SET foreign_key_checks = 1");
+  }
+
+  public function actionDropAllTables()
+  {
+    $this->executeSql("SET foreign_key_checks = 0");
+
+    foreach(Yii::app()->db->schema->tables as $tableName => $tableObj)
+    {
+      if($tableData = Yii::app()->db->schema->getTable('{{'.$tableName.'}}'))
+        $this->executeSql(Yii::app()->db->schema->dropTable('{{'.$tableName.'}}'));
     }
 
     $this->executeSql("SET foreign_key_checks = 1");
@@ -215,17 +139,25 @@ class DBCommand extends AbstractConsoleCommand
     Yii::app()->db->schemaCachingDuration = null;
 
     $this->actionCreateDB();
+    $this->actionDropAllTables();
     $this->actionApplySchema();
 
     $runner = $this->commandRunner;
     $runner->run(['yiic', 'migrate', 'up', '--interactive=0', '--migrationPath=frontend.migrations']);;
     $runner->run(['yiic', 'rbac', 'reset']);
+    $this->actionModuleMigrations();
   }
 
   public function actionDemoContentUp()
   {
     $runner = $this->commandRunner;
     $runner->run(['yiic', 'migrate', 'up', '--interactive=0', '--migrationPath=frontend.migrations.demo']);
+  }
+
+  public function actionModuleMigrations()
+  {
+    $runner = $this->commandRunner;
+    $runner->run(['yiic', 'migrate', 'up', '--interactive=0', '--migrationPath=frontend.modules.remainder.migrations']);;
   }
 
   protected function truncateAllTables()

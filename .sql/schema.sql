@@ -1209,6 +1209,7 @@ CREATE TABLE `product_img` (
   `notice` varchar(255) NOT NULL,
   `position` int(11) NOT NULL,
   `type` varchar(255) NOT NULL DEFAULT 'main',
+  `filter` text NOT NULL,
   PRIMARY KEY (`id`),
   KEY `parent` (`parent`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;

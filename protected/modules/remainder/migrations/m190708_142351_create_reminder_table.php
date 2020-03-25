@@ -29,27 +29,22 @@ class m190708_142351_create_reminder_table extends CDbMigration
       `merchant_id` int(10) UNSIGNED NOT NULL,
       `email` varchar(255) NOT NULL,
       `contact_person` varchar(255) NOT NULL,
-       KEY PRIMARY KEY (`sync_id`)   
+       PRIMARY KEY (`sync_id`)   
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8");
 
 
     $this->execute("CREATE TABLE `{{remainder}}` (
-  `product_sync_id` varchar(255) NOT NULL,
-  `offer_sync_id` varchar(255) NOT NULL,
-  `warehouse_sync_id` varchar(255) NOT NULL,"
-      /*`dealer_code` varchar(50) NOT NULL,
-      `dealer_offer_id` varchar(50) NOT NULL,
-      `shop_offer_id` varchar(50) NOT NULL,
-      `dealer_offer_article` varchar(50) NOT NULL,
-      `shop_offer_article` varchar(50) NOT NULL,*/
-      ."`amount` decimal(10,2) NOT NULL DEFAULT '0.00',
-  `price` decimal(10,2) NOT NULL,
-  `last_updated` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  UNIQUE KEY `product_sync_id_2` (`product_sync_id`,`offer_sync_id`,`warehouse_sync_id`),
-  KEY `product_sync_id` (`product_sync_id`),
-  KEY `offer_sync_id` (`offer_sync_id`),
-  KEY `warehouse_sync_id` (`warehouse_sync_id`)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8;");
+      `product_sync_id` varchar(255) NOT NULL,
+      `offer_sync_id` varchar(255) NOT NULL,
+      `warehouse_sync_id` varchar(255) NOT NULL,
+      `amount` decimal(10,2) NOT NULL DEFAULT '0.00',
+      `price` decimal(10,2) NOT NULL,
+      `last_updated` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      UNIQUE KEY `product_sync_id_2` (`product_sync_id`,`offer_sync_id`,`warehouse_sync_id`),
+      KEY `product_sync_id` (`product_sync_id`),
+      KEY `offer_sync_id` (`offer_sync_id`),
+      KEY `warehouse_sync_id` (`warehouse_sync_id`)
+       ) ENGINE=InnoDB DEFAULT CHARSET=utf8");
   }
 
   public function down()

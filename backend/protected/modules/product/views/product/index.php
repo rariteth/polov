@@ -10,7 +10,8 @@
 
 $dumpList = BProductDump::listData();
 
-$this->widget('BProductGridView', [
+//$this->widget(BProductGridView::class, [
+$this->widget(BProductImportGrid::class, [
   'dataProvider' => $dataProvider,
   'filter' => $model,
   'buttonsTemplate' => 'buttons/_form_button_create',

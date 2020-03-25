@@ -15,6 +15,11 @@ class BImageColumn extends BDataColumn
     if( !isset($this->htmlOptions['class']) )
       $options['class'] = 'small-image';
 
+    echo CHtml::tag('img', CMap::mergeArray(array('src' => $this->getImage($data), 'class' => $options['class']), $this->htmlOptions));
+  }
+
+  public function getImage($data)
+  {
     if( !isset($this->htmlOptions['path']) )
       $options['path'] = Yii::app()->controller->module->getUploadUrl();
     else
@@ -25,6 +30,6 @@ class BImageColumn extends BDataColumn
     if( !$image && !empty($data->{$this->name}) )
       $image =  $options['path'].$data->{$this->name};
 
-    echo CHtml::tag('img', CMap::mergeArray(array('src' => $image, 'class' => $options['class']), $this->htmlOptions));
+    return $image;
   }
 }

@@ -6,20 +6,9 @@ namespace Composer\Autoload;
 
 class ComposerStaticInitbc28bf15b90e102e64c729b1b5e7fb81
 {
-    public static $prefixesPsr0 = array (
-        'g' => 
-        array (
-            'geoip' => 
-            array (
-                0 => __DIR__ . '/..' . '/region',
-            ),
-        ),
-    );
-
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixesPsr0 = ComposerStaticInitbc28bf15b90e102e64c729b1b5e7fb81::$prefixesPsr0;
 
         }, null, ClassLoader::class);
     }

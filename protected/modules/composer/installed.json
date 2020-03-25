@@ -1,21 +1,39 @@
 [
     {
+        "name": "offerGenerator",
+        "version": "dev-master",
+        "version_normalized": "9999999-dev",
+        "source": {
+            "type": "git",
+            "url": "git@git.shogo.ru:shogo/argilla-module-offerGenerator.git",
+            "reference": "2b57ffc9ee5e45a8a5f95a7af43ff779f0b5f6a8"
+        },
+        "time": "2019-07-23T14:11:22+00:00",
+        "type": "argilla-module",
+        "installation-source": "source",
+        "license": [
+            "MIT"
+        ],
+        "authors": [
+            {
+                "name": "Tatarinov Alexey",
+                "email": "tatarinov@shogo.ru"
+            }
+        ],
+        "description": "Модуль содержит команду для генерации торговых предложений из продуктов и из параметров"
+    },
+    {
         "name": "region",
         "version": "dev-master",
         "version_normalized": "9999999-dev",
         "source": {
             "type": "git",
             "url": "git@git.shogo.ru:shogo/argilla-module-geoip.git",
-            "reference": "7e59f23fd043dd7908fec0e3fd018d0c1e77d009"
+            "reference": "8b997a8d34e12b18c8cc9aa204c8a3c68c1a95b4"
         },
-        "time": "2019-07-23T10:27:35+00:00",
-        "type": "library",
+        "time": "2019-07-23T13:46:51+00:00",
+        "type": "argilla-module",
         "installation-source": "source",
-        "autoload": {
-            "psr-0": {
-                "geoip": "/"
-            }
-        },
         "license": [
             "MIT"
         ],

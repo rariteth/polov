@@ -53,7 +53,6 @@ class CsvReaderConfig
     $this->skipTopRowAmount = $skipTopRowAmount;
   }
 
-
   public function getSkipTopRowAmount()
   {
     return $this->skipTopRowAmount;

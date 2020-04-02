@@ -36,6 +36,8 @@ class FController extends CController
 
   public $pageSize;
 
+  public $alternativeViewPath;
+
   /**
    * @var bool
    */
@@ -256,6 +258,9 @@ class FController extends CController
    */
   public function getViewFile($viewName)
   {
+    if( $this->alternativeViewPath )
+      return $this->resolveViewFile($viewName, $this->alternativeViewPath, Yii::app()->getViewPath());
+
     if( !($solve = parent::getViewFile($viewName)) )
     {
       // Ищем шаблон в модуле
@@ -294,6 +299,12 @@ class FController extends CController
       Yii::app()->meta->registerVar('page', $template.$page, 'Текущая страница');
       if( $page > 1 )
         Yii::app()->meta->registerVar('pageWithoutFirst', $template.$page, 'Текущая страница без первой');
+    }
+
+    // Регистрация мета переменной населонного пункта
+    if( $location = Yii::app()->location->getCurrentLocation() )
+    {
+      Yii::app()->meta->registerVar('city', $location->getCity(), 'Населенный пункт гео локации');
     }
 
     return true;

@@ -1,10 +1,4 @@
 <?php
-/**
- * @author Sergey Glagolev <glagolev@shogo.ru>, Nikita Melnikov <melnikov@shogo.ru>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2014 Shogo
- * @license http://argilla.ru/LICENSE
- */
 Yii::import('backend.components.BFilter');
 
 /**
@@ -120,6 +114,8 @@ abstract class BController extends CController
       'onflyedit' => 'ext.onflyedit.OnFlyEditAction',
       'upload' => 'upload.actions.UploadAction',
       'directory' => 'backend.modules.directory.actions.DirectoryAction',
+      'createImportFile' => \argilla\core\grid\actions\CreateImportFileAction::class,
+      'downloadImportFile' => \argilla\core\grid\actions\DownloadImportedFileAction::class
     );
   }
 

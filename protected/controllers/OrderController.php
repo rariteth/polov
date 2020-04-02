@@ -128,12 +128,6 @@ class OrderController extends FController
     $orderRepository = new argilla\order\repository\OrderRepository();
     $order = $orderRepository->getOrderById($orderId);
 
-    if( $order->getPayment()->isCredit() )
-    {
-      $credit = new argilla\modules\poscredit\PosCredit();
-      $credit->pay($order);
-    }
-
     $paymentUrl = Yii::app()->session->get('paymentUrl');
     Yii::app()->session->remove('orderId');
     Yii::app()->session->remove('orderSuccess');

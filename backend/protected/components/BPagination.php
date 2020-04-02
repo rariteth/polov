@@ -7,6 +7,8 @@ class BPagination extends CPagination
 {
   const MAX_PAGE_SIZE = PHP_INT_MAX;
 
+  const DEFAULT_PAGE_SIZE = 50;
+
   /**
    * Массив элементов, используемых для вывода
    * в форме вариантов отображения элементов страниц
@@ -20,16 +22,28 @@ class BPagination extends CPagination
   /** @var  string Url сабмита формы - выбора кол-ва элементов на странице */
   protected $_actionUrl;
 
-  protected $_pageSize = 50;
-
   protected $_itemCount = 0;
+
+  public function __construct($itemCount=0)
+  {
+    parent::setPageSize(static::DEFAULT_PAGE_SIZE);
+    parent::__construct($itemCount);
+  }
+
+  public function setPageSize($value)
+  {
+    $value = $value <= 0 ? static::DEFAULT_PAGE_SIZE : $value;
+    parent::setPageSize($value);
+  }
 
   public function getPageSize()
   {
     if( !empty($_GET[$this->pageSizeVar]) )
-      $this->_pageSize = $_GET[$this->pageSizeVar];
+    {
+      parent::setPageSize($_GET[$this->pageSizeVar]);
+    }
 
-    return (int)$this->_pageSize === 0 ? self::DEFAULT_PAGE_SIZE : $this->_pageSize;
+    return (int)parent::getPageSize() === 0 ? static::DEFAULT_PAGE_SIZE : parent::getPageSize();
   }
 
   /**
@@ -61,7 +75,7 @@ class BPagination extends CPagination
    */
   public function getPageCount()
   {
-    return (int)(($this->_itemCount + $this->_pageSize - 1) / $this->_pageSize);
+    return (int)(($this->_itemCount + $this->getPageSize() - 1) / $this->getPageSize());
   }
 
   /**

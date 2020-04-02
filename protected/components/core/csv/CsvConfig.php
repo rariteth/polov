@@ -1,10 +1,4 @@
 <?php
-/**
- * @author Alexey Tatarinov <tatarinov@shogo.ru>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2018 Shogo
- * @license http://argilla.ru/LICENSE
- */
 
 namespace argilla\core\csv;
 
@@ -26,12 +20,12 @@ class CsvConfig
     return $this->enclosure;
   }
 
-  /**
-   * @param mixed $enclosure
-   */
+
   public function setEnclosure($enclosure)
   {
     $this->enclosure = $enclosure;
+
+    return $this;
   }
 
   /**
@@ -48,6 +42,8 @@ class CsvConfig
   public function setEscape($escape)
   {
     $this->escape = $escape;
+
+    return $this;
   }
 
   /**
@@ -58,12 +54,11 @@ class CsvConfig
     return $this->delimiter;
   }
 
-  /**
-   * @param mixed $delimiter
-   */
   public function setDelimiter($delimiter)
   {
     $this->delimiter = $delimiter;
+
+    return $this;
   }
 
   /**
@@ -85,6 +80,8 @@ class CsvConfig
   public function setFilePath($filePath)
   {
     $this->filePath = $filePath;
+
+    return $this;
   }
 
   public function countLines()

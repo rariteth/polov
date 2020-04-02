@@ -1,18 +1,67 @@
 <?php
-/**
- * @author Alexey Tatarinov <tatarinov@shogo.ru>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2014 Shogo
- * @license http://argilla.ru/LICENSE
- * @package backend.modules.order.controllers
- */
-class BOrderController extends BController
+class BOrderController extends BController implements \argilla\core\grid\abstracts\ImportGridControllerInterface
 {
   public $name = 'Заказы';
 
   public $modelClass = 'BOrder';
 
   public $position = 10;
+
+  public function createGrid(): \argilla\core\grid\abstracts\ImportGridInterface
+  {
+    $model = $this->createFilterModel();
+
+    $properties = [
+      'filter' => $model,
+      'dataProvider' => $model->search(),
+      'columns' => array(
+        array('name' => 'id', 'class' => 'BPkColumn'),
+        array('name' => 'date_create', 'class' => 'BDatePickerColumn'),
+
+        array(
+          'name' => 'userProfile',
+          'value' => '$data->user ? $data->user->getFullName() : $data->name',
+          'attribute' => 'user_id',
+          'class' => 'BOrderUserColumn',
+          'iframeAction' => '/user/BFrontendUser/update',
+          'htmlOptions' => array('class' => 'span3')
+        ),
+
+        array('name' => 'email', 'filter' => false),
+        array('name' => 'phone', 'filter' => false),
+
+        array('name' => 'comment', 'filter' => false, 'value' => 'Utils::stripText($data->comment, 50)'),
+        array('name' => 'type', 'htmlOptions' => array('class' => 'span2'), 'value' => 'isset($data->typeLabel[$data->type]) ? $data->typeLabel[$data->type] : $data->type', 'filter' => false),
+        array('name' => 'totalSum', 'class' => 'BOrderPopupColumn', 'type' => 'number', 'iframeAction' => '/order/BOrder/orderProducts', 'filter' => false),
+
+        array(
+          'name' => 'status_id',
+          'class' => 'OnFlyEditField',
+          'dropDown' => BOrderStatus::model()->listData('id', 'name', new CDbCriteria(array('order' => 'id'))),
+          'value' => '$data->status ? $data->status->name : ""',
+          'filter' => BOrderStatus::model()->listData('id', 'name', new CDbCriteria(array('order' => 'id'))),
+        ),
+
+        array('name' => 'date_export', 'header' => 'Дата выгрузки', 'filter' => false),
+
+        array(
+          'class' => 'BOrderButtonColumn',
+          'template' => '{setUser} {update} {delete}',
+        ),
+      )
+    ];
+
+    return \argilla\core\grid\ImportGridFactory::createImportGrid(BOrderGridView::class, $properties);
+  }
+
+  public function actionIndex()
+  {
+    $grid = $this->createGrid();
+
+    $this->render('index', [
+      'grid' => $grid
+    ]);
+  }
 
   public function filters()
   {

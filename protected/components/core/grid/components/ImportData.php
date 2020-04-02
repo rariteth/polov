@@ -1,4 +1,16 @@
 <?php
+
+namespace argilla\core\grid\components;
+
+use BEditColumn;
+use BImageColumn;
+use BPopupColumn;
+use BProductAssignmentColumn;
+use CDataColumn;
+use JToggleColumn;
+use OnFlyEditField;
+use ReflectionMethod;
+
 class ImportData
 {
   private $dataColumn;
@@ -46,7 +58,6 @@ class ImportData
 
   private function getReflectionData($data, $row)
   {
-    //$reflectionMethod = new ReflectionMethod($column, 'getDataCellContent');
     $reflectionMethod = new ReflectionMethod($this->dataColumn, 'renderDataCellContent');
     $reflectionMethod->setAccessible(true);
 

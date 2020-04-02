@@ -1,4 +1,7 @@
 <?php
+
+use argilla\core\grid\abstracts\ImportGridControllerInterface;
+
 /**
  * @author Sergey Glagolev <glagolev@shogo.ru>
  * @link https://github.com/shogodev/argilla/
@@ -6,7 +9,7 @@
  * @license http://argilla.ru/LICENSE
  * @package backend.modules.product.controllers
  */
-class BProductController extends BController
+class BProductController extends BController implements ImportGridControllerInterface
 {
   public $position = 10;
 
@@ -14,15 +17,17 @@ class BProductController extends BController
 
   public $modelClass = 'BProduct';
 
+  public function createGrid(): \argilla\core\grid\abstracts\ImportGridInterface
+  {
+    return ProductGridFactory::create();
+  }
+
   public function actionIndex()
   {
-    /** @var BProduct $model */
-    $model = $this->createFilterModel();
-    $productDataProviderFactory = new ProductDataProviderFactory();
+    $grid = $this->createGrid();
 
     $this->render('index', [
-      'model' => $model,
-      'dataProvider' => $productDataProviderFactory->create($model),
+      'grid' => $grid
     ]);
   }
 

@@ -1,6 +1,8 @@
 <?php
 class BOrderGridView extends BGridView
 {
+  use \argilla\core\grid\ImportGridTrait;
+
   public $template = "<div class='box box-default filters {is-collapsed}'>{filters}</div>
                       <div class='box box-default'>
                         <div class='box-body'>

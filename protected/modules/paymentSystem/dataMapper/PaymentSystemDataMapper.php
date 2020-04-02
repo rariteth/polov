@@ -71,12 +71,15 @@ class PaymentSystemDataMapper
     }, $data));
 
     $paymentSystemTypeDataMapper = new PaymentSystemTypeDataMapper($this->dbConnection);
-    $paymentSystemTypeList = $paymentSystemTypeDataMapper->getAll($paymentSystemTypeIdList);
+    $paymentSystemTypeList = [];
+    foreach($paymentSystemTypeDataMapper->getAll($paymentSystemTypeIdList) as $paymentSystemType)
+    {
+      $paymentSystemTypeList[$paymentSystemType->getId()] = $paymentSystemType;
+    }
 
     return array_map(function (array $datum) use ($paymentSystemTypeList) {
 
-      $key = array_search($datum['merchant_id'], $paymentSystemTypeList);
-      $paymentSystemType = $paymentSystemTypeList[$key];
+      $paymentSystemType = $paymentSystemTypeList[$datum['payment_system_type_id']];
 
       $paymentSystem = new PaymentSystem();
       $paymentSystem->setName($paymentSystemType->getName());

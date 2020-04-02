@@ -249,9 +249,6 @@ class OrderService
       $criteria->addNotInCondition('payment_system_type_id', $allowedPaymentSystemIdList);
       $criteria->select = 'id';
       $skipPaymentTypeId = array_keys($dao->getOrderPaymentTypes($criteria, false, 'id'));
-
-      if( $merchant->getId() != 1 )// кредит доступен для мерчант с id = 1 ИП Коченихин С.А.
-        $skipPaymentTypeId[] = argilla\order\entity\Payment::BUY_ON_CREDIT;
     }
 
     $this->paymentMethodFilter = new argilla\core\arr\ArrayFilterThroughCallback(function (array &$array) use($skipPaymentTypeId) {

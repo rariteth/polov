@@ -4,8 +4,10 @@ namespace argilla\modules\paymentSystem\tests\dataMapper;
 
 use argilla\core\db\dbConnectionBridge\YiiDbConnection;
 use argilla\modules\paymentSystem\abstracts\PaymentServiceFactoryInterface;
+use argilla\modules\paymentSystem\dataMapper\MerchantDataMapper;
 use argilla\modules\paymentSystem\dataMapper\PaymentSystemDataMapper;
 use argilla\modules\paymentSystem\dataMapper\PaymentSystemTypeDataMapper;
+use argilla\modules\paymentSystem\entity\Merchant;
 use argilla\modules\paymentSystem\entity\PaymentSystemType;
 use argilla\modules\paymentSystem\tests\components\PaymentServiceFactory;
 use argilla\modules\paymentSystem\value\FieldSchema;
@@ -15,6 +17,12 @@ class PaymentSystemDataMapperTest extends BaseDataMapperTest
   public function setUp()
   {
     parent::setUp();
+
+    $merchant = new Merchant();
+    $merchant->setId(1);
+
+    $merchantDataMapper = new MerchantDataMapper(new YiiDbConnection($this->dbConnection));
+    $merchantDataMapper->insert($merchant);
 
     $pstdm = new PaymentSystemTypeDataMapper(new YiiDbConnection($this->dbConnection));
 
@@ -50,6 +58,7 @@ class PaymentSystemDataMapperTest extends BaseDataMapperTest
     $this->dbConnection->commandBuilder->createSqlCommand('SET FOREIGN_KEY_CHECKS=0')->execute();
     $this->dbConnection->commandBuilder->createSqlCommand("TRUNCATE TABLE `{{payment_system_type}}`")->execute();
     $this->dbConnection->commandBuilder->createSqlCommand("TRUNCATE TABLE `{{payment_system}}`")->execute();
+    $this->dbConnection->commandBuilder->createSqlCommand("TRUNCATE TABLE `{{merchant}}`")->execute();
     $this->dbConnection->commandBuilder->createSqlCommand('SET FOREIGN_KEY_CHECKS=1')->execute();
   }
 }

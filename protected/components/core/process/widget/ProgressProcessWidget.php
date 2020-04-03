@@ -19,16 +19,18 @@ class ProgressProcessWidget extends CWidget
 
   public $dependedBlockCssClass;
 
+  public $htmlOptions = [];
+
   protected $hidden;
 
   public function run()
   {
-    echo CHtml::openTag('div', [
+    echo CHtml::openTag('div', array_merge($this->htmlOptions ,[
       'id' => $this->getContainerId(),
-      'style' => 'display: none;',
+      'style' => 'display: none; padding-right: 40px',
       'data-process' => $this->processName,
       'data-depended' => $this->dependedBlockCssClass,
-    ]);
+    ]));
 
     echo CHtml::openTag('div', ['class' => 'argilla-process progress sm']);
     echo CHtml::tag('div', [

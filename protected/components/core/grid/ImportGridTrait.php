@@ -4,6 +4,9 @@ namespace argilla\core\grid;
 use argilla\core\buffer\Buffer;
 use argilla\core\csv\CsvBuilder;
 use argilla\core\csv\CsvConfig;
+use argilla\core\process\ProgressdoProcess;
+use argilla\core\process\ProgressProcess;
+use argilla\core\process\widget\ProgressProcessWidget;
 use BButtonColumn;
 use CDataColumn;
 use GlobalConfig;
@@ -102,15 +105,25 @@ trait ImportGridTrait
   public function renderButtons()
   {
     parent::renderButtons();
+    $this->renderImportButtons();
+  }
 
-    $urlCreate = Yii::app()->controller->createUrl('createImportFile');
+  protected function renderImportButtons()
+  {
+    $urlCreate = Yii::app()->controller->createUrl('createImportFile', $_GET);
     $urlDownload = Yii::app()->controller->createUrl('downloadImportFile');
 
-    echo '<div class="text-right">';
+    echo '<div class="js-import-button-block text-right">';
     echo '<a class="btn-flat btn btn-primary" rel="tooltip" data-original-title="Сохранить в файл" href="'.$urlCreate.'"><span class="fa fa-save"></span></a>&nbsp;';
     if( $fileLink = $this->getImportFileLink() )
       echo '<a class="btn btn-flat btn-primary" rel="tooltip" data-original-title="Скачать файл" href="'.$urlDownload.'"><span class="fa fa-download">'.date( "H:i:s", filemtime($this->getImportFilePath())).'</span></a>&nbsp;';
     echo '</div>';
+
+    $this->widget(\argilla\core\process\widget\ProgressProcessWidget::class, [
+      'processName' => $this->getProcessName(),
+      'dependedBlockCssClass' => 'js-import-button-block',
+      'htmlOptions' => ['class' => 'text-right']
+    ]);
   }
 
   protected function setHeaderData()
@@ -144,6 +157,10 @@ trait ImportGridTrait
     $maxItemsCount = $dataProvider->getTotalItemCount();
     if( $maxItemsCount > 0 )
     {
+      $process = ProgressProcess::getInstance($this->getProcessName());
+      $process->setProgressMaxValue($maxItemsCount);
+      $process->start();
+
       $maxPagesCount = ceil($maxItemsCount / $dataProvider->pagination->getPageSize());
       for($page = 0;$page < $maxPagesCount;$page++)
       {
@@ -161,9 +178,18 @@ trait ImportGridTrait
             $rowData[] = $importData->getImportData($row);
           }
 
+          $process->increaseProgress();
+
           yield $rowData;
         }
       }
+
+      $process->finish();
     }
+  }
+
+  private function getProcessName()
+  {
+    return strtr($this->getImportFilePath(), [GlobalConfig::instance()->rootPath => '', '/' => '_']);
   }
 }

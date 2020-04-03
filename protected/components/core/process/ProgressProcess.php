@@ -10,7 +10,7 @@ use argilla\core\process\component\ProgressProcessStatus;
 
 /**
  * Class ProgressProcess - Создавать процесс нужно как singleton ProgressProcess::getInstance()
- * @method ProgressProcess static getInstance($name)
+ * @method static self getInstance($name)
  */
 class ProgressProcess extends Process
 {

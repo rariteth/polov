@@ -20,7 +20,7 @@ use argilla\core\traits\SingletonByName;
 
 /**
  * Class Process - Создавать процесс нужно как singleton Process::getInstance()
- * @method Process static getInstance($name)
+ * @method static self getInstance($name)
  */
 class Process
 {

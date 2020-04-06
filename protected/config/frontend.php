@@ -1,6 +1,8 @@
 <?php
 
 // Увеличеваем время работы скрипта чтобы YiiDebugToolbarRoute успел отработать на тяжелых страницах
+use argilla\ext\location\DummyLocationResolver;
+
 if( YII_DEBUG && ((int)ini_get('max_execution_time') < 60))
   ini_set('max_execution_time', 60);
 
@@ -197,11 +199,12 @@ $config = [
       'class' => 'frontend.components.Css',
     ],
 
-/*    'location' => array(
+    'location' => array(
       'class' => \argilla\ext\location\Location::class,
-      'resolverClass' => \argilla\modules\region\components\LocationResolver::class,
+      //'resolverClass' => \argilla\modules\region\components\LocationResolver::class,
+      'resolverClass' => DummyLocationResolver::class,
       'defaultLocationId' => 2656
-    ),*/
+    ),
 
   ],
 

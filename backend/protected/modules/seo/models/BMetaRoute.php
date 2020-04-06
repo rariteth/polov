@@ -33,9 +33,9 @@ class BMetaRoute extends BActiveRecord
   {
     return array(
       array('route', 'unique'),
-      array('route, title, description, keywords, header', 'length', 'max' => 255),
+      array('route', 'length', 'max' => 255),
       array('noindex, visible', 'numerical', 'integerOnly' => true),
-      array('custom', 'safe'),
+      array('custom, title, description, keywords, header', 'safe'),
     );
   }
 

@@ -32,7 +32,7 @@ class BMetaMask extends BActiveRecord
     return array(
       array('url_mask', 'required'),
       array('url_mask', 'unique'),
-      array('url_mask', 'length', 'max' => 255),
+      array('url_mask', 'length', 'max' => 2000),
       array('notice', 'length', 'max' => 1000),
       array('noindex, visible, priority', 'numerical', 'integerOnly' => true),
       array('custom, title, description, keywords, header', 'safe'),

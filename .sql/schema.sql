@@ -1658,7 +1658,7 @@ DROP TABLE IF EXISTS `seo_meta_mask`;
 CREATE TABLE `seo_meta_mask` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `priority` int(11) NOT NULL,
-  `url_mask` varchar(255) NOT NULL,
+  `url_mask` varchar(2000) NOT NULL,
   `title` TEXT NOT NULL,
   `description` TEXT NOT NULL,
   `keywords` TEXT NOT NULL,

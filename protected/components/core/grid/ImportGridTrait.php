@@ -1,4 +1,5 @@
 <?php
+
 namespace argilla\core\grid;
 
 use argilla\core\buffer\Buffer;
@@ -68,7 +69,7 @@ trait ImportGridTrait
       $csvBuilder->create();
 
       $this->rowDataBuffer = new Buffer($this->bufferSize);
-      $this->rowDataBuffer->setOnFullEventHandler(function ($data) use($csvBuilder) {
+      $this->rowDataBuffer->setOnFullEventHandler(function ($data) use ($csvBuilder) {
         $csvBuilder->writePartData($data);
       });
 
@@ -95,6 +96,7 @@ trait ImportGridTrait
     if( !$this->saveToFile )
     {
       parent::renderTableBody();
+
       return;
     }
 
@@ -116,7 +118,7 @@ trait ImportGridTrait
     echo '<div class="js-import-button-block text-right">';
     echo '<a class="btn-flat btn btn-primary" rel="tooltip" data-original-title="Сохранить в файл" href="'.$urlCreate.'"><span class="fa fa-save"></span></a>&nbsp;';
     if( $fileLink = $this->getImportFileLink() )
-      echo '<a class="btn btn-flat btn-primary" rel="tooltip" data-original-title="Скачать файл" href="'.$urlDownload.'"><span class="fa fa-download">'.date( "H:i:s", filemtime($this->getImportFilePath())).'</span></a>&nbsp;';
+      echo '<a class="btn btn-flat btn-primary" rel="tooltip" data-original-title="Скачать файл" href="'.$urlDownload.'"><span class="fa fa-download">'.date("H:i:s", filemtime($this->getImportFilePath())).'</span></a>&nbsp;';
     echo '</div>';
 
     $this->widget(\argilla\core\process\widget\ProgressProcessWidget::class, [
@@ -132,9 +134,9 @@ trait ImportGridTrait
       return;
 
     $header = array_map(function ($item) {
-      if( !$item instanceof BButtonColumn )
-        return $item->name;
-    }, $this->columns);
+        return $item->header;
+        //return $item->name;
+    }, $this->getImportColumns());
 
     $this->rowDataBuffer->add($header);
   }
@@ -146,6 +148,22 @@ trait ImportGridTrait
       if( !empty($rowData) )
         $this->rowDataBuffer->add($rowData);
     }
+  }
+
+  protected function getImportColumns(): array
+  {
+    $columns = $this->columns;
+
+    foreach($columns as $key => $column)
+    {
+      if( ($column instanceof BButtonColumn) )
+        unset($columns[$key]);
+
+      if( isset($column->hideColumn) && $column->hideColumn )
+        unset($columns[$key]);
+    }
+
+    return $columns;
   }
 
   private function dataIterator()
@@ -162,14 +180,14 @@ trait ImportGridTrait
       $process->start();
 
       $maxPagesCount = ceil($maxItemsCount / $dataProvider->pagination->getPageSize());
-      for($page = 0;$page < $maxPagesCount;$page++)
+      for($page = 0; $page < $maxPagesCount; $page++)
       {
         $dataProvider->pagination->setCurrentPage($page);
         foreach($dataProvider->getData(true) as $row => $data)
         {
           $rowData = [];
 
-          foreach($this->columns as $column)
+          foreach($this->getImportColumns() as $column)
           {
             if( !($column instanceof CDataColumn) )
               continue;

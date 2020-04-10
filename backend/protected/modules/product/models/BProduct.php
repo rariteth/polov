@@ -378,7 +378,7 @@ class BProduct extends BActiveRecord
     }
 
     $sort = new CSort();
-    $sort->defaultOrder = 't.id ASC';
+    $sort->defaultOrder = ['id' => CSort::SORT_ASC];
     $sort->attributes = $sortAttributes;
 
     return array(

@@ -96,7 +96,8 @@ class ParametersWidget extends CWidget
       if( $parameter->isGroup() )
       {
         $fieldStructure = !empty($parameter->fieldStructure) ? ' ('.implode(' / ', $parameter->fieldStructure).')' : '';
-        echo '<tr><th colspan="2"><h4 class="text-light-blue">'.$parameter->name.$fieldStructure.'<h4></th></tr>';
+        $groupClass = 1? 'group-main' : '';
+        echo '<tr class="'.$groupClass.'"><th colspan="2"><h4 class="text-light-blue">'.$parameter->name.$fieldStructure.'<h4></th></tr>';
       }
       else
       {
@@ -105,6 +106,13 @@ class ParametersWidget extends CWidget
           $htmlOptions['style'] = 'display: none';
         if( $parameter->use_in_offer )
           $htmlOptions['class'] = 'auto-change';
+
+        $fieldClass = 1 ? 'field-main' : '';
+
+        if( !empty($fieldClass) )
+        {
+          $htmlOptions['class'] = empty($htmlOptions['class']) ? $fieldClass : $htmlOptions['class'].' '.$fieldClass;
+        }
 
         echo CHtml::openTag('tr', $htmlOptions);
         echo '<th>';

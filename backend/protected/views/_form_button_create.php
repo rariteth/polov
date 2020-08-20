@@ -6,9 +6,11 @@
 ?>
 
 <div class="pull-right">
+  <?php $urlParams = isset($model) ? [get_class($model) => Yii::app()->request->getQuery(get_class($model), array())] : [];?>
+  <?php $url = $this->createUrl('create', $urlParams);?>
   <?php $this->widget('BButton', array(
     'label' => 'Добавить',
-    'url' => $this->createUrl('create', [get_class($model) => Yii::app()->request->getQuery(get_class($model), array())]),
+    'url' => $url,
     'popupDepended' => true,
   )); ?>
 </div>

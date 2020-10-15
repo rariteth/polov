@@ -9,7 +9,7 @@
     "portrait": 768
   },
   "notebook": {
-    "small": 1200,
-    "normal": 1440
+    "small": 1280,
+    "normal": 1600
   }
 }

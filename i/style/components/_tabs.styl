@@ -12,7 +12,8 @@
   .tabs-nav {
     display: flex;
     align-items: center;
-    justify-content: center;
+    font-size: 2.4rem;
+    font-weight: $bold;
     margin-bottom: 1.5em;
 
     li {
@@ -24,14 +25,122 @@
     }
 
     a {
-      @extend .btn, .black-bordered-btn;
-      line-height: 40px;
-      padding: 0 20px;
+      @extend .btn;
+      color: $dark-gray;
+      padding-top: .65em;
+      position: relative;
+
+      &:before {
+        content: '';
+        display: block;
+        width: 15px; height: @width;
+        border-radius: 50%;
+        background: $orange;
+        position: absolute;
+        left: 50%; top: 0;
+        transform: translateX(-50%);
+        opacity: 0;
+        transition: all .25s ease;
+      }
     }
 
     .is-active a {
-      background: $black;
-      color: $white;
+      color: $black;
+
+      &:before {
+        opacity: 1;
+      }
     }
+  }
+}
+
+.tabs--big {
+  .tabs-nav {
+    justify-content: space-around;
+    font-size: 3.6rem;
+    margin-right: 5vw;
+
+    @media $small-notebook-and-less {
+      font-size: 2.8rem;
+    }
+
+    a:before {
+      width: 22px; height: @width;
+    }
+  }
+}
+
+.tabs--compact {
+  .tabs-nav {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.tabs--handheld-list {
+  @media $handheld {
+    .tabs-nav {
+      display: none;
+    }
+
+    .tabs-panel {
+      display: block !important;
+    }
+
+    .tabs-panel + .tabs-panel {
+      margin-top: 60px;
+    }
+  }
+
+  @media $small-mobile {
+    .tabs-panel + .tabs-panel {
+      margin-top: 40px;
+    }
+  }
+}
+
+.tabs-handheld-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 35px;
+
+  @media $desktop {
+    display: none;
+  }
+
+  @media $small-mobile {
+    margin-bottom: 10px;
+  }
+
+  .vitrine-more {
+    position: static;
+    transform: none;
+    margin-top: 0;
+
+    @media $small-mobile {
+      font-size: 0;
+      width: 40px; height: @width;
+      line-height: @height;
+      box-shadow: none;
+
+      .icon {
+        width: 9px; height: @width;
+        border-color: $orange;
+        border-top-width: 2px;
+        border-right-width: 2px;
+        margin-left: -5px;
+      }
+    }
+  }
+}
+
+.tabs-handheld-caption {
+  font-size: 2.4rem;
+  font-weight: $bold;
+
+  @media $small-mobile {
+    font-size: 1.8rem;
   }
 }

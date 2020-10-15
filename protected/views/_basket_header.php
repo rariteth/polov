@@ -22,16 +22,18 @@ $this->basket->ui->addAfterAjaxScript(new CJavaScriptExpression("
 <?php $this->basket->ui->ajaxUpdate('js-wrapper-basket-header')?>
 
 <?php if( !$this->basket->isEmpty() ) {?>
-  <a href="<?php echo $this->createUrl('order/firstStep')?>" class="header__basket is-filled" id="js-wrapper-basket-header">
+  <a href="<?php echo $this->createUrl('order/firstStep')?>" class="header__icon header__icon--basket is-active" id="js-wrapper-basket-header">
     <div class="js-animate">
-      <span class="header__basket-counter"><?php echo $this->basket->countAmount()?></span>
-      Корзина
+      <span class="header__icon-counter"><?php echo $this->basket->countAmount()?></span>
     </div>
   </a>
 <?php } else {?>
-  <div class="header__basket" id="js-wrapper-basket-header">
-    <div class="js-animate">
-      Корзина
-    </div>
+  <?php /*
+  <div class="header__icon header__icon--basket" id="js-wrapper-basket-header">
+    <div class="js-animate"></div>
   </div>
+  */ ?>
+  <a href="<?php echo $this->createUrl('order/firstStep')?>" class="header__icon header__icon--basket" id="js-wrapper-basket-header">
+    <div class="js-animate"></div>
+  </a>
 <?php }?>

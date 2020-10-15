@@ -1,3 +1,31 @@
+.action-icons {
+  .item {
+    display: block;
+    width: 69px; height: @width;
+    line-height: @height;
+    text-align: center;
+    margin-bottom: 3px;
+    background-repeat: no-repeat;
+    background-position: 50%;
+    background-size: contain;
+    font-size: 1.7rem;
+    font-weight: $semi-bold;
+    color: $beige;
+
+    @media $small-mobile {
+      width: 40px; height: @width;
+      line-height: @height;
+      font-size: 1.3rem;
+    }
+  }
+
+  for $icon in 'gift' 'samples' 'spc' 'floor' 'plinth' 'discount' {
+    .item--{$icon} {
+      background-image: url('/i/' + $icon + '-icon.svg');
+    }
+  }
+}
+
 .currency {
   span {
     display: none;
@@ -6,5 +34,20 @@
   &:before {
     content: 'i';
     font-family: 'rouble';
+  }
+}
+
+.hero-caption {
+  font-size: 3.5rem;
+  font-weight: $bold;
+  line-height: .95;
+  margin-bottom: .75em;
+
+  @media $small-handheld {
+    font-size: 2.4rem;
+  }
+
+  @media $small-mobile {
+    font-size: 1.8rem;
   }
 }

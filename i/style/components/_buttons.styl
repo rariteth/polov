@@ -34,6 +34,81 @@ bordered-btn($border, $color) {
   }
 }
 
+.orange-btn {
+  background-color: $orange;
+  color: $white;
+
+  &:hover {
+    color: $white;
+    background-color: $black;
+  }
+}
+
+.orange-bordered-btn {
+  color: $orange;
+  bordered-btn(1px, $orange);
+
+  &:hover {
+    color: $white;
+    background-color: $orange;
+  }
+}
+
+.white-bordered-btn {
+  color: $white;
+  bordered-btn(1px, $white);
+
+  &:hover {
+    color: $white;
+    bordered-btn(1px, #59534e);
+    background-color: #59534e;
+  }
+
+  &:active {
+    color: $orange;
+    background-color: $white;
+    bordered-btn(1px, $white);
+  }
+}
+
+.gray-bordered-btn {
+  color: $black;
+  bordered-btn(1px, $gray);
+
+  &:hover {
+    color: $white;
+    background-color: $orange;
+    bordered-btn(1px, $orange);
+  }
+
+  &:active {
+    color: $white;
+    background-color: $dark;
+    bordered-btn(1px, $dark);
+  }
+}
+
+.more-btn {
+  .icon {
+    display: inline-block;
+    vertical-align: middle;
+    width: 13px; height: @width;
+    border-top: 3px solid $gray;
+    border-right: @border-top;
+    transform: rotate(45deg);
+    margin-left: 1em;
+    transition: all .25s ease;
+  }
+
+  &:hover .icon {
+    border-color: $white;
+  }
+
+  &:active .icon {
+    border-color: $orange;
+  }
+}
+
 
 // Sizes
 

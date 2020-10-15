@@ -1,6 +1,14 @@
 .footer {
-  background: $black;
-  padding: 20px 0;
+  background: #2a2a2a;
+  padding-top: 90px;
+
+  @media $notebook-and-less {
+    padding-top: 64px;
+  }
+
+  @media $small-mobile {
+    padding-top: 50px;
+  }
 
   &, a {
     color: $white;
@@ -14,27 +22,149 @@
 .footer__content {
   display: flex;
   justify-content: space-between;
+
+  @media $small-handheld {
+    flex-direction: column;
+  }
+}
+
+.footer__address {
+  font-size: 1.6rem;
+
+  @media $small-mobile {
+    font-size: 1.4rem;
+  }
+
+  p + p {
+    margin-top: 1.25em;
+  }
 }
 
 .footer__phones {
+  font-size: 2.4rem;
+  font-weight: $bold;
+  margin-top: 2em;
+
+  @media $small-mobile {
+    font-size: 1.8rem;
+
+    p + p {
+      margin-top: 1em;
+    }
+  }
+
+  a {
+    color: $beige;
+  }
+}
+
+.footer__email {
   margin-top: 1em;
+
+  a {
+    color: $beige;
+    border-bottom: 1px dashed $white;
+
+    &:hover {
+      color: $white;
+    }
+  }
 }
 
 .footer__socials {
   display: flex;
   align-items: center;
-  margin-top: 1em;
+  margin-top: 4em;
+
+  @media $small-mobile {
+    justify-content: space-between;
+  }
 
   .item {
     display: block;
-    width: 30px; height: @width;
+    width: 45px; height: @width;
+    position: relative;
+    transition: all .25s ease;
+
+    &:before {
+      content: '';
+      display: block;
+      width: 100%; height: 100%;
+      position: absolute;
+      left: 0; top: 0;
+    }
   }
 
-  for $network in 'vk' 'fb' 'utb' {
+  .item + .item {
+    margin-left: 60px;
+  }
+
+  for $network in 'vk' 'fb' 'inst' {
     .item--{$network} {
       &:before {
-        content: $network;
+        background: url('/i/sm-' + $network + '.svg') no-repeat 50%;
       }
+    }
+  }
+
+  .item:hover {
+    opacity: .7;
+  }
+}
+
+.footer__column--menu {
+  flex-basis: 65%;
+
+  @media $small-notebook {
+    flex-basis: 60%;
+  }
+
+  @media $handheld {
+    flex-basis: 55%;
+  }
+
+  @media $small-handheld {
+    order: 1;
+  }
+
+  @media $small-handheld {
+    margin-bottom: 3em;
+  }
+}
+
+.footer__column--address {
+  @media $small-handheld {
+    order: 2;
+  }
+}
+
+.footer-menu {
+  column-count: 2;
+  font-size: 2.4rem;
+  font-weight: $semi-bold;
+
+  @media $handheld {
+    font-size: 2.2rem;
+  }
+
+  @media $small-mobile {
+    column-count: 1;
+    font-size: 1.8rem;
+  }
+
+  li {
+    margin-bottom: 1em;
+
+    @media $handheld {
+      margin-bottom: 1.2em;
+    }
+  }
+
+  a {
+    color: $beige;
+
+    &:hover {
+      color: $white;
     }
   }
 }
@@ -42,14 +172,80 @@
 .footer__copyright {
   display: flex;
   justify-content: space-between;
-  margin-top: 20px;
+  align-items: center;
+  padding-top: 30px;
+  padding-bottom: 37px;
   font-size: 1.2rem;
+  position: relative;
+  margin-top: 70px;
+
+  @media $small-handheld {
+    flex-direction: column;
+  }
+
+  &:before {
+    content: '';
+    display: block;
+    width: calc(100% + 70px); height: 1px;
+    background: $beige;
+    position: absolute;
+    left: -35px; top: 0;
+
+    @media $small-notebook-and-less {
+      width: calc(100% + 34px);
+      left: -17px;
+    }
+
+    @media $small-handheld {
+      width: calc(100% + 16px);
+      left: -8px;
+    }
+  }
+}
+
+.footer__copyright-item--company {
+  font-size: 1.1rem;
+}
+
+.footer__copyright-item--dev {
+  margin-right: 10vw;
+
+  @media $notebook {
+    margin-right: 6vw;
+  }
+
+  @media $small-notebook-and-less {
+    margin-right: 0;
+  }
+
+  @media $small-handheld {
+    margin-top: 3em;
+  }
 }
 
 .footer__copyright-item--dev .icon {
   width: width('i/shogo-logo.svg'); height: height('i/shogo-logo.svg');
-  background: url(/i/shogo-logo.svg) no-repeat 50%;
+  background: url(/i/shogo-logo.svg) no-repeat 50% / contain;
   vertical-align: middle;
-  margin-top: -.25em;
-  margin-right: 10px;
+
+  @media $small-mobile {
+    max-width: calc(100vw - 30px);
+  }
+}
+
+a.footer__policy-link {
+  @extend .btn;
+  margin-top: 1.5em;
+  font-size: 1.8rem;
+  font-weight: $semi-bold;
+  color: $beige;
+  border-bottom: 1px dashed $white;
+
+  &:hover {
+    color: $white;
+  }
+
+  @media $small-mobile {
+    font-size: 1.4rem;
+  }
 }

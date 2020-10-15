@@ -9,7 +9,7 @@ if (IS_DESKTOP) {
     clearTimeout($this.data('unhoverTimeout'));
 
     if ($this.hasClass('has-dropdown')) {
-      $this.data('hoverTimeout', setTimeout(() => { $this.addClass('is-hovered'); }, 500));
+      $this.data('hoverTimeout', setTimeout(() => { $this.addClass('is-hovered'); }, 200));
     } else {
       $this.addClass('is-hovered');
     }
@@ -68,6 +68,32 @@ $('.js-toggle-mobile-menu').click(function(e) {
     });
   } else {
     $BODY.removeClass(opened_class).off('click.close-menu');
+  }
+});
+
+$('.js-toggle-header-menu').click(function(e) {
+  e.preventDefault();
+
+  let opened_class = 'is-active';
+  let $parent = $(this).parent();
+
+  $parent.toggleClass(opened_class);
+
+  if ($parent.hasClass(opened_class)) {
+    $BODY.on('click.close-header-menu', function(e) {
+      let $target = $(e.target);
+
+      if ($target.closest($parent).length || $target.hasClass('js-toggle-header-menu')) {
+        e.stopPropagation();
+        return false;
+      }
+
+      $parent.removeClass(opened_class);
+      $BODY.off('click.close-header-menu');
+    });
+  } else {
+    $parent.removeClass(opened_class);
+    $BODY.off('click.close-header-menu');
   }
 });
 

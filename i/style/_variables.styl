@@ -1,9 +1,15 @@
 // Colors
 
 $white = #fff;
-$black = #000;
+$black = #595959;
+$dark = #2b2b2b;
+$orange = #f2874b;
+$sand = #fff4e9;
 $red = #eb5757;
-$gray = #bdbdbd;
+$gray = #c4c4c4;
+$dark-gray = #888;
+$light-gray = #e9e7e7;
+$beige = #ffe9d4;
 
 $body-bg = $white;
 $text-color = $black;
@@ -14,31 +20,30 @@ $hovered-link-color = $black;
 
 // Fonts
 
-$master-font = sans-serif;
+$master-font = 'Montserrat', sans-serif;
 $root-font-size = 10px;
 $root-mobile-font-size = $root-font-size;
 $font-size = 1.6rem;
-$line-height = 1.2;
+$line-height = 1.35;
 
 $thin = 100;
 $extra-light = 200;
 $light = 300;
 $regular = 400;
 $medium = 500;
-$bold = 600;
-$extra-bold = 700;
+$semi-bold = 600;
+$bold = 700;
 $weight-black = 800;
 $heavy = 900;
 
 
 // Structure
 
+$header-top-height = 82px;
+$header-bottom-height = 79px;
 $wrapper-width = 1329px;
 $small-wrapper-width = 1050px;
-$header-height = 65px;
-$tablet-header-height = 55px;
-$mobile-header-height = 45px;
-$footer-height = 200px;
+$mobile-header-height = 61px;
 
 
 // Media queries
@@ -61,7 +66,10 @@ $landscape-tablet = "only screen and (max-device-width: $landscape-tablet-breakp
 $portrait-tablet = "only screen and (max-device-width: $landscape-tablet-breakpoint) and (min-device-width: $portrait-tablet-breakpoint) and (orientation: portrait)";
 $small-notebook = "only screen and (max-width: $small-notebook-breakpoint) and (min-width: $landscape-tablet-breakpoint + 1px)";
 $notebook = "only screen and (max-width: $notebook-breakpoint) and (min-width: $landscape-tablet-breakpoint + 1px)";
+$small-notebook-and-less = "only screen and (max-width: $small-notebook-breakpoint)";
+$notebook-and-less = "only screen and (max-width: $notebook-breakpoint)";
 $not-notebook = "only screen and (min-width: $notebook-breakpoint + 1px)";
+$not-small-notebook = "only screen and (min-width: $small-notebook-breakpoint + 1px)";
 $notebook-and-less = "only screen and (max-width: $notebook-breakpoint)";
 $desktop = "only screen and (min-width: $landscape-tablet-breakpoint + 1px)";
 $handheld = "only screen and (max-width: $landscape-tablet-breakpoint)";

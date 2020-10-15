@@ -11,13 +11,13 @@
   background: $body-bg;
   z-index: 9999;
   padding: 45px 50px 30px;
+  box-sizing: border-box;
 }
 
 .popup__close {
   @extend .btn;
-  width: 29px;
-  height: 29px;
-  background: $black;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   position: absolute;
   top: 15px; right: 15px;
@@ -27,17 +27,194 @@
   &:before, &:after {
     content: '';
     display: block;
-    background: $white;
+    background: $black;
     position: absolute;
     top: 50%; left: 50%;
     transform: translate(-50%, -50%);
+    border-radius: 2px;
   }
 
   &:before {
-    width: 15px; height: 1px;
+    width: 24px; height: 3px;
   }
 
   &:after {
-    width: 1px; height: 15px;
+    width: 3px; height: 24px;
+  }
+}
+
+.search-popup {
+  width: 100%; min-height: 100vh;
+  top: 0 !important;
+  left: 0 !important;
+  padding: 0;
+
+  #uniloader-overlay & {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .popup__header {
+    border-bottom: 1px solid $gray;
+  }
+
+  .popup__header .wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 87px;
+  }
+
+  .popup__close {
+    position: relative;
+    top: auto; right: auto;
+  }
+}
+
+.popup__logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.popup__logo {
+  display: block;
+  width: width('i/polov-logo.svg'); height: height('i/polov-logo.svg');
+  text-decoration: none;
+  font-size: 0;
+  background: url(/i/polov-logo.svg) no-repeat 50%;
+}
+
+.popup__tagline {
+  font-size: 1.2rem;
+  line-height: 1;
+  margin-left: 14px;
+  padding-left: 14px;
+  position: relative;
+
+  &:before {
+    content: '';
+    display: block;
+    width: 1px; height: 18px;
+    background: $gray;
+    position: absolute;
+    left: 0; top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+.popup__content {
+  flex: 1;
+  padding-top: 114px;
+  padding-bottom: 114px;
+}
+
+.search-popup__form {
+  display: flex;
+  margin-left: 3vw;
+  margin-right: 3vw;
+
+  .inp {
+    line-height: 162px;
+    box-shadow: 0 4px 10px rgba(#000, .15);
+    border-radius: 4px;
+    border: none;
+    font-size: 6.4rem;
+    font-weight: $semi-bold;
+    padding: 0 60px;
+    flex: 1;
+  }
+
+  .btn {
+    width: 162px; height: @width;
+    border-radius: 4px;
+    background: $light-gray;
+    margin-left: 20px;
+    position: relative;
+
+    &:hover {
+      background: $gray;
+    }
+
+    &:before {
+      content: '';
+      display: block;
+      width: 40px; height: @width;
+      border-top: 6px solid $black;
+      border-right: 6px solid $black;
+      border-radius: 4px;
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-70%, -50%) rotate(45deg);
+    }
+  }
+}
+
+.search-popup__results {
+  .ui-autocomplete {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr);
+    grid-column-gap: 32px;
+    grid-row-gap: 27px;
+    position: static !important;
+    max-height: none;
+
+    li {
+      padding: 0;
+    }
+  }
+
+  .more-link {
+    grid-column-end: span 3;
+    margin-top: 27px;
+    margin-bottom: 60px;
+    margin-left: 3vw
+
+    a {
+      display: inline-block;
+      font-size: 1.3rem;
+      border-bottom: 1px dashed $orange;
+      text-decoration: none;
+    }
+  }
+
+  .item {
+    padding: 18px;
+    display: flex;
+    box-shadow: 0 2px 10px rgba(#000, .1);
+
+    &:hover {
+      box-shadow: 0 2px 10px rgba(#000, .22);
+    }
+  }
+
+  .item__image {
+    flex-basis: 1;
+    line-height: 0;
+  }
+
+  .item__content {
+    flex-basis: 1.25;
+    padding: 10px 29px;
+  }
+
+  .item__caption {
+    font-size: 1.8rem;
+    margin-bottom: 2em;
+  }
+
+  .item__old-price {
+    font-size: 1.3rem;
+    font-weight: normal
+    color: $dark-gray;
+  }
+
+  .item__price {
+    font-size: 1.8rem;
+  }
+
+  .item__unit {
+    font-size: 1.8rem;
+    color: $dark-gray;
+    margin-left: 30px;
   }
 }

@@ -1,0 +1,72 @@
+import { IS_LANDSCAPE_MOBILE_WIDTH } from './helpers';
+
+$(function() {
+
+  $('.js-spoiler').each(function() {
+    const $this = $(this);
+    $(window).on('spoilersInit resize', function() {
+      const isExpanded = $this.hasClass('is-expanded');
+      const isInsideHiddenTab = $this.closest('.tabs-panel:not(.is-active)').length;
+      const isInsideCollapsedSpoiler = $this.closest('.js-spoiler:not(.is-expanded)').length;
+      const $el = $this.find('.js-spoiler-body').first();
+      const el = $el[0];
+      $('.js-spoiler-body').each(function() {
+        $(this)[0].style.setProperty('transition', 'none');
+        $(this).find('ul').addClass('is-expanded-for-calc');
+      });
+      if (!isExpanded) $this.addClass('is-expanded-for-calc');
+      if (isInsideCollapsedSpoiler) $this.closest('.js-spoiler').addClass('is-expanded');
+      if (isInsideHiddenTab) $this.closest('.tabs-panel').addClass('is-active');
+      el.style.setProperty('--max-height', '');
+      el.style.setProperty('--max-height', $el.outerHeight() + 'px');
+      if (!isExpanded) $this.removeClass('is-expanded-for-calc');
+      if (isInsideCollapsedSpoiler) $this.closest('.js-spoiler').removeClass('is-expanded');
+      if (isInsideHiddenTab) $this.closest('.tabs-panel').removeClass('is-active');
+      $('.js-spoiler-body').each(function() {
+        $(this)[0].style.setProperty('transition', '');
+        $(this).find('ul').removeClass('is-expanded-for-calc');
+      });
+    });
+  });
+  setTimeout(() => {
+    $(window).trigger('spoilersInit');
+  }, 0);
+
+  $('.js-toggle-spoiler').click(function() {
+    $(this).closest('.js-spoiler').toggleClass('is-expanded');
+    setTimeout(() => { $(window).trigger('spoilerToggled'); }, 250);
+  });
+
+  $('.js-toggle-mobile-spoiler').click(function() {
+    if (!IS_LANDSCAPE_MOBILE_WIDTH()) return;
+    $(this).closest('.js-spoiler').toggleClass('is-expanded');
+    setTimeout(() => { $(window).trigger('spoilerToggled'); }, 250);
+  });
+
+  $(document).on('click', '.js-toggle-share-socials', function() {
+    const $shareBlock = $(this).parent();
+    $shareBlock.toggleClass('is-active');
+    if ($shareBlock.hasClass('is-active')) {
+      $('body').on('click.close-sharing', function(e) {
+        let $target = $(e.target);
+        if ($target.closest('.js-share-block').length) {
+          e.stopPropagation();
+          return false;
+        }
+        $shareBlock.removeClass('is-active');
+        $('body').off('click.close-sharing');
+      });
+    } else {
+      $shareBlock.removeClass('is-active');
+      $('body').off('click.close-sharing');
+    }
+  });
+
+  $(document).on('click', '.js-toggle-filter-list', function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    $(this).parent().find('ul').toggleClass('is-expanded');
+  });
+
+});

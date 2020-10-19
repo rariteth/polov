@@ -141,15 +141,9 @@
           <a href="<?php echo $this->createUrl('index/index');?>" data-description="">Главная</a>
           <ul>
             <li>
-              <a href="/templates/catalogue_collections/" data-description="">Коллекции</a>
-            </li>
-            <li>
-              <a href="/templates/catalogue_level_1/" data-description="">Каталог (1 уровень)</a>
-            </li>
-            <li>
-              <a href="/templates/catalogue_level_2/" data-description="">Каталог (2 уровень)</a>
+              <a href="/templates/catalogue_tiles/" data-description="">Каталог (плитка)</a>
               <ul>
-              <li><a href="<?php echo $this->createUrl('product/one', array('url' => 'oboi_bn_international'));?>" data-description="">Карточка</a></li>
+                <li><a href="<?php echo $this->createUrl('product/one', array('url' => 'oboi_bn_international'));?>" data-description="">Карточка</a></li>
               </ul>
             </li>
             <?php /*
@@ -159,7 +153,6 @@
                 <li><a href="<?php echo $this->createUrl('product/one', array('url' => 'vino_paul_sapin_petit_theatre_mise_en_scene_red_semi_sweet_187_ml_1'));?>" data-description="">Карточка</a></li>
               </ul>
             </li>
-            */ ?>
             <li><a href="<?php echo $this->createUrl('order/firstStep');?>" data-description="">Корзина (пустая)</a></li>
             <li><a href="/templates/basket_step_1/" data-description="">Корзина (шаг 1)</a></li>
             <li><a href="/templates/basket_step_2/" data-description="">Корзина (шаг 2)</a></li>
@@ -173,6 +166,7 @@
               </ul>
             </li>
             <li><a href="<?php echo $this->createUrl('contact/index');?>" data-description="">Контакты</a></li>
+            */ ?>
             <?php /*
               <li>
                 <a href="<?php echo $this->createUrl('news/section', array('section' => 'news'));?>" data-description="">Новости</a>
@@ -203,9 +197,11 @@
             </ul>
           */ ?>
         </li>
+        <?php /*
         <li><a href="/templates/bookmarks/" data-description="">Закладки</a></li>
         <li><a href="/templates/designers/" data-description="">Дизайнерам и архитекторам</a></li>
         <li><a href="/templates/credit/" data-description="">Рассрочка</a></li>
+        */ ?>
         <li><a href="/templates/email/" data-description="">Почтовое уведомление</a></li>
     </ul>
   </div>
@@ -255,14 +251,14 @@
       var scrollHeight = $(window).height() - $('.template-description-block').position().top - 10;
       $('.template-description-block').css( 'height', scrollHeight );
       $('.templates-map').css( 'height', $('.templates-map-container').height() );
-      $('.scroll-pane').perfectScrollbar();
+      // new perfectScrollbar($('.scroll-pane')[0]);
     })
 
     $(window).resize(function(){
       var scrollHeight = $(window).height() - $('.template-description-block').position().top - 10;
       $('.template-description-block').css( 'height', scrollHeight );
       $('.templates-map').css( 'height', $('.templates-map-container').height() );
-      $('.scroll-pane').perfectScrollbar();
+      // new perfectScrollbar($('.scroll-pane')[0]);
     });
   });
 </script>

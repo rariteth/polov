@@ -53,18 +53,10 @@
   }
 
   .h2 {
-    font-size: 3.5rem;
+    font-size: 2rem;
 
-    @media $notebook {
-      font-size: 2.4rem;
-    }
-
-    @media $tablet {
-      font-size: 2.5rem;
-    }
-
-    @media $mobile {
-      font-size: 2rem;
+    @media $small-mobile {
+      font-size: 1.5rem;
     }
   }
 
@@ -261,7 +253,8 @@ for $i in (10..40) {
   * + p,
   * + table,
   * + ul,
-  * + ol {
+  * + ol,
+  * + div {
     margin-top: 1em;
   }
 

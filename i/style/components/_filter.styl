@@ -1,19 +1,284 @@
-.filter--price-slider {
-  height: 10px;
-  box-sizing: border-box;
-  border: 1px solid #ccc;
-  margin: 30px 15px;
-
-  .ui-slider-range {
-    background: $black;
+@critical filter-critical.css {
+  .filter-close-button {
+    display: none;
   }
 
-  .ui-slider-handle {
-    width: 25px; height: @width;
-    background: #ccc;
-    top: -10px;
-    margin-left: -12px;
-    outline: none;
-    box-shadow: 0 5px 8px rgba($black, .25);
+  .filter__group {
+    border-bottom: 1px solid $gray;
+  }
+
+  .filter__group--reset {
+    padding-bottom: 32px;
+  }
+
+  .filter__reset {
+    @extend .btn;
+    width: 100%;
+    line-height: 34px;
+    background: $near-white;
+    font-size: 1.4rem;
+    border-radius: 4px;
+    position: relative;
+
+    &:hover {
+      background: $light-gray;
+    }
+
+    .icon {
+      width: 10px; height: 10px;
+      position: absolute;
+      right: 19px; top: 50%;
+      transform: translateY(-50%) rotate(-45deg);
+
+      &:before, &:after {
+        content: '';
+        display: block;
+        background: $gray;
+        position: absolute;
+        left: 50%; top: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      &:before {
+        width: 13px; height: 2px;
+      }
+
+      &:after {
+        width: 2px; height: 13px;
+      }
+    }
+  }
+
+  .filter__group-caption {
+    display: block;
+    width: 100%;
+    padding-top: 23px;
+    padding-bottom: 23px;
+    transition: all .25s ease;
+    font-size: 1.6rem;
+    font-weight: $semi-bold;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .filter__group-toggler {
+    width: 10px; height: @width;
+    position: absolute;
+    right: 18px; top: 50%;
+    transform: translateY(-50%);
+    transition: all .25s ease;
+
+    &:before, &:after {
+      content: '';
+      display: block;
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      background: $gray;
+    }
+
+    &:before {
+      width: 13px; height: 2px;
+    }
+
+    &:after {
+      width: 2px; height: 13px;
+    }
+  }
+
+  .filter__group-body {
+    padding-bottom: 40px;
+
+    li {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    li + li {
+      margin-top: 1em;
+    }
+
+    ul:not(.is-expanded):not(.is-expanded-for-calc) li:nth-child(10) ~ li {
+      display: none;
+    }
+  }
+
+  .filter__group--collapsible {
+    .filter__group-body {
+      transition: all .25s ease;
+      overflow: hidden;
+    }
+
+    &.is-expanded {
+      .filter__group-body {
+        max-height: var(--max-height);
+      }
+
+      .filter__group-toggler {
+        transform: translateY(-50%) rotate(-45deg);
+      }
+    }
+
+    &:not(.is-expanded) {
+      .filter__group-body {
+        max-height: 0;
+        opacity: 0;
+        padding-bottom: 0;
+      }
+    }
+  }
+
+  .filter__counter {
+    font-size: 1.3rem;
+    color: $dark-gray;
+    margin-left: 10px;
+    margin-right: 18px;
+    margin-top: .25em;
+  }
+
+  .is-disabled + .filter__counter {
+    color: $gray;
+  }
+
+  .filter__slider-inputs {
+    display: flex;
+    position: relative;
+    margin-bottom: 22px;
+
+    .inp {
+      flex: 1;
+      border-radius: 4px;
+      text-align: center;
+      font-size: 1.3rem;
+      line-height: 27px;
+      padding: 0 10px;
+    }
+
+    .inp + .inp {
+      margin-left: 22px;
+    }
+
+    &:before {
+      content: '';
+      display: block;
+      width: 8px; height: 2px;
+      background: $dark-gray;
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  .filter__slider {
+    max-width: calc(100% - 46px);
+  }
+
+  div.filter__slider-widget {
+    background: $near-white;
+    height: 4px;
+    border-radius: 2px;
+    position: relative;
+    margin-left: 14px;
+    margin-right: 14px;
+
+    .ui-slider-range {
+      background: $orange;
+      border-radius: 2px;
+    }
+
+    .ui-slider-handle {
+      width: 26px; height: @width;
+      border-radius: 50%;
+      background: $white;
+      box-shadow: 0 2px 5px rgba(#000, .2);
+      top: -11px;
+      margin-left: -13px;
+      outline: none;
+      cursor: pointer;
+
+      &:before, &:after {
+        content: '';
+        display: block;
+        width: 10px; height: 2px;
+        border-radius: 1px;
+        background: $gray;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      &:before {
+        bottom: 50%;
+        margin-bottom: 1px;
+      }
+
+      &:after {
+        top: 50%;
+        margin-top: 1px;
+      }
+    }
+
+    .ui-slider-handle + .ui-slider-handle {
+      background: $orange;
+      box-shadow: none;
+
+      &:before, &:after {
+        background: $white;
+      }
+    }
+  }
+
+  .filter__slider-tooltip {
+    margin-top: 28px;
+    font-size: 1.3rem;
+    color: $dark-gray;
+
+    a {
+      display: inline-block;
+      line-height: 1.5;
+      color: $orange;
+      border-bottom: 1px dotted $gray;
+      text-decoration: none;
+    }
+  }
+
+  .filter__group-list-toggler {
+    @extend .btn;
+    margin-top: 20px;
+    color: $orange;
+    font-size: 1.3rem;
+    border-bottom: 1px dotted $gray;
+    padding-right: 18px;
+    line-height: 1.5;
+    position: relative;
+
+    &:after {
+      content: '';
+      display: block;
+      width: 7px; height: @width;
+      border-left: 2px solid $orange;
+      border-bottom: 2px solid $orange;
+      position: absolute;
+      right: 0; top: 50%;
+      transform: translateY(-50%) rotate(-45deg);
+      margin-top: -1px;
+    }
+  }
+
+  ul.is-expanded + .filter__group-list-toggler {
+    .collapsed-text {
+      display: none;
+    }
+
+    &:after {
+      transform: translateY(-50%) rotate(135deg);
+      margin-top: 3px;
+    }
+  }
+
+  ul:not(.is-expanded) + .filter__group-list-toggler {
+    .expanded-text {
+      display: none;
+    }
   }
 }

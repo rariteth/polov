@@ -24,6 +24,10 @@ $BODY.on('change initCheckboxes', '.js-checkbox input', function(event) {
   } else {
     $label.removeClass('is-checked');
   }
+
+  if ($inp.prop('disabled')) {
+    $label.addClass('is-disabled');
+  }
 });
 $('.js-checkbox input').trigger('initCheckboxes');
 

@@ -214,6 +214,17 @@
     }
   }
 
+  .vitrine--catalogue {
+    grid-template-columns: repeat(3, 1fr);
+    grid-column-gap: 27px;
+    grid-row-gap: 38px;
+
+    @media $handheld {
+      grid-template-columns: repeat(2, 1fr);
+      grid-row-gap: 32px;
+    }
+  }
+
   .vitrine--two-lines {
     @media $notebook-and-less {
       .product:nth-child(6) ~ .product {
@@ -284,5 +295,61 @@
     @media $notebook-and-less {
       margin-top: 65px;
     }
+  }
+
+  .vitrine-more--wide {
+    width: 100%;
+    margin-top: 48px;
+  }
+
+  .vitrine-teaser {
+    display: flex;
+    position: relative;
+
+    img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  for $row in 1..3 {
+    for $col in 1..3 {
+      .vitrine-teaser--pos-{$row}-{$col} {
+        grid-row-start: $row;
+        grid-column-start: $col;
+      }
+    }
+  }
+
+  .vitrine-teaser__label {
+    font-size: 1.5rem;
+    font-weight: $bold;
+    position: absolute;
+    left: 29px; top: 40px;
+    text-transform: uppercase;
+    color: $orange;
+  }
+
+  .vitine-teaser__caption {
+    font-size: 5.4rem;
+    font-weight: $bold;
+    line-height: 1;
+    position: absolute;
+    left: 29px; top: 40%;
+    transform: translateY(-50%);
+    color: $white;
+    max-width: calc(100% - 58px);
+  }
+
+  .vitrine-teaser__button {
+    @extend .btn, .gray-bordered-btn;
+    color: $white !important;
+    line-height: 45px;
+    font-size: 1.5rem;
+    font-weight: $semi-bold;
+    position: absolute;
+    border-radius: 5px;
+    left: 29px; bottom: 32px;
+    width: calc(100% - 58px);
   }
 }

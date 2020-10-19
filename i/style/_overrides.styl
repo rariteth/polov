@@ -5,21 +5,23 @@
 }
 
 .selectric {
-  border: 1px solid #BDBDBD;
+  border: 1px solid $gray;
   background: $white;
-  color: #000;
-  height: 41px;
+  color: $black;
+  height: 37px;
   line-height: @height - 3px;
   text-align: left;
+  border-radius: 4px;
 
   .label {
-    font-size: 2rem;
-    margin-left: 25px;
-    margin-right: 47px;
+    font-size: 1.6rem;
+    margin-left: 18px;
+    margin-right: 45px;
+    color: $black;
   }
 
   .button {
-    width: 47px; height: 100%;
+    width: 45px; height: 100%;
 
     &:after {
       display: none;
@@ -29,9 +31,9 @@
       content: '';
       display: block;
       box-sizing: border-box;
-      width: 8px; height: 8px;
-      border-left: 3px solid #000;
-      border-bottom: 3px solid #000;
+      width: 7px; height: 7px;
+      border-left: 2px solid $gray;
+      border-bottom: 2px solid $gray;
       border-radius: 1px;
       position: absolute;
       left: 50%; top: 50%;

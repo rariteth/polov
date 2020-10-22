@@ -4,12 +4,28 @@
     padding-bottom: 125px;
   }
 
-  .catalogue-page__aside + .catalogue-page__content {
-    margin-left: 52px;
+  @media $not-small-handheld {
+    .catalogue-page__aside + .catalogue-page__content {
+      margin-left: 52px;
+
+      @media $handheld {
+        margin-left: 30px;
+      }
+    }
   }
 
   .catalogue-page__aside {
     flex: 1;
+
+    @media $handheld {
+      flex: 0 auto;
+      flex-basis: 220px;
+      flex-shrink: 0;
+    }
+
+    @media $small-handheld {
+      display: none;
+    }
   }
 
   .catalogue-page__content {
@@ -18,6 +34,10 @@
 
   .catalogue-page__tags {
     margin-bottom: 2.5em;
+
+    @media $small-handheld {
+      margin-bottom: 1.5em;
+    }
   }
 
   .catalogue-page__sorting {
@@ -27,11 +47,35 @@
     padding-bottom: 22px;
     border-bottom: 1px solid $gray;
     margin-bottom: 2em;
+
+    @media $small-handheld {
+      align-items: flex-end;
+      border-top: 1px dotted $gray;
+      border-bottom: none;
+      padding-top: 1.5em;
+      margin-bottom: 1.5em;
+    }
   }
 
   .catalogue-page__sorting-group {
     display: flex;
     align-items: center;
+
+    @media $handheld {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    @media $small-mobile {
+      &:first-child {
+        flex: 1;
+        margin-right: 11px;
+      }
+
+      .select-container {
+        width: 100%;
+      }
+    }
   }
 
   .catalogue-page__sorting-group + .catalogue-page__sorting-group:not(.catalogue-page__sorting-group--last) {
@@ -46,6 +90,15 @@
     font-size: 1.6rem;
     color: $dark-gray;
     margin-right: 10px;
+
+    @media $handheld {
+      font-size: 1.4rem;
+      margin-bottom: .5em;
+    }
+
+    @media $small-mobile {
+      font-size: 1.2rem;
+    }
   }
 
   .catalogue-page__view-icons {
@@ -81,14 +134,46 @@
   }
 
   .catalogue-page__mobile-filters-link {
-    display: none;
+    @extend .btn;
+    width: 43px; height: 37px;
+    border: 1px solid $gray;
+    border-radius: 5px;
+    position: relative;
+    font-size: 0;
+    background: url(/i/filter-icon.svg) no-repeat 50%;
+
+    @media $not-small-handheld {
+      display: none;
+    }
+
+    .counter {
+      display: block;
+      width: 22px; height: @width;
+      line-height: @height;
+      text-align: center;
+      background: $orange;
+      border-radius: 50%;
+      color: $white;
+      font-size: 1.2rem;
+      font-weight: $semi-bold;
+      position: absolute;
+      right: -5px; top: -8px;
+    }
   }
 
   .catalogue-page__text {
     max-width: 750px;
+
+    @media $small-mobile {
+      font-size: 1.2rem;
+    }
   }
 
   .catalogue-page__text--bottom {
     margin-top: 125px;
+
+    @media $small-handheld {
+      margin-top: 90px;
+    }
   }
 }

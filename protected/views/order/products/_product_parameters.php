@@ -7,26 +7,29 @@
  */
 ?>
 
-<div class="product--params">
+<div class="product__params">
   <?php if( $data->getArticul() ) {?>
-    <dl class="item">
-      <dt class="item--label">Артикул:</dt>
-      <dd class="item--value"><?php echo $data->getArticul() ?></dd>
-    </dl>
+    <div class="item">
+      <span class="item__label">Артикул:</span>
+      <span class="item__value"><?php echo $data->getArticul() ?></span>
+    </div>
   <?php }?>
+
+  <div class="item">
+    <span class="item__label">Цвет:</span>
+    <span class="item__value">коричневый</span>
+  </div>
+  <div class="item">
+    <span class="item__label">Размер:</span>
+    <span class="item__value">1200x400x12</span>
+  </div>
 
   <?php if( $items = $data->getCollectionItems() ) {?>
     <?php foreach($items as $item) {?>
-      <dl class="item">
-        <dt class="item--label"><?php echo $item->parameterName->name?>:</dt>
-        <dd class="item--value"><?php echo $item->variant->name?></dd>
-      </dl>
+      <div class="item">
+        <span class="item__label"><?php echo $item->parameterName->name?>:</span>
+        <span class="item__value"><?php echo $item->variant->name?></span>
+      </div>
     <?php }?>
   <?php }?>
-  <?php /* ?>
-  <dl class="item item_color">
-    <dt class="item--label">Цвет</dt>
-    <dd class="item--value"><div class="item--color" style="background: #939393"></div></dd>
-  </dl>
- <?php */ ?>
 </div>

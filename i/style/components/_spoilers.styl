@@ -59,11 +59,15 @@
     @extend .btn, .gray-bordered-btn;
     line-height: 45px;
     width: 326px;
-    max-width: 100%;
     margin-top: 35px;
     position: relative;
     font-size: 1.5rem;
     border-radius: 5px;
+
+    @media $small-mobile {
+      width: 100%;
+      margin-top: 25px;
+    }
 
     &:after {
       content: '';

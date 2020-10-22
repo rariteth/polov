@@ -146,6 +146,9 @@
                 <li><a href="<?php echo $this->createUrl('product/one', array('url' => 'oboi_bn_international'));?>" data-description="">Карточка</a></li>
               </ul>
             </li>
+            <li><a href="/templates/basket_step_1/" data-description="">Корзина (шаг 1)</a></li>
+            <li><a href="/templates/basket_step_2/" data-description="">Корзина (шаг 2)</a></li>
+            <li><a href="/templates/basket_step_3/" data-description="">Корзина (шаг 3)</a></li>
             <?php /*
             <li>
               <a href="<?php echo $this->createUrl('product/section', array('section' => 'wallpapers'));?>" data-description="">Каталог</a>
@@ -154,9 +157,6 @@
               </ul>
             </li>
             <li><a href="<?php echo $this->createUrl('order/firstStep');?>" data-description="">Корзина (пустая)</a></li>
-            <li><a href="/templates/basket_step_1/" data-description="">Корзина (шаг 1)</a></li>
-            <li><a href="/templates/basket_step_2/" data-description="">Корзина (шаг 2)</a></li>
-            <li><a href="/templates/basket_step_3/" data-description="">Корзина (шаг 3)</a></li>
             <li><a href="<?php echo $this->createUrl('user/login');?>" data-description="">Вход в личный кабинет</a></li>
             <li><a href="<?php echo $this->createUrl('user/registration');?>" data-description="">Регистрация</a></li>
             <li>

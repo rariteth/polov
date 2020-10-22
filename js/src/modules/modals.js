@@ -1,4 +1,4 @@
-import { $DOCUMENT } from './globals.js';
+import { $DOCUMENT, IS_TOUCH_DEVICE } from './globals.js';
 
 // Open popup
 $DOCUMENT.on('click.overlay-open', '.js-overlay', function(e) {
@@ -16,4 +16,22 @@ $DOCUMENT.on('click.overlay-open', '.js-overlay', function(e) {
 // Autofocus
 $DOCUMENT.on('overlayLoaderShow', (e, $node) => {
   $node.find('.js-autofocus-inp').focus();
+});
+
+
+// Tooltips
+$(function() {
+  $(document).tooltip({
+    items: '.text-hint',
+    position: { my: 'left top', at: 'left+30 top', collision: 'flipfit' },
+    content: function() {
+      const $element = $(this);
+      const $content = $element.find('.text-hint__content').clone().html();
+      return $content;
+    },
+  });
+
+  if (IS_TOUCH_DEVICE) {
+    $(document).tooltip('disable');
+  }
 });

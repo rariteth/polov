@@ -8,8 +8,10 @@
       <?php echo Yii::app()->meta->setHeader('Каменно-полимерная плитка Alpine Floor')?>
       <i class="text-hint">
         <div class="text-hint__content">
-          <p>После того, как вы сделаете заказ в нашем магазине, мы проверим, достаточно ли товара на складе поставщика и свяжемся с вами.<br>Не волнуйтесь, мы всегда предложим альтернативу или сориентируем по сроку готовности вашего заказа, если по какой-то причине выбранного товара не окажется в наличии.</p>
-          <p>Мы стремимся продавать по наиболее выгодной цене на рынке за счет прямого сотрудничества с поставщиками. К сожалению, не все из них могут в режиме online передавать нам остатки. Спасибо, что выбрали нас!</p>
+          <div class="text-container">
+            <p>После того, как вы сделаете заказ в нашем магазине, мы проверим, достаточно ли товара на складе поставщика и свяжемся с вами.<br>Не волнуйтесь, мы всегда предложим альтернативу или сориентируем по сроку готовности вашего заказа, если по какой-то причине выбранного товара не окажется в наличии.</p>
+            <p>Мы стремимся продавать по наиболее выгодной цене на рынке за счет прямого сотрудничества с поставщиками. К сожалению, не все из них могут в режиме online передавать нам остатки. Спасибо, что выбрали нас!</p>
+          </div>
         </div>
       </i>
     </h1>
@@ -176,7 +178,7 @@
               </select>
             </span>
           </div>
-          <div class="catalogue-page__sorting-group">
+          <div class="catalogue-page__sorting-group not-small-handheld">
             <span class="catalogue-page__sorting-label">Смотреть по:</span>
             <span class="select-container">
               <select>
@@ -185,14 +187,14 @@
               </select>
             </span>
           </div>
-          <div class="catalogue-page__sorting-group catalogue-page__sorting-group--last">
+          <div class="catalogue-page__sorting-group catalogue-page__sorting-group--last not-small-handheld">
             <span class="catalogue-page__sorting-label">Вид:</span>
             <div class="catalogue-page__view-icons">
               <button class="item item--tiles is-active"><?php echo file_get_contents(dirname(__DIR__, 3) . '/i/view-icon-tiles.svg'); ?></button>
               <button class="item item--lines"><?php echo file_get_contents(dirname(__DIR__, 3) . '/i/view-icon-lines.svg'); ?></button>
             </div>
           </div>
-          <button class="catalogue-page__mobile-filters-link js-toggle-mobile-filters"><i class="icon"></i>Фильтры<span class="counter">3</span></button>
+          <button class="catalogue-page__mobile-filters-link js-toggle-mobile-filters">Фильтры<span class="counter">3</span></button>
         </div>
 
         <div class="vitrine vitrine--catalogue">
@@ -255,10 +257,10 @@
             <li class="previous"><a href=""></a></li>
             <li class="page"><a href="">1</a></li>
             <li class="page active"><a href="">2</a></li>
-            <li class="page"><a href="">3</a></li>
-            <li class="page"><a href="">4</a></li>
-            <li class="page"><a href="">5</a></li>
-            <li class="page">...</li>
+            <li class="page not-small-mobile"><a href="">3</a></li>
+            <li class="page not-small-mobile"><a href="">4</a></li>
+            <li class="page not-small-mobile"><a href="">5</a></li>
+            <li class="page page--separator">...</li>
             <li class="page"><a href="">12</a></li>
             <li class="next"><a href=""></a></li>
           </ul>

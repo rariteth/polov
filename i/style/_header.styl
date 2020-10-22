@@ -23,8 +23,21 @@
   .header__top {
     background: $sand;
 
+    .header--lite & {
+      background: $white;
+      box-shadow: 0 4px 5px rgba(#000, .05);
+
+      @media $handheld {
+        padding-right: 0;
+      }
+    }
+
     .header__wrapper {
       height: $header-top-height;
+
+      .header--lite & {
+        justify-content: center;
+      }
 
       @media $small-handheld {
         margin-right: 0;

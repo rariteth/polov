@@ -103,6 +103,25 @@
       }
     }
   }
+
+  .mobile-back-link {
+    @extend .btn;
+    width: 40px; height: @width;
+    position: relative;
+    font-size: 0;
+    margin-bottom: 5px;
+
+    &:before {
+      content: '';
+      display: block;
+      width: 10px; height: @width;
+      border-top: 2px solid $dark-gray;
+      border-left: @border-top;
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-40%, -50%) rotate(-45deg);
+    }
+  }
 }
 
 
@@ -114,6 +133,10 @@
     align-items: center;
     justify-content: center;
     font-size: 1.8rem;
+
+    @media $small-mobile {
+      font-size: 1.5rem;
+    }
 
     li {
       list-style: none;
@@ -129,6 +152,11 @@
       text-align: center;
       position: relative;
 
+      @media $small-mobile {
+        width: 40px; height: @width;
+        line-height: @height;
+      }
+
       &:before {
         content: '';
         display: block;
@@ -140,6 +168,10 @@
         transform: translate(-50%, -50%);
         z-index: -1;
         opacity: 0;
+
+        @media $small-mobile {
+          width: 50px; height: @width;
+        }
       }
     }
 
@@ -157,6 +189,13 @@
       }
     }
 
+    @media $small-mobile {
+      .page--separator {
+        margin-left: 10px;
+        margin-right: 10px;
+      }
+    }
+
     .previous a,
     .next a {
       width: 60px; height: @width;
@@ -164,6 +203,10 @@
       box-sizing: border-box;
       border: 2px solid $gray;
       position: relative;
+
+      @media $touch-device {
+        border-color: $orange;
+      }
 
       &:before {
         content: '';
@@ -175,6 +218,10 @@
         opacity: 1;
         background: none;
         border-radius: 0;
+
+        @media $touch-device {
+          border-color: $orange;
+        }
       }
 
       &:hover {
@@ -186,20 +233,36 @@
 
     .previous {
       margin-right: 25px;
+
+      @media $small-mobile {
+        margin-right: -5px;
+      }
     }
 
     .next {
       margin-left: 25px;
+
+      @media $small-mobile {
+        margin-left: -5px;
+      }
     }
 
     .previous a:before {
       border-left: 2px solid $gray;
       transform: translate(-35%, -50%) rotate(-45deg);
+
+      @media $touch-device {
+        border-color: $orange;
+      }
     }
 
     .next a:before {
       border-right: 2px solid $gray;
       transform: translate(-65%, -50%) rotate(45deg);
+
+      @media $touch-device {
+        border-color: $orange;
+      }
     }
   }
 

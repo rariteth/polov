@@ -8,6 +8,7 @@ import './modules/tabs.js';
 import './modules/spoilers.js';
 import './modules/galleries.js';
 import './modules/sliders.js';
+import './modules/history.js';
 import './modules/order.js';
 
 import './modules/card-choose-offer.js';

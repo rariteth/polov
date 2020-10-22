@@ -169,13 +169,16 @@
     }
   }
 
-  .filter__slider {
-    max-width: calc(100% - 46px);
+  @media $not-notebook {
+    .filter__slider {
+      max-width: calc(100% - 46px);
+    }
   }
 
   div.filter__slider-widget {
     background: $near-white;
     height: 4px;
+    border: none !important;
     border-radius: 2px;
     position: relative;
     margin-left: 14px;
@@ -194,6 +197,7 @@
       top: -11px;
       margin-left: -13px;
       outline: none;
+      border: none;
       cursor: pointer;
 
       &:before, &:after {

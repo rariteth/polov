@@ -6,31 +6,20 @@
 ?>
 
 <div class="order-page">
-  <div class="wrapper">
-    <?php $this->renderPartial('/_breadcrumbs');?>
-  </div>
+  <div class="order-page__wrapper wrapper">
+    <h1 class="order-page__caption subcaption">
+      <?php echo Yii::app()->meta->setHeader('Корзина')?>
+    </h1>
 
-  <h1 class="order-page--caption">
-    <span><?php echo Yii::app()->meta->setHeader('Корзина')?></span>
-  </h1>
+    <button class="mobile-back-link js-history-back only-small-mobile">Назад</button>
 
-  <div class="order-steps-container">
-    <div class="wrapper">
-      <ul class="order-steps">
-        <li class="item is-active">
-          <span>Шаг 1. Выбор товара</span>
-        </li>
-        <li class="item">
-          <a href="<?php echo $this->createUrl('order/secondStep')?>">
-            Шаг 2. Выбор способа оплаты и доставки
-          </a>
-        </li>
-      </ul>
-    </div>
-  </div>
+    <ul class="order-page__steps">
+      <li class="step step--active"></li>
+      <li class="step"><a href="<?php echo $this->createUrl('order/secondStep')?>"></a></li>
+      <li class="step"></li>
+    </ul>
 
-  <div class="wrapper">
-    <div class="order-page--content">
+    <div class="order-page__content">
       <?php
       $this->widget('FListView', [
         'tagName' => null,
@@ -40,29 +29,79 @@
       ]);
       ?>
 
-      <div class="order-page--footer">
-        <?php $this->widget('ReturnButtonWidget', array(
+      <div class="order-page__footer">
+
+        <?php /* $this->widget('ReturnButtonWidget', array(
           'text' => 'Продолжить покупки',
           'htmlOptions' => array('class' => 'order-page--back-link')
-        ))?>
+        )) */ ?>
 
-        <div class="order-page--group text-right">
-          <div class="order-page--footer-price">
-            <div class="order-page--footer-price-label">Стоимость выбранных товаров:</div>
-            <div class="order-page--footer-price-value">
-              <?php echo PriceHelper::price($this->basket->getSumTotal(), ' <span class="currency"><span>₽</span></span>')?>
-            </div>
-          </div>
-          <div class="order-page--footer-group">
-            <div class="order-page--discount-block">
-              Получив заказ, менеджер<br> предложит Вам доп. скидку!
-            </div>
-            <a href="<?php echo $this->createUrl('order/secondStep')?>" class="order-page--footer-button">
-              Оформить заказ
+        <div class="order-page__gifts">
+          <div class="order-page__gifts-caption">Ваш подарок</div>
+          <div class="order-page__gifts-list gifts-list">
+            <a class="item" href="" target="_blank">
+              <div class="item__image">
+                <img src="/f/gift-1.jpg" alt="">
+              </div>
+              <div class="item__content">
+                <div class="item__name">
+                  Клей Titebond II Premium столярный 118 мл 5002
+                </div>
+                <div class="item__price-block">
+                  <div class="item__old-price">1 999 руб.</div>
+                  <div class="item__price">Бесплатно</div>
+                </div>
+              </div>
+              <div class="item__amount">x2</div>
+            </a>
+            <a class="item" href="" target="_blank">
+              <div class="item__image">
+                <img src="/f/gift-2.jpg" alt="">
+              </div>
+              <div class="item__content">
+                <div class="item__name">
+                  Кисть малярная плоская Kubis 75 мм
+                </div>
+                <div class="item__price-block">
+                  <div class="item__old-price">999 руб.</div>
+                  <div class="item__price">Бесплатно</div>
+                </div>
+              </div>
             </a>
           </div>
         </div>
+
+        <div class="order-page__summary">
+          <table class="order-page__summary-table">
+            <tr>
+              <th>Количество товара</th>
+              <td>4</td>
+            </tr>
+            <tr>
+              <th>Ваша скидка</th>
+              <td>3 998 руб.</td>
+            </tr>
+            <tr class="order-page__summary-promocode">
+              <th>Применить промокод</th>
+              <td>
+                <div class="order-page__summary-promocode-form">
+                  <input class="inp" type="text" placeholder="Введите промокод">
+                  <button class="btn"></button>
+                </div>
+              </td>
+            </tr>
+            <tr class="order-page__summary-total">
+              <th>Итого:</th>
+              <td><?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?></td>
+            </tr>
+          </table>
+          <button class="order-page__summary-submit">Оформить заказ</button>
+        </div>
+
       </div>
     </div>
   </div>
 </div>
+
+<?php // Критические стили для текущей страницы ?>
+<?php Yii::app()->css->head('order-critical.css')?>

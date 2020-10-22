@@ -223,6 +223,10 @@
       grid-template-columns: repeat(2, 1fr);
       grid-row-gap: 32px;
     }
+
+    @media $small-mobile {
+      grid-template-columns: 1fr;
+    }
   }
 
   .vitrine--two-lines {
@@ -295,11 +299,20 @@
     @media $notebook-and-less {
       margin-top: 65px;
     }
+
+    @media $small-mobile {
+      font-size: 1.4rem;
+      line-height: 45px;
+    }
   }
 
   .vitrine-more--wide {
     width: 100%;
     margin-top: 48px;
+
+    @media $small-mobile {
+      margin-top: 36px;
+    }
   }
 
   .vitrine-teaser {
@@ -309,6 +322,10 @@
     img {
       width: 100%; height: 100%;
       object-fit: cover;
+    }
+
+    @media $small-handheld {
+      display: none;
     }
   }
 
@@ -339,6 +356,18 @@
     transform: translateY(-50%);
     color: $white;
     max-width: calc(100% - 58px);
+
+    +media-lt(1800px) {
+      font-size: 4.8rem;
+    }
+
+    @media $notebook {
+      font-size: 3.6rem;
+    }
+
+    @media $small-notebook {
+      font-size: 2.8rem;
+    }
   }
 
   .vitrine-teaser__button {

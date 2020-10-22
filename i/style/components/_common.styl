@@ -54,7 +54,7 @@
 
 @critical {
   .text-hint {
-    position: relative;
+    // position: relative;
     display: inline-block;
     box-sizing: borer-box;
     width: 24px; height: @width;
@@ -79,15 +79,52 @@
     font-weight: $semi-bold;
     color: $dark-gray;
     background: $white;
-    box-shadow: 0 4px 15px rgba(#000, .1);
+    box-shadow: 0 4px 15px rgba(#000, .1) !important;
+    border: none !important;
     padding: 33px 40px 37px;
     box-sizing: border-box;
+    width: 650px !important;
+    max-width: @width;
+    text-align: left;
+
+    @media $handheld {
+      width: calc(100% - 50px) !important;
+      max-width: width;
+    }
+
+    @media $small-handheld {
+      width: calc(100% - 20px) !important;
+    }
+
+    @media $small-mobile {
+      font-size: 1.1rem;
+      line-height: 1.25;
+      padding: 15px 20px;
+      margin-top: .25em;
+    }
+
+    @media $touch-device {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+    }
+  }
+
+  @media $touch-device {
+    .text-hint:hover .text-hint__content {
+      display: block;
+    }
   }
 
   .tags-list {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
+
+    @media $small-mobile {
+      margin-right: -10px;
+    }
 
     .item {
       display: inline-block;
@@ -98,6 +135,13 @@
       margin-right: 7px;
       margin-bottom: 10px;
       font-size: 1.4rem;
+      text-align: left;
+
+      @media $small-mobile {
+        font-size: 1.1rem;
+        margin-right: 10px;
+        margin-bottom: 12px;
+      }
     }
 
     .item--active {

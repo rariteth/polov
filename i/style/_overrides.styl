@@ -8,7 +8,7 @@
   border: 1px solid $gray;
   background: $white;
   color: $black;
-  height: 37px;
+  height: 35px;
   line-height: @height - 3px;
   text-align: left;
   border-radius: 4px;
@@ -18,6 +18,14 @@
     margin-left: 18px;
     margin-right: 45px;
     color: $black;
+
+    @media $handheld {
+      font-size: 1.4rem;
+    }
+
+    @media $small-mobile {
+      font-size: 1.2rem;
+    }
   }
 
   .button {
@@ -50,6 +58,14 @@
     padding-left: 25px;
     padding-right: 25px;
     font-size: 1.6rem;
+
+    @media $handheld {
+      font-size: 1.4rem;
+    }
+
+    @media $small-mobile {
+      font-size: 1.2rem;
+    }
   }
 
   .disabled {
@@ -99,5 +115,45 @@
   &:hover {
     background: $black;
     color: $white;
+  }
+}
+
+
+// jquery ui
+
+.ui-widget.ui-widget-content {
+  border: none !important;
+}
+
+.ui-state-active,
+.ui-widget-content .ui-state-active,
+.ui-widget-header .ui-state-active,
+a.ui-button:active,
+.ui-button:active,
+.ui-button.ui-state-active:hover {
+  border: inherit !important;
+  background: inherit !important;
+  color: inherit !important;
+  margin: 0 !important;
+}
+
+.ui-tooltip {
+  font-size: 1.4rem;
+  font-weight: $semi-bold;
+  color: $dark-gray;
+  background: $white;
+  box-shadow: 0 4px 15px rgba(#000, .1) !important;
+  border: none !important;
+  padding: 33px 40px 37px;
+  box-sizing: border-box;
+  width: 650px !important;
+  max-width: @width;
+
+  @media $handheld {
+    width: 400px !important;
+  }
+
+  @media $small-handheld {
+    width: 300px !important;
   }
 }

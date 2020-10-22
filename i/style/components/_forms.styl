@@ -9,7 +9,7 @@
 
 .form {
   span.required {
-    color: $warning-color;
+    color: $orange;
   }
 }
 
@@ -18,12 +18,13 @@
   .textarea {
     box-sizing: border-box;
     width: 100%;
-    padding: .33em 20px;
+    padding: 1.1em 16px;
     line-height: 1.25em;
     color: lighten($text-color, 5);
-    border: 1px solid #bdbdbd;
+    border: 1px solid $gray;
     transition: all .25s ease;
     font-size: inherit;
+    border-radius: 4px;
 
     &:focus {
       color: $text-color;
@@ -66,7 +67,6 @@
     }
 
     &.is-checked:before {
-      background: $orange;
       border-color: $orange;
     }
 
@@ -97,6 +97,29 @@
       background: url(/i/checkbox.svg) no-repeat 50%;
       opacity: 0;
       transition: all .25s ease;
+    }
+
+    &.is-checked:before {
+      background: $orange;
+    }
+  }
+
+  .radio {
+    &:before {
+      width: 24px; height: @width;
+      border-radius: 50%;
+    }
+
+    &:after {
+      content: '';
+      display: block;
+      width: 16px; height: @width;
+      border-radius: 50%;
+      background: $orange;
+      position: absolute;
+      left: 4px; top: 4px;
+      opacity: 0;
+      transition: opacity .25s ease;
     }
   }
 
@@ -157,49 +180,91 @@
   .spinner {
     display: inline-block;
     vertical-align: middle;
-    padding: 0 32px;
+    padding-left: 127px;
+    line-height: 37px;
     position: relative;
+
+    @media $handheld {
+      padding-left: 95px;
+      line-height: 29px;
+    }
 
     .inp {
       vertical-align: middle;
       border: none;
-      width: 40px;
-      padding: 0;
+      width: 115px;
+      line-height: 35px;
+      padding: 0 35px;
+      border: 1px solid $gray;
+      border-radius: 4px;
       text-align: center;
-      font-size: 1.8rem;
-    }
-
-    .spinner-up,
-    .spinner-down {
-      @extend .btn;
-      box-sizing: border-box;
-      vertical-align: middle;
-      width: 30px; height: @width;
-      line-height: 17px;
-      text-align: center;
-      border: 2px solid $black;
-      border-radius: 50%;
-      background: transparent;
-      font-size: 1.8rem;
+      font-size: 1.6rem;
       position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
+      left: 0; top: 0;
+
+      @media $handheld {
+        width: 86px;
+        line-height: 27px;
+        padding: 0 23px;
+        font-size: 1.4rem;
+      }
+    }
+  }
+
+  .spinner__control {
+    @extend .btn;
+    width: 35px; height: 37px;
+    position: absolute;
+    top: 0;
+    z-index: 2;
+
+    @media $handheld {
+      width: 23px; height: 29px;
     }
 
-    .spinner-down {
-      left: 0;
-    }
-
-    .spinner-up {
-      right: 0;
-    }
-
-    .spinner-unit {
+    &:before {
+      content: '';
+      display: block;
+      width: 8px; height: @width;
+      border-top: 2px solid $gray;
       position: absolute;
-      left: 50%; top: 100%;
-      transform: translateX(-50%);
-      margin-top: 3px;
-      font-size: 1.4rem;
+      left: 50%; top: 50%;
+
+      @media $handheld {
+        width: 6px; height: @width;
+      }
+    }
+  }
+
+  .spinner__control--down {
+    left: 0;
+
+    &:before {
+      border-left: 2px solid $gray;
+      transform: translate(-35%, -50%) rotate(-45deg);
+    }
+  }
+
+  .spinner__control--up {
+    left: 80px;
+
+    @media $handheld {
+      left: 63px;
+    }
+
+    &:before {
+      border-right: 2px solid $gray;
+      transform: translate(-65%, -50%) rotate(45deg);
+    }
+  }
+
+  .spinner__units {
+    font-size: 1.6rem;
+    color: #939393;
+    white-space: nowrap;
+
+    @media $handheld {
+      font-size: 1.2rem;
     }
   }
 }
@@ -209,9 +274,15 @@
   .form-row {
     clearfix();
 
+    max-width: 554px;
+
     + .form-row {
       .one-column-form & {
         margin-top: 1em;
+
+        &.form-row--nolabel {
+          margin-top: 1.75em;
+        }
       }
 
       .two-columns-form & {
@@ -221,8 +292,12 @@
   }
 
   .form-label {
+    font-size: 1.2rem;
+    font-weight: $semi-bold;
+    color: $orange;
+
     .one-column-form & {
-      margin-bottom: .15em;
+      margin-bottom: .25em;
     }
 
     .two-columns-form & {
@@ -242,12 +317,9 @@
       font-size: 1.2rem;
       line-height: 1.1;
       color: $warning-color;
-      position: absolute
-      left: 0; top: 100%;
-      width: 100%;
 
       @media $not-small-mobile {
-        margin-top: 10px;
+        margin-top: 3px;
       }
     }
 
@@ -289,6 +361,6 @@
   }
 
   .radio-input + .radio-input {
-    margin-top: .25em;
+    margin-top: 1.5em;
   }
 }

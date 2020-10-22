@@ -11,6 +11,8 @@ Yii::import('backend.modules.order.models.Merchant');
 
 class OrderController extends FController
 {
+  public $layout = 'lite';
+
   const AJAX_BLOCK_ID = 'ajax-basket-list';
 
   /**

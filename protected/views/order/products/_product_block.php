@@ -22,20 +22,30 @@
     </div>
     <?php $this->renderPartial('products/_product_parameters', $_data_);?>
   </td>
-  <td class="product__price">
-    <?php echo PriceHelper::price($data->getPrice(), ' <span class="currency"><span>₽</span></span>')?>
+  <td class="product__price product__price--for-item">
+    <?php if ($data->getPriceOld()) { ?>
+      <div class="old-price">
+        <?php echo PriceHelper::price($data->getPriceOld(), ' руб.')?>
+      </div>
+    <?php } ?>
+    <div class="price">
+      <?php echo PriceHelper::price($data->getPrice(), ' руб.')?>
+    </div>
   </td>
   <td class="product__amount">
     <div class="spinner js-spinner">
-      <button class="spinner-down js-spinner-down">–</button>
+      <button class="spinner__control spinner__control--down js-spinner-down"></button>
       <?php echo $this->basket->ui->inputAmountCollection($data, array('class' => 'inp')) ?>
-      <button class="spinner-up js-spinner-up">+</button>
+      <button class="spinner__control spinner__control--up js-spinner-up"></button>
+      <span class="spinner__units">15.5 м2</span>
     </div>
   </td>
   <td class="product__price product__price--total">
-    <?php echo PriceHelper::price($data->getPrice() * $data->collectionAmount, ' <span class="currency"><span>₽</span></span>')?>
+    <div class="price">
+      <?php echo PriceHelper::price($data->getPrice() * $data->collectionAmount, ' руб.')?>
+    </div>
   </td>
   <td class="product__controls">
-    <?php echo $this->basket->ui->buttonRemove($data, 'Удалить', array('class' => 'product__remove-button'))?>
+    <?php echo $this->basket->ui->buttonRemove($data, file_get_contents(dirname(__DIR__, 4) . '/i/remove-icon.svg'), array('class' => 'product__remove-button'))?>
   </td>
 </tr>

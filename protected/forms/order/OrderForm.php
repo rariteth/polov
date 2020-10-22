@@ -5,26 +5,21 @@ return array(
 
   'class' => 'form one-column-form order-form',
 
-  'elementsLayout' => '<div class="form-row"><div class="form-field">{input}{error}<div class="form-field-hint">{hint}</div></div></div>',
+  'elementsLayout' => '<div class="form-row"><div class="form-label">{label}</div><div class="form-field">{input}{error}<div class="form-field-hint">{hint}</div></div></div>',
 
   'elements' => array(
 
     'name' => array(
       'type' => 'text',
-      'placeholder' => 'ФИО',
-      'hint' => 'Оплаченные заказы мы выдаём только по паспорту, пожалуйста укажите имя получателя заказа',
-      'layout' => '<div class="form-row"><div class="form-field">{input}{error}<div class="form-field-static-hint">{hint}</div></div></div>'
     ),
 
     'phone' => array(
       'type' => 'tel',
-      'placeholder' => 'Телефон',
       'required' => true
     ),
 
     'email' => array(
       'type' => 'text',
-      'placeholder' => 'Email'
     ),
 
     FOrderForm::PAYMENT_FORM => require Yii::getPathOfAlias(FOrderForm::$DEFAULT_FORMS_PATH.'OrderPaymentForm').'.php',
@@ -33,8 +28,9 @@ return array(
 
     'comment' => array(
       'type' => 'textarea',
-      'placeholder' => 'Комментарий',
-      'rows' => 6
+      'rows' => 4,
+      'layout' => '<div class="form-row"><div class="form-field">{input}{error}</div></div>',
+      'placeholder' => 'Уточнения к заказу',
     ),
   ),
 

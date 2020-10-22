@@ -37,30 +37,3 @@ if (!IS_MOBILE_WIDTH()) {
 
   $BODY.append($go_top_btn);
 }
-
-
-// Promocode link pinning
-// ----------------------
-
-$WINDOW.on('resize.promocodePin promocodePinInit', function() {
-  pinPromocodeLink();
-}).trigger('promocodePinInit');
-
-function pinPromocodeLink() {
-  const $promocodeLink = $('.promocode-popup-link');
-  const $footer = $('.footer');
-
-  $WINDOW.off('scroll.promocodePin').on('scroll.promocodePin', function() {
-    const scrollTop = $WINDOW.scrollTop();
-    const windowHeight = $WINDOW.height();
-    const footerPosition = $footer.offset().top;
-    const distanceModifier = $WINDOW.width() <= TABLET_WIDTH ? 0 : 320; // 320 - тупо сдвиг, подобранный, чтобы попадало между обратным звонком и соцсетями
-    const delta = (scrollTop + windowHeight - distanceModifier) - footerPosition;
-
-    if (delta > 0) {
-      $promocodeLink.css('marginBottom', delta);
-    } else {
-      $promocodeLink.css('marginBottom', 'auto');
-    }
-  });
-}

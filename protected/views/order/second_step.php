@@ -39,7 +39,7 @@
               Некоторые способы доставки могут быть недоступны. Вся информация об&nbsp;условиях <a href="">здесь</a>.
             </p>
           </div>
-          <?php foreach(array('delivery_type_id', 'address') as $element) {?>
+          <?php foreach(array('delivery_type_id'/*, 'address'*/) as $element) {?>
             <?php echo $form->getDeliveryForm()->renderElement($element);?>
           <?php }?>
           <div class="form__fieldset-part">
@@ -65,7 +65,7 @@
                 <label for="order-address">Адрес доставки*</label>
               </div>
               <div class="form-field">
-                <input class="inp" type="text" id="order-address">
+                <input class="inp" type="text" id="order-address" name="order-address">
               </div>
             </div>
           </div>
@@ -84,7 +84,7 @@
                 <label for="order-company-name">Название</label>
               </div>
               <div class="form-field">
-                <input class="inp" type="text" id="order-company-name">
+                <input class="inp" type="text" id="order-company-name" name="order-company-name">
               </div>
             </div>
             <div class="form-row">

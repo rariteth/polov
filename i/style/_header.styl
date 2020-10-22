@@ -580,25 +580,38 @@
   .header__icons-group {
     display: flex;
     align-items: center;
+  }
 
-    .header__icon {
-      display: inline-block;
-      width: 40px; height: 40px;
+  .header__icon {
+    display: inline-block;
+    width: 40px; height: 40px;
+    position: relative;
+  }
+
+  .header__icon + .header__icon {
+    margin-left: 10px;
+
+    +media-lt(1400px) {
+      margin-left: 1px;
     }
+  }
 
-    .header__icon + .header__icon {
-      margin-left: 10px;
-
-      +media-lt(1400px) {
-        margin-left: 1px;
-      }
+  for $item in 'search' 'favorite' 'compare' 'basket' {
+    .header__icon--{$item} {
+      background: url('/i/' + $item + '-icon.svg') no-repeat 50%;
     }
+  }
 
-    for $item in 'search' 'favorite' 'compare' 'basket' {
-      .header__icon--{$item} {
-        background: url('/i/' + $item + '-icon.svg') no-repeat 50%;
-      }
-    }
+  .header__icon-counter {
+    width: 22px; height: @width;
+    line-height: @height;
+    text-align: center;
+    border-radius: 50%;
+    background: $orange;
+    color: $white;
+    font-size: 1.2rem;
+    position: absolute;
+    right: -4px; top: -1px;
   }
 
   .header__burger {

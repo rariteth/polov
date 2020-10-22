@@ -865,9 +865,14 @@
     border-radius: 5px;
 
     @media $handheld {
-      @extend .orange-btn;
-      color: $white;
       box-shadow: none;
+      background-color: $orange;
+      color: $white;
+
+      &:hover {
+        color: $white;
+        background-color: $black;
+      }
     }
 
     @media $small-mobile {

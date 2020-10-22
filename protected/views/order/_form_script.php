@@ -232,6 +232,24 @@
       rules: [
         {
           'action': 'show',
+          'dest': 'order-address',
+          'src': 'OrderDelivery[delivery_type_id]',
+          'srcValues': deliveryList
+        },
+        {
+          'action': 'show',
+          'dest': 'OrderPickpoint[pickpoint_id]',
+          'src': 'OrderDelivery[delivery_type_id]',
+          'srcValues': delivery.self
+        },
+        {
+          'action': 'show',
+          'dest': 'order-company-name',
+          'src': 'OrderPayment[payment_type_id]',
+          'srcValues': pay.bankTransfer
+        },
+        {
+          'action': 'show',
           'dest': 'OrderDelivery[address]',
           'src': 'OrderDelivery[delivery_type_id]',
           'srcValues': deliveryList

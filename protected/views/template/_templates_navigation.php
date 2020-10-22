@@ -141,7 +141,13 @@
           <a href="<?php echo $this->createUrl('index/index');?>" data-description="">Главная</a>
           <ul>
             <li>
+              <a href="/templates/catalogue_category/" data-description="">Каталог (категория)</a>
+            </li>
+            <li>
               <a href="/templates/catalogue_tiles/" data-description="">Каталог (плитка)</a>
+            </li>
+            <li>
+              <a href="/templates/catalogue_lines/" data-description="">Каталог (строки)</a>
               <ul>
                 <li><a href="<?php echo $this->createUrl('product/one', array('url' => 'oboi_bn_international'));?>" data-description="">Карточка</a></li>
               </ul>

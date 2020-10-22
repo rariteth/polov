@@ -126,12 +126,13 @@
         }
 
         var destElement = this._getElementByName(rule.dest);
+        var elementParent = destElement.closest('.form__fieldset-part').length ? destElement.closest('.form__fieldset-part') : destElement.parent().parent();
         if( equals ) {
-          destElement.parent().parent().show();
+          elementParent.show();
         }
         else {
           this._clearSelectedElements(destElement);
-          destElement.parent().parent().hide();
+          elementParent.hide();
         }
       break;
 

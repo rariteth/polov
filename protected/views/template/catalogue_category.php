@@ -1,20 +1,20 @@
 <div class="catalogue-page">
-  <div class="wrapper">
-    <?php $this->renderPartial('/_breadcrumbs');?>
-  </div>
-
-  <div class="wrapper">
-    <h1 class="catalogue-page__caption caption">
-      <?php echo Yii::app()->meta->setHeader('Каменно-полимерная плитка Alpine Floor')?>
-      <i class="text-hint">
-        <div class="text-hint__content">
-          <div class="text-container">
-            <p>После того, как вы сделаете заказ в нашем магазине, мы проверим, достаточно ли товара на складе поставщика и свяжемся с вами.<br>Не волнуйтесь, мы всегда предложим альтернативу или сориентируем по сроку готовности вашего заказа, если по какой-то причине выбранного товара не окажется в наличии.</p>
-            <p>Мы стремимся продавать по наиболее выгодной цене на рынке за счет прямого сотрудничества с поставщиками. К сожалению, не все из них могут в режиме online передавать нам остатки. Спасибо, что выбрали нас!</p>
+  <div class="catalogue-page__header">
+    <div class="catalogue-page__header-teaser"><img src="/f/category-teaser.jpg" alt=""></div>
+    <div class="wrapper">
+      <?php $this->renderPartial('/_breadcrumbs');?>
+      <h1 class="catalogue-page__caption caption">
+        <?php echo Yii::app()->meta->setHeader('Террасная доска')?>
+        <i class="text-hint">
+          <div class="text-hint__content">
+            <div class="text-container">
+              <p>После того, как вы сделаете заказ в нашем магазине, мы проверим, достаточно ли товара на складе поставщика и свяжемся с вами.<br>Не волнуйтесь, мы всегда предложим альтернативу или сориентируем по сроку готовности вашего заказа, если по какой-то причине выбранного товара не окажется в наличии.</p>
+              <p>Мы стремимся продавать по наиболее выгодной цене на рынке за счет прямого сотрудничества с поставщиками. К сожалению, не все из них могут в режиме online передавать нам остатки. Спасибо, что выбрали нас!</p>
+            </div>
           </div>
-        </div>
-      </i>
-    </h1>
+        </i>
+      </h1>
+    </div>
   </div>
 
   <div class="wrapper">

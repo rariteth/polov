@@ -1,4 +1,36 @@
 @critical catalogue-critical.css {
+  .catalogue-page__header {
+    min-height: 404px;
+    position: relative;
+    color: $white;
+    display: flex;
+    align-items: center;
+    margin-bottom: 35px;
+
+    @media $small-mobile {
+      min-height: 100vw;
+      align-items: flex-start;
+    }
+
+    .breadcrumbs {
+      padding-top: 20px;
+      position: absolute;
+      top: 0;
+    }
+  }
+
+  .catalogue-page__header-teaser {
+    width: 100%; height: 100%;
+    position: absolute;
+    left: 0; top: 0;
+    z-index: -1;
+
+    img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+  }
+
   .catalogue-page__layout {
     display: flex;
     padding-bottom: 125px;

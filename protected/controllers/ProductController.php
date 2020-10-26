@@ -259,9 +259,9 @@ class ProductController extends FController
      */
     $productModel = Product::model()->visible()->findByUrl($url);
 
-    $this->breadcrumbs = [
-      $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url]
-    ];
+    // $this->breadcrumbs = [
+    //   $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url]
+    // ];
 
     if( !empty($productModel->section) )
     {
@@ -294,8 +294,8 @@ class ProductController extends FController
     $data = array(
       'model' => $productModel,
       'similarDataProvider' => $productModel->getSimilarProducts(12, 't.dump DESC', $excludeFromRelatedList),
-      'relatedDataProvider' => $productModel->getFilteredRelatedHardProducts(),
-      'relatedGroupList' => $productModel->getGroupedRelatedProducts(),
+      // 'relatedDataProvider' => $productModel->getFilteredRelatedHardProducts(),
+      // 'relatedGroupList' => $productModel->getGroupedRelatedProducts(),
       'pickpointList' => $pickPointList
     );
 

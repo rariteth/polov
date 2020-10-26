@@ -202,6 +202,10 @@
       position: absolute;
       left: 0; top: 0;
 
+      &:focus {
+        border-color: $black;
+      }
+
       @media $handheld {
         width: 86px;
         line-height: 27px;
@@ -217,6 +221,15 @@
     position: absolute;
     top: 0;
     z-index: 2;
+    border-radius: 4px;
+
+    &:hover {
+      background: $orange;
+
+      &:before {
+        border-color: $white;
+      }
+    }
 
     @media $handheld {
       width: 23px; height: 29px;
@@ -229,6 +242,7 @@
       border-top: 2px solid $gray;
       position: absolute;
       left: 50%; top: 50%;
+      transition: all .25s ease;
 
       @media $handheld {
         width: 6px; height: @width;

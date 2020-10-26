@@ -73,6 +73,40 @@
   }
 }
 
+.text-select {
+  .selectric {
+    border: none;
+    border-bottom: 1px dashed $gray;
+    height: 20px;
+    line-height: @height;
+
+    .label {
+      height: 20px;
+      line-height: @height;
+      font-size: 1.2rem;
+      margin-left: 0;
+      margin-right: 20px;
+    }
+
+    .button {
+      width: 18px; height: 100%;
+
+      &:before {
+        width: 8px; height: @width;
+        border-color: $orange;
+        border-radius: 0;
+      }
+    }
+  }
+
+  .selectric-items {
+    li {
+      padding: 2px 5px;
+      font-size: 1.2rem;
+    }
+  }
+}
+
 
 // alertify
 

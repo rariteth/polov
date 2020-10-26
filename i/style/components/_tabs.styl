@@ -16,6 +16,18 @@
     font-weight: $bold;
     margin-bottom: 1.5em;
 
+    @media $small-handheld {
+      font-size: 1.8rem;
+    }
+
+    +media-lt(720px) {
+      font-size: 1.6rem;
+    }
+
+    +media-lt(600px) {
+      font-size: 1.4rem;
+    }
+
     li {
       list-style: none;
     }
@@ -29,6 +41,10 @@
       color: $dark-gray;
       padding-top: .65em;
       position: relative;
+
+      +media-lt(600px) {
+        padding-top: 1.25em;
+      }
 
       &:before {
         content: '';
@@ -142,5 +158,21 @@
 
   @media $small-mobile {
     font-size: 1.8rem;
+  }
+}
+
+.tabs--mobile-spoilers {
+  @media $small-mobile {
+    .tabs-nav {
+      display: none;
+    }
+
+    .tabs-panel {
+      display: block !important;
+    }
+
+    .tabs-panel + .tabs-panel {
+      margin-top: -1px;
+    }
   }
 }

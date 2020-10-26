@@ -27,7 +27,6 @@ $('.js-homepage-slider').each(function() {
     appendArrows: '.homepage-slider__controls',
     appendDots: '.homepage-slider__controls',
     pauseOnHover: false,
-
   });
 });
 
@@ -74,24 +73,40 @@ $(function() {
   }).trigger('sliders-init');
 });
 
-$('.js-gallery-slider').each(function() {
-  const $this = $(this);
-  const $parent = $this.parent();
+$(function() {
+  $('.js-gallery-thumbs').each(function() {
+    const $this = $(this);
 
-  $this.slick({
-    slidesToShow: 5,
-    slidesToScroll: 1,
-    infinite: false,
-    arrows: true,
-    appendArrows: $parent,
-    responsive: [
-      {
-        breakpoint: SMALL_MOBILE_WIDTH + 1,
-        settings: {
-          slidesToShow: 4,
-        },
-      },
-    ],
+    $this.slick({
+      vertical: true,
+      slidesToShow: 6,
+      slidesToScroll: 1,
+      infinite: false,
+      arrows: false,
+      dots: false,
+      asNavFor: '.js-gallery-slider',
+      focusOnSelect: true,
+    });
+  });
+
+  $('.js-gallery-slider').each(function() {
+    const $this = $(this);
+
+    $this.slick({
+      slidesToShow: 1,
+      slidesToScroll: 1,
+      infinite: false,
+      arrows: false,
+      dots: false,
+      asNavFor: '.js-gallery-thumbs',
+      responsive: [
+        {
+          breakpoint: SMALL_MOBILE_WIDTH,
+          settings: {
+            dots: true,
+          },
+        }
+      ],
+    });
   });
 });
-

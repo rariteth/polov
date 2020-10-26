@@ -237,6 +237,14 @@
     }
   }
 
+  .vitrine--one-line {
+    @media $notebook-and-less {
+      .product:nth-child(3) ~ .product {
+        display: none;
+      }
+    }
+  }
+
   .vitrine--handheld-scroll {
     @media $handheld {
       display: flex;
@@ -280,6 +288,13 @@
           margin-left: 13px;
           margin-right: 13px;
         }
+      }
+    }
+
+    +media-lt(700px) {
+      .product {
+        width: 40vw;
+        min-width: 40vw;
       }
     }
   }
@@ -541,5 +556,10 @@
     border-radius: 5px;
     left: 29px; bottom: 32px;
     width: calc(100% - 58px);
+  }
+
+  .vitrine-section {
+    padding-top: 40px;
+    padding-bottom: 40px;
   }
 }

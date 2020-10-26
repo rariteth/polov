@@ -9,14 +9,7 @@
 ?>
 
 <div id="js-card-price-app" class="product-card__controls-column" data-default-offer='<?=$model->getBasketObjectJson()?>' data-target-button=".js-cart-basket-button">
-  <?php if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
-    <div class="product-card__availability product-card__availability--not-avail">Под заказ</div>
-  <?php } else if ( $model->dump == ProductDump::AVAILABLE_ORDER ) { ?>
-    <div class="product-card__availability product-card__availability--not-avail">Под заказ</div>
-  <?php } else { ?>
-    <div class="product-card__availability product-card__availability--avail">В наличии</div>
-  <?php }?>
-
+  <?php /*
   <?php if( $offers = $model->getOffersWithParameter(false) ) {?>
 
     <?php if($defaultOffer = $model->getSomeOffer()) {?>
@@ -56,60 +49,107 @@
     </div>
   <?php }?>
 
-  <div class="product-card__price-block">
-    <price-component :price="this.offer.price" :old-price="this.offer.oldPrice" inline-template>
-      <div class="product-card__price-group">
-        <div class="product-card__old-price" v-if="oldPrice">
-          <span v-html="oldPriceFormatted"></span>
-          <div class="product-card__discount" v-html="economyPercentFormatted"></div>
-        </div>
-        <div class="product-card__price" v-html="priceFormatted"><?php echo PriceHelper::price($model->getPrice(), ' <span class="currency"><span>₽</span></span>');?></div>
+  */ ?>
+
+  <price-component :price="this.offer.price" :old-price="this.offer.oldPrice" currency-suffix=" руб." inline-template>
+    <div class="product-card__price-block">
+      <table class="product-card__price-layout">
+        <tr>
+          <th>Цена за 1 м2:</th>
+          <td>
+            <div class="product-card__old-price" v-if="oldPrice">
+              <span v-html="oldPriceFormatted"></span>
+              <?php // <div class="product-card__discount" v-html="economyPercentFormatted"></div> ?>
+            </div>
+            <div class="product-card__price"><span v-html="priceFormatted"><?php echo PriceHelper::price($model->getPrice(), ' руб.');?></span> / м&sup2;</div>
+          </td>
+        </tr>
+        <tr class="mobile-column">
+          <th>Для Вашей площади:</th>
+          <td><input type="text" class="inp" value="2.23"> <span class="unit">м&sup2;</span></td>
+        </tr>
+        <tr class="mobile-column">
+          <th>Нужно использовать:</th>
+          <td>
+            <div class="spinner js-spinner">
+              <button class="spinner__control spinner__control--down js-spinner-down"></button>
+              <input type="text" class="inp" value="1">
+              <button class="spinner__control spinner__control--up js-spinner-up"></button>
+              <span class="spinner__units">уп. (2.23) м2</span>
+            </div>
+            <span class="unit only-small-mobile">уп. (2.23) м2</span>
+          </td>
+        </tr>
+        <tr class="product-card__price-amount mobile-column">
+          <th>В одной упаковке: <span> 2.23 м&sup2;</span></th>
+          <td>
+            <span class="select-container text-select">
+              <select class="js-init-later">
+                <option>без запаса</option>
+                <option>с запасом</option>
+              </select>
+            </span>
+            <i class="text-hint">
+              <div class="text-hint__content">
+                <div class="text-container">
+                  <p>Lorem ipsum dolor sit amet, consectetur, adipisicing elit. In autem cupiditate similique, molestias quisquam, vero quasi nisi praesentium amet nemo sit doloremque ea alias reprehenderit modi incidunt est ipsa aliquid?</p>
+                </div>
+              </div>
+            </i>
+          </td>
+        </tr>
+      </table>
+      <div class="product-card__minimal-offer">Мин. заказ 1,512м2. Предоплата.</div>
+      <div class="product-card__economy">
+        Вы экономите: <span>1 699 руб.</span>
       </div>
-    </price-component>
-
-    <div class="product-card__controls">
-      <?php echo $this->basket->ui->buttonAdd($model,
-        array('Купить', 'В корзину'),
-        array(
-          'class' => 'js-cart-basket-button product-card__buy-btn',
-          'href' => $this->createUrl('order/firstStep'),
-        ),
-        \argilla\collection\ui\BasketUI::BT_ADD_ALWAYS
-      )?>
-
-      <?php echo $this->basket->ui->getFastOrderUI()->button($model, 'Купить в один клик', ['class' => 'product-card__fast-order-link'], [
-        'name' => $model->getName(),
-        'url' => $model->getUrl(),
-        'img' => $model->image->pre
-      ])?>
+      <div class="product-card__total-price-label">Ваша цена:</div>
+      <div class="product-card__total-price">
+        3 789 руб.
+        <i class="text-hint">
+          <div class="text-hint__content">
+            <div class="text-container">
+              <p>Lorem ipsum dolor sit amet, consectetur, adipisicing elit. In autem cupiditate similique, molestias quisquam, vero quasi nisi praesentium amet nemo sit doloremque ea alias reprehenderit modi incidunt est ipsa aliquid?</p>
+            </div>
+          </div>
+        </i>
+      </div>
     </div>
+  </price-component>
+
+  <div class="product-card__controls">
+    <?php echo $this->basket->ui->buttonAdd($model,
+      array('Добавить в корзину', 'Перейти в корзину'),
+      array(
+        'class' => 'js-cart-basket-button product-card__buy-btn',
+        'href' => $this->createUrl('order/firstStep'),
+      ),
+      \argilla\collection\ui\BasketUI::BT_ADD_ALWAYS
+    )?>
+
+    <?php echo $this->basket->ui->getFastOrderUI()->button($model, 'Купить в один клик', ['class' => 'product-card__fast-order-link'], [
+      'name' => $model->getName(),
+      'url' => $model->getUrl(),
+      'img' => $model->image->pre
+    ])?>
   </div>
 
-  <div class="product-card__actions">
-    <div class="item">
-      <?php echo $this->favorite->ui->buttonAdd($model, 'В избранное', array('class' => 'product-card__favorite-btn'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE) ?>
+  <div class="product-card__order-disclaimer">
+    <div class="product-card__order-disclaimer-text">
+      После заказа товара менеджер магазина проверит наличие товара у&nbsp;поставщика.
     </div>
-    <div class="item">
-      <?php echo $this->compare->ui->buttonAdd($model, 'В сравнение', array('class' => 'product-card__compare-btn'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE) ?>
-    </div>
-    <div class="item">
-      <a class="product-card__share-btn" href="">Поделиться</a>
-      <div class="product-card__share-socials ya-share2" data-services="facebook,vkontakte,odnoklassniki,twitter" data-bare></div>
-    </div>
+    <i class="text-hint">
+      <div class="text-hint__content">
+        <div class="text-container">
+          <p>
+            После того, как вы&nbsp;сделаете заказ в&nbsp;нашем магазине, мы&nbsp;проверим, достаточно&nbsp;ли товара на&nbsp;складе поставщика и&nbsp;свяжемся с&nbsp;вами.<br>
+            Не&nbsp;волнуйтесь, мы&nbsp;всегда предложим альтернативу или сориентируем по&nbsp;сроку готовности вашего заказа, если по&nbsp;какой-то причине выбранного товара не&nbsp;окажется в&nbsp;наличии.
+          </p>
+          <p>
+            Мы&nbsp;стремимся продавать по&nbsp;наиболее выгодной цене на&nbsp;рынке за&nbsp;счет прямого сотрудничества с&nbsp;поставщиками. К&nbsp;сожалению, не&nbsp;все из&nbsp;них могут в&nbsp;режиме online передавать нам остатки. Спасибо, что выбрали нас!
+          </p>
+        </div>
+      </div>
+    </i>
   </div>
-
-  <div class="product-card__delivery">
-    <div class="product-card__delivery-caption">Доставка</div>
-    <div class="product-card__delivery-text">
-      <p>Ваш город: <a class="js-geolocation-anchor" href="#">Москва</a></p>
-      <p>
-        Стоимость доставки - 500 рублей в пределах МКАД,<br>
-        срок доставки 2-3 дня
-      </p>
-    </div>
-    <div class="product-card__delivery-more-link">
-      <a href="">Подробнее о доставке</a>
-    </div>
-  </div>
-
 </div>

@@ -149,7 +149,7 @@
             <li>
               <a href="/templates/catalogue_lines/" data-description="">Каталог (строки)</a>
               <ul>
-                <li><a href="<?php echo $this->createUrl('product/one', array('url' => 'oboi_bn_international'));?>" data-description="">Карточка</a></li>
+                <li><a href="<?php echo $this->createUrl('product/one', array('url' => 'spc_vinil_alpine_floor_grand_sequia_eco_115_kamfora'));?>" data-description="">Карточка</a></li>
               </ul>
             </li>
             <li><a href="/templates/basket_step_1/" data-description="">Корзина (шаг 1)</a></li>

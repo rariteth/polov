@@ -5,7 +5,7 @@ import { $BODY } from './globals.js';
 // ---------
 
 $DOCUMENT.on('initSelectric yiiListViewUpdated', () => {
-  $('select').selectric({
+  $('select:not(.js-init-later)').selectric({
     disableOnMobile: false,
     nativeOnMobile: true,
   });

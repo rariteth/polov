@@ -46,6 +46,10 @@ window.initPriceApp = function() {
       this.$nextTick(function() {
         this.offer = JSON.parse(this.$el.getAttribute('data-default-offer'));
         this.targetButton = this.$el.getAttribute('data-target-button');
+        $(this.$el).find('select.js-init-later').selectric({
+          disableOnMobile: false,
+          nativeOnMobile: true,
+        });
       });
     },
     watch: {

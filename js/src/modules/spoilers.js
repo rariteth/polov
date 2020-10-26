@@ -69,4 +69,10 @@ $(function() {
     $(this).parent().find('ul').toggleClass('is-expanded');
   });
 
+  $('.js-toggle-all-params').click(function(e) {
+    e.preventDefault();
+
+    $(this).prev().toggleClass('is-expanded');
+  });
+
 });

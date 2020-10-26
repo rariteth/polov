@@ -69,12 +69,25 @@
   }
 
   .h3 {
-    font-size: 1.8rem;
-    font-weight: bold;
+    font-size: 2rem;
+    font-weight: $semi-bold;
+  }
+
+  .h3.big {
+    font-size: 2.4rem;
+
+    @media $small-handheld {
+      font-size: 2rem;
+    }
   }
 
   .h4 {
-    font-size: 1rem;
+    font-size: 1.8rem;
+    font-weight: $semi-bold;
+
+    @media $small-mobile {
+      font-size: 1.5rem;
+    }
   }
 
   .caption {
@@ -202,11 +215,15 @@ for $i in (10..40) {
 }
 
 .bold, .bb {
-  font-weight: bold;
+  font-weight: $bold;
 }
 
 .medium, .mm {
   font-weight: $medium;
+}
+
+.semi-bold, .sb {
+  font-weight: $semi-bold;
 }
 
 
@@ -249,6 +266,10 @@ for $i in (10..40) {
   color: $white;
 }
 
+.orange, a.orange {
+  color: $orange;
+}
+
 
 // Text align
 
@@ -284,12 +305,16 @@ for $i in (10..40) {
   * + ul,
   * + ol,
   * + div {
-    margin-top: 1em;
+    margin-top: 1.25em;
+  }
+
+  * + blockquote {
+    margin-top: 2em;
   }
 
   h1, h2, h3, h4,
   .h1, .h2, .h3, .h4 {
-    margin-bottom: 1em;
+    margin-bottom: .75em;
 
     & + * {
       margin-top: 0;
@@ -302,9 +327,29 @@ for $i in (10..40) {
   * + h4,
   * + .h1,
   * + .h2,
-  * + .h3,
+  * + .h3 {
+    margin-top: 3em;
+  }
+
   * + .h4 {
-    margin-top: 2.5em;
+    margin-top: 1.5em;
+  }
+
+  blockquote {
+    background: $sand;
+    border-radius: 4px;
+    padding: 25px 22px;
+
+    a:not([class]) {
+      padding-bottom: 0;
+    }
+
+    @media $small-mobile {
+      margin-left: -13px;
+      margin-right: @margin-left;
+      padding-left: 13px;
+      padding-right: @padding-left;
+    }
   }
 
   img {
@@ -313,8 +358,49 @@ for $i in (10..40) {
   }
 
   ol {
-    margin-left: 1.25em;
-    list-style-position: outside;
+    margin-left: 0;
+    counter-reset: custom-list;
+
+    li {
+      padding-left: 25px;
+      position: relative;
+      list-style: none;
+      padding-top: .5em;
+
+      @media $small-mobile {
+        padding-top: .25em;
+      }
+
+      &:before {
+        counter-increment: custom-list;
+        content: counter(custom-list) '.';
+        color: $orange;
+        font-size: 2.4rem;
+        font-weight: $bold;
+        position: absolute;
+        left: 0; top: 0;
+
+        @media $small-mobile {
+          font-size: 1.8rem;
+        }
+      }
+    }
+  }
+
+  ol ul {
+    margin-left: 0 !important;
+
+    li {
+      padding-left: 10px;
+      margin-bottom: .25em;
+      margin-top: .25em;
+      padding-top: 0;
+    }
+
+    li:before {
+      font-size: .5em;
+      margin-top: 1em;
+    }
   }
 
   ul > li {
@@ -326,17 +412,17 @@ for $i in (10..40) {
       display: inline-block;
       position: absolute;
       left: 0; top: -.2em;
-      color: $red;
+      color: $orange;
     }
   }
 
   li {
-    padding-left: 1.25em;
+    padding-left: 20px;
     position: relative;
   }
 
   li {
-    margin: .25em 0;
+    margin: .5em 0;
 
     > ul, ol {
       margin-left: 1em;
@@ -344,18 +430,34 @@ for $i in (10..40) {
   }
 
   hr {
-    margin-left: -5vw;
-    margin-right: -5vw;
+    background: $gray;
+    margin-top: 3em;
+    margin-bottom: 1.5em;
+  }
 
-    +media-lt(1800px) {
-      margin-left: -20px;
-      margin-right: -20px;
+  a:not([class]) {
+    color: $orange;
+    text-decoration: none;
+    padding-bottom: .25em;
+
+    @media $not-small-mobile {
+      border-bottom: 1px dashed $gray;
     }
 
-    @media $small-mobile {
-      margin-left: -10px;
-      margin-right: -10px;
+    &:hover {
+      color: $black;
+      border-bottom-color: $orange;
     }
+  }
+
+  .small-text,
+  &.small-text {
+    font-size: 0.875em;
+  }
+
+  .big-text,
+  &.big-text {
+    font-size: 1.143em;
   }
 }
 
@@ -395,5 +497,29 @@ hr {
 
   &.ar-4by3 {
     padding-bottom: (3 / 4) * 100%; // 4:3 aspect ratio
+  }
+}
+
+.video-placeholder {
+  display: inline-block;
+  line-height: 0;
+  position: relative;
+
+  img {
+    margin: 0;
+  }
+
+  &:after {
+    content: '';
+    display: block;
+    width: 100%; height: 100%;
+    background: url(/i/play-icon.svg) no-repeat 50%;
+    position: absolute;
+    left: 0; top: 0;
+    transition: all .25s ease;
+  }
+
+  &:hover:after {
+    background-color: rgba($black, .2);
   }
 }

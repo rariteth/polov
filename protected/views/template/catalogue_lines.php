@@ -187,7 +187,7 @@
               </select>
             </span>
           </div>
-          <div class="catalogue-page__sorting-group catalogue-page__sorting-group--last not-small-handheld">
+          <div class="catalogue-page__sorting-group catalogue-page__sorting-group--last only-desktop">
             <span class="catalogue-page__sorting-label">Вид:</span>
             <div class="catalogue-page__view-icons">
               <button class="item item--tiles"><?php echo file_get_contents(dirname(__DIR__, 3) . '/i/view-icon-tiles.svg'); ?></button>

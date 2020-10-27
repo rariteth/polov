@@ -41,13 +41,13 @@ let PriceComponent = {
     },
     priceFormatted() {
       if (this.price > 0)
-        return this.price.toLocaleString() + this.currencySuffix;
+        return this.price.toLocaleString('ru-RU') + this.currencySuffix;
 
       return this.emptyPriceText;
     },
     oldPriceFormatted() {
       if (this.oldPrice > 0)
-        return this.oldPrice.toLocaleString() + this.currencySuffix;
+        return this.oldPrice.toLocaleString('ru-RU') + this.currencySuffix;
 
       return this.emptyPriceText;
     },

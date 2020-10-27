@@ -53,56 +53,125 @@
 
   <price-component :price="this.offer.price" :old-price="this.offer.oldPrice" currency-suffix=" руб." inline-template>
     <div class="product-card__price-block">
-      <table class="product-card__price-layout">
-        <tr>
-          <th>Цена за 1 м2:</th>
-          <td>
-            <div class="product-card__old-price" v-if="oldPrice">
-              <span v-html="oldPriceFormatted"></span>
-              <?php // <div class="product-card__discount" v-html="economyPercentFormatted"></div> ?>
-            </div>
-            <div class="product-card__price"><span v-html="priceFormatted"><?php echo PriceHelper::price($model->getPrice(), ' руб.');?></span> / м&sup2;</div>
-          </td>
-        </tr>
-        <tr class="mobile-column">
-          <th>Для Вашей площади:</th>
-          <td><input type="text" class="inp" value="2.23"> <span class="unit">м&sup2;</span></td>
-        </tr>
-        <tr class="mobile-column">
-          <th>Нужно использовать:</th>
-          <td>
-            <div class="spinner js-spinner">
-              <button class="spinner__control spinner__control--down js-spinner-down"></button>
-              <input type="text" class="inp" value="1">
-              <button class="spinner__control spinner__control--up js-spinner-up"></button>
-              <span class="spinner__units">уп. (2.23) м2</span>
-            </div>
-            <span class="unit only-small-mobile">уп. (2.23) м2</span>
-          </td>
-        </tr>
-        <tr class="product-card__price-amount mobile-column">
-          <th>В одной упаковке: <span> 2.23 м&sup2;</span></th>
-          <td>
-            <span class="select-container text-select">
-              <select class="js-init-later">
-                <option>без запаса</option>
-                <option>с запасом</option>
-              </select>
-            </span>
-            <i class="text-hint">
-              <div class="text-hint__content">
-                <div class="text-container">
-                  <p>Lorem ipsum dolor sit amet, consectetur, adipisicing elit. In autem cupiditate similique, molestias quisquam, vero quasi nisi praesentium amet nemo sit doloremque ea alias reprehenderit modi incidunt est ipsa aliquid?</p>
-                </div>
+      <?php if ($model->getArticul() != 2) {?>
+        <table class="product-card__price-layout">
+          <tr>
+            <th>Цена за 1 м2:</th>
+            <td>
+              <div class="product-card__old-price" v-if="oldPrice">
+                <span v-html="oldPriceFormatted"></span>
+                <?php // <div class="product-card__discount" v-html="economyPercentFormatted"></div> ?>
               </div>
-            </i>
-          </td>
-        </tr>
-      </table>
-      <div class="product-card__minimal-offer">Мин. заказ 1,512м2. Предоплата.</div>
-      <div class="product-card__economy">
-        Вы экономите: <span>1 699 руб.</span>
-      </div>
+              <div class="product-card__price"><span v-html="priceFormatted"><?php echo PriceHelper::price($model->getPrice(), ' руб.');?></span> / м&sup2;</div>
+            </td>
+          </tr>
+          <tr class="mobile-column">
+            <th>Для Вашей площади:</th>
+            <td><input type="text" class="inp" value="2.23"> <span class="unit">м&sup2;</span></td>
+          </tr>
+          <tr class="mobile-column">
+            <th>Нужно использовать:</th>
+            <td>
+              <div class="spinner js-spinner">
+                <button class="spinner__control spinner__control--down js-spinner-down"></button>
+                <input type="text" class="inp" value="1">
+                <button class="spinner__control spinner__control--up js-spinner-up"></button>
+                <span class="spinner__units">уп. (2.23) м2</span>
+              </div>
+              <span class="unit only-small-mobile">уп. (2.23) м2</span>
+            </td>
+          </tr>
+          <tr class="product-card__price-amount mobile-column">
+            <th>В одной упаковке: <span> 2.23 м&sup2;</span></th>
+            <td>
+              <span class="select-container text-select">
+                <select class="js-init-later">
+                  <option>без запаса</option>
+                  <option>с запасом</option>
+                </select>
+              </span>
+              <i class="text-hint">
+                <div class="text-hint__content">
+                  <div class="text-container">
+                    <p>Lorem ipsum dolor sit amet, consectetur, adipisicing elit. In autem cupiditate similique, molestias quisquam, vero quasi nisi praesentium amet nemo sit doloremque ea alias reprehenderit modi incidunt est ipsa aliquid?</p>
+                  </div>
+                </div>
+              </i>
+            </td>
+          </tr>
+        </table>
+      <?php } else { ?>
+        <div class="product-card__variants">
+          <div class="product-card__variants-group">
+            <div class="product-card__variants-label">Цвет:</div>
+            <ul class="product-card__variants-list">
+              <li>
+                <label class="radio js-radio">
+                  <input type="radio" name="product-color">Коричневый
+                </label>
+              </li>
+              <li>
+                <label class="radio js-radio">
+                  <input type="radio" name="product-color">Черный
+                </label>
+              </li>
+              <li>
+                <label class="radio js-radio">
+                  <input type="radio" name="product-color">Натуральный
+                </label>
+              </li>
+              <li>
+                <label class="radio js-radio">
+                  <input type="radio" name="product-color">Серый
+                </label>
+              </li>
+            </ul>
+          </div>
+          <div class="product-card__variants-group">
+            <div class="product-card__variants-label">Длина:</div>
+            <ul class="product-card__variants-list">
+              <li>
+                <label class="radio js-radio">
+                  <input type="radio" name="product-length">2 м
+                </label>
+              </li>
+              <li>
+                <label class="radio js-radio">
+                  <input type="radio" name="product-length">3 м
+                </label>
+              </li>
+              <li>
+                <label class="radio js-radio">
+                  <input type="radio" name="product-length">4 м
+                </label>
+              </li>
+              <li>
+                <label class="radio js-radio">
+                  <input type="radio" name="product-length">6 м
+                </label>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="product-card__amount">
+          <span class="product-card__amount-label">Количество:</span>
+          <div class="spinner js-spinner">
+            <button class="spinner__control spinner__control--down js-spinner-down"></button>
+            <input type="text" class="inp" value="1">
+            <button class="spinner__control spinner__control--up js-spinner-up"></button>
+          </div>
+        </div>
+      <?php } ?>
+      <?php if ($model->getArticul() != 2) {?>
+        <div class="product-card__minimal-offer">Мин. заказ 1,512м2. Предоплата.</div>
+      <?php } else { ?>
+        <div class="product-card__minimal-offer">Мин. заказ 10 тыс. руб. Предоплата.</div>
+      <?php } ?>
+      <?php if ($model->getArticul() != 2) {?>
+        <div class="product-card__economy">
+          Вы экономите: <span>1 699 руб.</span>
+        </div>
+      <?php } ?>
       <div class="product-card__total-price-label">Ваша цена:</div>
       <div class="product-card__total-price">
         3 789 руб.
@@ -133,6 +202,180 @@
       'img' => $model->image->pre
     ])?>
   </div>
+
+  <?php if ($model->getArticul() == 3) {?>
+    <div class="product-card__related-block">
+      <div class="product-card__related-block-caption">Мы думаем вам понадобится</div>
+      <div class="product-card__related-block-text">
+        Мы&nbsp;подобрали ряд сопутствующих товаров которые рекомендуем приобрести.<br>
+        Пожалуйста ознакомьтесь со&nbsp;списком товаров.
+      </div>
+      <a class="product-card__related-block-link js-overlay" href="#related-popup">Вам может понадобиться</a>
+    </div>
+    <div class="popup related-popup" id="related-popup">
+      <button class="popup__close js-close-popup"></button>
+      <div class="popup__caption">Вам может понадобиться</div>
+      <div class="vitrine">
+        <div class="product">
+          <a class="product__image" href="">
+            <img src="/f/product-5.jpg" alt="">
+          </a>
+          <div class="product__icons action-icons">
+            <div class="item item--gift"></div>
+            <div class="item item--samples"></div>
+            <div class="item item--spc"></div>
+          </div>
+          <div class="product__content">
+            <div class="product__name">
+              <a href="">Пробковая подложка в рулонах Wicanders, толщина 3 мм</a>
+            </div>
+          </div>
+          <div class="product__controls">
+            <div class="product__actions">
+              <a class="item item--favorite" href=""></a>
+              <a class="item item--compare" href=""></a>
+              <a class="item item--zoom" href="/f/product-4.jpg" data-fancybox></a>
+            </div>
+            <div class="product__price-container">
+              <div class="product__price">
+                <div class="old-price">2 999 руб.</div>
+                <div class="price">1 999 руб.</div>
+              </div>
+              <div class="product__unit">
+                /м&sup2;
+              </div>
+            </div>
+            <div class="product__buy-block">
+              <div class="spinner js-spinner">
+                <button class="spinner__control spinner__control--down js-spinner-down"></button>
+                <input type="text" class="inp" value="1">
+                <button class="spinner__control spinner__control--up js-spinner-up"></button>
+              </div>
+              <a class="product__buy-button" href="">Купить</a>
+            </div>
+          </div>
+        </div>
+        <div class="product">
+          <a class="product__image" href="">
+            <img src="/f/product-6.jpg" alt="">
+          </a>
+          <div class="product__icons action-icons">
+            <div class="item item--gift"></div>
+            <div class="item item--samples"></div>
+            <div class="item item--spc"></div>
+          </div>
+          <div class="product__content">
+            <div class="product__name">
+              <a href="">Чистящее средство для пола Bona Cleaner, 1 л</a>
+            </div>
+          </div>
+          <div class="product__controls">
+            <div class="product__actions">
+              <a class="item item--favorite" href=""></a>
+              <a class="item item--compare" href=""></a>
+              <a class="item item--zoom" href="/f/product-5.jpg" data-fancybox></a>
+            </div>
+            <div class="product__price-container">
+              <div class="product__price">
+                <div class="price">1 999 руб.</div>
+              </div>
+              <div class="product__unit">
+                /штука
+              </div>
+            </div>
+            <div class="product__buy-block">
+              <div class="spinner js-spinner">
+                <button class="spinner__control spinner__control--down js-spinner-down"></button>
+                <input type="text" class="inp" value="1">
+                <button class="spinner__control spinner__control--up js-spinner-up"></button>
+              </div>
+              <a class="product__buy-button" href="">Купить</a>
+            </div>
+          </div>
+        </div>
+        <div class="product">
+          <a class="product__image" href="">
+            <img src="/f/product-7.jpg" alt="">
+          </a>
+          <div class="product__icons action-icons">
+            <div class="item item--gift"></div>
+            <div class="item item--samples"></div>
+            <div class="item item--spc"></div>
+          </div>
+          <div class="product__content">
+            <div class="product__name">
+              <a href="">Зубчатый шпатель для нанесения клея на плитку ПВХ, зубья 2х1,5 мм</a>
+            </div>
+          </div>
+          <div class="product__controls">
+            <div class="product__actions">
+              <a class="item item--favorite" href=""></a>
+              <a class="item item--compare" href=""></a>
+              <a class="item item--zoom" href="/f/product-6.jpg" data-fancybox></a>
+            </div>
+            <div class="product__price-container">
+              <div class="product__price">
+                <div class="price">1 999 руб.</div>
+              </div>
+              <div class="product__unit">
+                /штука
+              </div>
+            </div>
+            <div class="product__buy-block">
+              <div class="spinner js-spinner">
+                <button class="spinner__control spinner__control--down js-spinner-down"></button>
+                <input type="text" class="inp" value="1">
+                <button class="spinner__control spinner__control--up js-spinner-up"></button>
+              </div>
+              <a class="product__buy-button" href="">Купить</a>
+            </div>
+          </div>
+        </div>
+        <div class="product">
+          <a class="product__image" href="">
+            <img src="/f/product-8.jpg" alt="">
+          </a>
+          <div class="product__icons action-icons">
+            <div class="item item--gift"></div>
+            <div class="item item--samples"></div>
+            <div class="item item--spc"></div>
+          </div>
+          <div class="product__content">
+            <div class="product__name">
+              <a href="">Масло для террас Terrassen-Ol для наружных работ</a>
+            </div>
+          </div>
+          <div class="product__controls">
+            <div class="product__actions">
+              <a class="item item--favorite" href=""></a>
+              <a class="item item--compare" href=""></a>
+              <a class="item item--zoom" href="/f/product-7.jpg" data-fancybox></a>
+            </div>
+            <div class="product__price-container">
+              <div class="product__price">
+                <div class="price">1 999 руб.</div>
+              </div>
+              <div class="product__unit">
+                /штука
+              </div>
+            </div>
+            <div class="product__buy-block">
+              <div class="spinner js-spinner">
+                <button class="spinner__control spinner__control--down js-spinner-down"></button>
+                <input type="text" class="inp" value="1">
+                <button class="spinner__control spinner__control--up js-spinner-up"></button>
+              </div>
+              <a class="product__buy-button" href="">Купить</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="related-popup__footer">
+        <a class="related-popup__buy-button" href="">Добавить всё в корзину</a>
+        <a class="related-popup__to-basket-button" href="<?php echo $this->createUrl('order/firstStep')?>">Перейти в корзину</a>
+      </div>
+    </div>
+  <?php } ?>
 
   <div class="product-card__order-disclaimer">
     <div class="product-card__order-disclaimer-text">

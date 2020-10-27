@@ -20,26 +20,47 @@
   height: 40px;
   border-radius: 50%;
   position: absolute;
-  top: 15px; right: 15px;
+  top: 10px; right: 10px;
   transform: rotate(45deg);
   cursor: pointer;
 
   &:before, &:after {
     content: '';
     display: block;
-    background: $black;
+    background: $gray;
     position: absolute;
     top: 50%; left: 50%;
     transform: translate(-50%, -50%);
     border-radius: 2px;
+    transition: all .25s ease;
   }
 
   &:before {
-    width: 24px; height: 3px;
+    width: 13px; height: 2px;
   }
 
   &:after {
-    width: 3px; height: 24px;
+    width: 2px; height: 13px;
+  }
+
+  &:hover {
+    &:before, &:after {
+      background: $black;
+    }
+  }
+}
+
+.popup__caption {
+  font-size: 3.6rem;
+  font-weight: $bold;
+  margin-bottom: .75em;
+
+  @media $small-handheld {
+    font-size: 2.8rem;
+  }
+
+  @media $small-mobile {
+    font-size: 2rem;
   }
 }
 
@@ -216,5 +237,67 @@
     font-size: 1.8rem;
     color: $dark-gray;
     margin-left: 30px;
+  }
+}
+
+.related-popup {
+  width: calc(100% - 88px);
+  padding: 42px 53px 62px;
+
+  @media $handheld {
+    width: 100%;
+  }
+
+  @media $small-mobile {
+    padding: 40px 15px 20px;
+  }
+
+  .vitrine {
+    @media $small-handheld {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @media $small-mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.related-popup__footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 60px;
+
+  @media $small-mobile {
+    display: block;
+  }
+}
+
+.related-popup__buy-button,
+.related-popup__to-basket-button {
+  width: 392px;
+  line-height: 50px;
+  border-radius: 4px;
+  font-size: 1.6rem;
+  font-weight: $semi-bold;
+
+  @media $small-mobile {
+    width: 100%;
+  }
+}
+
+.related-popup__buy-button {
+  @extend .btn, .orange-btn;
+}
+
+.related-popup__to-basket-button {
+  @extend .btn, .gray-bordered-btn;
+
+  @media $not-small-mobile {
+    margin-left: 28px;
+  }
+
+  @media $small-mobile {
+    margin-top: 10px;
   }
 }

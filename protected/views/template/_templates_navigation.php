@@ -150,6 +150,8 @@
               <a href="/templates/catalogue_lines/" data-description="">Каталог (строки)</a>
               <ul>
                 <li><a href="<?php echo $this->createUrl('product/one', array('url' => 'spc_vinil_alpine_floor_grand_sequia_eco_115_kamfora'));?>" data-description="">Карточка</a></li>
+                <li><a href="<?php echo $this->createUrl('product/one', array('url' => 'm_decking_natur_dub'));?>" data-description="">Карточка с вариантами</a></li>
+                <li><a href="<?php echo $this->createUrl('product/one', array('url' => 'spc_vinil_alpine_floor_grand_sequia_eco_115'));?>" data-description="">Карточка с сопутствующими товарами</a></li>
               </ul>
             </li>
             <li><a href="/templates/basket_step_1/" data-description="">Корзина (шаг 1)</a></li>
@@ -254,16 +256,16 @@
     $(function(){
       changeDescription();
 
-      var scrollHeight = $(window).height() - $('.template-description-block').position().top - 10;
-      $('.template-description-block').css( 'height', scrollHeight );
-      $('.templates-map').css( 'height', $('.templates-map-container').height() );
+      // var scrollHeight = $(window).height() - $('.template-description-block').position().top - 10;
+      // $('.template-description-block').css( 'height', scrollHeight );
+      // $('.templates-map').css( 'height', $('.templates-map-container').height() );
       // new perfectScrollbar($('.scroll-pane')[0]);
     })
 
     $(window).resize(function(){
-      var scrollHeight = $(window).height() - $('.template-description-block').position().top - 10;
-      $('.template-description-block').css( 'height', scrollHeight );
-      $('.templates-map').css( 'height', $('.templates-map-container').height() );
+      // var scrollHeight = $(window).height() - $('.template-description-block').position().top - 10;
+      // $('.template-description-block').css( 'height', scrollHeight );
+      // $('.templates-map').css( 'height', $('.templates-map-container').height() );
       // new perfectScrollbar($('.scroll-pane')[0]);
     });
   });

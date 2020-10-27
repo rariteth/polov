@@ -46,6 +46,9 @@
 
   <div class="header__bottom">
     <div class="header__wrapper wrapper">
+      <a class="header__logo" href="<?php echo $this->createUrl('index/index')?>" rel="home">
+        ПоловЪ
+      </a>
       <?php $this->renderPartial('/_menu', $_data_);?>
       <div class="header__icons-group">
         <a class="header__icon header__icon--search js-overlay" href="#search-popup"></a>

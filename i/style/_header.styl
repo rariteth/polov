@@ -1,17 +1,19 @@
 @critical {
   .header {
-    position: relative;
-    z-index: 200;
     box-shadow: 0 4px 5px rgba(#000, .05);
+    position: sticky;
+    left: 0; top: 0;
+    z-index: 1000;
+    transition: all .25s ease;
 
     a {
       text-decoration: none;
     }
 
-    @media $handheld {
-      position: sticky;
-      left: 0; top: 0;
-      z-index: 1000;
+    @media $desktop {
+      .scrolled-down & {
+        margin-bottom: $header-top-height;
+      }
     }
   }
 
@@ -23,6 +25,15 @@
 
   .header__top {
     background: $sand;
+    max-height: $header-top-height;
+    overflow: hidden;
+    transition: all .25s ease;
+
+    @media $desktop {
+      .scrolled-down & {
+        max-height: 0;
+      }
+    }
 
     .header--lite & {
       background: $white;
@@ -63,6 +74,26 @@
 
   .header__bottom {
     background: $white;
+
+    .header__logo {
+      max-width: 0;
+      opacity: 0;
+      transition: all .25s ease;
+
+      +media-lt(1500px) {
+        display: none;
+      }
+
+      .scrolled-down & {
+        max-width: width('i/polov-logo.svg');
+        opacity: 1;
+        margin-right: 3vw;
+
+        @media $notebook {
+          margin-right: 1.5vw;
+        }
+      }
+    }
 
     .header__wrapper {
       height: $header-bottom-height;
@@ -336,6 +367,16 @@
     flex: 1;
     max-width: 1410px;
     margin-right: 3vw;
+
+    @media $notebook {
+      margin-right: 1vw;
+    }
+
+    +media-gt(1501px) {
+      body:not(.scrolled-down) & {
+        margin-right: auto;
+      }
+    }
 
     @media $small-notebook-and-less {
       font-size: 1.3rem;

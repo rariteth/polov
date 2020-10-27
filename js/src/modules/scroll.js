@@ -37,3 +37,19 @@ if (!IS_MOBILE_WIDTH()) {
 
   $BODY.append($go_top_btn);
 }
+
+// Scroll direction
+// ----------------
+
+let lastScrollPosition = $(window).scrollTop();
+$(window).scroll(_.throttle(() => {
+  const scrollPosition = $(window).scrollTop();
+
+  if (lastScrollPosition < scrollPosition) {
+    $('body').addClass('scrolled-down').removeClass('scrolled-up');
+  } else {
+    $('body').addClass('scrolled-up').removeClass('scrolled-down');
+  }
+
+  lastScrollPosition = scrollPosition;
+}, 300));

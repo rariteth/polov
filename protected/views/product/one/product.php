@@ -55,19 +55,109 @@
       </div>
       <div class="product-card__main">
         <?php if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
-          <div class="product-card__availability product-card__availability--not-avail only-small-handheld">Под заказ</div>
+          <div class="product-card__availability product-card__availability--not-avail only-small-handheld">
+            Под заказ
+            <i class="text-hint">
+              <div class="text-hint__content">
+                <div class="text-container">
+                  <p>
+                    После того, как вы&nbsp;сделаете заказ в&nbsp;нашем магазине, мы&nbsp;проверим, достаточно&nbsp;ли товара на&nbsp;складе поставщика и&nbsp;свяжемся с&nbsp;вами.<br>
+                    Не&nbsp;волнуйтесь, мы&nbsp;всегда предложим альтернативу или сориентируем по&nbsp;сроку готовности вашего заказа, если по&nbsp;какой-то причине выбранного товара не&nbsp;окажется в&nbsp;наличии.
+                  </p>
+                  <p>
+                    Мы&nbsp;стремимся продавать по&nbsp;наиболее выгодной цене на&nbsp;рынке за&nbsp;счет прямого сотрудничества с&nbsp;поставщиками. К&nbsp;сожалению, не&nbsp;все из&nbsp;них могут в&nbsp;режиме online передавать нам остатки. Спасибо, что выбрали нас!
+                  </p>
+                </div>
+              </div>
+            </i>
+          </div>
         <?php } else if ( $model->dump == ProductDump::AVAILABLE_ORDER ) { ?>
-          <div class="product-card__availability product-card__availability--not-avail only-small-handheld">Под заказ</div>
+          <div class="product-card__availability product-card__availability--not-avail only-small-handheld">
+            Под заказ
+            <i class="text-hint">
+              <div class="text-hint__content">
+                <div class="text-container">
+                  <p>
+                    После того, как вы&nbsp;сделаете заказ в&nbsp;нашем магазине, мы&nbsp;проверим, достаточно&nbsp;ли товара на&nbsp;складе поставщика и&nbsp;свяжемся с&nbsp;вами.<br>
+                    Не&nbsp;волнуйтесь, мы&nbsp;всегда предложим альтернативу или сориентируем по&nbsp;сроку готовности вашего заказа, если по&nbsp;какой-то причине выбранного товара не&nbsp;окажется в&nbsp;наличии.
+                  </p>
+                  <p>
+                    Мы&nbsp;стремимся продавать по&nbsp;наиболее выгодной цене на&nbsp;рынке за&nbsp;счет прямого сотрудничества с&nbsp;поставщиками. К&nbsp;сожалению, не&nbsp;все из&nbsp;них могут в&nbsp;режиме online передавать нам остатки. Спасибо, что выбрали нас!
+                  </p>
+                </div>
+              </div>
+            </i>
+          </div>
         <?php } else { ?>
-          <div class="product-card__availability product-card__availability--avail only-small-handheld">В наличии</div>
+          <div class="product-card__availability product-card__availability--avail only-small-handheld">
+            В наличии
+            <i class="text-hint">
+              <div class="text-hint__content">
+                <div class="text-container">
+                  <p>
+                    После того, как вы&nbsp;сделаете заказ в&nbsp;нашем магазине, мы&nbsp;проверим, достаточно&nbsp;ли товара на&nbsp;складе поставщика и&nbsp;свяжемся с&nbsp;вами.<br>
+                    Не&nbsp;волнуйтесь, мы&nbsp;всегда предложим альтернативу или сориентируем по&nbsp;сроку готовности вашего заказа, если по&nbsp;какой-то причине выбранного товара не&nbsp;окажется в&nbsp;наличии.
+                  </p>
+                  <p>
+                    Мы&nbsp;стремимся продавать по&nbsp;наиболее выгодной цене на&nbsp;рынке за&nbsp;счет прямого сотрудничества с&nbsp;поставщиками. К&nbsp;сожалению, не&nbsp;все из&nbsp;них могут в&nbsp;режиме online передавать нам остатки. Спасибо, что выбрали нас!
+                  </p>
+                </div>
+              </div>
+            </i>
+          </div>
         <?php }?>
         <div class="product-card__main-header">
           <?php if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
-            <div class="product-card__availability product-card__availability--not-avail not-small-handheld">Под заказ</div>
+            <div class="product-card__availability product-card__availability--not-avail not-small-handheld">
+              Под заказ
+              <i class="text-hint">
+                <div class="text-hint__content">
+                  <div class="text-container">
+                    <p>
+                      После того, как вы&nbsp;сделаете заказ в&nbsp;нашем магазине, мы&nbsp;проверим, достаточно&nbsp;ли товара на&nbsp;складе поставщика и&nbsp;свяжемся с&nbsp;вами.<br>
+                      Не&nbsp;волнуйтесь, мы&nbsp;всегда предложим альтернативу или сориентируем по&nbsp;сроку готовности вашего заказа, если по&nbsp;какой-то причине выбранного товара не&nbsp;окажется в&nbsp;наличии.
+                    </p>
+                    <p>
+                      Мы&nbsp;стремимся продавать по&nbsp;наиболее выгодной цене на&nbsp;рынке за&nbsp;счет прямого сотрудничества с&nbsp;поставщиками. К&nbsp;сожалению, не&nbsp;все из&nbsp;них могут в&nbsp;режиме online передавать нам остатки. Спасибо, что выбрали нас!
+                    </p>
+                  </div>
+                </div>
+              </i>
+            </div>
           <?php } else if ( $model->dump == ProductDump::AVAILABLE_ORDER ) { ?>
-            <div class="product-card__availability product-card__availability--not-avail not-small-handheld">Под заказ</div>
+            <div class="product-card__availability product-card__availability--not-avail not-small-handheld">
+              Под заказ
+              <i class="text-hint">
+                <div class="text-hint__content">
+                  <div class="text-container">
+                    <p>
+                      После того, как вы&nbsp;сделаете заказ в&nbsp;нашем магазине, мы&nbsp;проверим, достаточно&nbsp;ли товара на&nbsp;складе поставщика и&nbsp;свяжемся с&nbsp;вами.<br>
+                      Не&nbsp;волнуйтесь, мы&nbsp;всегда предложим альтернативу или сориентируем по&nbsp;сроку готовности вашего заказа, если по&nbsp;какой-то причине выбранного товара не&nbsp;окажется в&nbsp;наличии.
+                    </p>
+                    <p>
+                      Мы&nbsp;стремимся продавать по&nbsp;наиболее выгодной цене на&nbsp;рынке за&nbsp;счет прямого сотрудничества с&nbsp;поставщиками. К&nbsp;сожалению, не&nbsp;все из&nbsp;них могут в&nbsp;режиме online передавать нам остатки. Спасибо, что выбрали нас!
+                    </p>
+                  </div>
+                </div>
+              </i>
+            </div>
           <?php } else { ?>
-            <div class="product-card__availability product-card__availability--avail not-small-handheld">В наличии</div>
+            <div class="product-card__availability product-card__availability--avail not-small-handheld">
+              В наличии
+              <i class="text-hint">
+                <div class="text-hint__content">
+                  <div class="text-container">
+                    <p>
+                      После того, как вы&nbsp;сделаете заказ в&nbsp;нашем магазине, мы&nbsp;проверим, достаточно&nbsp;ли товара на&nbsp;складе поставщика и&nbsp;свяжемся с&nbsp;вами.<br>
+                      Не&nbsp;волнуйтесь, мы&nbsp;всегда предложим альтернативу или сориентируем по&nbsp;сроку готовности вашего заказа, если по&nbsp;какой-то причине выбранного товара не&nbsp;окажется в&nbsp;наличии.
+                    </p>
+                    <p>
+                      Мы&nbsp;стремимся продавать по&nbsp;наиболее выгодной цене на&nbsp;рынке за&nbsp;счет прямого сотрудничества с&nbsp;поставщиками. К&nbsp;сожалению, не&nbsp;все из&nbsp;них могут в&nbsp;режиме online передавать нам остатки. Спасибо, что выбрали нас!
+                    </p>
+                  </div>
+                </div>
+              </i>
+            </div>
           <?php }?>
           <div class="product-card__actions">
             <a class="item item--favorite" href=""><i class="icon"><?php echo file_get_contents(dirname(__DIR__, 4) . '/i/favorite-icon-lines.svg'); ?></i>В избранное</a>

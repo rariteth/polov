@@ -52,7 +52,7 @@
                   <div class="item__price">Бесплатно</div>
                 </div>
               </div>
-              <div class="item__amount">x2</div>
+              <?php // <div class="item__amount">x2</div> ?>
             </a>
             <a class="item" href="" target="_blank">
               <div class="item__image">
@@ -68,6 +68,9 @@
                 </div>
               </div>
             </a>
+          </div>
+          <div class="order-page__gifts-hint">
+            Необходимое количество рассчитает менеджер магазина при&nbsp;подтверждении заказа.
           </div>
         </div>
 

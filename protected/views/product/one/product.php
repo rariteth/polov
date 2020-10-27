@@ -35,7 +35,7 @@
                 <div class="item__price">Бесплатно</div>
               </div>
             </div>
-            <div class="item__amount">x2</div>
+            <?php /* <div class="item__amount">x2</div> */ ?>
           </a>
           <a class="item" href="" target="_blank">
             <div class="item__image">

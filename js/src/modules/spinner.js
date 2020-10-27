@@ -28,7 +28,8 @@ $DOCUMENT.on('mousedown.js-spinner', '.js-spinner-down, .js-spinner-up', functio
     if ($.isMouseLoaderActive()) return;
 
     value = value + step;
-    $input.val(value).change();
+    $input.val(value).change().trigger('input');
+    $input[0].dispatchEvent(new Event('input'));
   }
 
   function decVal() {
@@ -38,11 +39,13 @@ $DOCUMENT.on('mousedown.js-spinner', '.js-spinner-down, .js-spinner-up', functio
       if (value >= step) {
         value = value - step;
         $input.val(value).change();
+        $input[0].dispatchEvent(new Event('input'));
       }
     } else {
       if (value > step) {
         value = value - step;
         $input.val(value).change();
+        $input[0].dispatchEvent(new Event('input'));
       }
     }
   }

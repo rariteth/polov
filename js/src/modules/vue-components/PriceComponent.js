@@ -30,6 +30,15 @@ let PriceComponent = {
     emptyPriceText: {
       type: String,
       default: ' <span class="call">Спец. цена, звоните!</span>'
+    },
+    itemArea: {
+      type: Number,
+    }
+  },
+  data() {
+    return {
+      area: this.itemArea,
+      reserve: 0,
     }
   },
   computed: {
@@ -54,6 +63,46 @@ let PriceComponent = {
     economyPercentFormatted() {
       return `${this.economyPercent}%`;
     },
+    areaValue() {
+      return parseFloat(this.area);
+    },
+    reserveValue() {
+      return parseFloat(this.reserve);
+    },
+    reservedArea() {
+      return this.areaValue + this.areaValue * this.reserveValue;
+    },
+    amount: {
+      get() {
+        return Math.ceil(this.reservedArea / this.itemArea);
+      },
+      set(newValue) {
+        this.area = (newValue * this.itemArea * (1 - this.reserveValue)).toPrecision(3);
+      }
+    },
+  },
+  watch: {
+    reserve() {
+      this.amount = Math.ceil(this.reservedArea / this.itemArea);
+    },
+  },
+  methods: {
+    emptyAmountCheck(event) {
+      if (!this.amount) {
+        this.amount = 1;
+      }
+    }
+  },
+  mounted() {
+    const vm = this;
+    this.$nextTick(function() {
+      $(this.$el).find('select.js-init-later').selectric({
+        disableOnMobile: false,
+        nativeOnMobile: true,
+      }).on('change', function() {
+        vm.reserve = $(this).val();
+      });
+    });
   },
 };
 

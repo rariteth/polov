@@ -51,7 +51,7 @@
 
   */ ?>
 
-  <price-component :price="this.offer.price" :old-price="this.offer.oldPrice" currency-suffix=" руб." inline-template>
+  <price-component :price="this.offer.price" :old-price="this.offer.oldPrice" :item-area="2.23" currency-suffix=" руб." inline-template>
     <div class="product-card__price-block">
       <?php if ($model->getArticul() != 2) {?>
         <table class="product-card__price-layout">
@@ -67,14 +67,14 @@
           </tr>
           <tr class="mobile-column">
             <th>Для Вашей площади:</th>
-            <td><input type="text" class="inp" value="2.23"> <span class="unit">м&sup2;</span></td>
+            <td><input type="text" class="inp" value="2.23" v-model.number="area" @keyup="emptyAmountCheck"> <span class="unit">м&sup2;</span></td>
           </tr>
           <tr class="mobile-column">
             <th>Нужно использовать:</th>
             <td>
               <div class="spinner js-spinner">
                 <button class="spinner__control spinner__control--down js-spinner-down"></button>
-                <input type="text" class="inp" value="1">
+                <input type="text" class="inp" value="1" v-model.number="amount">
                 <button class="spinner__control spinner__control--up js-spinner-up"></button>
                 <span class="spinner__units">уп. (2.23) м2</span>
               </div>
@@ -85,15 +85,24 @@
             <th>В одной упаковке: <span> 2.23 м&sup2;</span></th>
             <td>
               <span class="select-container text-select">
-                <select class="js-init-later">
-                  <option>без запаса</option>
-                  <option>с запасом</option>
+                <select class="js-init-later" v-model="reserve">
+                  <option value="0" selected>без запаса</option>
+                  <option value="0.05">с запасом 5%</option>
+                  <option value="0.1">с запасом 10%</option>
                 </select>
               </span>
               <i class="text-hint">
-                <div class="text-hint__content">
+                <div class="text-hint__content text-hint__content--small">
                   <div class="text-container">
-                    <p>Lorem ipsum dolor sit amet, consectetur, adipisicing elit. In autem cupiditate similique, molestias quisquam, vero quasi nisi praesentium amet nemo sit doloremque ea alias reprehenderit modi incidunt est ipsa aliquid?</p>
+                    <p class="sb">Запас на подрезку</p>
+                    <p class="nn">
+                      5% При прямой укладке<br>
+                      10% При Диагональной укладке
+                    </p>
+                    <p class="nn">
+                      Рекомендуемый запас к&nbsp;чистой площади пола<br>
+                      кратно пачке в&nbsp;большую сторону.
+                    </p>
                   </div>
                 </div>
               </i>

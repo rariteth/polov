@@ -4,7 +4,7 @@
   </div>
 
   <div class="wrapper">
-    <h1 class="brands-page__caption caption">
+    <h1 class="brands-page__caption subcaption">
       <?php echo Yii::app()->meta->setHeader('Все бренды')?>
     </h1>
   </div>

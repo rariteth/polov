@@ -86,6 +86,24 @@
   }
 }
 
+.tabs--small {
+  .tabs-nav {
+    font-size: 2rem;
+
+    @media $small-mobile {
+      font-size: 1.6rem;
+    }
+
+    li + li {
+      margin-left: 3.5vw;
+    }
+
+    a:before {
+      width: 12px; height: @width;
+    }
+  }
+}
+
 .tabs--compact {
   .tabs-nav {
     max-width: 800px;

@@ -5,23 +5,19 @@ return array(
 
   'class' => 'form one-column-form fast-order-form',
 
-  'elementsLayout' => '<div class="form-row"><div class="form-field">{input}{error}<div class="form-field-hint">{hint}</div></div></div>',
-
   'elements' => array(
-    '<div class="fast-order-form__caption">Контактная информация*</div>',
-
-   'name' => array(
+    'name' => array(
       'type' => 'text',
       'placeholder' => 'Имя',
     ),
 
-   'phone' => array(
+    'phone' => array(
       'type' => 'tel',
-      'class' => 'inp js-autofocus-inp',
+      'class' => 'inp',
       'placehoder' => 'Телефон',
     ),
 
-   'email' => array(
+    'email' => array(
       'type' => 'text',
       'placeholder' => 'Email',
     ),

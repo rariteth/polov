@@ -12,6 +12,7 @@
   z-index: 9999;
   padding: 45px 50px 30px;
   box-sizing: border-box;
+  max-width: 100%;
 }
 
 .popup__close {
@@ -299,5 +300,96 @@
 
   @media $small-mobile {
     margin-top: 10px;
+  }
+}
+
+.fast-order-popup {
+  padding: 50px 80px 67px;
+  width: 968px;
+
+  @media $small-mobile {
+    padding: 20px 15px;
+  }
+}
+
+.fast-order-popup__product {
+  border-top: 1px solid $gray;
+  border-bottom: 1px solid $gray;
+  display: flex;
+  padding-top: 19px;
+  padding-bottom: 28px;
+  margin-bottom: 35px;
+
+  @media $small-mobile {
+    flex-direction: column;
+  }
+}
+
+.fast-order-popup__product-image {
+  display: block;
+  flex-basis: 146px;
+}
+
+.fast-order-popup__product-content {
+  flex: 1;
+  margin-left: 40px;
+  margin-right: 40px;
+
+  @media $small-mobile {
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+}
+
+.fast-order-popup__product-name {
+  font-size: 1.8rem;
+  margin-bottom: 1.5em;
+
+  a {
+    text-decoration: none;
+  }
+}
+
+.fast-order-popup__product-article {
+  font-size: 1.5rem;
+  color: $dark-gray;
+}
+
+.fast-order-popup__product-price {
+  flex: .5;
+  align-self: center;
+
+  @media $small-mobile {
+    align-self: flex-start;
+  }
+
+  .old-price {
+    font-size: 1.4rem;
+    color: #939393;
+    text-decoration: line-through;
+  }
+
+  .price {
+    font-size: 2.4rem;
+  }
+}
+
+.fast-order-popup__form-caption {
+  @extend .h3;
+  margin-bottom: 1.5em;
+}
+
+.fast-order-form {
+  max-width: 554px;
+
+  .submit-button {
+    @extend .btn, .orange-btn;
+    width: 100%;
+    line-height: 50px;
+    font-size: 1.6rem;
+    font-weight: $semi-bold;
+    border-radius: 4px;
   }
 }

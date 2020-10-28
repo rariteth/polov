@@ -12,6 +12,7 @@ import './modules/history.js';
 import './modules/order.js';
 
 import './modules/card-choose-offer.js';
+import './modules/brands.js';
 
 // import InstagramWidget from './modules/widgets/instagram.js';
 // import ClosableTeaser from './modules/widgets/closable-teaser.js';

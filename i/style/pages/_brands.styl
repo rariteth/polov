@@ -1,0 +1,105 @@
+@critical brands-critical.css {
+  .brands-page {
+    padding-bottom: 100px;
+  }
+
+  .alphabet-filter {
+    display: flex;
+    flex-wrap: wrap;
+    padding-bottom: 22px;
+    border-bottom: 1px dotted $gray;
+    margin-bottom: 33px;
+
+    .item {
+      display: inline-block;
+      width: 44px; height: @width;
+      line-height: @height;
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: $bold;
+      box-shadow: 0 4px 4px rgba(#000, .1);
+      text-transform: uppercase;
+      margin-right: 11px;
+      margin-bottom: 11px;
+      cursor: pointer;
+      user-select: none;
+
+      &.is-active {
+        background: $orange;
+        color: $white;
+      }
+    }
+  }
+
+  .country-filter {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 75px;
+
+    @media $small-mobile {
+      margin-bottom: 35px;
+    }
+
+    .item {
+      display: inline-block;
+      margin-right: 11px;
+      margin-bottom: 11px;
+      padding: 8px 22px;
+      border-radius: 4px;
+      background: $near-white;
+      font-size: 1.4rem;
+      cursor: pointer;
+
+      &.is-active {
+        background: $orange;
+        color: $white;
+      }
+    }
+  }
+
+  .brands-list__group + .brands-list__group {
+    margin-top: 75px;
+  }
+
+  .brands-list__letter {
+    width: 44px; height: @width;
+    line-height: @height;
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: $bold;
+    background: $orange;
+    color: $white;
+    text-transform: uppercase;
+    margin-bottom: 1.75em;
+  }
+
+  .brands-list__group ul {
+    column-count: 4;
+    column-gap: 15px;
+
+    @media $small-handheld {
+      column-count: 3;
+    }
+
+    @media $small-mobile {
+      column-count: 2;
+    }
+  }
+
+  .brands-list__group li {
+    margin-bottom: 1.3em;
+    list-style: none;
+  }
+
+  .brands-list__group a {
+    text-decoration: none;
+
+    &:hover {
+      color: $orange;
+    }
+
+    @media $small-mobile {
+      font-size: 1.3rem;
+    }
+  }
+}

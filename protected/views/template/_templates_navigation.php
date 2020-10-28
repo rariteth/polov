@@ -140,6 +140,7 @@
         <li>
           <a href="<?php echo $this->createUrl('index/index');?>" data-description="">Главная</a>
           <ul>
+            <li><a href="/templates/brands/" data-description="">Бренды</a></li>
             <li>
               <a href="/templates/catalogue_category/" data-description="">Каталог (категория)</a>
             </li>

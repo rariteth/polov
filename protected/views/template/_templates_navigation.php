@@ -161,6 +161,7 @@
             <li><a href="/templates/favorite/" data-description="">Избранное</a></li>
             <li><a href="/templates/compare/" data-description="">Сравнение</a></li>
             <li><a href="<?php echo $this->createUrl('contact/index');?>" data-description="">Контакты</a></li>
+            <li><a href="/templates/reviews/" data-description="">Отзывы</a></li>
             <?php /*
             <li>
               <a href="<?php echo $this->createUrl('product/section', array('section' => 'wallpapers'));?>" data-description="">Каталог</a>

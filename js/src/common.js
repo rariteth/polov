@@ -11,6 +11,7 @@ import './modules/sliders.js';
 import './modules/history.js';
 import './modules/compare.js';
 import './modules/order.js';
+import './modules/layout.js';
 
 import './modules/card-choose-offer.js';
 import './modules/brands.js';

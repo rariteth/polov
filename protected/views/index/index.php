@@ -599,4 +599,5 @@
 
 <?php // Критические стили для общих блоков, используемые на текущей странице как некритические ?>
 <?php echo Yii::app()->css->link('vitrine-critical.css')?>
+<?php echo Yii::app()->css->link('reviews-critical.css')?>
 <?php echo Yii::app()->css->link('news-critical.css')?>

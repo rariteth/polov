@@ -1,0 +1,337 @@
+@critical compare-critical.css {
+  .compare-page {
+    padding-bottom: 70px;
+  }
+
+  .compare-page__caption {
+    margin-bottom: .5em;
+  }
+
+  .compare-nav {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 1.5em;
+
+    @media $small-mobile {
+      margin-bottom: 1em;
+    }
+
+    .item {
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 4px;
+      margin-right: 20px;
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+      background: $near-white;
+
+      @media $small-mobile {
+        font-size: 1.1rem;
+        padding: 8px 14px;
+        margin-right: 10px;
+        margin-bottom: 8px;
+      }
+    }
+
+    .item:not(.item--active):hover {
+      background: darken($near-white, 10);
+    }
+
+    .item--active {
+      background: $orange;
+      color: $white;
+    }
+  }
+
+  .compare-page__controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5em;
+
+    @media $small-mobile {
+      display: block;
+    }
+  }
+
+  .compare-page__params-toggler {
+    font-size: 1.4rem;
+    font-weight: $semi-bold;
+
+    @media $small-mobile {
+      font-size: 1.2rem;
+      margin-bottom: 1.75em;
+    }
+
+    label {
+      @extend .btn;
+      width: 45px; height: 24px;
+      border-radius: 23px;
+      border: 1px solid $gray;
+      box-sizing: border-box;
+      position: relative;
+      vertical-align: middle;
+      margin-left: 10px;
+      margin-right: 10px;
+
+      input {
+        display: none;
+      }
+
+      &:before {
+        content: '';
+        display: block;
+        width: 18px; height: @width;
+        border-radius: 50%;
+        background: $gray;
+        position: absolute;
+        left: 2px; top: 50%;
+        transform: translateY(-50%);
+        transition: all .25s ease;
+      }
+
+      &.is-checked:before {
+        left: calc(100% - 2px - 18px);
+        background: $orange;
+      }
+    }
+  }
+
+  .compare-page__clear-button {
+    @extend .btn;
+    padding-left: 32px;
+    position: relative;
+    color: $dark-gray;
+    font-size: 1.4rem;
+    margin-right: 10px;
+
+    @media $small-mobile {
+      width: 100%;
+      padding: 0;
+      background: $near-white;
+      line-height: 30px;
+      border-radius: 4px;
+      font-size: 1.1rem;
+      color: $black;
+    }
+
+    .icon {
+      position: absolute;
+      left: 0; top: 50%;
+      transform: translateY(-50%);
+
+      svg path {
+        transition: all .25s ease;
+      }
+
+      @media $small-mobile {
+        left: auto; right: 20px;
+        transform: rotate(45deg);
+
+        svg {
+          display: none;
+        }
+
+        &:before, &:after {
+          content: '';
+          display: block;
+          position: absolute;
+          left: 50%; top: 50%;
+          transform: translate(-50%, -50%);
+          background: $dark-gray;
+        }
+
+        &:before {
+          width: 10px; height: 2px;
+        }
+
+        &:after {
+          width: 2px; height: 10px;
+        }
+      }
+    }
+
+    &:hover {
+      color: $black;
+
+      .icon svg path {
+        stroke: $black;
+      }
+    }
+  }
+
+  .compare-table-container {
+    position: relative;
+
+    @media $small-mobile {
+      padding-top: 35px;
+    }
+  }
+
+  .compare-table-scroller {
+    overflow-x: hidden;
+    padding-top: 10px;
+    padding-left: 10px;
+    margin-left: -10px;
+  }
+
+  .compare-table {
+    position: relative;
+    transition: left .5s ease;
+    left: 0;
+
+    @media $small-mobile {
+      margin-right: -7px;
+    }
+
+    th {
+      width: calc((100vw - 97px * 2) / 4);
+      padding-right: 27px;
+      padding-bottom: 16px;
+      box-sizing: border-box;
+      text-align: left;
+      font-weight: $medium;
+
+      @media $notebook {
+        width: calc((100vw - 32px * 2) / 4);
+      }
+
+      @media $handheld {
+        width: calc((100vw - 41px * 2) / 3);
+      }
+
+      @media $small-handheld {
+        width: calc((100vw - 13px * 2) / 2);
+      }
+
+      @media $small-mobile {
+        padding-right: 7px;
+      }
+    }
+
+    td {
+      border-left: 1px solid $gray;
+      padding: 20px 13px;
+      transition: background-color .25s ease;
+
+      @media $small-mobile {
+        padding: 10px 7px;
+      }
+    }
+
+    tr:hover td {
+      background: rgba($orange, .14);
+    }
+  }
+
+  .compare-table__param-label {
+    font-size: 1.2rem;
+    font-weight: $semi-bold;
+    color: $dark-gray;
+    margin-bottom: .5em;
+
+    @media $small-mobile {
+      font-size: 1rem;
+    }
+  }
+
+  .compare-table__param-value {
+    font-size: 1.5rem;
+    font-weight: $semi-bold;
+
+    @media $small-mobile {
+      font-size: 1.1rem;
+    }
+  }
+
+  .compare-table-control {
+    @extend .btn;
+    width: 59px; height: @width;
+    border-radius: 50%;
+    border: 2px solid $gray;
+    background: $white;
+    position: absolute;
+    top: 15vw;
+    z-index: 10;
+    transition: all .25s ease;
+
+    @media $handheld {
+      top: 20vw;
+    }
+
+    @media $small-handheld {
+      top: 30vw;
+    }
+
+    @media $small-mobile {
+      top: 10px;
+      width: 30px; height: @width;
+      border: none;
+    }
+
+    &:before {
+      content: '';
+      display: block;
+      width: 10px; height: @width;
+      position: absolute;
+      left: 50%; top: 50%;
+      border-top: 2px solid $gray;
+      transition: all .25s ease;
+
+      @media $small-mobile {
+        border-color: $orange !important;
+      }
+    }
+
+    &.is-disabled {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    &:hover {
+      &:before {
+        border-color: $black;
+      }
+    }
+
+    &:active {
+      margin-top: 1px;
+    }
+  }
+
+  .compare-table-control--prev {
+    left: 0;
+    transform: translate(-50%, -50%);
+
+    &:before {
+      border-left: 2px solid $gray;
+      transform: translate(-40%, -50%) rotate(-45deg);
+    }
+
+    @media $small-handheld {
+      left: 20px;
+    }
+
+    @media $small-mobile {
+      left: 15px;
+    }
+  }
+
+  .compare-table-control--next {
+    right: 15px;
+    transform: translate(50%, -50%);
+
+    &:before {
+      border-right: 2px solid $gray;
+      transform: translate(-60%, -50%) rotate(45deg);
+    }
+
+    @media $handheld {
+      right: 30px;
+    }
+
+    @media $small-mobile {
+      right: 15px;
+    }
+  }
+}

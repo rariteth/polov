@@ -578,6 +578,56 @@
     }
   }
 
+  .vitrine--compare {
+    display: table;
+    table-layout: fixed;
+
+    @media $small-mobile {
+     .product {
+        padding: 7px;
+      }
+
+      .product__remove-button {
+        width: 32px; height: @width;
+        top: -9px;
+
+        svg {
+          width: 13px;
+        }
+      }
+
+      .product__icons {
+        display: none;
+      }
+
+      .product__image {
+        margin-bottom: 7px;
+      }
+
+      .product__name {
+        font-size: 1.2rem;
+      }
+
+      .old-price {
+        font-size: 1.1rem;
+      }
+
+      .price {
+        font-size: 1.3rem;
+      }
+
+      .product__unit {
+        font-size: 1.3rem;
+      }
+
+      .product__buy-button {
+        margin-top: 10px;
+        line-height: 31px;
+        font-size: 1.2rem;
+      }
+    }
+  }
+
   .vitrine-more {
     @extend .btn, .gray-bordered-btn, .more-btn;
     width: 294px;

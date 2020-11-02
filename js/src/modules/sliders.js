@@ -51,7 +51,7 @@ $('.js-slideshow').each(function() {
 $(function() {
   $(window).on('sliders-init resize', function() {
 
-    $('.js-mobile-features-slider, .js-mobile-reviews-slider, .js-mobile-vitrine-slider, .js-mobile-news-slider')
+    $('.js-mobile-features-slider, .js-mobile-reviews-slider, .js-mobile-vitrine-slider, .js-mobile-news-slider, .js-mobile-gallery-slider')
       .each(function() {
       const $this = $(this);
 

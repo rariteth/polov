@@ -1,6 +1,44 @@
 @critical projects-critical.css {
   .projects-page {
     padding-bottom: 85px;
+
+    .text-container {
+      @media $small-mobile {
+        &,
+        .small-text,
+        .big-text {
+          font-size: 1.2rem;
+        }
+
+        .h3 {
+          font-size: 1.4rem;
+        }
+
+        img {
+          margin-left: -13px;
+          margin-right: -13px;
+          max-width: calc(100% + 26px);
+        }
+      }
+
+      p,
+      ul,
+      ol,
+      blockquote,
+      hr {
+        max-width: 817px;
+      }
+
+      hr {
+        background: none;
+        border-bottom: 1px dotted $gray;
+        margin-bottom: 3em;
+      }
+    }
+  }
+
+  .projects-page__caption {
+    max-width: 1000px;
   }
 
   .projects-list {
@@ -84,5 +122,13 @@
       font-size: 1.4rem;
       line-height: 45px;
     }
+  }
+}
+
+.other-projects {
+  padding-top: 100px;
+
+  @media $small-mobile {
+    padding-top: 35px;
   }
 }

@@ -170,6 +170,9 @@
             </li>
             <li>
               <a href="/templates/projects_list/" data-description="">Проекты</a>
+              <ul>
+                <li><a href="/templates/project/" data-description="">Пример проекта</a></li>
+              </ul>
             </li>
             <?php /*
             <li>

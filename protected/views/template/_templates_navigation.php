@@ -168,6 +168,9 @@
                 <li><a href="/templates/news_content/" data-description="">Контент новости</a></li>
               </ul>
             </li>
+            <li>
+              <a href="/templates/projects_list/" data-description="">Проекты</a>
+            </li>
             <?php /*
             <li>
               <a href="<?php echo $this->createUrl('product/section', array('section' => 'wallpapers'));?>" data-description="">Каталог</a>

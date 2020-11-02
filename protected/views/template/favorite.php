@@ -4,9 +4,15 @@
   </div>
 
   <div class="wrapper">
-    <h1 class="favorite-page__caption subcaption">
-      <?php echo Yii::app()->meta->setHeader('Избранное')?>
-    </h1>
+    <div class="favorite-page__header">
+      <h1 class="favorite-page__caption subcaption">
+        <?php echo Yii::app()->meta->setHeader('Избранное')?>
+      </h1>
+      <button class="favorite-page__clear-button">
+        <i class="icon"><?php echo file_get_contents(dirname(__DIR__, 3) . '/i/remove-icon.svg'); ?></i>
+        Очистить раздел
+      </button>
+    </div>
   </div>
 
   <div class="wrapper">

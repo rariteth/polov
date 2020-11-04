@@ -40,4 +40,19 @@
       max-width: 800px;
     }
   }
+
+  .company-incut {
+    box-shadow: 0 4px 15px rgba(#000, .1);
+    padding: 55px calc(65px + 25vw) 75px 65px;
+    background: url(/i/maskot-bg.png) no-repeat calc(100% - 8vw) 50%;
+
+    @media $handheld {
+      background-size: 15vw auto;
+    }
+
+    @media $small-mobile {
+      padding: 15px;
+      background: none;
+    }
+  }
 }

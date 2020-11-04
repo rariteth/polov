@@ -74,6 +74,30 @@ $(function() {
 });
 
 $(function() {
+  $('.js-content-gallery-slider').each(function() {
+    const $this = $(this);
+
+    $this.slick({
+      slidesToShow: 2.8,
+      slidesToScroll: 1,
+      infinite: false,
+      dots: false,
+      arrows: true,
+      responsive: [
+        {
+          breakpoint: SMALL_MOBILE_WIDTH,
+          settings: {
+            slidesToShow: 1,
+            dots: true,
+            arrows: false,
+          },
+        },
+      ],
+    });
+  });
+});
+
+$(function() {
   $('.js-gallery-thumbs').each(function() {
     const $this = $(this);
 

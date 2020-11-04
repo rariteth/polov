@@ -174,6 +174,7 @@
                 <li><a href="/templates/project/" data-description="">Пример проекта</a></li>
               </ul>
             </li>
+            <li><a href="<?php echo $this->createUrl('info/index', array('url' => 'info_example'));?>" data-description="">Инфостраница</a></li>
             <?php /*
             <li>
               <a href="<?php echo $this->createUrl('product/section', array('section' => 'wallpapers'));?>" data-description="">Каталог</a>
@@ -198,7 +199,6 @@
                   <li><a href="<?php echo $this->createUrl('news/one', array('section' => 'news','url' => 'v_manezhe_otkrylis_vosem_fotovystavok'));?>" data-description="">Одна новость</a></li>
                 </ul>
               </li>
-              <li><a href="<?php echo $this->createUrl('info/index', array('url' => 'garantia'));?>" data-description="">Инфостраница</a></li>
               <li>
                 <a href="/templates/personal/" data-description="">Личный кабинет</a>
                 <ul>

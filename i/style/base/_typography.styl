@@ -504,6 +504,38 @@ hr {
 }
 
 
+// Tables
+
+.table {
+  font-size: 1.4rem;
+  max-width: 1032px;
+
+  @media $small-mobile {
+    font-size: 1.2rem;
+  }
+
+  th {
+    @extend .h3;
+    text-align: left;
+
+    @media $small-mobile {
+      font-size: 1.4rem;
+    }
+  }
+
+  th,
+  td {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid $gray;
+  }
+
+  * + td {
+    padding-left: 30px;
+  }
+}
+
+
 // Video
 
 .video {

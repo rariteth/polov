@@ -6,8 +6,8 @@
   .alphabet-filter {
     display: flex;
     flex-wrap: wrap;
-    padding-bottom: 22px;
-    border-bottom: 1px dotted $gray;
+    // padding-bottom: 22px;
+    // border-bottom: 1px dotted $gray;
     margin-bottom: 33px;
 
     .item {
@@ -53,6 +53,46 @@
       &.is-active {
         background: $orange;
         color: $white;
+      }
+    }
+  }
+
+  .main-brands {
+    margin-bottom: 21px;
+    padding-bottom: 3em;
+    border-bottom: 1px dotted $gray;
+    display: flex;
+    flex-wrap: wrap;
+
+    @media $small-mobile {
+      padding-bottom: 2em;
+    }
+
+    .item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      min-width: 220px;
+      padding: 5px;
+      box-shadow: 0 2px 8px rgba(#000, .1);
+      margin-right: 12px;
+      margin-bottom: 12px;
+      text-align: center;
+
+      @media $small-mobile {
+        min-width: 90px;
+        margin-right: 5px;
+        margin-bottom: 5px;
+
+        img {
+          max-width: 80px;
+          max-height: 44px;
+        }
+      }
+
+      &:hover {
+        box-shadow: 0 2px 8px rgba($orange, .2);
       }
     }
   }

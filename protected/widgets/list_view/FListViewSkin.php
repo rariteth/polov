@@ -21,13 +21,21 @@
  */
 class FListViewSkin extends CWidget
 {
-  public $itemClass = 'list-view-toggler';
+  public $itemHandlerClass = 'js-list-view-toggle';
+
+  public $itemTag = 'link';
+
+  public $itemClass = 'item';
 
   public $listId = 'product_list';
 
   public $tableClass = 'tablet-view';
 
   public $listClass = 'line-view';
+
+  public $tableContent = '';
+
+  public $listContent = '';
 
   public $reverse = false;
 
@@ -42,10 +50,12 @@ class FListViewSkin extends CWidget
       array(
         'id' => 'line',
         'class' => $this->getSkinActiveClass('line'),
+        'content' => $this->listContent
       ),
       array(
         'id' => 'tablet',
         'class' => $this->getSkinActiveClass('tablet'),
+        'content' => $this->tableContent
       )
     );
 
@@ -60,10 +70,16 @@ class FListViewSkin extends CWidget
     $options = array('data-list-id' => $this->listId);
 
     foreach($this->links as $link)
-      echo CHtml::link('', '#', CMap::mergeArray($options, $link));
+    {
+      $content = Arr::cut($link, 'content');
+      if( $this->itemTag == 'link' )
+        echo CHtml::link($content, '#', CMap::mergeArray($options, $link));
+      else
+        echo CHtml::tag($content, CMap::mergeArray($options, $link));
+    }
 
     Yii::app()->clientScript->registerScript('skinHandlerScript', "
-    $('body').on('click', '.{$this->itemClass}' ,function(e) {
+    $('body').on('click', '.{$this->itemHandlerClass}' ,function(e) {
       e.preventDefault();
       if( $(this).hasClass('is-active') )
         return;
@@ -80,7 +96,9 @@ class FListViewSkin extends CWidget
    */
   private function getSkinActiveClass($skinId)
   {
-    $classes = array($this->itemClass);
+    $classes = [$this->itemHandlerClass];
+    if( !empty($this->itemClass))
+      $classes[] = $this->itemClass;
 
     if( $skinId === 'tablet' )
     {

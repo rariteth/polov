@@ -4,15 +4,10 @@
  * @var SActiveRecord $model
  */
 ?>
-
-<div class="catalogue-page--sorting">
-  <button class="mobile-filter-link not-desktop js-show-mobile-filter">Фильтры</button>
-  <span class="select-container">
-      <?php $this->widget('FListViewPageSize', array(
-        'template' => '{input}',
-      )); ?>
-    </span>
-  <span class="select-container">
+<div class="catalogue-page__sorting">
+  <div class="catalogue-page__sorting-group">
+    <span class="catalogue-page__sorting-label">Сортировать по:</span>
+    <span class="select-container">
     <?php $this->widget('FListViewSorting', array(
       'containerClass' => null,
       'dropDownContainerClass' => null,
@@ -20,25 +15,33 @@
         'template' => '{input}',
         'items' => [
           'default' => 'Порядок. Не важно',
-          'price_up' => Yii::t('app', 'Сначала дешевле'),
-          'price_down' => Yii::t('app', 'Сначала дороже'),
+          'price_up' => Yii::t('app', 'Цена по возрастанию'),
+          'price_down' => Yii::t('app', 'Цена по убыванию'),
         ],
       ]]
     )); ?>
-    </span>
-</div>
-
-
-<?php /*
-<div class="catalogue-sorting--item">
-  <div class="sort-label">
-    Отображение
+   </span>
   </div>
-  <?php $this->widget('FListViewSkin', array(
-    'itemClass' => 'catalogue-view-icon',
-    'tableClass' => 'tile-view',
-    'listClass' => 'line-view',
-    'reverse' => true
-  ))?>
+  <div class="catalogue-page__sorting-group not-small-handheld">
+    <span class="catalogue-page__sorting-label">Смотреть по:</span>
+    <span class="select-container">
+      <?php $this->widget('FListViewPageSize', array(
+        'template' => '{input}',
+      )); ?>
+    </span>
+  </div>
+  <div class="catalogue-page__sorting-group catalogue-page__sorting-group--last only-desktop">
+    <span class="catalogue-page__sorting-label">Вид:</span>
+    <div class="catalogue-page__view-icons">
+      <?php $this->widget('FListViewSkin', array(
+        'itemClass' => 'item',
+        'tableClass' => 'item--tiles',
+        'listClass' => 'item--lines',
+        'tableContent' => file_get_contents(dirname(__DIR__, 3) . '/i/view-icon-tiles.svg'),
+        'listContent' => file_get_contents(dirname(__DIR__, 3) . '/i/view-icon-lines.svg'),
+        'reverse' => true
+      ))?>
+    </div>
+  </div>
+  <button class="catalogue-page__mobile-filters-link js-toggle-mobile-filters">Фильтры<span class="counter">3</span></button>
 </div>
- */?>

@@ -2,81 +2,60 @@
 /**
  * @var FController $this
  * @var Product $data
+ * @var int $index
+ * @var FListView $widget
  */
 ?>
 
 <div class="product">
-  <div class="product__image">
+  <?php if( $image = $data->getImage() ) { ?>
+    <a class="product__image" href="<?php echo $data->getUrl()?>">
+      <img src="/f/product-<?php echo ($index % 4 + 1)?>.jpg" alt="">
+      <?php /*<img src="<?php echo $image->pre?>" alt="<?php echo CHtml::encode($data->getHeader());?>">*/?>
+    </a>
+  <?php }?>
+  <div class="product__icons action-icons">
+    <?php $this->renderPartial('/product/components/icons', ['data' => $data, 'index' => $index]);?>
+  </div>
+  <div class="product__name">
+    <a href="<?php echo $data->getUrl()?>"><?php echo $data->getHeader();?></a>
+  </div>
+  <div class="product__description">
+    122x12, (400-1200)мм, Мербау, Однополосный, Лак, Смешанная, 122x12, (400-1200)мм, Мербау,
+  </div>
+  <div class="product__footer">
+    <div class="product__price">
+      <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
+      <div class="old-price"><?php echo PriceHelper::price($data->getPriceOld(), ' руб.')?></div>
+      <?php }?>
+      <div class="price"><?php echo PriceHelper::price($data->getPrice(), ' руб.')?></div>
+    </div>
+    <div class="product__unit">
+      /м&sup2;
+    </div>
+    <?php echo $this->basket->ui->buttonAdd(
+      $data,
+      ['Купить', 'В корзину'],
+      array(
+        'class' => 'product__buy-button',
+        'data-articul' => CHtml::encode($data->articul),
+        'data-amount' => 1,
+      ),
+      \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION
+    );?>
+  </div>
+  <div class="product__actions">
+    <?php echo $this->favorite->ui->buttonAdd($data, '', array('class' => 'item item--favorite'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
+    <?php echo $this->compare->ui->buttonAdd($data, '', array('class' => 'item item--compare'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
     <?php if( $image = $data->getImage() ) { ?>
-      <a href="<?php echo $data->getUrl()?>">
-        <img src="<?php echo $image->pre?>" alt="<?php echo CHtml::encode($data->getHeader());?>">
-      </a>
+      <a class="item item--zoom" href="/f/product-<?php echo (($index + 1) % 4)?>.jpg" data-fancybox></a>
+      <?php /*<a class="item item--zoom" href="<?php echo $image->pre?>" data-fancybox></a>*/?>
     <?php }?>
 
-    <?php /* if( $parameters = $data->getParametersTablet() ) {?>
-      <div class="product__params">
-        <?php echo implode(', ', Arr::getColumn($parameters, 'value')) ?>
-        <?php foreach($parameters as $parameter) {?>
-          <?php echo $parameter->value;?><?php if( end($parameters)->id != $parameter->id ) echo ',' ?>
-        <?php } ?>
-      </div>
-    <?php } */ ?>
-
-    <div class="product__icons">
-      <?php if( $data->spec ) {?>
-        <i class="icon icon--leader"></i>
-      <?php }?>
-      <?php if( $data->novelty ) {?>
-        <i class="icon icon--new"></i>
-      <?php }?>
-    </div>
-
-    <?php /* $gallery = $data->getImages('gallery');
-      if (!empty($gallery))
-      {
-          if ($image) array_push($gallery, $image);
-          $galleryCount = count($gallery);
-          $first = array_pop($gallery)
-        ?>
-        <a class="product__zoom-link js-gallery-item" href="<?php echo $first;?>"><span class="counter"><?php echo $galleryCount;?></span></a>
-
-      <?php foreach($gallery as $item) {?>
-        <a class="product__gallery-image js-gallery-item" href="<?php echo $item;?>"></a>
-      <?php }?>
-    <?php } */ ?>
   </div>
-
-  <div class="product__content">
-    <div class="product__name">
-      <a href="<?php echo $data->getUrl()?>"><?php echo $data->getHeader();?></a>
-    </div>
-
-    <div class="product__price-group">
-      <?php if( $economy = PriceHelper::getEconomyPercent($data->getPriceOld(), $data->getPrice()) ) { ?>
-        <div class="product__discount"><?php echo $economy;?>%</div>
-      <?php } ?>
-      <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
-        <div class="product__old-price"><?php echo PriceHelper::price($data->getPriceOld(), '')?></div>
-      <?php }?>
-      <div class="product__price"><?php echo PriceHelper::price($data->getPrice(), ' <span class="currency"><span>₽</span></span>')?></div>
-    </div>
-
-    <div class="product__buttons">
-      <?php //if( $data->dump != ProductDump::NOT_AVAILABLE && $data->getPrice() > 0 ) {?>
-        <?php echo $this->basket->ui->buttonAdd(
-          $data,
-          ['Купить', 'В корзину'],
-          array(
-            'class' => 'product__buy-btn',
-            'data-articul' => CHtml::encode($data->articul),
-            'data-amount' => 1,
-          ),
-          \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION
-        );?>
-      <?php //} ?>
-
-      <?php echo $this->favorite->ui->buttonAdd($data, 'избранное', array('class' => 'product__fav-btn'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
-    </div>
-  </div>
-
 </div>
+
+<?php
+// Подключаем шаблона полсе последниго элемента
+  if( $widget->dataProvider->getItemCount() == $index + 1 ) $this->renderPartial('_after_last_product_block', ['data' => $_data_])
+?>

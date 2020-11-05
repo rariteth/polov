@@ -4,9 +4,12 @@
  */
 ?>
 <nav class="header__catalogue js-menu">
-  <?php // ViewHelper::menu($this->getMenuBuilder()->getPartitionMenu())?>
+  <?php  //ViewHelper::menu($this->getMenuBuilder()->getPartitionMenu())?>
   <ul>
-    <li class="has-dropdown">
+    <?php foreach($this->getMenuBuilder()->getPartitionMenu() as $item) {?>
+      <li><a href="<?php echo CHtml::normalizeUrl($item['url']);?>"><?php echo $item['label'];?></a></li>
+    <?php }?>
+<!--    <li class="has-dropdown">
       <a href="">Напольные покрытия<i class="arrow"></i></a>
       <ul class="dropdown dropdown--first-level">
         <li class="has-dropdown">
@@ -296,7 +299,7 @@
           </ul>
         </li>
       </ul>
-    </li>
+    </li>-->
     <li class="action-item"><a href="">Распродажа</a></li>
     <li><a href="">Укладка и уход</a></li>
     <li><a href="">Услуги</a></li>

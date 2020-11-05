@@ -7,8 +7,8 @@ use argilla\modules\merlion\api\wsdlClasses\getItems;
 use argilla\modules\merlion\api\wsdlClasses\getItemsAvail;
 use argilla\modules\merlion\api\wsdlClasses\getItemsImages;
 use argilla\modules\merlion\api\wsdlClasses\getItemsProperties;
+use argilla\modules\merlion\api\wsdlClasses\getItemsPropertiesSections;
 use argilla\modules\merlion\api\wsdlClasses\MLService;
-use argilla\modules\merlion\components\ConfigInterface;
 use Exception;
 use SoapFault;
 
@@ -16,6 +16,10 @@ class MerlionApi
 {
   /** @var MLService  */
   protected $client;
+
+  private $lastRequestTime;
+
+  private $requestCounter;
 
   public function __construct(ConfigInterface $config)
   {
@@ -28,13 +32,14 @@ class MerlionApi
 
     $options['trace'] = 1;
 
-    require \GlobalConfig::instance()->rootPath.'/protected/modules/merlion/wsdlClasses/autoload.php';
+    require_once \GlobalConfig::instance()->rootPath.'/protected/modules/merlion/wsdlClasses/autoload.php';
 
     $this->client = new MLService($options, $config->getWsdlUrl());
   }
 
   public function getCatalog(string $categoryId = "")
   {
+    $this->senderLimit(3);
     try
     {
       $result = $this->client->getCatalog(new getCatalog($categoryId));
@@ -52,8 +57,9 @@ class MerlionApi
     return null;
   }
 
-  public function getProductsPage($categoryId, $page, $pageSize = 500, $lastModified = null)
+  public function getProducts($categoryId, $page = 0, $pageSize = null, $lastModified = null)
   {
+    $this->senderLimit(3);
     $response = $this->client->getItems(new getItems(
       $categoryId,
       null,
@@ -66,8 +72,9 @@ class MerlionApi
     return $response->getGetItemsResult()->getItem();
   }
 
-  public function getParametersPage($productIdList, $page, $pageSize = 500, $lastModified = null)
+  public function getProperties($productIdList, $page = 0, $pageSize = null, $lastModified = null)
   {
+    $this->senderLimit(3);
     return $this->client->getItemsProperties(new getItemsProperties(
       null,
       $this->toArrayString($productIdList),
@@ -79,8 +86,17 @@ class MerlionApi
       ->getItem();
   }
 
-  public function getRemainders(array $productIdList)
+  public function getPropertiesSections($propertySectionId = "")
   {
+    $this->senderLimit(3);
+    return $this->client->getItemsPropertiesSections(new getItemsPropertiesSections($propertySectionId))
+      ->getGetItemsPropertiesSectionsResult()
+      ->getItem();
+  }
+
+  public function getDumpAndPrice(array $productIdList)
+  {
+    $this->senderLimit(3);
     return $this->client->getItemsAvail(new getItemsAvail(
       null,
       null,
@@ -90,17 +106,50 @@ class MerlionApi
     ))->getGetItemsAvailResult()->getItem();
   }
 
-  public function getImages(array $productIdList)
+  public function getImages(array $productIdList, $page = null, $pageSize = null, $lastModified = null)
   {
+    $this->senderLimit(3);
     return $this->client->getItemsImages(new getItemsImages(
       null,
       $this->toArrayString($productIdList),
-      null,
-      null,
-      null
+      $page,
+      $pageSize,
+      $lastModified
     ))
       ->getGetItemsImagesResult()
       ->getItem();
+  }
+
+  /**
+   * При обращении к API разрешается обращаться не чаще 10 запросов в секунду с одного IP.
+   *
+   * @param int $operationOnSecond
+   */
+  private function senderLimit($operationOnSecond = 10)
+  {
+    usleep(350000);
+/*    $currentTime = microtime(true);
+
+    if( ($this->requestCounter + 1) == $operationOnSecond)
+    {
+      $delta = $currentTime - $this->lastRequestTime;
+
+      if( $delta > 1 )
+      {
+        $this->requestCounter = 0;
+        $this->lastRequestTime = $currentTime;
+      }
+      else
+      {
+        $sleep = (1 - $delta) * 1000000;
+        usleep($sleep);
+      }
+    }
+
+    $this->requestCounter++;
+
+    if( is_null($this->lastRequestTime) )
+      $this->lastRequestTime = $currentTime;*/
   }
 
   private function toArrayString(array $array)

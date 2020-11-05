@@ -29,16 +29,18 @@ class CsvImportConfig extends AbstractImportConfig
     $writerConfig = new ProductWriterConfig();
     $writerConfig->setAssignmentStructure(array(
       'section_id' => 'partition_id',
-      'type_id' => 'section_id',
+      //'type_id' => 'section_id',
     ));
 
-    $writerConfig->setUniqueAttribute('sync_id');
+    $writerConfig->setUniqueAttribute('id');
     $writerConfig->addAllowedUpdateAttribute('notice');
     $writerConfig->addAllowedUpdateAttribute('name');
-
     $writerConfig->addAllowedUpdateAttribute('visible');
-   /* $writerConfig->addAllowedUpdateAttribute('notice');
     $writerConfig->addAllowedUpdateAttribute('content');
+    $writerConfig->addAllowedUpdateAttribute('url');
+    $writerConfig->addAllowedUpdateAttribute('price_raw');
+    $writerConfig->addAllowedUpdateAttribute('price_currency');
+   /*
     $writerConfig->addAllowedUpdateAttribute('url');
     $writerConfig->addAllowedUpdateAttribute('articul');
     $writerConfig->addAllowedUpdateAttribute('price');*/
@@ -51,7 +53,7 @@ class CsvImportConfig extends AbstractImportConfig
   {
     $readerConfig = new CsvReaderConfig();
     $readerConfig->setPartSize(1000);
-    $readerConfig->setCsvDelimiter(';');
+    $readerConfig->setCsvDelimiter(',');
     $readerConfig->setImportDirectory('f/import_csv');
     $readerConfig->setHeaderRowIndex(1);
     $readerConfig->setSkipTopRowAmount(1);

@@ -12,8 +12,8 @@ class ProductModuleConfig
    * формат записли потомок => родитель
    * */
   protected $structureDeclaration = [
-    //'section' => 'partition',
-    'type' => 'section',
+    'section' => 'partition',
+    //'type' => 'section',
   ];
 
   protected $parameterFilterChain = [

@@ -417,8 +417,9 @@ class ProductController extends FController
 
     //$filter->setSelectedModels($models);
 
-    $menuAssignmentManager = new \argilla\modules\menuAssignment\components\MenuAssignmentManager();
-    $menuAssignment = $menuAssignmentManager->getMenu($models);
+    //$menuAssignmentManager = new \argilla\modules\menuAssignment\components\MenuAssignmentManager();
+    //$menuAssignment = $menuAssignmentManager->getMenu($models);
+    $menuAssignment = [];
 
     if( is_null($headerManager) )
     {

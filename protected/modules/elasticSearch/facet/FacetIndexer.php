@@ -47,9 +47,8 @@ class FacetIndexer implements IndexerInterface
 
     $docIterator = new ProductDocumentIterator($criteria);
 
-    $dumpByWarehouse = new DumpByWarehouse();
-
-    $docIterator->attachEventHandler('onFetchData', [$dumpByWarehouse, 'fetch']);
+    //$dumpByWarehouse = new DumpByWarehouse();
+    //$docIterator->attachEventHandler('onFetchData', [$dumpByWarehouse, 'fetch']);
 
     $docIterator->setDocumentFields($this->getAttributesForIndexation());
 

@@ -7,26 +7,26 @@
  * * @var \argilla\filter\components\elements\items\url\FilterElementItemUrlColor $item
  */
 ?>
-<?php echo $element->ui()->begin('filter--group filter--group_collapsible', $counter > $maxOpenedPosition ? 1 : 0);?>
+<?php echo $element->ui()->begin('filter__group filter__group--collapsible js-spoiler is-expanded');?>
 
-  <div class="filter--group-caption <?php echo $element->ui()->collapseTogglerClass()?>">
-    <?php echo $element->label;?>
-    <div class="filter--group-toggler"></div>
-  </div>
+<legend class="filter__group-caption js-toggle-spoiler <?php echo $element->ui()->collapseTogglerClass()?>">
+  <?php echo $element->label;?>
+  <i class="filter__group-toggler"></i>
+</legend>
 
-  <div class="filter--group-body is-expanded js-filter-group-body">
-    <div class="filter--colors-group">
+<div class="filter__group-body js-spoiler-body">
+  <ul class="colors-list">
     <?php foreach($element->items as $item) { ?>
-      <div class="item">
+      <li>
         <?php
         if( $item->isSelected() )
-          echo $item->renderSelectedItem('{beginLabel}{input}{endLabel}', ['class' => 'color-box js-checkbox is-checked', 'style' => $item->getColorAttribute()]);
+          echo $item->renderSelectedItem('{beginLabel}{input}{endLabel}', ['class' => 'colorbox js-checkbox is-checked', 'style' => $item->getColorAttribute(), 'title' => $item->getLabel()]);
         else
-          echo $item->render('{beginLabel}{input}{endLabel}', ['class' => 'color-box js-checkbox', 'style' => $item->getColorAttribute()]);
+          echo $item->render('{beginLabel}{input}{endLabel}', ['class' => 'colorbox js-checkbox', 'style' => $item->getColorAttribute(), 'title' => $item->getLabel()]);
         ?>
-      </div>
+      </li>
     <?php } ?>
-    </div>
-  </div>
+  </ul>
+</div>
 
 <?php echo $element->ui()->end();?>

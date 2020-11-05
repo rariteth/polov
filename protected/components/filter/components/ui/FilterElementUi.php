@@ -13,9 +13,9 @@ use CHtml, Arr, Yii;
 
 class FilterElementUi
 {
-  public $cssClassCollapseButton = 'js-toggle-filter-group';
+  public $cssClassCollapseButton = 'js-toggle-spoiler';
 
-  private $tag = 'div';
+  private $tag = 'fieldset';
 
   /** @var FilterElement  */
   private $element;

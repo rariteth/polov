@@ -55,7 +55,10 @@ class FListViewSorting extends CWidget
     if( isset($this->containerClass) )
       $html .= CHtml::openTag('div', ['class' => $this->containerClass]);
 
-    $html .= CHtml::tag('div', ['class' => $this->dropDownContainerClass], $this->renderDropDown($dropDownData));
+    if( $this->dropDownContainerClass )
+      $html .= CHtml::tag('div', ['class' => $this->dropDownContainerClass], $this->renderDropDown($dropDownData));
+    else
+      $html .= $this->renderDropDown($dropDownData);
 
     if( isset($this->containerClass) )
       $html .= CHtml::closeTag('div');

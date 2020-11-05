@@ -13,21 +13,21 @@ class ConfigTest implements ConfigInterface
 
   public function getClientCode(): string
   {
-    return $this->clientCode;
+    return env('MERLION_CODE', $this->clientCode);
   }
 
   public function getWsdlUrl(): string
   {
-    return $this->wsdlUrl;
+    return env('MERLION_URL', $this->wsdlUrl);
   }
 
   public function getLogin(): string
   {
-    return $this->login;
+    return env('MERLION_LOGIN', $this->login);
   }
 
   public function getPassword(): string
   {
-    return $this->password;
+    return env('MERLION_PASSWORD', $this->password);
   }
 }

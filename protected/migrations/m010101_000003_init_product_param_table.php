@@ -5,6 +5,7 @@ class m010101_000003_init_product_param_table extends CDbMigration
 	public function up()
 	{
     Yii::app()->db->createCommand()->insert('{{product_param_name}}', array('id' => 1, 'parent' => '1', 'type' => ''));
+    Yii::app()->db->createCommand()->insert('{{product_param_name}}', array('id' => 2, 'parent' => '1', 'type' => '', 'name' => 'Общие'));
 	}
 
 	public function down()

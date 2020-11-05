@@ -1,17 +1,42 @@
 <?php
-namespace argilla\modules\merlion;
+namespace argilla\modules\merlion\components\import\product\components;
 
 use argilla\catalog\dto\Product;
 use argilla\import\component\data\DataValidator;
+use argilla\import\component\UrlMap;
+use argilla\modules\import\interfaces\product\DtoProductFactoryInterface;
 use argilla\modules\merlion\api\wsdlClasses\ItemsResult;
+use argilla\modules\merlion\components\import\SyncIdConverter;
 
 class DtoProductFactory implements DtoProductFactoryInterface
 {
   private $validator;
 
+  /** @var UrlMap */
+  private $urlMap;
+
+  private $priceList = [];
+
   public function __construct()
   {
     $this->validator = new DataValidator();
+  }
+
+  public function setUrlMap(UrlMap $urlMap)
+  {
+    $this->urlMap = $urlMap;
+  }
+
+  /**
+   * @param mixed $priceList
+   *
+   * @return DtoProductFactory
+   */
+  public function setPriceList($priceList)
+  {
+    $this->priceList = $priceList;
+
+    return $this;
   }
 
   /**
@@ -24,8 +49,14 @@ class DtoProductFactory implements DtoProductFactoryInterface
     $product = new Product();
     $product->visible = 1;
 
-    $product->syncId = 'merlion-'.$datum->getNo();
+    $product->syncId = SyncIdConverter::getSyncId($datum->getNo());
     $product->name = $datum->getName();
+    $product->articul = $datum->getVendor_part();
+    $product->url = $this->urlMap->generateUrlByName($product->name);
+
+    if( isset($this->priceList[$datum->getNo()]) )
+      $product->price = $this->priceList[$datum->getNo()];
+
 /*    $product->priceRaw = $this->validator->price($item[5]);
     $product->visible = $this->validator->int($item[6]);
     $product->url = $this->urlMap->generateUrlByName($product->name);

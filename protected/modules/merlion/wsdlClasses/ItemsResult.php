@@ -120,6 +120,27 @@ class ItemsResult
      */
     protected $IsNew = null;
 
+    protected $requestCategoryId = null;
+
+  /**
+   * @return null
+   */
+  public function getRequestCategoryId()
+  {
+    return $this->requestCategoryId;
+  }
+
+  /**
+   * @param null $requestCategoryId
+   *
+   * @return ItemsResult
+   */
+  public function setRequestCategoryId($requestCategoryId)
+  {
+    $this->requestCategoryId = $requestCategoryId;
+
+    return $this;
+  }
     
     public function __construct()
     {

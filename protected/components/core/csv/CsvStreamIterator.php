@@ -52,8 +52,23 @@ class CsvStreamIterator implements Iterator, Countable
 
   public function current()
   {
+    $this->skipLines();
+
     return $this->readRow();
   }
+
+  protected function skipLines()
+  {
+    if( empty($this->config->getSkipLines()) )
+      return;
+
+    for($i = 0; $i<$this->config->getSkipLines(); $i++)
+    {
+      $this->readRow();
+      $this->next();
+    }
+  }
+
 
   public function count()
   {

@@ -8,48 +8,40 @@
 ?>
 <?php if( isset($filter) ) { ?>
 
-  <aside class="left-aside left-aside_filter-aside" id="filter-aside">
-    <button class="filter-aside-close not-desktop js-close-mobile-filter"></button>
+  <div class="catalogue-page__aside" id="filter-aside">
+    <button class="filter-close-button js-toggle-mobile-filters"></button>
+    <div class="catalogue-page__filter">
       <?php $form = $filter->ui()->form()?>
 
       <?php echo $form->begin(null, null, null, 'product_list',  ['class' => 'filter']) ?>
 
-        <?php $this->renderPartial('filter/_selected_elements', $_data_);?>
-
-        <fieldset class="filter--group filter--group_static">
-          <div class="filter--group-caption">Основной раздел</div>
-          <div class="filter--group-body">
-
-            <?php /* if( $menu = $this->getMenuBuilder()->getPartitionMenu() ) {?>
-              <div class="filter--links-group">
-                <?php foreach($menu as $item) {?>
-                  <div class="item">
-                    <label class="radio js-radio <?php echo $item->isActive() ? ' is-checked' : '';?>">
-                      <a href="<?php echo $item->getNormalUrl();?>"><?php echo $item->getLabel();?></a>
-                    </label>
-                  </div>
-                <?php }?>
-              </div>
-            <?php } */ ?>
-
-          </div>
+      <?php if( $filter->showClearButton() ) { ?>
+        <!--noindex-->
+        <fieldset class="filter__group filter__group--reset">
+          <?php echo $filter->ui()->form()->renderClearFilterButton('Очистить фильтры<i class="icon"></i>', ['class' => 'filter__reset']); ?>
         </fieldset>
-
-      <?php $counter = 1;?>
-      <?php $maxOpenedPosition = 3;?>
-      <?php foreach($filter->elements()->filter()->onlyMultipleItems()->getAll() as $element) { ?>
-        <?php if( $element->isColor() ) { ?>
-          <?php $this->renderPartial('filter/_filter_color', array('element' => $element, 'counter' => $counter, 'maxOpenedPosition' => $maxOpenedPosition) )?>
-        <?php } else if( $element->isSlider() ) {?>
-          <?php $this->renderPartial('filter/_filter_slider', array('element' => $element, 'counter' => $counter, 'filter' => $filter, 'maxOpenedPosition' => $maxOpenedPosition))?>
-        <?php } else {?>
-          <?php $this->renderPartial('filter/_filter_element', array('element' => $element, 'counter' => $counter, 'filter' => $filter, 'maxOpenedPosition' => $maxOpenedPosition))?>
-        <?php } ?>
-        <?php $counter++;?>
+        <!--/noindex-->
       <?php } ?>
 
+      <?php $counter = 1; ?>
+      <?php foreach($filter->elements()->filter()->onlyMultipleItems()->getAll() as $element) { ?>
+        <?php if( $element->isColor() ) { ?>
+          <?php $this->renderPartial('product/filter/_filter_color', array('element' => $element, 'counter' => $counter)) ?>
+        <?php } else if( $element->isSlider() ) { ?>
+          <?php $this->renderPartial('product/filter/_filter_slider', array('element' => $element, 'counter' => $counter, 'filter' => $filter)) ?>
+        <?php } else { ?>
+          <?php $this->renderPartial('product/filter/_filter_element', array(
+              'element' => $element,
+              'counter' => $counter,
+              'filter' => $filter,
+              'noindex' => $element->key == 'dump_city')
+          ) ?>
+        <?php } ?>
+        <?php $counter++; ?>
+      <?php } ?>
       <?php echo $form->end()?>
-
-  </aside>
+    </div>
+  </div>
 
 <?php }?>
+

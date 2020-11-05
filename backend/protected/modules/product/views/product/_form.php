@@ -47,7 +47,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php //*************************************************** ?>
 
-  <?php echo $form->dependedInputsChainRow($model, ['section_id', 'type_id']); ?>
+  <?php echo $form->dependedInputsChainRow($model, ['partition_id', 'section_id']); ?>
 
   <?php echo $form->dropDownListDefaultRow($model, 'category_id', BProductCategory::listData()); ?>
 

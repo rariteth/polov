@@ -3,41 +3,30 @@
  * @var ProductController $this
  * @var argilla\filter\components\elements\FilterElement $element
  * @var integer $counter
- * @var integer $maxOpenedPosition
  */
 ?>
 
-<?php echo $element->ui()->begin('filter--group filter--group_collapsible', $counter > $maxOpenedPosition ? 1 : 0);?>
-
-  <div class="filter--group-caption <?php echo $element->ui()->collapseTogglerClass()?>">
-    <?php echo $element->label?>
-    <div class="filter--group-toggler"></div>
-  </div>
-
-  <div class="filter--group-body js-filter-group-body">
-    <?php if(($items = $element->getItems()) && count($items) >= 15) { ?>
-    <div class="filter--search">
-      <input type="text" class="inp js-filter-search" placeholder="Введите название" />
-    </div>
-    <?php } ?>
-
-    <div class="filter--links-group">
-      <?php foreach($items as $item) { ?>
-        <div class="item">
-          <?php
-          if( $item->isSelected() )
-            echo $item->renderSelectedItem('{beginLabel}{labelTitle} {input}{endLabel}', ['class' => 'radio js-checkbox is-checked']);
-          else
-            echo $item->render('{beginLabel}{labelTitle} {input}{endLabel}', ['class' => 'radio js-checkbox']);
-          ?>
-          <div class="item--amount">(<?php echo $item->amount; ?>)</div>
-        </div>
-      <?php } ?>
-
-      <?php if( count($items) > 10) {?>
-        <button class="filter--toggle-list-btn js-toggle-filter-list"><span class="collapsed-text">Смотреть все</span><span class="expanded-text">Свернуть</span></button>
+<?php echo $element->ui()->begin('filter__group filter__group--collapsible js-spoiler is-expanded');?>
+    <legend class="filter__group-caption <?php echo $element->ui()->collapseTogglerClass()?>">
+      <?php echo $element->label?>
+      <i class="filter__group-toggler"></i>
+    </legend>
+      <div class="filter__group-body js-spoiler-body">
+        <ul>
+        <?php foreach($element->getItems() as $item) { ?>
+          <li>
+            <?php
+            if( $item->isSelected() )
+              echo $item->renderSelectedItem('{beginLabel}{labelTitle} {input}{endLabel}', ['class' => 'checkbox js-checkbox is-checked']);
+            else
+              echo $item->render('{beginLabel}{labelTitle} {input}{endLabel}', ['class' => 'checkbox js-checkbox']);
+            ?>
+            <span class="filter__counter">(<?php echo $item->amount; ?>)</span>
+          </li>
+        <?php } ?>
+        </ul>
+      <?php if( count($element->getItems()) > 10) {?>
+        <button class="filter__group-list-toggler js-toggle-filter-list"><span class="collapsed-text">Показать ещё</span><span class="expanded-text">Свернуть</span></button>
       <?php }?>
     </div>
-  </div>
-
 <?php echo $element->ui()->end();?>

@@ -25,7 +25,7 @@ class ApiPaginationTest extends TestCase
 
   public function test__construct()
   {
-/*    $dp = new MerlionProductDataLoader(new ConfigTest());
+/*    $dp = new MerlionDataLoader(new ConfigTest());
 
     foreach($dp->getProducts(['ML020402', 'ML020402']) as $item)
     {

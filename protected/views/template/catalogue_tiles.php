@@ -28,11 +28,17 @@
             <fieldset class="filter__group filter__group--reset">
               <button class="filter__reset">Очистить фильтры<i class="icon"></i></button>
             </fieldset>
+
+
+
+
             <fieldset class="filter__group filter__group--collapsible js-spoiler is-expanded">
               <legend class="filter__group-caption js-toggle-spoiler">
                 Цена
                 <i class="filter__group-toggler"></i>
               </legend>
+
+
               <div class="filter__group-body filter__slider js-spoiler-body">
                 <div class="filter__slider-inputs">
                   <input type="text" class="inp js-price-slider-min" id="filter-price-min" value="0">
@@ -53,6 +59,19 @@
                 </script>
               </div>
             </fieldset>
+
+
+
+
+
+
+
+
+
+
+
+
+
             <fieldset class="filter__group filter__group--collapsible js-spoiler is-expanded">
               <legend class="filter__group-caption js-toggle-spoiler">
                 Оттенок

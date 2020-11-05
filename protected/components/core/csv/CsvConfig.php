@@ -12,6 +12,8 @@ class CsvConfig
 
   private $escape = '\\';
 
+  private $skipLines = 0;
+
   /**
    * @return mixed
    */
@@ -19,7 +21,6 @@ class CsvConfig
   {
     return $this->enclosure;
   }
-
 
   public function setEnclosure($enclosure)
   {
@@ -82,6 +83,22 @@ class CsvConfig
     $this->filePath = $filePath;
 
     return $this;
+  }
+
+  /**
+   * @return int
+   */
+  public function getSkipLines()
+  {
+    return $this->skipLines;
+  }
+
+  /**
+   * @param int $skipLines
+   */
+  public function setSkipLines($skipLines)
+  {
+    $this->skipLines = $skipLines;
   }
 
   public function countLines()

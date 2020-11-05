@@ -20,54 +20,47 @@
 
 <table style="width: 100%; margin: 0; background: url(<?php echo $host?>/i/email/line.png) repeat-x 50%;">
   <tr>
-    <td style="padding: 20px 0;">
-      <table style="margin: auto;" cellpadding="0" cellspacing="0" width="800" align="center">
+    <td style="padding: 80px 0 35px;">
+      <table style="margin: auto;" cellpadding="0" cellspacing="0" width="1214" align="center">
         <tr>
-          <td style="text-align: center; font-size: 38px; color: #000; padding: 10px 0 15px;"><span style="background: #fff; padding: 0 20px;">Ваш заказ принят</span></td>
+          <td style="font-size: 48px; font-weight: bold; color: #595959; padding: 10px 0 15px;"><span style="background: #fff; padding: 0">Ваш заказ принят</span></td>
         </tr>
       </table>
     </td>
   </tr>
 </table>
 
-<div style="width:780px;margin:auto;">
+<div style="width:1214px;margin:auto;">
 
   <table cellpadding="0" cellspacing="0" width="100%">
     <tr>
-      <td style="vertical-align: top;">
-        <img src="<?php echo $host?>/i/email/email.png" />
-      </td>
-      <td style="padding: 10px 0 10px 25px; color: #000;">
+      <td style="padding: 0; color: #595959;">
         <table>
           <tr>
-            <td style="padding-bottom: 30px; line-height: 30px; font-size: 22px; color: #000;">
-              Здравствуйте, Иван Сергеевич!<br>
-              Благодарим Вас за совершение покупок на oboi-ma.ru!<br>
-              Ваш заказ был успешно принят и находится<br>
-              в обработке.
+            <td style="padding-bottom: 30px; line-height: 20px; font-size: 16px; color: #595959;">
+              <div style="font-size: 22px; line-height: 30px; padding-bottom: 15px; font-weight: bold">
+                Здравствуйте, Иван Сергеевич!
+              </div>
+              Благодарим Вас за&nbsp;совершение покупок на&nbsp;ПоловЪ.<br>
+              Ваш заказ был успешно принят и&nbsp;находится в&nbsp;обработке.
             </td>
           </tr>
           <tr>
-            <td style="font-size: 36px; line-height: 46px; padding-bottom: 35px;">
-              <table>
-                <tr>
-                  <td style="color: #828282;">Номер:</td>
-                  <td style="color: #000; padding-left: 15px;"><?php echo $order->getId()?></td>
-                </tr>
-                <tr>
-                  <td style="color: #828282;">Дата:</td>
-                  <td style="color: #000; padding-left: 15px;">2018-01-01 12:00</td>
-                </tr>
-              </table>
+            <td style="font-size: 16px; line-height: 20px; padding-bottom: 15px;">
+              Номер Вашего заказа: <span style="font-size: 20px; color: #f2874b; border-bottom: 2px dotted #c4c4c4"><?php echo $order->getId()?></span>
             </td>
           </tr>
           <tr>
-            <td style="padding-bottom: 20px; line-height: 30px; font-size: 22px; color: #000;">
-              В ближайшее время наш менеджер свяжется с Вами<br>
-              для уточнения необходимых нюансов, после чего<br>
-              Вы сможете оплатить заказ.<br>
-              Мы отправим Ваш заказ в течение суток с момента<br>
-              поступления денег.
+            <td style="padding-bottom: 20px; line-height: 20px; font-size: 16px; color: #595959;">
+              В&nbsp;ближайшее время наш менеджер свяжется с&nbsp;Вами для уточнения<br>
+              необходимых нюансов, после чего&nbsp;Вы сможете оплатить заказ.<br><br>
+              Мы&nbsp;отправим Ваш заказ в&nbsp;течение суток с&nbsp;момента поступления денег.
+            </td>
+          </tr>
+          <tr>
+            <td style="padding-top: 50px; font-size: 16px; line-height: 20px; padding-bottom: 25px;">
+              <div style="font-size: 22px; line-height: 30px; font-weight: bold; padding-bottom: 15px">Дата и время заказа:</div>
+              20 января 2020г. / 17:06
             </td>
           </tr>
         </table>

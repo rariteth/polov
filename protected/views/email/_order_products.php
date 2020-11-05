@@ -17,43 +17,37 @@ Yii::import('frontend.models.order.delivery.OrderDeliveryType');
 ?>
 <?php if( $order->getProducts() ) { ?>
   <table style="border-collapse: collapse; width: 100%; margin-bottom: 20px">
-    <tr>
-      <td colspan="2" style="border-bottom: 2px solid #e0e0e0; padding: 0 0 12px; font-size: 12px; color: #828282">Товар</td>
-      <td style="border-bottom: 2px solid #e0e0e0; padding: 0 0 12px; color: #828282; font-size: 12px">Артикул</td>
-      <td style="border-bottom: 2px solid #e0e0e0; padding: 0 0 12px; color: #828282; font-size: 12px">Количество</td>
-      <td style="text-align: right; border-bottom: 2px solid #e0e0e0; padding: 0 20px 12px 0; color: #828282; font-size: 12px; text-align: right;">Цена, руб.</td>
-    </tr>
     <?php foreach( $order->getProducts() as $key => $product ) { ?>
       <tr>
-        <td style="border-bottom: 1px solid #e0e0e0; padding: 15px 20px 15px">
+        <td style="border-top: 1px solid #c4c4c4; border-bottom: 1px solid #c4c4c4; padding: 13px 25px 14px 0">
           <?php if( $product->getImage() ) {?>
             <a href="<?php echo $host.$product->getUrl()?>" target="_blank">
-              <img src="<?php echo $host.$product->getImage()?>" alt="" width="115" />
+              <img src="<?php echo $host.$product->getImage()?>" alt="" width="105" />
             </a>
           <?php }?>
         </td>
-        <td style="border-bottom: 1px solid #e0e0e0; font-size: 17px; padding: 15px 0;">
-          <a href="<?php echo $host.$product->getUrl()?>" target="_blank" style="color: #000">
+        <td style="border-top: 1px solid #c4c4c4; border-bottom: 1px solid #c4c4c4; font-size: 14px; padding: 13px 25px 14px; vertical-align: top;">
+          <a href="<?php echo $host.$product->getUrl()?>" target="_blank" style="color: #595959; text-decoration: none">
             <?php echo $product->getName()?>
           </a>
+          <div style="padding-top: 15px; color: #888; font-size: 12px;">
+            <?php echo $product->getArticul()?>
+          </div>
           <?php /*if( $parameters = $product->getItems('ProductParameter', array('ProductOption')) ) {?>
             <?php foreach($parameters as $parameter) {?>
               <div style="font-size: 16px"><?php echo $parameter->name?>: <?php echo $parameter->value?></div>
             <?php }?>
           <?php } */?>
         </td>
-        <td style="border-bottom: 1px solid #e0e0e0; padding: 15px 0; font-size: 17px;">
-          <?php echo $product->getArticul()?>
-        </td>
         <?php /*
-        <td style="border-bottom: 1px solid #e0e0e0; padding: 40px 10px 30px; text-align: center; font-size: 17px; font-weight: bold; padding-bottom: 60px">
+        <td style="border-top: 1px solid #c4c4c4; border-bottom: 1px solid #c4c4c4; padding: 40px 10px 30px; text-align: center; font-size: 17px; font-weight: bold; padding-bottom: 60px">
           <?php echo PriceHelper::price($product->getPrice())?>
         </td>
         */ ?>
-        <td style="border-bottom: 1px solid #e0e0e0; font-size: 17px; padding: 15px 0;">
+        <td style="border-top: 1px solid #c4c4c4; border-bottom: 1px solid #c4c4c4; font-size: 12px; padding: 13px 25px 14px; color: #595959; width: 25%; vertical-align: top;">
           <?php echo $product->getCount()?>
         </td>
-        <td style="border-bottom: 1px solid #e0e0e0; text-align: right; font-size: 17px; padding: 15px 20px 15px 0;">
+        <td style="border-top: 1px solid #c4c4c4; border-bottom: 1px solid #c4c4c4; font-size: 14px; padding: 13px 25px 14px; color: #595959; font-weight: bold; width: 25%; vertical-align: top;">
           <?php echo PriceHelper::price($product->getSum())?>
         </td>
       </tr>
@@ -105,10 +99,53 @@ Yii::import('frontend.models.order.delivery.OrderDeliveryType');
     <?php */ ?>
     <tr>
       <td></td>
-      <td colspan="2" style="padding: 10px 0; font-size: 20px;">Стоимость выбранных товаров:</td>
-      <td colspan="2" style="padding: 20px 20px 20px 0; text-align: right; font-size: 30px;">
-        <?php echo PriceHelper::price($order->getTotalSum(), '')?>
+      <td colspan="2" style="padding: 40px 25px 10px; font-size: 14px; font-weight: bold; color: #888">Количество товара</td>
+      <td style="padding: 40px 25px 10px; font-size: 14px; color: #595959">
+        4
       </td>
     </tr>
+    <tr>
+      <td></td>
+      <td colspan="2" style="padding: 10px 25px; font-size: 14px; font-weight: bold; color: #888">Стоимость товаров</td>
+      <td style="padding: 10px 25px; font-size: 14px; color: #595959">
+        56 000 руб.
+      </td>
+    </tr>
+    <tr>
+      <td></td>
+      <td colspan="2" style="padding: 10px 25px; font-size: 14px; font-weight: bold; color: #888">Доставка</td>
+      <td style="padding: 10px 25px; font-size: 14px; color: #595959">
+        1 000 руб.
+      </td>
+    </tr>
+    <tr>
+      <td colspan="4" style="padding-top: 5px; border-bottom: 1px dotted #c4c4c4">&nbsp;</td>
+    </tr>
+    <tr></tr>
+    <tr>
+      <td></td>
+      <td colspan="2" style="padding: 30px 25px 10px; font-size: 14px; font-weight: bold; color: #888">Ваша скидка</td>
+      <td style="padding: 30px 25px 10px; font-size: 14px; color: #595959">
+        3 998 руб.
+      </td>
+    </tr>
+    <tr>
+      <td></td>
+      <td colspan="2" style="padding: 10px 25px; font-size: 14px; font-weight: bold; color: #888">Количество подарков</td>
+      <td style="padding: 10px 25px; font-size: 14px; color: #595959">
+        4
+      </td>
+    </tr>
+    <tr>
+      <td></td>
+      <td colspan="2" style="padding: 25px 25px 10px; font-size: 18px; font-weight: bold; color: #888">Итог:</td>
+      <td style="padding: 25px 25px 10px; font-size: 18px; font-weight: bold; color: #595959">
+        <?php echo PriceHelper::price($order->getTotalSum(), ' руб.')?>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="4" style="padding-top: 25px; border-bottom: 1px dotted #c4c4c4">&nbsp;</td>
+    </tr>
+    <tr></tr>
   </table>
 <?php }?>

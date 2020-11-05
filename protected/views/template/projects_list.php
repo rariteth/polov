@@ -11,6 +11,13 @@
 
   <div class="wrapper">
 
+    <div class="projects-page__tags tags-list">
+      <a class="item item--active" href="">SPC покрытие (6)</a>
+      <a class="item" href="">Винил (12)</a>
+      <a class="item" href="">Паркет (9)</a>
+      <a class="item" href="">Ламинат (9)</a>
+    </div>
+
     <div class="projects-list">
 
       <a class="item" href="">

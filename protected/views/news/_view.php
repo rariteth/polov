@@ -7,21 +7,24 @@ use argilla\modules\news\models\NewsSection;
  * @var News $data
  */
 ?>
-<article class="news-announce m50">
+
+<div class="item">
   <?php if( $data->image ) { ?>
-    <a href="<?php echo $data->getUrl()?>" class="news-pic">
+    <a href="<?php echo $data->getUrl()?>" class="item__image">
       <img src="<?php echo $data->image->pre?>" alt="" />
     </a>
   <?php } ?>
-  <div class="no-overflow">
-    <div class="nofloat m20">
-      <a href="<?php echo $data->getUrl()?>" class="h2 fl"><?php echo $data->name?></a>
-      <?php if( $data->section_id == NewsSection::ID_NEWS ) {?>
-        <time datetime="<?php echo $data->getFormatDate('Y-m-d')?>" class="fr"><?php echo $data->getFormatDate()?></time>
-      <?php }?>
+  <div class="item__content">
+    <div class="item__date"><?php echo $data->getFormatDate()?></div>
+    <div class="item__name">
+      <a href="<?php echo $data->getUrl()?>">
+        <?php echo $data->name?>
+      </a>
     </div>
-    <div class="text-container">
-      <?php echo $data->notice?>
+    <div class="item__text">
+      <p>
+        <?php echo $data->notice?>
+      </p>
     </div>
   </div>
-</article>
+</div>

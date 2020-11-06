@@ -25,32 +25,16 @@
         Артикул: <?php echo $articul?>
       </div>
     <?php }?>
+    <?php if( $parameters = $data->getParametersLine() ) {?>
     <table class="product__params">
+      <?php foreach($parameters as $parameter) {?>
       <tr>
-        <th><span>Способ укладки</span></th>
-        <td>Механический замок</td>
+        <th><span><?php echo $parameter->name;?></span></th>
+        <td><?php echo $parameter->value;?></td>
       </tr>
-      <tr>
-        <th><span>Тип напольного покрытия</span></th>
-        <td>SPC ламинат</td>
-      </tr>
-      <tr>
-        <th><span>Материал</span></th>
-        <td>ПВХ + карбонат кальция</td>
-      </tr>
-      <tr>
-        <th><span>Основа</span></th>
-        <td>Mineral Core (каменно-полимерный композит)</td>
-      </tr>
-      <tr>
-        <th><span>Обработка поверхности</span></th>
-        <td>Технология Easy Clean</td>
-      </tr>
-      <tr>
-        <th><span>Защитный слой</span></th>
-        <td>0.55 мм</td>
-      </tr>
+      <?php }?>
     </table>
+    <?php }?>
   </div>
   <div class="product__controls">
     <div class="product__actions">

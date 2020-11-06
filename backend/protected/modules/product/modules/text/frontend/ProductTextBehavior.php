@@ -29,6 +29,8 @@ class ProductTextBehavior extends SBehavior
 
   const MAIN = 'content';
 
+  const HINT = 'header_hint';
+
   private $listTexts;
 
   /**
@@ -55,6 +57,11 @@ class ProductTextBehavior extends SBehavior
   public function getBottomText()
   {
     return $this->getText(self::MAIN);
+  }
+
+  public function getHeaderHint(): string
+  {
+    return $this->getText(self::HINT);
   }
 
   /**

@@ -33,7 +33,7 @@ class BProductCategory extends BProductStructure
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('visible, main, popular, warranty', 'numerical', 'integerOnly' => true),
+      array('visible, main, popular', 'numerical', 'integerOnly' => true),
       array('position', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
       array('notice', 'safe'),

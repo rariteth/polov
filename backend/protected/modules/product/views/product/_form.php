@@ -55,6 +55,14 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'price_old', array('class' => 'span2 auto-change')); ?>
 
+  <?php $unitList = BUnit::listData()?>
+
+  <?php echo $form->dropDownListDefaultRow($model, 'unit_in_pack', $unitList, array('class' => 'span2')); ?>
+
+  <?php echo $form->textFieldRow($model, 'value_in_pack', array('class' => 'span2')); ?>
+
+  <?php echo $form->dropDownListDefaultRow($model, 'unit', $unitList, array('class' => 'span2')); ?>
+
   <?php //*************************************************** ?>
 
   <?php echo $form->uploadRow($model, 'product_img', true, array(), array('class' => 'ProductImageGrid'))?>

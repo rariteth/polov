@@ -38,27 +38,8 @@
         <?php } ?>
       </div>
       <div class="product-card__icons action-icons">
-        <div class="item item--gift"></div>
-        <div class="item item--samples"></div>
-        <div class="item item--spc"></div>
+        <?php $this->renderPartial('components/icons', ['data' => $model, 'index' => 0]);?>
       </div>
-      <?php /*
-        <?php if( $model->action ) { ?>
-          <span class="icon icon_discount" title="Акция"></span>
-        <?php } ?>
-        <?php if( $model->spec ) { ?>
-          <span class="icon icon_leader" title="Хит продаж"></span>
-        <?php } ?>
-        <?php if( $model->novelty ) { ?>
-          <span class="icon icon_new" title="Новинка"></span>
-        <?php } ?>
-        <?php if( $model->free_delivery ) { ?>
-          <span class="icon icon_free-delivery" title="Бесплатная доставка"></span>
-        <?php } ?>
-        <?php if( $model->discount ) { ?>
-          <span class="icon icon_best-price" title="Лучшая цена"></span>
-        <?php } ?>
-        */ ?>
     </div>
   <?php } ?>
 </div>

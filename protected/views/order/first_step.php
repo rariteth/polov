@@ -19,7 +19,7 @@
       <li class="step"></li>
     </ul>
 
-    <div class="order-page__content">
+    <div class="order-page__content" id="<?php echo OrderController::AJAX_BLOCK_ID;?>">
       <?php
       $this->widget('FListView', [
         'tagName' => null,
@@ -78,7 +78,7 @@
           <table class="order-page__summary-table">
             <tr>
               <th>Количество товара</th>
-              <td>4</td>
+              <td><?php echo $this->basket->count();?></td>
             </tr>
             <tr>
               <th>Ваша скидка</th>

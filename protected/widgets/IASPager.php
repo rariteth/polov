@@ -72,14 +72,14 @@ class IASPager extends FLinkPager
       'item' => $this->itemSelector,
       'pagination' => '#'.$this->listViewId.' '.$this->pagerSelector,
       'next' => '#'.$this->listViewId.' '.$this->nextSelector,
-      'delay' => 500,
+      'delay' => 300,
     ]));
 
     $triggerOptions = CJavaScript::encode([
       'offset' => empty($this->showButtonNextAfter) ? -1 : $this->showButtonNextAfter,
-      'text' => Yii::t('template', 'Загрузить еще'),
-      'html' => '<div class="ias-trigger ias-trigger-next text-center"><a>{text}</a></div>',
-      'textPrev' => Yii::t('template', 'Загрузить предыдущие'),
+      'text' => Yii::t('template', 'Показать еще'),
+      'html' => '<div class="vitrine-more vitrine-more--wide ias-trigger ias-trigger-next text-center"><a>{text}</a></div>',
+      'textPrev' => Yii::t('template', 'Показать предыдущие'),
       'htmlPrev' => '<div class="ias-trigger ias-trigger-prev text-center"><a>{text}</a></div>',
       'triggerContainer' => '#'.$this->listViewId
     ]);

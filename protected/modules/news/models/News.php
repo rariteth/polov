@@ -44,6 +44,7 @@ class News extends SActiveRecord
       'imageBehavior' => [
         'class' => 'frontend.models.behaviors.SingleImageBehavior',
         'path' => 'news',
+        'types' => array('pre', 'big'),
         'defaultImage' => '/i/default.png'
       ],
     ];

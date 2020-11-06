@@ -20,9 +20,12 @@
   <div class="product__name">
     <a href="<?php echo $data->getUrl()?>"><?php echo $data->getHeader();?></a>
   </div>
-  <div class="product__description">
-    122x12, (400-1200)мм, Мербау, Однополосный, Лак, Смешанная, 122x12, (400-1200)мм, Мербау,
-  </div>
+  <?php if( $parameters = $data->getParametersTablet() ) {?>
+    <div class="product__description">
+      <?php $valueList = array_map(function (ProductParameterName $param){ return $param->value;}, $parameters)?>
+      <?php echo implode(', ', $valueList);?>
+    </div>
+  <?php }?>
   <div class="product__footer">
     <div class="product__price">
       <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>

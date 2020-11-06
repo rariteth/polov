@@ -70,4 +70,9 @@ class NewsSection extends SActiveRecord
       ],
     ];
   }
+
+  public function getUrl()
+  {
+    return Yii::app()->createUrl('news/section', ['section' => $this->url]);
+  }
 }

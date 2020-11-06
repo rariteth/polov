@@ -19,12 +19,18 @@
 <?php } ?>
 
 <?php /*
-<div class="product__icons">
-  <?php if( $data->spec ) {?>
-    <i class="icon icon--leader"></i>
-  <?php }?>
-  <?php if( $data->novelty ) {?>
-    <i class="icon icon--new"></i>
-  <?php }?>
-</div>
- */?>
+        <?php if( $model->action ) { ?>
+          <span class="icon icon_discount" title="Акция"></span>
+        <?php } ?>
+        <?php if( $model->spec ) { ?>
+          <span class="icon icon_leader" title="Хит продаж"></span>
+        <?php } ?>
+        <?php if( $model->novelty ) { ?>
+          <span class="icon icon_new" title="Новинка"></span>
+        <?php } ?>
+        <?php if( $model->free_delivery ) { ?>
+          <span class="icon icon_free-delivery" title="Бесплатная доставка"></span>
+        <?php } ?>
+        <?php if( $model->discount ) { ?>
+          <span class="icon icon_best-price" title="Лучшая цена"></span>
+        <?php } ?>

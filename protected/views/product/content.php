@@ -26,24 +26,25 @@
   <div class="wrapper">
     <h1 class="catalogue-page__caption caption">
       <?php echo Yii::app()->meta->setHeader($headerManager->createHeader())?>
+      <?php if( $hint = trim($this->getHeaderHint()) ) {?>
       <i class="text-hint">
         <div class="text-hint__content">
           <div class="text-container">
-            <?php echo $this->textTemplateRegister('catalog-header-hint', '/default/product/header_hint');?>
+            <?php echo $hint;?>
           </div>
         </div>
       </i>
+      <?php }?>
     </h1>
   </div>
 
   <div class="wrapper">
 
     <div class="catalogue-page__layout">
-      <?php //if (!empty($collectionsListData)) $this->renderPartial('filter/extra/collections_block', $collectionsListData); ?>
       <?php $this->renderPartial('filter/_filters', $_data_);?>
 
       <div class="catalogue-page__content">
-
+        <?php /*
         <div class="catalogue-page__tags tags-list">
           <button class="item item--active">Жилые/Коммерческие помещения <i class="icon"></i></button>
           <button class="item">Толщина 5.5 (11)</button>
@@ -53,6 +54,7 @@
           <button class="item">Тёплый пол</button>
           <button class="item">Влагостойкость</button>
         </div>
+        */?>
 
         <?php if (true !== Arr::getValue($_data_, 'noProductList', false)) {?>
           <?php $this->widget('FListView', [
@@ -68,14 +70,15 @@
             'ajaxType' => 'POST',
             'pager' => [
               'class' => 'IASPager',
-              'maxButtonCount' => 11,
+              'maxButtonCount' => 10,
+              'itemsContainer' => '.vitrine',
+              'showButtonNextAfter' => 0
             ]
           ]);
           ?>
         <?php } ?>
 
-        <button class="vitrine-more vitrine-more--wide">Показать ещё 100 товаров</button>
-
+<?php /*
         <div class="pager pager--bottom">
           <ul>
             <li class="previous"><a href=""></a></li>
@@ -89,7 +92,9 @@
             <li class="next"><a href=""></a></li>
           </ul>
         </div>
+*/?>
 
+<?php /*
         <div class="catalogue-page__text catalogue-page__text--bottom text-container text-spoiler js-spoiler">
           <p class="subcaption">
             Минерально-полимерная плитка &laquo;Альпин Флор&raquo; 43&nbsp;класса
@@ -109,6 +114,7 @@
           </div>
           <button class="text-spoiler__trigger js-toggle-spoiler"><span class="collapsed-text">Показать ещё</span><span class="expanded-text">Свернуть</span></button>
         </div>
+*/?>
 
       </div>
 

@@ -39,6 +39,8 @@ Yii::import('share.components.dao.DaoParameter');
  * @property integer $collection_id
  * @property string $sync_id
  * @property integer $recommendable
+ * @property integer $unit_in_pack
+ * @property float $value_in_pack
  * @property BProductAssignment $assignment
  * @property BAssociation[] $associations
  * @mixin BFacetedSearchBehavior
@@ -149,6 +151,8 @@ class BProduct extends BActiveRecord
       array(implode(", ", array_keys(BProductAssignment::model()->getFields())), 'safe'),
 
       array('hit, action', 'safe'),
+      array('unit_in_pack, unit', 'numerical', 'integerOnly' => true),
+      array('value_in_pack', 'numerical'),
     );
   }
 
@@ -226,8 +230,6 @@ class BProduct extends BActiveRecord
     return array(
       'main' => 'Основное',
       'gallery' => 'Галерея',
-      'details' => 'Галерея',
-      'geometry' => 'Геометрия',
       //'document' => 'Документ',
     );
   }
@@ -252,6 +254,9 @@ class BProduct extends BActiveRecord
       'model' => 'Модель',
       'recommendable' => 'Рекомендуем',
       'alt_name' => 'Алт. заголовок',
+      'unit_in_pack' => 'Единица',
+      'value_in_pack' => 'Кол-во единиц',
+      'unit' => 'Единица продажи'
     ));
   }
 

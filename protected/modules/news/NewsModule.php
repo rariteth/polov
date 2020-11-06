@@ -30,7 +30,7 @@ class NewsModule extends BModule
       'news' => [
         'origin' => [4500, 4500],
         'big' => [1928, 1215],
-        'pre' => [518, 328],
+        'pre' => [415, 830],
       ],
     ];
   }

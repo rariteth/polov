@@ -117,9 +117,7 @@ return array(
   //'productCollection' => array('product/collection', 'class' => 'DBRule', 'pattern' => 'catalog/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection'), 'defaultParams' => array('page' => 1)),
   //'productCollectionCategory' => array('product/collectionCategory', 'class' => 'DBRule', 'pattern' => 'brands/<category:\w+>/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection', 'category' => 'ProductCategory'), 'defaultParams' => array('page' => 1)),
 
-  // news
-  //'newsSection' => array('news/section', 'pattern' => '<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
-  //'newsOne' => array('news/one', 'pattern' => '<section:\w+>/<url:[\w\-]+>', 'models' => array('url' => \argilla\modules\news\models\News::class), 'class' => 'DBRule'),
+  // news подлючается из модуля
 
   // actions
   'actionOne' => array('action/one', 'pattern' => 'actions/<url:[\w\-]+>'),

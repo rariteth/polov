@@ -9,6 +9,8 @@ class ViewHelper
 {
   static $imageSizeCache;
 
+  private static $unitLIst;
+
   public static function brToEndLine($string, $endLine = "\r\n")
   {
     return preg_replace('/(<\s*br\s*\/?>)/i', $endLine, $string);
@@ -339,5 +341,13 @@ class ViewHelper
   public static function getCatalogUrl()
   {
       return Yii::app()->createUrl('product/catalog');
+  }
+
+  public static function unit($unitId): string
+  {
+    if( is_null(self::$unitLIst) )
+      self::$unitLIst = Unit::listData();
+
+    return isset(self::$unitLIst[$unitId]) ? self::$unitLIst[$unitId] : '';
   }
 }

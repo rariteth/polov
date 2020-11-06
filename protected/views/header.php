@@ -32,14 +32,7 @@
       <?php }?>
       <div class="header__menu">
         <button class="header__menu-toggler js-toggle-header-menu">Меню<i class="icon"></i></button>
-        <?php // ViewHelper::menu($this->getMenuBuilder()->getTopMenu(['itemClass' => 'has-dropdown', 'wrapperClass' => 'wrapper']), [], ['menuWrapperTag' => false]) ?>
-        <ul>
-          <li><a href="">О компании</a></li>
-          <li><a href="">Отзывы</a></li>
-          <li><a href="">Доставка и оплата</a></li>
-          <li><a href="">Гарантии</a></li>
-          <li><a href="">Контакты</a></li>
-        </ul>
+        <?php ViewHelper::menu($this->getMenuBuilder()->getTopMenu()) ?>
       </div>
     </div>
   </div>

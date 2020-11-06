@@ -17,6 +17,7 @@
  * @property string $content_upper
  * @property string $img
  * @property string $regular_expression
+ * @property string $header_hint
  */
 class BProductText extends BActiveRecord
 {
@@ -26,7 +27,7 @@ class BProductText extends BActiveRecord
       array('url', 'required'),
       array('id, visible, regular_expression', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
-      array('content, content_upper', 'safe'),
+      array('content, content_upper, header_hint', 'safe'),
       array('url, visible, content', 'safe', 'on' => 'search'),
     );
   }
@@ -36,7 +37,8 @@ class BProductText extends BActiveRecord
     return CMap::mergeArray(parent::attributeLabels(), array(
       'content_upper' => 'Текс вверху',
       'content' => 'Текс внизу',
-      'regular_expression' => 'Регулярное выражение'
+      'regular_expression' => 'Регулярное выражение',
+      'header_hint' => 'Подсказка в заголовке'
     ));
   }
 

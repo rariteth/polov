@@ -15,6 +15,7 @@
  * @property string $img
  * @property bool $visible
  * @property integer $regular_expression
+ * @property integer $header_hint
  */
 class ProductText extends SActiveRecord
 {

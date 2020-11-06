@@ -28,6 +28,12 @@
 
 </div>
 
+<div class="hidden">
+  <?php foreach($this->counters as $counter) {?>
+    <?php echo $counter?>
+  <?php } ?>
+</div>
+
 <?php if( env('APP_TEMPLATE_PANEL', env('APP_DEBUG', false)) ) $this->renderPartial('//template/_templates_navigation'); ?>
 
 

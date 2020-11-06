@@ -13,6 +13,18 @@
 
     <div class="alphabet-filter js-alphabet-filter"></div>
 
+    <div class="main-brands">
+      <a class="item" href="">
+        <img src="/f/brand-1.png" alt="">
+      </a>
+      <a class="item" href="">
+        <img src="/f/brand-2.png" alt="">
+      </a>
+      <a class="item" href="">
+        <img src="/f/brand-3.png" alt="">
+      </a>
+    </div>
+
     <div class="country-filter js-country-filter"></div>
 
     <div class="brands-list">

@@ -162,7 +162,21 @@
             <li><a href="/templates/compare/" data-description="">Сравнение</a></li>
             <li><a href="<?php echo $this->createUrl('contact/index');?>" data-description="">Контакты</a></li>
             <li><a href="/templates/reviews/" data-description="">Отзывы</a></li>
-            <li><a href="/templates/news/" data-description="Здесь выведены фейковые табы, на самом деле это просто ссылки на разные разделы">Новости</a></li>
+            <li>
+              <a href="/templates/news/" data-description="Здесь выведены фейковые табы, на самом деле это просто ссылки на разные разделы">Новости</a>
+              <ul>
+                <li><a href="/templates/news_content/" data-description="">Контент новости</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="/templates/projects_list/" data-description="">Проекты</a>
+              <ul>
+                <li><a href="/templates/project/" data-description="">Пример проекта</a></li>
+              </ul>
+            </li>
+            <li><a href="<?php echo $this->createUrl('info/index', array('url' => 'info_example'));?>" data-description="">Инфостраница</a></li>
+            <li><a href="<?php echo $this->createUrl('info/index', array('url' => 'collaboration'));?>" data-description="">Сотрудничество</a></li>
+            <li><a href="/templates/quiz/" data-description="">Опрос</a></li>
             <?php /*
             <li>
               <a href="<?php echo $this->createUrl('product/section', array('section' => 'wallpapers'));?>" data-description="">Каталог</a>
@@ -187,7 +201,6 @@
                   <li><a href="<?php echo $this->createUrl('news/one', array('section' => 'news','url' => 'v_manezhe_otkrylis_vosem_fotovystavok'));?>" data-description="">Одна новость</a></li>
                 </ul>
               </li>
-              <li><a href="<?php echo $this->createUrl('info/index', array('url' => 'garantia'));?>" data-description="">Инфостраница</a></li>
               <li>
                 <a href="/templates/personal/" data-description="">Личный кабинет</a>
                 <ul>

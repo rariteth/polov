@@ -328,4 +328,122 @@
       line-height: 45px;
     }
   }
+
+  .article-content-page__caption {
+    margin-bottom: .5em;
+    max-width: 817px;
+
+    @media $small-mobile {
+      font-size: 1.8rem;
+      margin-bottom: 1em;
+    }
+  }
+
+  .article-content-page__info {
+    display: flex;
+    margin-bottom: 3em;
+
+    @media $small-mobile {
+      justify-content: space-between;
+    }
+  }
+
+  .article-content-page__date {
+    font-size: 1.6rem;
+    font-weight: $semi-bold;
+    color: $orange;
+
+    @media $small-mobile {
+      font-size: 1.4rem;
+    }
+  }
+
+  .article-content-page__views {
+    font-size: 1.6rem;
+    font-weight: $semi-bold;
+    color: $dark-gray;
+    padding-left: 32px;
+    position: relative;
+
+    @media $small-mobile {
+      font-size: 1.4rem;
+      margin-right: 15px;
+    }
+
+    &:before {
+      content: '';
+      display: block;
+      width: 24px; height: 16px;
+      background: url(/i/views-icon.svg) no-repeat 50%;
+      position: absolute;
+      left: 0; top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+
+  .article-content-page__date + .article-content-page__views {
+    margin-left: 7.5vw;
+  }
+
+  .text-container.article-content-page__text-container {
+    background: url(/i/news-bg.png) no-repeat 100% 100%;
+
+    @media $small-notebook {
+      background-size: 20% auto;
+    }
+
+    @media $handheld {
+      background: none;
+    }
+
+    @media $small-mobile {
+      &,
+      .small-text,
+      .big-text {
+        font-size: 1.2rem;
+      }
+
+      .h3 {
+        font-size: 1.4rem;
+      }
+
+      img {
+        margin-left: -13px;
+        margin-right: -13px;
+        max-width: calc(100% + 26px);
+      }
+    }
+
+    p,
+    ul,
+    ol,
+    blockquote,
+    hr {
+      max-width: 817px;
+    }
+
+    hr {
+      background: none;
+      border-bottom: 1px dotted $gray;
+      margin-bottom: 3em;
+    }
+  }
+}
+
+.other-articles {
+  padding-top: 35px;
+  margin-bottom: 140px;
+
+  @media $small-mobile {
+    margin-bottom: 65px;
+  }
+}
+
+.feedback-section {
+  padding-top: 50px;
+  margin-bottom: 100px;
+
+  @media $small-mobile {
+    margin-bottom: 65px;
+  }
 }

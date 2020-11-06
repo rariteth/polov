@@ -265,6 +265,10 @@ for $i in (10..40) {
   color: $orange;
 }
 
+.dark-gray, a.dark-gray {
+  color: $dark-gray;
+}
+
 
 // Text align
 
@@ -303,6 +307,10 @@ for $i in (10..40) {
     margin-top: 1.25em;
   }
 
+  * + section {
+    padding-top: 4.5em;
+  }
+
   * + blockquote {
     margin-top: 2em;
   }
@@ -331,6 +339,7 @@ for $i in (10..40) {
   }
 
   blockquote {
+    box-sizing: border-box;
     background: $sand;
     border-radius: 4px;
     padding: 25px 22px;
@@ -345,6 +354,12 @@ for $i in (10..40) {
       padding-left: 13px;
       padding-right: @padding-left;
     }
+  }
+
+  abbr {
+    text-decoration: none;
+    border-bottom: 2px dotted $gray;
+    padding-bottom: 1px;
   }
 
   img {
@@ -398,6 +413,10 @@ for $i in (10..40) {
     }
   }
 
+  ul {
+    line-height: 1.5;
+  }
+
   ul > li {
     list-style: none;
 
@@ -424,6 +443,18 @@ for $i in (10..40) {
     }
   }
 
+  ul.contents {
+    a {
+      color: $black;
+      border-bottom: none;
+      text-decoration: none;
+
+      &:hover {
+        color: $orange;
+      }
+    }
+  }
+
   hr {
     background: $gray;
     margin-top: 3em;
@@ -433,7 +464,7 @@ for $i in (10..40) {
   a:not([class]) {
     color: $orange;
     text-decoration: none;
-    padding-bottom: .25em;
+    padding-bottom: 2px;
 
     @media $not-small-mobile {
       border-bottom: 1px dashed $gray;
@@ -470,6 +501,38 @@ hr {
 
 .icon {
   display: inline-block;
+}
+
+
+// Tables
+
+.table {
+  font-size: 1.4rem;
+  max-width: 1032px;
+
+  @media $small-mobile {
+    font-size: 1.2rem;
+  }
+
+  th {
+    @extend .h3;
+    text-align: left;
+
+    @media $small-mobile {
+      font-size: 1.4rem;
+    }
+  }
+
+  th,
+  td {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid $gray;
+  }
+
+  * + td {
+    padding-left: 30px;
+  }
 }
 
 

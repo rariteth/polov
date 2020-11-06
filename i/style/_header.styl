@@ -26,12 +26,13 @@
   .header__top {
     background: $sand;
     max-height: $header-top-height;
-    overflow: hidden;
     transition: all .25s ease;
 
     @media $desktop {
       .scrolled-down & {
         max-height: 0;
+        opacity: 0;
+        overflow: hidden;
       }
     }
 
@@ -281,6 +282,7 @@
     @extend .menu, .horizontal-menu;
     font-size: 1.4rem;
     position: relative;
+    z-index: 10;
 
     @media $handheld {
       display: none;

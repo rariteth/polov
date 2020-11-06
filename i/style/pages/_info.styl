@@ -1,10 +1,58 @@
 @critical info-critical.css {
   .info-page {
-    padding-bottom: 50px;
+    padding-bottom: 60px;
   }
 
-  .info-page__caption {
-    @extend .h1;
-    margin-bottom: .5em;
+  .info-page .text-container {
+    @media $small-mobile {
+      &,
+      .small-text,
+      .big-text {
+        font-size: 1.2rem;
+      }
+
+      .h3 {
+        font-size: 1.4rem;
+      }
+
+      img {
+        margin-left: -13px;
+        margin-right: -13px;
+        max-width: calc(100% + 26px);
+      }
+    }
+
+    p,
+    ul,
+    ol,
+    blockquote,
+    hr {
+      max-width: 817px;
+    }
+
+    hr {
+      background: none;
+      border-bottom: 1px dotted $gray;
+      margin-bottom: 3em;
+    }
+
+    .product-card__params {
+      max-width: 800px;
+    }
+  }
+
+  .company-incut {
+    box-shadow: 0 4px 15px rgba(#000, .1);
+    padding: 55px calc(65px + 25vw) 75px 65px;
+    background: url(/i/maskot-bg.png) no-repeat calc(100% - 8vw) 50%;
+
+    @media $handheld {
+      background-size: 15vw auto;
+    }
+
+    @media $small-mobile {
+      padding: 15px;
+      background: none;
+    }
   }
 }

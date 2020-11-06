@@ -51,7 +51,7 @@ $('.js-slideshow').each(function() {
 $(function() {
   $(window).on('sliders-init resize', function() {
 
-    $('.js-mobile-features-slider, .js-mobile-reviews-slider, .js-mobile-vitrine-slider, .js-mobile-news-slider')
+    $('.js-mobile-features-slider, .js-mobile-reviews-slider, .js-mobile-vitrine-slider, .js-mobile-news-slider, .js-mobile-gallery-slider')
       .each(function() {
       const $this = $(this);
 
@@ -71,6 +71,30 @@ $(function() {
     });
 
   }).trigger('sliders-init');
+});
+
+$(function() {
+  $('.js-content-gallery-slider').each(function() {
+    const $this = $(this);
+
+    $this.slick({
+      slidesToShow: 2.8,
+      slidesToScroll: 1,
+      infinite: false,
+      dots: false,
+      arrows: true,
+      responsive: [
+        {
+          breakpoint: SMALL_MOBILE_WIDTH,
+          settings: {
+            slidesToShow: 1,
+            dots: true,
+            arrows: false,
+          },
+        },
+      ],
+    });
+  });
 });
 
 $(function() {

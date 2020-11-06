@@ -10,7 +10,7 @@
   <div class="wrapper">
     <?php $this->renderPartial('/_breadcrumbs');?>
 
-    <h1 class="info-page__caption"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
+    <h1 class="caption info-page__caption"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
 
     <div class="text-container">
       <?php echo $model->content?>

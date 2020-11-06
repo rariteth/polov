@@ -15,6 +15,7 @@ import './modules/layout.js';
 
 import './modules/card-choose-offer.js';
 import './modules/brands.js';
+import './modules/quiz.js';
 
 // import InstagramWidget from './modules/widgets/instagram.js';
 // import ClosableTeaser from './modules/widgets/closable-teaser.js';

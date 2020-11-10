@@ -29,15 +29,27 @@ use argilla\modules\news\models\NewsSection;
        * @var FListView $listView
        */
       $listView = $this->widget('FListView', array(
+        'id' => 'product_list',
         'dataProvider' => $dataProvider,
+        'itemsTagName' => null,
+        'pagerContainerTag' => null,
         'itemView' => '_view',
-        'template' => '{items}',
-        'htmlOptions' => array('class' => 'news-list'),
-        'pagerCssClass' => 'pager fr',
+        'template' => '{items}{pager}',
+        'htmlOptions' => array('class' => 'news-list publications'),
+        'enableHistory' => true,
+        'ajaxType' => 'POST',
+        'pager' => [
+          'class' => 'IASPager',
+          'maxButtonCount' => 10,
+/*          'itemsContainer' => '.publications',
+          'showButtonNextAfter' => 0*/
+        ]
       )); ?>
 
+      <?php /*
       <a class="news-list-more" href="">Показать ещё 100</a>
-
+      */?>
+      <?php /*
       <div class="pager pager--bottom">
         <ul>
           <li class="previous"><a href=""></a></li>
@@ -51,12 +63,9 @@ use argilla\modules\news\models\NewsSection;
           <li class="next"><a href=""></a></li>
         </ul>
       </div>
+        */?>
 
-      <ul class="tabs-nav only-small-mobile">
-        <li class="link"><a href="">Статьи<i class="icon"></i></a></li>
-        <li class="link"><a href="">Полезное<i class="icon"></i></a></li>
-        <li class="link"><a href="">Вопросы и ответы<i class="icon"></i></a></li>
-      </ul>
+      <?php $this->renderPartial('_navigation_mobile', $_data_);?>
 
     </div>
 
@@ -64,20 +73,7 @@ use argilla\modules\news\models\NewsSection;
 
 </div>
 
-<section class="subscribe-section">
-  <div class="wrapper">
-    <div class="subscribe-section__caption hero-caption">Будь первым</div>
-    <div class="subscribe-section__text">
-      <p>
-        Подпишись и&nbsp;получай важную информацию о&nbsp;новинках, скидках, акциях первым! Никакого спама, обещаем.
-      </p>
-    </div>
-    <form class="subscribe-form" action="/" method="post">
-      <input class="inp" type="email" placeholder="E-mail">
-      <button class="btn" type="submit"><i class="icon"></i></button>
-    </form>
-  </div>
-</section>
+<?php $this->renderOverride('_subscribe', $_data_);?>
 
 <?php // Критические стили для текущей страницы ?>
 <?php Yii::app()->css->head('news-critical.css')?>

@@ -16,18 +16,17 @@ class IndexController extends FController
 {
   public function actionIndex()
   {
-    $news = argilla\modules\news\models\News::model()->main()->findAll(['limit' => 1]);
     $bannerList = new BannerList(Banner::model()->active()->getByLocationAll('main_banner'));
 
-    $popularCriteria = new CDbCriteria();
+/*    $popularCriteria = new CDbCriteria();
     $popularCriteria->compare('t.popular', 1);
     $popularCriteria->compare('t.main', 1);
-    $popularCategories = ProductAssignment::model()->getModels('ProductCategory', $popularCriteria);
+    $popularCategories = ProductAssignment::model()->getModels('ProductCategory', $popularCriteria);*/
 
     $this->render('index', array(
       'bannerList' => $bannerList,
-      'news' => $news,
-      'popularCategories' => $popularCategories,
+      'publicationGroupList' => $this->getPublicationGroups()
+  //    'popularCategories' => $popularCategories,
     ));
   }
 
@@ -43,6 +42,25 @@ class IndexController extends FController
     $showcase->createTabByCondition('Лидеры продаж', 't.hit', 1);
 
     return $showcase;
+  }
+
+  protected function getPublicationGroups(): \argilla\core\group\GroupList
+  {
+    $news = argilla\modules\news\models\News::model()->main()->findAll();
+    $groupList = new \argilla\core\group\GroupList();
+
+    array_walk($news, function(\argilla\modules\news\models\News $item) use($groupList) {
+      if( !($group = $groupList->getGroup($item->section_id)) )
+      {
+        $group = new \argilla\core\group\Group($item->section->name, $item->section_id);
+        $group->setPropertyValue('url', $item->section->getUrl());
+        $groupList->addGroup($group);
+      }
+      $group->addItem($item);
+
+    });
+
+    return $groupList;
   }
 
 }

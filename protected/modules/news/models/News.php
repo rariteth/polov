@@ -35,6 +35,7 @@ Yii::import('share.components.SActiveRecord');
  * @property NewsSection $section
  *
  * @mixin SingleImageBehavior
+ * @mixin \AssociationBehavior
  */
 class News extends SActiveRecord
 {
@@ -47,13 +48,14 @@ class News extends SActiveRecord
         'types' => array('pre', 'big'),
         'defaultImage' => '/i/default.png'
       ],
+      'associationBehavior' => ['class' => 'AssociationBehavior'],
     ];
   }
 
   public function rules()
   {
     return [
-      ['url, section_id', 'required'],
+      ['url, section_id, date', 'required'],
       ['url', 'unique'],
 
       ['section_id, position, visible', 'numerical', 'integerOnly' => true],

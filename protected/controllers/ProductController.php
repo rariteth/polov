@@ -36,11 +36,11 @@ class ProductController extends FController
         'class' => 'ProductSortingBehavior',
         'defaultSorting' => 'default',
       ),
-      'paginationBehavior' => array(
+      'paginationBehavior' => [
         'class' => 'PaginationBehavior',
         'pageSizeRange' => [PaginationBehavior::IAS => ['label' => 'Все', 'size' => 47]],//[24, 48, 96 /*PaginationBehavior::IAS => ['label' => 'Все', 'size' => 45]*/],
-        'defaultIndex' => 1
-      ),
+        'defaultIndex' => PaginationBehavior::IAS
+      ],
       'tableListToggleBehavior' => array('class' => 'TableListToggleBehavior'),
       'productGroupBehavior' => array('class' => 'backend.modules.product.modules.group.frontend.ProductGroupBehavior'),
       'assignmentContentBehavior' => array('class' => 'backend.modules.product.modules.assignmentContent.frontend.AssignmentContentBehavior'),

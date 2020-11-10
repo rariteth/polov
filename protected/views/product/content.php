@@ -59,6 +59,7 @@
         <?php if (true !== Arr::getValue($_data_, 'noProductList', false)) {?>
           <?php $this->widget('FListView', [
             'id' => 'product_list',
+            'skin' => ['showBanner' => 1],
             'pagerContainerTag' => null,
             'itemsCssClass' => 'vitrine '.($this->isTable() ? ' vitrine--catalogue' : ' vitrine--lines'),
             'dataProvider' => $dataProvider,
@@ -124,21 +125,7 @@
 
 </div>
 
-
-<section class="subscribe-section">
-  <div class="wrapper">
-    <div class="subscribe-section__caption hero-caption">Будь первым</div>
-    <div class="subscribe-section__text">
-      <p>
-        Подпишись и&nbsp;получай важную информацию о&nbsp;новинках, скидках, акциях первым! Никакого спама, обещаем.
-      </p>
-    </div>
-    <form class="subscribe-form" action="/" method="post">
-      <input class="inp" type="email" placeholder="E-mail">
-      <button class="btn" type="submit"><i class="icon"></i></button>
-    </form>
-  </div>
-</section>
+<?php $this->renderOverride('_subscribe', $_data_);?>
 
 <?php // Критические стили для текущей страницы ?>
 <?php Yii::app()->css->head('catalogue-critical.css')?>

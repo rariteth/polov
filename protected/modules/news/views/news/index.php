@@ -28,6 +28,12 @@ $this->widget('BGridView', array(
 
     array('name' => 'name', 'htmlOptions' => array('class' => 'span3')),
     array('name' => 'notice', 'type' => 'html', 'htmlOptions' => array('class' => 'span4'), 'filter' => false),
+    [
+      'name' => 'BProduct',
+      'header' => 'Продукты',
+      'class' => 'BPopupColumn',
+      'iframeAction' => '/product/product/index',
+    ],
     array('class' => 'JToggleColumn', 'name' => 'main'),
     array('class' => 'JToggleColumn', 'name' => 'visible'),
 

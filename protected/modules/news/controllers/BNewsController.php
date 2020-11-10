@@ -10,6 +10,8 @@ namespace argilla\modules\news\controllers;
 
 use argilla\modules\news\models\BNews;
 use argilla\modules\news\models\BNewsSection;
+use argilla\modules\news\models\News;
+use CHtml;
 use Yii, BController;
 
 Yii::import('backend.controllers.BController');
@@ -34,5 +36,19 @@ class BNewsController extends BController
       'model' => $model,
       'dataProvider' => $dataProvider,
     ]);
+  }
+
+  public function actionCreate()
+  {
+    /** @var \argilla\modules\news\models\BNews $model */
+    $model = new $this->modelClass;
+    $model->attributes = Yii::app()->request->getQuery(CHtml::modelName(get_class($model)));
+
+    $sql = 'SELECT MAX(position) as max_position FROM '.News::table();
+    $result = Yii::app()->db->schema->commandBuilder->createSqlCommand($sql)->queryRow();
+    $position = $result['max_position'] + 10;
+    $model->setAttribute('position', $position);
+
+    $this->actionSave($model);
   }
 }

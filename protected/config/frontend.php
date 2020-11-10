@@ -143,7 +143,7 @@ $config = [
         ],
         [
           'class' => 'ext.yii-debug-toolbar.YiiDebugToolbarRoute',
-          'ipFilters' => ['192.168.*'],
+          'ipFilters' => ['192.168.*', '172.16.0.0/12', '127.0.0.0/16'],
           'enabled' => env('APP_DEBUG_TOOLBAR', false),
         ],
       ],
@@ -211,7 +211,10 @@ $config = [
   'modules' => [
     'choosePickpoint' => [
       'class' => \argilla\modules\choosePickpoint\ChoosePickpointModule::class
-    ]
+    ],
+/*    'viewCounter' => [
+      'class' => \argilla\modules\viewCounter\ViewCounterModule::class
+    ]*/
   ],
 
   'controllerMap' => [

@@ -3,24 +3,51 @@ use argilla\modules\news\controllers\NewsController;
 use argilla\modules\news\models\News;
 use argilla\modules\news\models\NewsSection;
 /**
- * @var $this NewsController
- * @var $model News
+ * @var NewsController $this
+ * @var News $model
+ * @var News[] $relatedItems
+ * @var FArrayDataProvider $relatedProductDataProvider
  */
 ?>
-<div class="wrapper">
-  <?php $this->renderPartial('/_breadcrumbs');?>
+  <div class="article-content-page">
+    <div class="wrapper">
+      <?php $this->renderPartial('/_breadcrumbs');?>
+    </div>
 
-  <div class="caption m20">
-    <h1><?php //echo Yii::app()->meta->setHeader($model->name)?></h1>
+    <div class="wrapper">
+      <h1 class="article-content-page__caption subcaption">
+        <?php echo Yii::app()->meta->setHeader($model->name)?>
+      </h1>
+      <div class="article-content-page__info">
+        <?php if( $model->section_id == NewsSection::ID_NEWS ) {?>
+          <time class="article-content-page__date" datetime="<?php echo $model->getFormatDate('Y-m-d')?>"><?php echo $model->getFormatDate()?></time>
+        <?php }?>
+
+      <div class="article-content-page__views"><?php echo \argilla\modules\viewCounter\ViewCounter::getInstance($model)->increaseAndGetAmount();?></div>
+
+      </div>
+    </div>
+
+    <div class="wrapper">
+
+      <div class="article-content-page__text-container text-container">
+        <?php echo $model->content?>
+      </div>
+
+      <?php $this->renderPartial('_feedback', $_data_);?>
+
+      <?php $this->renderPartial('_related_products', $_data_);?>
+
+      <?php $this->renderPartial('_related_items', ['model' => $model, 'relatedItems' => $relatedItems]);?>
+
+    </div>
+
   </div>
 
-  <article>
-    <?php if( $model->section_id == NewsSection::ID_NEWS ) {?>
-      <time datetime="<?php echo $model->getFormatDate('Y-m-d')?>"><?php echo $model->getFormatDate()?></time>
-    <?php }?>
+<?php $this->renderOverride('_subscribe', $_data_);?>
 
-    <div class="text-container">
-      <?php echo $model->content?>
-    </div>
-  </article>
-</div>
+<?php // Критические стили для текущей страницы ?>
+<?php Yii::app()->css->head('news-critical.css')?>
+
+<?php // Критические стили для общих блоков, используемые на текущей странице как некритические ?>
+<?php echo Yii::app()->css->link('vitrine-critical.css')?>

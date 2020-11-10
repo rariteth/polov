@@ -14,12 +14,31 @@ use argilla\modules\news\models\NewsSection;
 use CDbCriteria;
 use CHttpException;
 use FActiveDataProvider;
+use PaginationBehavior;
 use Yii, FController;
 
 Yii::import('frontend.components.FController');
 
+/**
+ * Class NewsController
+ * @package argilla\modules\news\controllers
+ * @mixin \QuestionFormBehavior
+ */
 class NewsController extends FController
 {
+
+  public function behaviors()
+  {
+    return array_merge(parent::behaviors(), [
+      'paginationBehavior' => array(
+        'class' => 'PaginationBehavior',
+        'pageSizeRange' => [10, PaginationBehavior::IAS => ['label' => 'Все', 'size' => 10]],
+        'defaultIndex' => 1
+      ),
+     'questionFormBehavior' => array('class' => 'QuestionFormBehavior')
+    ]);
+  }
+
   /**
    * @param $url
    *
@@ -28,6 +47,7 @@ class NewsController extends FController
    */
   public function actionOne($url)
   {
+    /** @var News $model */
     $model = News::model()->findByAttributes(['url' => $url]);
 
     if( !$model || !$model->section )
@@ -38,8 +58,12 @@ class NewsController extends FController
       $model->name
     ];
 
+
+
     $this->render('news', array(
       'model' => $model,
+      'relatedItems' => $this->getRelatedItems($model),
+      'relatedProductDataProvider' => $model->getAssociationForMe('Product')->getList()->getDataProvider()
     ));
   }
 
@@ -69,10 +93,46 @@ class NewsController extends FController
       'criteria' => $criteria,
     ]);
 
-    $this->render('section', [
+    $data = [
       'section' => $sectionModel,
       'dataProvider' => $dataProvider,
       'sections' => NewsSection::model()->findAll(),
-    ]);
+    ];
+
+    if( Yii::app()->request->isAjaxRequest )
+    {
+      $this->renderPartial('section', $data);
+    }
+    else
+    {
+      $this->render('section', $data);
+    }
+  }
+
+  public function getRelatedItems(News $news)
+  {
+    $nextCriteria = new CDbCriteria();
+    $nextCriteria->addCondition('id != '.intval($news->id));
+    $nextCriteria->compare('section_id', $news->section_id);
+    $nextCriteria->limit = 4;
+
+    $previousCriteria = clone $nextCriteria;
+    $nextCriteria->addCondition('date >= '.$news->date);
+    $nextCriteria->order = 'date ASC, position ASC';
+
+    $previousCriteria->addCondition('date <= '.$news->date);
+    $previousCriteria->order = 'date DESC, position DESC';
+
+    $next = News::model()->visible()->findAll($nextCriteria);
+
+    if( count($next) < 4)
+    {
+      $previousCriteria->addNotInCondition('id', \CHtml::listData($next, 'id', 'id'));
+      $previousCriteria->limit = $previousCriteria->limit - count($next);
+      $previous = News::model()->visible()->findAll($previousCriteria);
+      $next = $next + $previous;
+    }
+
+    return array_reverse($next);
   }
 }

@@ -4,6 +4,8 @@
  * @var array $_data_
  * @var ProductCategory[] $popularCategories
  * @var BannerList $bannerList
+ * @var \argilla\core\group\GroupList $publicationGroupList
+ * @var \argilla\modules\news\models\News $item
  */
 ?>
 
@@ -434,165 +436,40 @@
   </div>
 </section>
 
-<section class="news-section">
-  <div class="wrapper">
-    <div class="tabs tabs--default tabs--big tabs--compact tabs--handheld-list js-tabs">
+<?php if( $publicationGroupList->isNotEmpty() ) {?>
+  <section class="news-section">
+    <div class="wrapper">
+      <div class="tabs tabs--default tabs--big tabs--compact tabs--handheld-list js-tabs">
 
-      <ul class="tabs-nav">
-        <li><a href="#news">Новости</a></li>
-        <li><a href="#articles">Статьи</a></li>
-      </ul>
+        <ul class="tabs-nav">
+          <?php foreach($publicationGroupList->getAllFilled() as $group) {?>
+            <li><a href="#<?php echo $group->getId();?>"><?php echo $group->getName();?></a></li>
+          <?php }?>
+        </ul>
 
-      <div class="tabs-content">
-
-        <div class="tabs-panel" id="news">
-          <div class="tabs-handheld-header">
-            <div class="tabs-handheld-caption">Новости</div>
-            <a class="vitrine-more" href="">Смотреть все <i class="icon"></i></a>
-          </div>
-          <div class="news-list news-list--scroll js-mobile-news-slider">
-            <div class="item">
-              <a class="item__image" href="">
-                <img src="/f/news-1.jpg" alt="">
-              </a>
-              <div class="item__content">
-                <div class="item__date">02.02.2020</div>
-                <div class="item__name">
-                  <a href="">
-                    Новинка! Замковая LVT плитка Moduleo LayRed с&nbsp;подложкой!
-                  </a>
-                </div>
-                <div class="item__text">
-                  <p>
-                    Мы&nbsp;предлагаем безопасные и&nbsp;экологичные продукты, которые прослужат вам долго.
-                  </p>
-                </div>
+        <div class="tabs-content">
+          <?php foreach($publicationGroupList->getAllFilled() as $group) {?>
+            <div class="tabs-panel" id="<?php echo $group->getId();?>">
+              <div class="tabs-handheld-header">
+                <div class="tabs-handheld-caption"><?php echo $group->getName();?></div>
+                <a class="vitrine-more" href="<?php echo $group->getProperty('url')?>">Смотреть все <i class="icon"></i></a>
               </div>
-            </div>
-            <div class="item">
-              <a class="item__image" href="">
-                <img src="/f/news-2.jpg" alt="">
-              </a>
-              <div class="item__content">
-                <div class="item__date">02.02.2020</div>
-                <div class="item__name">
-                  <a href="">
-                    Новинка! Замковая LVT плитка Moduleo LayRed с&nbsp;подложкой!
-                  </a>
-                </div>
-                <div class="item__text">
-                  <p>
-                    Мы&nbsp;предлагаем безопасные и&nbsp;экологичные продукты, которые прослужат вам долго.
-                  </p>
-                </div>
+              <div class="news-list news-list--scroll js-mobile-news-slider">
+                <?php foreach($group->getLimitedItems(4) as $item) {?>
+                    <?php $this->renderPartial('_news', ['item' => $item]);?>
+                <?php }?>
               </div>
+              <a class="news-list__more-link only-desktop" href="<?php echo $group->getProperty('url')?>">Смотреть все <i class="icon"></i></a>
             </div>
-            <div class="item">
-              <a class="item__image" href="">
-                <img src="/f/news-3.jpg" alt="">
-              </a>
-              <div class="item__content">
-                <div class="item__date">02.02.2020</div>
-                <div class="item__name">
-                  <a href="">
-                    Новинка! Замковая LVT плитка Moduleo LayRed с&nbsp;подложкой!
-                  </a>
-                </div>
-                <div class="item__text">
-                  <p>
-                    Мы&nbsp;предлагаем безопасные и&nbsp;экологичные продукты, которые прослужат вам долго.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div class="item">
-              <a class="item__image" href="">
-                <img src="/f/news-4.jpg" alt="">
-              </a>
-              <div class="item__content">
-                <div class="item__date">02.02.2020</div>
-                <div class="item__name">
-                  <a href="">
-                    Новинка! Замковая LVT плитка Moduleo LayRed с&nbsp;подложкой!
-                  </a>
-                </div>
-                <div class="item__text">
-                  <p>
-                    Мы&nbsp;предлагаем безопасные и&nbsp;экологичные продукты, которые прослужат вам долго.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <a class="news-list__more-link only-desktop" href="">Смотреть все <i class="icon"></i></a>
-        </div>
-
-        <div class="tabs-panel" id="articles">
-          <div class="tabs-handheld-header">
-            <div class="tabs-handheld-caption">Статьи</div>
-            <a class="vitrine-more" href="">Смотреть все <i class="icon"></i></a>
-          </div>
-          <div class="news-list news-list--scroll js-mobile-news-slider">
-            <div class="item">
-              <a class="item__image" href="">
-                <img src="/f/news-2.jpg" alt="">
-              </a>
-              <div class="item__content">
-                <div class="item__date">02.02.2020</div>
-                <div class="item__name">
-                  <a href="">
-                    Новинка! Замковая LVT плитка Moduleo LayRed с&nbsp;подложкой!
-                  </a>
-                </div>
-                <div class="item__text">
-                  <p>
-                    Мы&nbsp;предлагаем безопасные и&nbsp;экологичные продукты, которые прослужат вам долго.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div class="item">
-              <a class="item__image" href="">
-                <img src="/f/news-4.jpg" alt="">
-              </a>
-              <div class="item__content">
-                <div class="item__date">02.02.2020</div>
-                <div class="item__name">
-                  <a href="">
-                    Новинка! Замковая LVT плитка Moduleo LayRed с&nbsp;подложкой!
-                  </a>
-                </div>
-                <div class="item__text">
-                  <p>
-                    Мы&nbsp;предлагаем безопасные и&nbsp;экологичные продукты, которые прослужат вам долго.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+          <?php }?>
         </div>
 
       </div>
-
     </div>
-  </div>
-</section>
+  </section>
+<?php }?>
 
-<section class="subscribe-section">
-  <div class="wrapper">
-    <div class="subscribe-section__caption hero-caption">Будь первым</div>
-    <div class="subscribe-section__text">
-      <p>
-        Подпишись и&nbsp;получай важную информацию о&nbsp;новинках, скидках, акциях первым! Никакого спама, обещаем.
-      </p>
-    </div>
-    <form class="subscribe-form" action="/" method="post">
-      <input class="inp" type="email" placeholder="E-mail">
-      <button class="btn" type="submit"><i class="icon"></i></button>
-    </form>
-  </div>
-</section>
-
+<?php $this->renderOverride('_subscribe', $_data_);?>
 
 <?php // Критические стили для текущей страницы ?>
 <?php Yii::app()->css->head('homepage-critical.css')?>

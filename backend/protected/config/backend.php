@@ -56,7 +56,7 @@ $config = [
       'generatorPaths' => ['bootstrap.gii', 'backend.gii.generators'],
       'class' => 'system.gii.GiiModule',
       'password' => '123',
-      'ipFilters' => ['192.168.*', env('GII_ALLOWED_HOST' ,'127.0.0.1'), '::1'],
+      'ipFilters' => ['192.168.*', '172.16.0.0/12', '127.0.0.0/16', '172.20.*'],
     ],
   ],
 
@@ -156,7 +156,7 @@ $config = [
         ],
         [
           'class' => 'ext.yii-debug-toolbar.YiiDebugToolbarRoute',
-          'ipFilters' => ['192.168.*'],
+          'ipFilters' => ['192.168.*', '172.16.0.0/12', '127.0.0.0/16'],
           'enabled'   => env('APP_BACKEND_DEBUG_TOOLBAR', false),
         ],
       ],

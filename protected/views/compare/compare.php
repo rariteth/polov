@@ -55,10 +55,12 @@
             </label>
             Различающиеся
           </div>
+<?php /*
           <button class="compare-page__clear-button">
             <i class="icon"><?php echo file_get_contents(dirname(__DIR__, 3) . '/i/remove-icon.svg'); ?></i>
             Очистить раздел
           </button>
+*/?>
         </div>
 
 

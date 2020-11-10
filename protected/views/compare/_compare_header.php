@@ -24,10 +24,8 @@
 
 <?php $this->compare->ui->ajaxUpdate('js-wrapper-compare-header')?>
 
-<?php if( $this->compare->count() ) { ?>
-  <a class="item item--compare item--active" href="<?php echo $this->createUrl('compare/index')?>" id="js-wrapper-compare-header">
-    <span class="item__counter"><?php echo $this->compare->count()?></span>
-  </a>
+<?php if( $this->compare->isEmpty()) { ?>
+  <a class="header__icon header__icon--compare not-small-mobile" href="<?php echo $this->createUrl('compare/index')?>" id="js-wrapper-compare-header"></a>
 <?php } else { ?>
-  <a class="item item--compare" href="<?php echo $this->createUrl('compare/index')?>" id="js-wrapper-compare-header"></a>
+  <a class="header__icon header__icon--compare is-active" href="<?php echo $this->createUrl('compare/index')?>" id="js-wrapper-compare-header"><span class="header__icon-counter"><?php echo $this->compare->countAmount()?></span></a>
 <?php } ?>

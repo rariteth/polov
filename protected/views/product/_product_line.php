@@ -9,8 +9,7 @@
 <div class="product">
   <?php if( $image = $data->getImage() ) { ?>
     <a class="product__image" href="<?php echo $data->getUrl()?>">
-      <img src="/f/product-<?php echo ($index % 4 + 1)?>.jpg" alt="">
-      <?php /*<img src="<?php echo $image->pre?>" alt="<?php echo CHtml::encode($data->getHeader());?>">*/?>
+      <img src="<?php echo $image->pre?>" alt="<?php echo CHtml::encode($data->getHeader());?>">
     </a>
   <?php }?>
   <div class="product__icons action-icons">

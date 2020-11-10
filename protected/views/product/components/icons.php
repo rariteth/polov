@@ -5,19 +5,25 @@
  * @var int $index
  */
 ?>
-
-<?php if ($index == 0) {?>
+<?php if( $data->hasGift() ) {?>
   <div class="item item--gift"></div>
-  <div class="item item--samples"></div>
+<?php }?>
+
+<?php if( $data->spec ) { ?>
   <div class="item item--spc"></div>
-<?php } else if ($index == 1) {?>
+<?php }?>
+
+<?php /*
+  <div class="item item--samples"></div>
   <div class="item item--floor"></div>
   <div class="item item--plinth"></div>
-<?php } else if ($index == 2) {?>
-  <div class="item item--discount">-5%</div>
-  <div class="item item--spc"></div>
-<?php } ?>
+*/?>
 
+<?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) {?>
+  <?php if( $discount = PriceHelper::findPercent($data->getPrice(), $data->getPriceOld()) ) { ?>
+    <div class="item item--discount">-<?php echo $discount;?>%</div>
+  <?php }?>
+<?php }?>
 <?php /*
         <?php if( $model->action ) { ?>
           <span class="icon icon_discount" title="Акция"></span>
@@ -33,4 +39,5 @@
         <?php } ?>
         <?php if( $model->discount ) { ?>
           <span class="icon icon_best-price" title="Лучшая цена"></span>
-        <?php } ?>
+        <?php }
+ */

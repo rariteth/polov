@@ -3,7 +3,7 @@ namespace argilla\modules\imageImportByDirTree\components;
 
 class ImportConfig
 {
-  public $dirForScan = 'f/src';
+  public $dirForScan = 'f/src/result';
 
   public $typeFirstImage = 'main';
 

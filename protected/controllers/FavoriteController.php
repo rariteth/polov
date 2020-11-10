@@ -22,7 +22,7 @@ class FavoriteController extends FController
 
     if( Yii::app()->request->isAjaxRequest )
     {
-      $this->renderPartial('/_favorite_header');
+      $this->renderPartial('//favorite/_favorite_header');
       $this->renderPartial('favorite', ['dataProvider' => $productList->getDataProvider()]);
       $this->forward('basket/ajax');
     }
@@ -52,7 +52,7 @@ class FavoriteController extends FController
         $this->compare->collection->add($item);
     }
 
-    $this->renderPartial('/compare/_compare_header');
+    $this->renderPartial('//compare/_compare_header');
     $this->forward('basket/ajax');
   }
 

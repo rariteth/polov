@@ -11,30 +11,39 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
     $('body').trigger('yiiListViewUpdated');
   }
 "));?>
-<div>
-  <div class="catalogue-page--group">
-    <div class="catalogue-page--pre js-catalogue-pre">
-      <div class="container">
-        <?php $this->renderPartial('/_breadcrumbs');?>
-        <div class="catalogue-page--caption-line">
-          <h1 class="catalogue-page--caption"><?php echo Yii::app()->meta->setHeader('Избранное')?></h1>
-        </div>
-      </div>
+
+<div class="favorite-page" >
+  <div class="wrapper">
+    <?php $this->renderPartial('/_breadcrumbs');?>
+  </div>
+
+  <div class="wrapper">
+    <div class="favorite-page__header">
+      <h1 class="favorite-page__caption subcaption">
+        <?php echo Yii::app()->meta->setHeader('Избранное')?>
+      </h1>
+      <?php /*
+      <button class="favorite-page__clear-button">
+        <i class="icon"><?php echo file_get_contents(dirname(__DIR__, 3) . '/i/remove-icon.svg'); ?></i>
+        Очистить раздел
+      </button>
+      */?>
     </div>
   </div>
 
-  <div id="list-block">
+  <div class="wrapper" id="list-block">
+
     <?php if( $dataProvider->totalItemCount > 0 ) {?>
       <?php $this->widget('FListView', [
         'id' => 'favorite-list',
-        'itemsCssClass' => 'vitrine  tile-view',
+        'itemsCssClass' => 'vitrine',
         'dataProvider' => $dataProvider,
         'sorterTemplate' => '_sorting',
-        'itemView' => '/favorite/_product_block',
-        'skin' => ['showRemoveFavorite' => 1],
+        'itemView' => '/product/_product_block',
+        'skin' => ['isFavorite' => 1],
         'pager' => [
           'class' => 'FLinkPager',
-          'maxButtonCount' => 5,
+          'maxButtonCount' => 100,
         ]]);
       ?>
     <?php } else {?>
@@ -42,6 +51,13 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
         В избранном нет товаров
       </div>
     <?php }?>
+
   </div>
 
 </div>
+
+<?php $this->renderOverride('_subscribe', $_data_);?>
+
+<?php // Критические стили для текущей страницы ?>
+<?php Yii::app()->css->head('favorite-critical.css')?>
+<?php Yii::app()->css->head('vitrine-critical.css')?>

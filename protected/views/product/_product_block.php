@@ -8,14 +8,24 @@
 ?>
 
 <div class="product">
+  <?php if( !empty($widget->skin['isFavorite']) ) {?>
+  <button class="product__remove-button">
+    <?php echo $this->favorite->ui->buttonRemove($data, file_get_contents(dirname(__DIR__, 3) . '/i/remove-icon.svg'))?>
+  </button>
+  <?php }?>
+  <?php if( !empty($widget->skin['isCompare']) ) {?>
+    <button class="product__remove-button">
+      <?php echo $this->compare->ui->buttonRemove($data, file_get_contents(dirname(__DIR__, 3) . '/i/remove-icon.svg'))?>
+    </button>
+  <?php }?>
+
   <?php if( $image = $data->getImage() ) { ?>
     <a class="product__image" href="<?php echo $data->getUrl()?>">
-      <img src="/f/product-<?php echo ($index % 4 + 1)?>.jpg" alt="">
-      <?php /*<img src="<?php echo $image->pre?>" alt="<?php echo CHtml::encode($data->getHeader());?>">*/?>
+      <img src="<?php echo $image->pre?>" alt="<?php echo CHtml::encode($data->getHeader());?>">
     </a>
   <?php }?>
   <div class="product__icons action-icons">
-    <?php $this->renderPartial('/product/components/icons', ['data' => $data, 'index' => $index]);?>
+    <?php $this->renderPartial('/product/components/icons', ['data' => $data]);?>
   </div>
   <div class="product__name">
     <a href="<?php echo $data->getUrl()?>"><?php echo $data->getHeader();?></a>
@@ -48,11 +58,14 @@
     );?>
   </div>
   <div class="product__actions">
-    <?php echo $this->favorite->ui->buttonAdd($data, '', array('class' => 'item item--favorite'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
-    <?php echo $this->compare->ui->buttonAdd($data, '', array('class' => 'item item--compare'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
+    <?php if( empty($widget->skin['isFavorite']) ) {?>
+      <?php echo $this->favorite->ui->buttonAdd($data, '', array('class' => 'item item--favorite'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
+    <?php }?>
+    <?php if( empty($widget->skin['isCompare']) ) {?>
+      <?php echo $this->compare->ui->buttonAdd($data, '', array('class' => 'item item--compare'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
+    <?php }?>
     <?php if( $image = $data->getImage() ) { ?>
-      <a class="item item--zoom" href="/f/product-<?php echo (($index + 1) % 4)?>.jpg" data-fancybox></a>
-      <?php /*<a class="item item--zoom" href="<?php echo $image->pre?>" data-fancybox></a>*/?>
+      <a class="item item--zoom" href="<?php echo $image?>" data-fancybox></a>
     <?php }?>
 
   </div>

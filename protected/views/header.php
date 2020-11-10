@@ -45,8 +45,8 @@
       <?php $this->renderPartial('/_menu', $_data_);?>
       <div class="header__icons-group">
         <a class="header__icon header__icon--search js-overlay" href="#search-popup"></a>
-        <?php $this->renderPartial('/_favorite_header', $_data_);?>
-        <a class="header__icon header__icon--compare not-small-mobile" href=""></a>
+        <?php $this->renderPartial('//favorite/_favorite_header', $_data_);?>
+        <?php $this->renderPartial('//compare/_compare_header', $_data_);?>
         <?php $this->renderPartial('/_basket_header');?>
       </div>
     </div>

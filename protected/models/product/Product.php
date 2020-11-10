@@ -198,4 +198,8 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
     return $this->relatedData;
   }
 
+  public function hasGift()
+  {
+    return $this->id % 4 == 0;
+  }
 }

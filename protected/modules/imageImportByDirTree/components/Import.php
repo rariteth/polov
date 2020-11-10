@@ -53,7 +53,8 @@ class Import
   protected function createImageHandlerConfig()
   {
     $config = new ImageHandlerConfig();
-    $config->setSrcImagePath(__DIR__.'/../../../../f/src');
+    $config->setSrcImagePath($this->config->getPathForScan());
+    //$config->setSrcImagePath(__DIR__.'/../../../../f/src');
     $config->setOutImagePath(__DIR__.'/../../../../f/product');
 
     $imageManager = ImageManagerFactory::createImageManager();

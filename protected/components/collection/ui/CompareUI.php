@@ -20,7 +20,7 @@ class CompareUI extends CollectionUI
     $htmlOptions['class'] = empty($htmlOptions['class']) ? $this->classChangeTab : $htmlOptions['class'].' '.$this->classChangeTab;
     $htmlOptions['data-id'] = $groupId;
 
-    return CHtml::tag('li', $htmlOptions, CHtml::tag('span', array(), $text));
+    return CHtml::tag('li', $htmlOptions, CHtml::tag('a', array(), $text));
   }
 
   public function buttonRemove($element, $text = '', $htmlOptions = array(), $confirm = true)

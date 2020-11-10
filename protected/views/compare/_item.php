@@ -7,6 +7,11 @@ use \argilla\collection\ui\BasketUI;
 $parametersCompare = $widget->skin;
 ?>
 
+<th class="compare-table__product">
+  <?php $this->renderPartial('//product/_product_block', $_data_);?>
+</th>  
+
+<?php /*
 <div class="compare-item">
   <div class="product">
     <?php if( $image = $data->getImage() ) { ?>
@@ -27,12 +32,7 @@ $parametersCompare = $widget->skin;
           <?php echo PriceHelper::price($data->getPrice(), ' <span class="currency"><span>₽</span></span>', 'Звоните')?>
         </div>
 
-        <?php /* if ( $data->dump == ProductDump::NOT_AVAILABLE ) { ?>
-      <?php echo $this->basket->ui->getRequestUI()->button($data, null, ['class' => 'product__buy-btn product__buy-btn--disabled'], [
-        'name' => $data->getName(),
-        'url' => $data->getUrl(),
-        'img' => $data->image->pre
-      ]) */ ?>
+
         <?php if ( $data->dump == ProductDump::AVAILABLE_ORDER ) { ?>
           <?php echo $this->basket->ui->buttonAdd($data, ['Под заказ', 'В корзину'], ['class' => 'product__buy-btn product__buy-btn--order'], BasketUI::BT_GO_TO_COLLECTION);?>
 
@@ -55,3 +55,4 @@ $parametersCompare = $widget->skin;
     <?php }?>
   </div>
 </div>
+ */

@@ -15,15 +15,14 @@
     </div>
   <?php }?>
 
-  <div class="item">
-    <span class="item__label">Цвет:</span>
-    <span class="item__value">коричневый</span>
-  </div>
-  <div class="item">
-    <span class="item__label">Размер:</span>
-    <span class="item__value">1200x400x12</span>
-  </div>
-
+  <?php if( $data instanceof ProductOffer) {?>
+    <?php foreach($data->getParameters() as $parameter) {?>
+    <div class="item">
+      <span class="item__label"><?php echo $parameter->name?>:</span>
+      <span class="item__value"><?php echo $parameter->value?></span>
+    </div>
+    <?php }?>
+  <?php }?>
   <?php if( $items = $data->getCollectionItems() ) {?>
     <?php foreach($items as $item) {?>
       <div class="item">

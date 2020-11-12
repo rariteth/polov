@@ -36,7 +36,7 @@
           <div class="form__fieldset-hint">
             <p>
               Способ доставки зависит от&nbsp;выбранного региона и&nbsp;от&nbsp;суммы заказа.
-              Некоторые способы доставки могут быть недоступны. Вся информация об&nbsp;условиях <a href="">здесь</a>.
+              Некоторые способы доставки могут быть недоступны. Вся информация об&nbsp;условиях <a target="_blank" href="<?php echo $this->createUrl('info/index', ['url' => 'delivery']);?>">здесь</a>.
             </p>
           </div>
           <?php foreach(array('delivery_type_id'/*, 'address'*/) as $element) {?>
@@ -59,6 +59,9 @@
               </div>
             </div>
           </div>
+
+          <?php echo $form->getDeliveryForm()->renderElement('address');?>
+
           <div class="form__fieldset-part">
             <div class="form-row">
               <div class="form-label">
@@ -201,7 +204,7 @@
             <td><?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?></td>
           </tr>
         </table>
-        <button class="order-page__summary-submit">Отправить заказ</button>
+        <button class="order-page__summary-submit"onclick="$('.js-form-submit-button').click()">Отправить заказ</button>
         <div class="order-page__summary-disclaimer">
           <label class="checkbox js-checkbox"><input type="checkbox">Нажимая кнопку Оформить заказ, я даю согласие на обработку своих персональных данных. Подробнее о <a href="">защите персональной информации</a>.</label>
         </div>

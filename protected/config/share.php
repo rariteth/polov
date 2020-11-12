@@ -63,6 +63,9 @@ return [
       'class' => \argilla\modules\sberbankPayment\SberbankPaymentModule::class
     ],
     'jsBuilder' => ['class' => \argilla\modules\jsBuilder\JsBuilderModule::class],
+    'offerGenerator' => [
+      'class' => argilla\modules\offerGenerator\OfferGeneratorModule::class,
+    ],
   ],
 
   'components' => [

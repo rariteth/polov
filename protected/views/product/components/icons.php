@@ -20,7 +20,7 @@
 */?>
 
 <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) {?>
-  <?php if( $discount = PriceHelper::findPercent($data->getPrice(), $data->getPriceOld()) ) { ?>
+  <?php if( $discount = PriceHelper::getEconomyPercent($data->getPriceOld(), $data->getPrice()) ) { ?>
     <div class="item item--discount">-<?php echo $discount;?>%</div>
   <?php }?>
 <?php }?>

@@ -118,6 +118,16 @@ class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\In
     return $parameters;
   }
 
+  public function getvalue_in_pack()
+  {
+    return $this->product->value_in_pack;
+  }
+
+  public function getunit_in_pack()
+  {
+    return $this->product->unit_in_pack;
+  }
+
   /**
    * @return array|mixed
    * @throws CException

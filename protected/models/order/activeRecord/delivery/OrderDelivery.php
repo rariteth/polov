@@ -26,7 +26,7 @@ class OrderDelivery extends SActiveRecord
   {
     return array(
       array('delivery_type_id', 'required'),
-      array('pickpoint_id', 'required', 'message' => 'Необходимо выбрать «Пункт самовывоза».'),
+      //array('pickpoint_id', 'required', 'message' => 'Необходимо выбрать «Пункт самовывоза».'),
       array('delivery_type_id', 'default', 'value' => null),
       array('delivery_type_id', 'filter', 'filter' => function($val){if(empty($val)) return null; return $val;}),
 

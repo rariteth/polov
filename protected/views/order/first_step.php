@@ -36,54 +36,20 @@
           'htmlOptions' => array('class' => 'order-page--back-link')
         )) */ ?>
 
-        <div class="order-page__gifts">
-          <div class="order-page__gifts-caption">Ваш подарок</div>
-          <div class="order-page__gifts-list gifts-list">
-            <a class="item" href="" target="_blank">
-              <div class="item__image">
-                <img src="/f/gift-1.jpg" alt="">
-              </div>
-              <div class="item__content">
-                <div class="item__name">
-                  Клей Titebond II Premium столярный 118 мл 5002
-                </div>
-                <div class="item__price-block">
-                  <div class="item__old-price">1 999 руб.</div>
-                  <div class="item__price">Бесплатно</div>
-                </div>
-              </div>
-              <?php // <div class="item__amount">x2</div> ?>
-            </a>
-            <a class="item" href="" target="_blank">
-              <div class="item__image">
-                <img src="/f/gift-2.jpg" alt="">
-              </div>
-              <div class="item__content">
-                <div class="item__name">
-                  Кисть малярная плоская Kubis 75 мм
-                </div>
-                <div class="item__price-block">
-                  <div class="item__old-price">999 руб.</div>
-                  <div class="item__price">Бесплатно</div>
-                </div>
-              </div>
-            </a>
-          </div>
-          <div class="order-page__gifts-hint">
-            Необходимое количество рассчитает менеджер магазина при&nbsp;подтверждении заказа.
-          </div>
-        </div>
+        <?php $this->renderPartial('_gifts', $_data_);?>
 
         <div class="order-page__summary">
           <table class="order-page__summary-table">
             <tr>
               <th>Количество товара</th>
-              <td><?php echo $this->basket->count();?></td>
+              <td><?php echo $this->basket->countAmount();?></td>
             </tr>
-            <tr>
-              <th>Ваша скидка</th>
-              <td>3 998 руб.</td>
-            </tr>
+            <?php if( $discount = $this->basket->getSumTotal() - $this->basket->getSum() ) {?>
+              <tr>
+                <th>Ваша скидка</th>
+                <td><?php echo PriceHelper::price($discount, ' руб.');?></td>
+              </tr>
+            <?php }?>
             <tr class="order-page__summary-promocode">
               <th>Применить промокод</th>
               <td>
@@ -98,7 +64,7 @@
               <td><?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?></td>
             </tr>
           </table>
-          <button class="order-page__summary-submit">Оформить заказ</button>
+          <a class="order-page__summary-submit" href="<?php echo $this->createUrl('order/secondStep')?>">Оформить заказ</a>
         </div>
 
       </div>

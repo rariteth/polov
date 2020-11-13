@@ -38,9 +38,9 @@ return [
     'contentSync' => [
       'class' => argilla\modules\contentSync\ContentSyncModule::class,
     ],
-/*    'offerGenerator' => [
+    'offerGenerator' => [
       'class' => argilla\modules\offerGeneraor\OfferGeneratorModule::class,
-    ],*/
+    ],
     'remainder' => [
       'class' => argilla\modules\remainder\RemainderModule::class,
     ],
@@ -62,10 +62,7 @@ return [
     'sberbankPayment' => [
       'class' => \argilla\modules\sberbankPayment\SberbankPaymentModule::class
     ],
-    'jsBuilder' => ['class' => \argilla\modules\jsBuilder\JsBuilderModule::class],
-    'offerGenerator' => [
-      'class' => argilla\modules\offerGenerator\OfferGeneratorModule::class,
-    ],
+    'jsBuilder' => ['class' => \argilla\modules\jsBuilder\JsBuilderModule::class]
   ],
 
   'components' => [

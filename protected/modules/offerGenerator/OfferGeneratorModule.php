@@ -8,6 +8,8 @@ class OfferGeneratorModule extends Module implements UseConsoleCommand
 {
   public $enabled = true;
 
+  public $showInMenu = false;
+
   public function getConsoleCommandList()
   {
     return [

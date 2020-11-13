@@ -32,7 +32,7 @@ $unitInPack = ViewHelper::unit($model->unit_in_pack);
           <td>
             <div class="spinner js-spinner">
               <button class="spinner__control spinner__control--down js-spinner-down"></button>
-              <?php echo $this->basket->ui->inputAmountButtonAdd('js-cart-basket-button', ['class' => 'inp', 'v-model.number' => "amount", '@keyup' => 'emptyAmountCheck'])?>
+              <?php echo $this->basket->ui->inputAmountButtonAdd('.js-cart-basket-button', ['class' => 'inp', 'v-model.number' => "amount", '@keyup' => 'emptyAmountCheck', 'onInput' => "$(this).change()"])?>
               <button class="spinner__control spinner__control--up js-spinner-up"></button>
               <span class="spinner__units"><?php echo ViewHelper::unit($model->unit);?> (<?php echo $inPack?>) <?php echo $unitInPack;?></span>
             </div>

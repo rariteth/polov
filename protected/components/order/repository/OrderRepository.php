@@ -192,7 +192,7 @@ class OrderRepository implements IOrderRepository
     $payment = new \argilla\order\entity\Payment();
     if( !empty($paymentData['payment_type_id']) )
     {
-      $paymentTypesData = $this->daoOrder->getOrderPaymentTypes([], false, 'id');
+/*      $paymentTypesData = $this->daoOrder->getOrderPaymentTypes([], false, 'id');
       $paymentType = Arr::get($paymentTypesData, $paymentData['payment_type_id']);
       $payment->setName($paymentType['name']);
 
@@ -212,7 +212,7 @@ class OrderRepository implements IOrderRepository
         $paymentSystemDataMapper = new PaymentSystemDataMapper(new YiiDbConnection(RemainderConfig::getInstance()->getDbConnection()));
         $paymentSystem = $paymentSystemDataMapper->getByMerchantIdAndPaymentSystemTypeId($paymentData['merchant_id'], $paymentData['system_payment_type_id']);
         $payment->setPaymentSystem($paymentSystem, $order);
-      }
+      }*/
     }
 
     return $payment;

@@ -51,11 +51,38 @@
 
   */ ?>
 
-  <?php if( $model->value_in_pack > 1 ) {?>
+  <?php if( $offers = $model->getOffersWithParameter(false) ) {?>
+
+    <?php if($defaultOffer = $model->getSomeOffer()) {?>
+      <?php $parameter = $defaultOffer->getParameter()?>
+      <div class="product-card__variants">
+        <div class="product-card__variants-label"><?php echo $parameter->name?>:</div>
+        <div class="product-card__sizes">
+
+          <offers-list-component :offers-list='<?=json_encode($offers)?>' inline-template>
+            <ul class="product-card__variants-list">
+              <li class="item js-radio"
+                  v-bind:class="getClass(offer)"
+                  v-bind:data-size="offer.text"
+                  v-for="offer in offersList"
+                  @click="click(offer)">
+                <label class="radio js-radio">
+                  <input type="radio" name="product-color">{{offer.text}}
+                </label>
+              </li>
+            </ul>
+          </offers-list-component>
+        </div>
+      </div>
+    <?php }?>
+
+  <?php } ?>
+
+  <?php //if( $model->value_in_pack > 1 ) {?>
     <?php $this->renderPartial('one/_calculator', $_data_);?>
-  <?php } else {?>
-    <?php $this->renderPartial('one/_price', $_data_);?>
-  <?php }?>
+  <?php //} else {?>
+    <?php // $this->renderPartial('one/_price', $_data_);?>
+  <?php //}?>
 
   <div class="product-card__controls">
     <?php echo $this->basket->ui->buttonAdd($model,

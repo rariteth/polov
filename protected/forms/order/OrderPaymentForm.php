@@ -21,6 +21,9 @@ return array(
       'type' => 'radiolist',
       'items' => CHtml::listData(PlatronPaymentType::model()->findAll(), 'id', 'image'),
     ),
+
+    'billDetails' => require Yii::getPathOfAlias(FOrderForm::$DEFAULT_FORMS_PATH.'BillDetailsForm').'.php',
+
     /*
    'payment_type_id' => array(
       'type' => 'RadioListWithChildrenWidget',

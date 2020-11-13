@@ -69,7 +69,7 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
   protected $relatedData;
 
   use argilla\basket\traits\PriceTrait;
-  use argilla\basket\traits\DiscountDummy;
+  use argilla\basket\traits\DiscountPromoCode;
 
   public function __get($name)
   {

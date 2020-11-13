@@ -20,17 +20,25 @@ class OrderDelivery extends SActiveRecord
 {
   public $delivery_type_item_id;
 
-  //public $pickpoint_id;
+  public $pickpoint_id;
 
   public function rules()
   {
     return array(
       array('delivery_type_id', 'required'),
-      //array('pickpoint_id', 'required', 'message' => 'Необходимо выбрать «Пункт самовывоза».'),
       array('delivery_type_id', 'default', 'value' => null),
       array('delivery_type_id', 'filter', 'filter' => function($val){if(empty($val)) return null; return $val;}),
 
-      array('address', 'ExRequiredValidator', 'dependedAttribute' => 'delivery_type_id', 'dependedValue' => array(OrderDeliveryType::DELIVERY_MOSCOW, OrderDeliveryType::DELIVERY_MOSCOW_REGION, OrderDeliveryType::DELIVERY_REGION)),
+      array('address', 'ExRequiredValidator', 'dependedAttribute' => 'delivery_type_id',
+        'dependedValue' => array(
+          OrderDeliveryType::DELIVERY_MOSCOW,
+          OrderDeliveryType::DELIVERY_MOSCOW_REGION,
+          OrderDeliveryType::DELIVERY_REGION
+        )),
+      ['address', 'addressValidate'],
+
+      array('pickpoint_id', 'ExRequiredValidator', 'dependedAttribute' => 'delivery_type_id', 'dependedValue' => OrderDeliveryType::SELF_DELIVERY,  'message' => 'Необходимо выбрать «Пункт самовывоза».'),
+
       array('delivery_type_id, address, delivery_price, distance, pickpoint_id', 'safe')
     );
   }
@@ -47,9 +55,20 @@ class OrderDelivery extends SActiveRecord
   {
     return array(
       'delivery_type_id' => 'Способ доставки',
-      'address' => 'Адрес',
+      'address' => 'Адрес доставки',
       'distance' => 'за МКАД (км)',
       'pickpoint_id' => 'Пункт самовывоза'
     );
+  }
+
+  public function addressValidate()
+  {
+    if( in_array($this->delivery_type_id, [OrderDeliveryType::DELIVERY_MOSCOW, OrderDeliveryType::DELIVERY_MOSCOW_REGION]))
+    {
+      if(in_array(trim($this->address), ['Московская область,', 'Москва,']))
+        $this->addError('address', 'Необходимо заполнить поле «'.$this->getAttributeLabel('address').'».');
+
+    }
+
   }
 }

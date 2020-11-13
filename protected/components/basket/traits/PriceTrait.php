@@ -44,6 +44,14 @@ trait PriceTrait
     return $price;
   }
 
+  public function getEconomy()
+  {
+    $priceWithoutDiscount = $this->hasDiscount() ? $this->getPriceOld() : $this->getPrice();
+    $priceWithDiscount = $this->getPriceWithDiscount();
+
+    return $priceWithDiscount < $priceWithoutDiscount ? $priceWithoutDiscount - $priceWithDiscount : 0;
+  }
+
   public function getPriceOldWithDiscount()
   {
     $priceOld = $this->getPrice();

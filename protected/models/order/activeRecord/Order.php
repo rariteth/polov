@@ -62,7 +62,7 @@ class Order extends SActiveRecord
       array('name, phone, address, comment', 'length', 'min' => 3, 'max' => 255),
       array('sum, external_id', 'safe'),
       ['name', 'requiredName'],
-      //array('agreementConfirmed', 'required', 'requiredValue' => 1, 'except' => 'fastOrder, market', 'message' => 'Необходимо принять пользовательское соглашение'),
+      //array('agreementConfirmed', 'required', 'requiredValue' => 1, 'except' => 'fastOrder, market', 'message' => 'Необходимо дать согласие на обработку своих персональных данных.'),
       //array('agreementConfirmed', 'numerical', 'integerOnly' => true),
 
       array('status_export', 'safe', 'on' => 'market'),

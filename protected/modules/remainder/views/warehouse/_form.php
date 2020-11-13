@@ -43,7 +43,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->coordinatesRow($model, 'coordinates'); ?>
 
-    <?php echo $form->dropDownListDefaultRow($model, 'city_id', City::listData()); ?>
+    <?php // echo $form->dropDownListDefaultRow($model, 'city_id', City::listData()); ?>
 
   </tbody>
 </table>

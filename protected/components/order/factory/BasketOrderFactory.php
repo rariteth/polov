@@ -43,7 +43,7 @@ class BasketOrderFactory
     if( isset($orderPayment) )
     {
       $this->setPayment($order->getPayment(), $orderPayment);
-      $this->setPaymentSystem($order, $warehouse, $orderPayment);
+      //$this->setPaymentSystem($order, $warehouse, $orderPayment);
     }
 
     $this->setProducts($order, $basket);

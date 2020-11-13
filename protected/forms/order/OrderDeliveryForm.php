@@ -22,6 +22,7 @@ return array(
 
 
     'pickpoint_id' => array(
+      'layout' => '<div class="form-row"><div class="form-field">{input}{hint}{error}</div></div>',
       'type' => 'text',
       'required' => true,
       'style' => 'display: none'

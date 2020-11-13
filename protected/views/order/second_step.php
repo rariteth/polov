@@ -3,6 +3,7 @@
  * @var BasketController $this
  * @var FOrderForm $form
  * @var string $deliveryJsonData
+ * @var \argilla\modules\remainder\models\Warehouse[] $pickPointList
  */
 ?>
 
@@ -39,126 +40,43 @@
               Некоторые способы доставки могут быть недоступны. Вся информация об&nbsp;условиях <a target="_blank" href="<?php echo $this->createUrl('info/index', ['url' => 'delivery']);?>">здесь</a>.
             </p>
           </div>
-          <?php foreach(array('delivery_type_id'/*, 'address'*/) as $element) {?>
+          <?php foreach(array('delivery_type_id') as $element) {?>
             <?php echo $form->getDeliveryForm()->renderElement($element);?>
           <?php }?>
+
           <div class="form__fieldset-part">
-            <div class="form__fieldset-caption">Пункты самовывоза</div>
+            <div class="form__fieldset-caption">Пункты самовывоза<span class="required">*</span></div>
             <div class="form-row">
               <div class="form-field form-field--radio">
-                <div class="radio-input">
-                  <label class="radio js-radio">
-                    <input id="OrderPayment_pickpoint_id_0" value="1" type="radio" name="OrderPickpoint[pickpoint_id]">Москва, Дорогобужская 14, корпус 1, подъезд 33
-                  </label>
-                </div>
-                <div class="radio-input">
-                  <label class="radio js-radio">
-                    <input id="OrderPayment_pickpoint_id_1" value="2" type="radio" name="OrderPickpoint[pickpoint_id]">Одинцово, Маковского 20
-                  </label>
-                </div>
+                <?php foreach($pickPointList as $warehouse) {?>
+                  <div class="radio-input">
+                    <label class="radio js-radio">
+                      <input class="js-pickpoint" value="<?php echo $warehouse->id;?>" type="radio" name="pickpoint_id"><?php echo $warehouse->address;?>
+                    </label>
+                  </div>
+                <?php }?>
               </div>
             </div>
+            <?php echo $form->getDeliveryForm()->renderElement('pickpoint_id');?>
           </div>
 
-          <?php echo $form->getDeliveryForm()->renderElement('address');?>
-
           <div class="form__fieldset-part">
-            <div class="form-row">
-              <div class="form-label">
-                <label for="order-address">Адрес доставки*</label>
-              </div>
-              <div class="form-field">
-                <input class="inp" type="text" id="order-address" name="order-address">
-              </div>
-            </div>
+            <?php echo $form->getDeliveryForm()->renderElement('address');?>
           </div>
         </fieldset>
 
         <fieldset class="form__fieldset">
           <legend class="form__fieldset-caption">Способ оплаты</legend>
           <?php echo $form->getPaymentForm()->renderElement('payment_type_id');?>
+          <?php /*
           <div id="js-platron-block" style="display: none">
             <?php echo $form->getPaymentForm()->renderElement('system_payment_type_id');?>
           </div>
+          */?>
+
           <div class="form__fieldset-part">
             <div class="form__fieldset-subcaption">Реквизиты для выставления счета<span class="required">*</span></div>
-            <div class="form-row">
-              <div class="form-label">
-                <label for="order-company-name">Название</label>
-              </div>
-              <div class="form-field">
-                <input class="inp" type="text" id="order-company-name" name="order-company-name">
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-label">
-                <label for="order-company-inn">ИНН</label>
-              </div>
-              <div class="form-field">
-                <input class="inp" type="text" id="order-company-inn">
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-label">
-                <label for="order-company-kpp">КПП</label>
-              </div>
-              <div class="form-field">
-                <input class="inp" type="text" id="order-company-kpp">
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-label">
-                <label for="order-company-legal-address">Юридический адрес</label>
-              </div>
-              <div class="form-field">
-                <input class="inp" type="text" id="order-company-legal-address">
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-label">
-                <label for="order-company-address">Фактический адрес</label>
-              </div>
-              <div class="form-field">
-                <input class="inp" type="text" id="order-company-address">
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-label">
-                <label for="order-company-bank">Банк - наименование</label>
-              </div>
-              <div class="form-field">
-                <input class="inp" type="text" id="order-company-bank">
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-label">
-                <label for="order-company-bik">БИК</label>
-              </div>
-              <div class="form-field">
-                <input class="inp" type="text" id="order-company-bik">
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-label">
-                <label for="order-company-checking-account">Расчётный счёт</label>
-              </div>
-              <div class="form-field">
-                <input class="inp" type="text" id="order-company-checking-account">
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-label">
-                <label for="order-company-correspondent-account">Корреспондентский счёт</label>
-              </div>
-              <div class="form-field">
-                <input class="inp" type="text" id="order-company-correspondent-account">
-              </div>
-            </div>
-            <div class="form-row form-row--nolabel">
-              <div class="form-field">
-                <label class="checkbox js-checkbox"><input type="checkbox">с НДС</label>
-              </div>
-            </div>
+            <?php echo $form->getPaymentForm()->elements['billDetails']->renderElements()?>
           </div>
         </fieldset>
 
@@ -171,6 +89,14 @@
           <?php echo $form->renderButtons()?>
         </div>
 
+
+      <div class="form-field form-field--delivery-value">
+        <span class="only-small-mobile">Доставка</span>
+        <span class="price js-delivery-price">...</span>
+        <span class="not-small-mobile">стоимость доставки</span>
+      </div>
+
+
       <?php echo $form->renderEnd()?>
 
       <div class="order-page__summary js-order-fixed-panel">
@@ -178,35 +104,37 @@
         <table class="order-page__summary-table">
           <tr>
             <th>Количество товара</th>
-            <td>4</td>
+            <td><?php echo $this->basket->countAmount();?></td>
           </tr>
           <tr>
             <th>Стоимость товаров</th>
-            <td>56 000 руб.</td>
+            <td><?php echo PriceHelper::price($this->basket->getSum(), ' руб.');?></td>
           </tr>
-          <tr>
+          <tr class="js-delivery-block">
             <th>Доставка</th>
-            <td>1 000 руб.</td>
+            <td><span class="price js-delivery-price">...</span></td>
           </tr>
           <tr class="order-page__summary-separator">
             <td colspan="2"></td>
           </tr>
-          <tr>
-            <th>Ваша скидка</th>
-            <td>3 998 руб.</td>
-          </tr>
+          <?php if( PriceHelper::isNotEmpty($this->basket->getEconomy()) ) { // to-do: вычесть стоимость доствки?>
+            <tr>
+              <th>Ваша скидка</th>
+              <td><?php echo PriceHelper::price($this->basket->getEconomy(), ' руб.');?></td>
+            </tr>
+          <?php }?>
           <tr>
             <th>Количество подарков</th>
             <td>4</td>
           </tr>
           <tr class="order-page__summary-total">
             <th>Итого:</th>
-            <td><?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?></td>
+            <td class="js-total-price" data-price="<?php echo floatval($this->basket->getSumTotal());?>"><?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?></td>
           </tr>
         </table>
         <button class="order-page__summary-submit"onclick="$('.js-form-submit-button').click()">Отправить заказ</button>
         <div class="order-page__summary-disclaimer">
-          <label class="checkbox js-checkbox"><input type="checkbox">Нажимая кнопку Оформить заказ, я даю согласие на обработку своих персональных данных. Подробнее о <a href="">защите персональной информации</a>.</label>
+          <label class="checkbox  is-checked">Нажимая кнопку Оформить заказ, я даю согласие на обработку своих персональных данных. Подробнее о <a href="">защите персональной информации</a>.</label>
         </div>
       </div>
 

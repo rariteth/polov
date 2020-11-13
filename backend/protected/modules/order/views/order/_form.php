@@ -101,7 +101,7 @@
 
 <?php if( $this->isUpdate() ) { ?>
   <?php $this->renderPartial('orderHistory', array('model' => $model));?>
-  <?php $this->renderPartial('_payments', array('model' => $model));?>
+  <?php //$this->renderPartial('_payments', array('model' => $model));?>
 <?php } ?>
 
 <?php //$this->renderPartial('_form_buttons', array('model' => $model));?>

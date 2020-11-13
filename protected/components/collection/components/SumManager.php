@@ -7,6 +7,8 @@
  */
 namespace argilla\collection\components;
 
+use argilla\basket\traits\PriceTrait;
+use argilla\collection\base\FCollectionElement;
 use argilla\collection\interfaces\InterfaceSumManager;
 use argilla\collection\interfaces\InterfaceSumTotalCondition;
 use \FCollectionElementBehavior;
@@ -37,6 +39,19 @@ class SumManager implements InterfaceSumManager
     foreach($collection->getIterator() as $item)
     {
       $sum += $this->getItemSum($item);
+    }
+
+    return $sum;
+  }
+
+  public function getEconomy(FCollection $collection)
+  {
+    $sum = 0;
+
+    /** @var PriceTrait|FCollectionElement $item */
+    foreach($collection->getIterator() as $item)
+    {
+      $sum += $item->collectionAmount * $item->getEconomy();
     }
 
     return $sum;

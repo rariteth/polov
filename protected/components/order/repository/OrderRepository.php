@@ -192,15 +192,14 @@ class OrderRepository implements IOrderRepository
     $payment = new \argilla\order\entity\Payment();
     if( !empty($paymentData['payment_type_id']) )
     {
-/*      $paymentTypesData = $this->daoOrder->getOrderPaymentTypes([], false, 'id');
+      $paymentTypesData = $this->daoOrder->getOrderPaymentTypes([], false, 'id');
       $paymentType = Arr::get($paymentTypesData, $paymentData['payment_type_id']);
       $payment->setName($paymentType['name']);
-
       $payment->setTypeId($paymentData['payment_type_id']);
       $payment->setId($paymentData['id']);
-      $payment->setSystem($paymentData['system_id']);
-      $payment->setStatus($paymentData['status']);
       $payment->setDetails(empty($paymentData['details']) ? [] : json_decode($paymentData['details'], true));
+/*      $payment->setSystem($paymentData['system_id']);
+      $payment->setStatus($paymentData['status']);
       $payment->setPaymentId($paymentData['payment_id']);
       $payment->setAmount($paymentData['amount']);
       $payment->setOrderId($paymentData['order_id']);

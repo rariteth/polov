@@ -75,6 +75,11 @@ abstract class CollectionManager
     return $this->sumManager->getSumTotal($this->collection);
   }
 
+  public function getEconomy()
+  {
+    return $this->sumManager->getEconomy($this->collection);
+  }
+
   public function addSumTotalCondition(\argilla\collection\interfaces\InterfaceSumTotalCondition $sumTotalCondition)
   {
     $this->sumManager->addCorrectSumTotalCondition($sumTotalCondition);

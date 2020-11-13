@@ -11,12 +11,22 @@
 
   document.addEventListener('DOMContentLoaded', function() {
 
+    // Сбрасываем радио самовыза
+    if( $('#OrderDelivery_pickpoint_id').val() == '' )
+      $('.js-pickpoint').prop('checked', false);
+
+    $('.js-pickpoint').on('change', function(e) {
+      $('#OrderDelivery_pickpoint_id').val('');
+      if($(this).prop('checked') )
+        $('#OrderDelivery_pickpoint_id').val($(this).val()).change();
+    });
+
     var deliveryData = <?php echo $deliveryJsonData;?>;
     var city = '';
     var cityAddress = '';//city + ', ';
     var formSelector = '#<?php echo $form->getActiveFormWidget()->id?>';
     var form = $(formSelector);
-    var currencySuffix = ' <span class="currency"><span>₽</span></span>';
+    var currencySuffix = ' руб.';
 
     var delivery = {
       self: <?php echo OrderDeliveryType::SELF_DELIVERY?>,
@@ -232,19 +242,13 @@
       rules: [
         {
           'action': 'show',
-          'dest': 'order-address',
-          'src': 'OrderDelivery[delivery_type_id]',
-          'srcValues': deliveryList
-        },
-        {
-          'action': 'show',
-          'dest': 'OrderPickpoint[pickpoint_id]',
+          'dest': 'pickpoint_id',
           'src': 'OrderDelivery[delivery_type_id]',
           'srcValues': delivery.self
         },
         {
           'action': 'show',
-          'dest': 'order-company-name',
+          'dest': 'BillDetails[name]',
           'src': 'OrderPayment[payment_type_id]',
           'srcValues': pay.bankTransfer
         },

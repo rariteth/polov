@@ -37,7 +37,7 @@ class Warehouse extends SActiveRecord implements \JsonSerializable
   public function defaultScope()
   {
     return [
-      'condition' => 'merchant_id > 0'
+     // 'condition' => 'merchant_id > 0'
     ];
   }
 

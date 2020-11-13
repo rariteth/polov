@@ -81,6 +81,19 @@ class OrderService
       $this->getSelectedPickpoint()
     );
 
+    if( $order->getPayment()->getTypeId() == \argilla\order\entity\Payment::NON_CASH )
+    {
+      $billDetails = $orderForm->getPaymentForm()->elements['billDetails']->model;
+      $order->getPayment()->setDetails($billDetails->getAttributes($billDetails->getSafeAttributeNames()));
+    }
+
+    //Записываем адрес точки самовыза
+    if( $pickpointId = $order->getDelivery()->getPickpointId() )
+    {
+      $warehouse = \argilla\modules\remainder\models\Warehouse::model()->findByPk($pickpointId);
+      $order->getDelivery()->setAddress($warehouse->address);
+    }
+
     if( !empty(Yii::app()->user->getId()) )
     {
       $order->getBuyer()->setId(Yii::app()->user->getId());
@@ -143,8 +156,10 @@ class OrderService
     if( !$this->pikcpointManager )
       return [];
 
-    return [$this->pikcpointManager->getSelectedWarehouse()];
+    //return [$this->pikcpointManager->getSelectedWarehouse()];
     //return $this->pikcpointManager->getPickpointList();
+
+    return \argilla\modules\remainder\models\Warehouse::model()->isPickpoint()->findAll();
   }
 
   public function getSelectedPickpoint()
@@ -196,7 +211,7 @@ class OrderService
     {
       $order = $this->createOrder($form, $this->basket);
       $order = $this->saveOrder($order);
-      $this->basket->clear();
+      //$this->basket->clear();
 
       Yii::app()->session['orderSuccess'] = true;
       Yii::app()->session['orderId'] = $order->getId();

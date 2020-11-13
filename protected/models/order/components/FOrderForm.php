@@ -31,6 +31,7 @@ class FOrderForm extends FForm
     {
       $this->getPaymentForm()->model = new OrderPayment();
       $this->getDeliveryForm()->model = new OrderDelivery();
+      $this->getPaymentForm()->elements['billDetails']->model = new BillDetails();
     }
   }
   public function getSuccessUrl()

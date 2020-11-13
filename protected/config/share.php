@@ -39,7 +39,7 @@ return [
       'class' => argilla\modules\contentSync\ContentSyncModule::class,
     ],
     'offerGenerator' => [
-      'class' => argilla\modules\offerGeneraor\OfferGeneratorModule::class,
+      'class' => \argilla\modules\offerGenerator\OfferGeneratorModule::class,
     ],
     'remainder' => [
       'class' => argilla\modules\remainder\RemainderModule::class,

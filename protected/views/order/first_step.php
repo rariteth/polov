@@ -5,6 +5,8 @@
  */
 ?>
 
+<?php $this->basket->ui->ajaxUpdate(['ajax-basket-amount', 'ajax-total-price'])?>
+
 <div class="order-page">
   <div class="order-page__wrapper wrapper">
     <h1 class="order-page__caption subcaption">
@@ -19,16 +21,18 @@
       <li class="step"></li>
     </ul>
 
-    <div class="order-page__content" id="<?php echo OrderController::AJAX_BLOCK_ID;?>">
-      <?php
-      $this->widget('FListView', [
-        'tagName' => null,
-        'itemView' => 'products/_product_block',
-        'template' => $this->renderPartial('products/_products', $_data_, true),
-        'dataProvider'=> new FArrayDataProvider($this->basket->collection, array('pagination' => false)),
-      ]);
-      ?>
-
+    <div class="order-page__content">
+      <div id="<?php echo OrderController::AJAX_BLOCK_ID?>">
+        <?php
+        $this->widget('FListView', [
+          'tagName' => null,
+          'itemsTagName' => null,
+          'itemView' => 'products/_product_block',
+          'template' => $this->renderPartial('products/_products', $_data_, true),
+          'dataProvider'=> new FArrayDataProvider($this->basket->collection, array('pagination' => false)),
+        ]);
+        ?>
+      </div>
       <div class="order-page__footer">
 
         <?php /* $this->widget('ReturnButtonWidget', array(
@@ -42,7 +46,7 @@
           <table class="order-page__summary-table">
             <tr>
               <th>Количество товара</th>
-              <td><?php echo $this->basket->countAmount();?></td>
+              <td id="ajax-basket-amount"><?php echo $this->basket->countAmount();?></td>
             </tr>
             <?php if( $discount = $this->basket->getSumTotal() - $this->basket->getSum() ) {?>
               <tr>
@@ -54,14 +58,13 @@
               <th>Применить промокод</th>
               <td>
                 <div class="order-page__summary-promocode-form">
-                  <input class="inp" type="text" placeholder="Введите промокод">
-                  <button class="btn"></button>
+                  <?php $this->widget(argilla\modules\promoCode\components\widget\PromoCodeWidget::class, ['htmlOptions' => ['placeholder' => 'Введите промокод']]);?>
                 </div>
               </td>
             </tr>
             <tr class="order-page__summary-total">
               <th>Итого:</th>
-              <td><?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?></td>
+              <td><span id="ajax-total-price"><?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?></td>
             </tr>
           </table>
           <a class="order-page__summary-submit" href="<?php echo $this->createUrl('order/secondStep')?>">Оформить заказ</a>

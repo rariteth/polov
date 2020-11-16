@@ -37,6 +37,7 @@ class FUrlManager extends CUrlManager
   {
     $this->rules = require(Yii::getPathOfAlias('frontend.config.').DIRECTORY_SEPARATOR.'routes.php');
     $this->rules = CMap::mergeArray($this->rules, $this->getRouteModules());
+    $this->sortRoutes();
   }
 
   public function init()
@@ -136,6 +137,24 @@ class FUrlManager extends CUrlManager
       return new $route['class']($route, $pattern);
     else
       return new $this->urlRuleClass($route, $pattern);
+  }
+
+  protected function sortRoutes()
+  {
+    //Отправляем правила без префикса в конец списка
+    uasort($this->rules, function ($one, $two) {
+      if(empty($one['pattern']) || empty($two['pattern']))
+      {
+        return 0;
+      }
+
+      if(strpos($one['pattern'], '<') === 0 || strpos($two['pattern'], '<') !== 0)
+        return 1;
+      else if( strpos($one['pattern'], '<') !== 0 || strpos($two['pattern'], '<') === 0 )
+        return -1;
+
+      return 0;
+    });
   }
 
   private function hasStaticPatterns(array $params)

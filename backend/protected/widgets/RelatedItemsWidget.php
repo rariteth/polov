@@ -198,6 +198,23 @@ class RelatedItemsWidget extends CWidget
 
             break;
 
+          case 'dateTime':
+            $format = isset($attributeOptions['format']) ? $attributeOptions['format'] : 'dd.mm.yy';
+            $this->widget('zii.widgets.jui.CJuiDatePicker', array(
+              'language' => 'ru',
+              'name' => $options['name'],
+              'value' => $options['value'],
+              'options' => array(
+                'showAnim' => 'fold',
+                'dateFormat' => $format
+              ),
+              'htmlOptions' => array(
+                'class' => 'form-control input-sm'
+              )
+            ));
+
+            break;
+
           case 'color':
             echo '<span>';
             $this->renderColorPickerScript();
@@ -296,10 +313,10 @@ class RelatedItemsWidget extends CWidget
         li.append('<a class=\"btn btn-alone delete\" rel=\"tooltip\" href=\"#\" data-original-title=\"Удалить вариант\">');
         $(li).find('a').on('click', function(e){e.preventDefault();$(this).parents('li').remove()});
         
-        $(li).find('.hasDatepicker').each(function(el) {
+/*        $(li).find('.hasDatepicker').each(function(el) {
           $(this).removeAttr('id');
           $(this).removeClass('hasDatepicker').datepicker(jQuery.extend({showMonthAfterYear:false, minDate:'Today'},jQuery.datepicker.regional['ru']));
-        });
+        });*/
         
         $(ul).append(li);
       });

@@ -62,7 +62,10 @@ return [
     'sberbankPayment' => [
       'class' => \argilla\modules\sberbankPayment\SberbankPaymentModule::class
     ],
-    'jsBuilder' => ['class' => \argilla\modules\jsBuilder\JsBuilderModule::class]
+    'jsBuilder' => ['class' => \argilla\modules\jsBuilder\JsBuilderModule::class],
+    'promoCode' => [
+      'class' => \argilla\modules\promoCode\PromoCodeModule::class,
+    ],
   ],
 
   'components' => [

@@ -521,7 +521,7 @@ abstract class BController extends CController
         foreach($relations as $relationName => $relationData)
         {
           $relationModelName = Arr::get($relationData, 1);
-          if( $relationModelName == $key )
+          if( $relationModelName == $key || CHtml::modelName($relationModelName) == $key )
           {
             $notBreakTransaction = $primaryModel->saveRelatedModels($relationName, $data);
           }

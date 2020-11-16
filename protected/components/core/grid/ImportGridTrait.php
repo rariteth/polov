@@ -107,7 +107,9 @@ trait ImportGridTrait
   public function renderButtons()
   {
     parent::renderButtons();
-    $this->renderImportButtons();
+
+    if( !Yii::app()->controller->popup)
+      $this->renderImportButtons();
   }
 
   protected function renderImportButtons()

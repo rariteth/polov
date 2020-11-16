@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @author Sergey Glagolev <glagolev@shogo.ru>
  * @link https://github.com/shogodev/argilla/
@@ -20,7 +21,7 @@
  * @property Meta $meta
  * @property CAttributeCollection $params
  * @property argilla\ext\location\Location $location
- * @property PromoManager $promo
+ * @property argilla\modules\promoCode\components\PromoManager $promo
  * @property CreditSystem $credit
  * @property Cackle $cackle
  * @property argilla\ext\tagmanager\GoogleTagManager $tagmanager

@@ -61,7 +61,7 @@ class Order extends SActiveRecord
       array('email', 'email'),
       array('name, phone, address, comment', 'length', 'min' => 3, 'max' => 255),
       array('sum, external_id', 'safe'),
-      ['name', 'requiredName'],
+      //['name', 'requiredName'],
       //array('agreementConfirmed', 'required', 'requiredValue' => 1, 'except' => 'fastOrder, market', 'message' => 'Необходимо дать согласие на обработку своих персональных данных.'),
       //array('agreementConfirmed', 'numerical', 'integerOnly' => true),
 
@@ -92,13 +92,13 @@ class Order extends SActiveRecord
     );
   }
 
-  public function requiredName()
+/*  public function requiredName()
   {
     if( Yii::app()->request->getParam('OrderPayment', ['payment_type_id' => null])['payment_type_id'] == \argilla\order\entity\Payment::TYPE_CARD && empty($this->name) )
     {
       $this->addError('name', 'Необходимо заполнить поле «ФИО».');
     }
-  }
+  }*/
 
   protected function isFast()
   {

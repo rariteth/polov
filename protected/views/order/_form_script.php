@@ -108,6 +108,7 @@
             $('#OrderDelivery_address').attr('placeholder', 'Город доставки').val(cityAddress).trigger('change');
             $('#OrderDelivery_address_em_').text('Необходимо заполнить поле «Город доставки».');
             $('.js-delivery-city-block').show();
+            showPaymentElements([pay.bankCard, pay.bankTransfer]);
             break;
 
           case delivery.moscowRegion.toString():
@@ -117,6 +118,7 @@
             $('#OrderDelivery_address_em_').text('Необходимо заполнить поле «Адрес доставки».');
             //$('.js-delivery-calc-link').show();
             $('.js-delivery-city-block').show();
+            showPaymentElements([pay.cash, pay.bankCard, pay.bankTransfer]);
             break;
 
           case delivery.moscow.toString():
@@ -124,11 +126,11 @@
             $('#OrderDelivery_address').val('Москва, ').attr('placeholder', 'Адрес доставки').trigger('change');
             $('#OrderDelivery_address_em_').text('Необходимо заполнить поле «Адрес доставки».');
             $('.js-delivery-city-block').hide();
-            //showPaymentElements([pay.cash, pay.bankCard, pay.bankCardOnReceipt, pay.bankTransfer, pay.eMany, pay.credit, pay.tinkoff]);
+            showPaymentElements([pay.cash, pay.bankCard, pay.bankTransfer]);
             break;
 
           case delivery.self.toString():
-            //showPaymentElements([pay.cash, pay.bankCard, pay.bankTransfer]);
+            showPaymentElements([pay.cash, pay.bankCard, pay.bankTransfer]);
             break;
 
           case delivery.fast.toString():
@@ -194,7 +196,7 @@
 
     function getParentBlock(element)
     {
-      return element.parent(radioBlockContainer);
+      return element.closest(radioBlockContainer);
     }
 
     function showElements(elementList)

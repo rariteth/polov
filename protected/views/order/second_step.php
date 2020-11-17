@@ -89,14 +89,6 @@
           <?php echo $form->renderButtons()?>
         </div>
 
-
-      <div class="form-field form-field--delivery-value">
-        <span class="only-small-mobile">Доставка</span>
-        <span class="price js-delivery-price">...</span>
-        <span class="not-small-mobile">стоимость доставки</span>
-      </div>
-
-
       <?php echo $form->renderEnd()?>
 
       <div class="order-page__summary js-order-fixed-panel">
@@ -106,10 +98,12 @@
             <th>Количество товара</th>
             <td><?php echo $this->basket->countAmount();?></td>
           </tr>
+          <?php /*
           <tr>
             <th>Стоимость товаров</th>
             <td><?php echo PriceHelper::price($this->basket->getSum(), ' руб.');?></td>
           </tr>
+          */?>
           <tr class="js-delivery-block">
             <th>Доставка</th>
             <td><span class="price js-delivery-price">...</span></td>

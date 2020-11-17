@@ -29,9 +29,8 @@ class DefaultProductOffer extends ProductOffer
   /** Заглушка для работы корзины */
   public function findByPk($pk,$condition='',$params=array())
   {
-    $this->id = $pk;
     $this->product_id = $pk;
-    $this->setProduct($this->product);
+    $this->configure(Product::model()->findByPk($pk));
 
     return $this;
   }

@@ -11,7 +11,7 @@
  * @var ContactField[] $phones
  * @var ContactField $phone
  *
- * @var argilla\order\domains\Order $order
+ * @var \argilla\order\entity\Order $order
  */
 Yii::import('frontend.models.order.delivery.OrderDeliveryType');
 ?>
@@ -101,34 +101,43 @@ Yii::import('frontend.models.order.delivery.OrderDeliveryType');
       <td></td>
       <td colspan="2" style="padding: 40px 25px 10px; font-size: 14px; font-weight: bold; color: #888">Количество товара</td>
       <td style="padding: 40px 25px 10px; font-size: 14px; color: #595959">
-        4
+        <?php echo array_sum(array_map(function (\argilla\order\entity\Product $product) {
+          return $product->getCount();
+        }, $order->getProducts())) ?>
       </td>
     </tr>
+    <?php /*
     <tr>
       <td></td>
       <td colspan="2" style="padding: 10px 25px; font-size: 14px; font-weight: bold; color: #888">Стоимость товаров</td>
       <td style="padding: 10px 25px; font-size: 14px; color: #595959">
-        56 000 руб.
+        <?php echo PriceHelper::price($order->getSum(), ' руб.')?>
       </td>
     </tr>
+      */
+    ?>
+    <?php if( $delivery = $order->getDelivery()->getPrice() ) {?>
     <tr>
       <td></td>
       <td colspan="2" style="padding: 10px 25px; font-size: 14px; font-weight: bold; color: #888">Доставка</td>
       <td style="padding: 10px 25px; font-size: 14px; color: #595959">
-        1 000 руб.
+        <?php echo PriceHelper::price($delivery, ' руб.');?>
       </td>
     </tr>
+    <?php }?>
     <tr>
       <td colspan="4" style="padding-top: 5px; border-bottom: 1px dotted #c4c4c4">&nbsp;</td>
     </tr>
     <tr></tr>
+    <?php if( $discount = $order->getDiscount() ) {?>
     <tr>
       <td></td>
       <td colspan="2" style="padding: 30px 25px 10px; font-size: 14px; font-weight: bold; color: #888">Ваша скидка</td>
       <td style="padding: 30px 25px 10px; font-size: 14px; color: #595959">
-        3 998 руб.
+        <?php echo PriceHelper::price($discount, ' руб.');?>
       </td>
     </tr>
+    <?php }?>
     <tr>
       <td></td>
       <td colspan="2" style="padding: 10px 25px; font-size: 14px; font-weight: bold; color: #888">Количество подарков</td>

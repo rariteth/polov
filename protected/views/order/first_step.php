@@ -29,7 +29,7 @@
           'itemsTagName' => null,
           'itemView' => 'products/_product_block',
           'template' => $this->renderPartial('products/_products', $_data_, true),
-          'dataProvider'=> new FArrayDataProvider($this->basket->collection, array('pagination' => false)),
+          'dataProvider'=> new FArrayDataProvider(iterator_to_array($this->basket->collection), array('pagination' => false)),
         ]);
         ?>
       </div>

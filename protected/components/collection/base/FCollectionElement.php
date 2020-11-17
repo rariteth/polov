@@ -233,7 +233,7 @@ class FCollectionElement extends CComponent implements JsonSerializable
     /**
      * @var SActiveRecord|FCollectionElementBehavior $model
      */
-    $modelClass = $className::model();
+    $modelClass = new $className;
 
     if( !($modelClass instanceof CModel) )
       throw new CHttpException('500', 'Ошибка! Не удалось создать модель.');

@@ -12,7 +12,7 @@
  * @var ContactField[] $phones
  * @var ContactField $phone
  *
- * @var argilla\order\domains\Order $order
+ * @var \argilla\order\entity\Order $order
  * @var array|TextBlock[] $contentList
  * @var array $_data_
  */
@@ -39,7 +39,7 @@
           <tr>
             <td style="padding-bottom: 30px; line-height: 20px; font-size: 16px; color: #595959;">
               <div style="font-size: 22px; line-height: 30px; padding-bottom: 15px; font-weight: bold">
-                Здравствуйте, Иван Сергеевич!
+                Здравствуйте<?php echo $order->getBuyer()->getName() ? ', '.$order->getBuyer()->getName() : ''?>!
               </div>
               Благодарим Вас за&nbsp;совершение покупок на&nbsp;ПоловЪ.<br>
               Ваш заказ был успешно принят и&nbsp;находится в&nbsp;обработке.
@@ -60,7 +60,7 @@
           <tr>
             <td style="padding-top: 50px; font-size: 16px; line-height: 20px; padding-bottom: 25px;">
               <div style="font-size: 22px; line-height: 30px; font-weight: bold; padding-bottom: 15px">Дата и время заказа:</div>
-              20 января 2020г. / 17:06
+              <?php echo Yii::app()->locale->dateFormatter->format('dd MMMM yyyy', $order->getCreatedAt()->getTimestamp())?>г. / <?php echo $order->getCreatedAt()->format('H:i');?>
             </td>
           </tr>
         </table>

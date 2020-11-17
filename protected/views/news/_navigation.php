@@ -17,7 +17,5 @@ use argilla\modules\news\models\NewsSection;
       <li><a href="<?php echo $item->getUrl();?>"><?php echo $item->name;?><i class="icon"></i></a></li>
     <?php }?>
   <?php }?>
-
-  <li><a href="/">Вопросы и ответы<i class="icon"></i></a></li>
 </ul>
 

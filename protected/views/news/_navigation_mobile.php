@@ -13,5 +13,4 @@ use argilla\modules\news\models\NewsSection;
   <?php foreach($sections as $item) {?>
     <li class="link"><a href="<?php echo $item->getUrl();?>"><?php echo $item->name;?><i class="icon"></i></a></li>
   <?php }?>
-  <li class="link"><a href="">Вопросы и ответы<i class="icon"></i></a></li>
 </ul>

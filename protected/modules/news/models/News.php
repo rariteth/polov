@@ -46,7 +46,8 @@ class News extends SActiveRecord
         'class' => 'frontend.models.behaviors.SingleImageBehavior',
         'path' => 'news',
         'types' => array('pre', 'big'),
-        'defaultImage' => '/i/default.png'
+        'defaultImage' => '/i/news-zaglushka.jpg',
+        'useDefaultImage' => true
       ],
       'associationBehavior' => ['class' => 'AssociationBehavior'],
     ];

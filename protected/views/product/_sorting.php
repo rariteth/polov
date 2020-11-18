@@ -17,6 +17,8 @@
           'default' => 'Порядок. Не важно',
           'price_up' => Yii::t('app', 'Цена по возрастанию'),
           'price_down' => Yii::t('app', 'Цена по убыванию'),
+          'action_up' => Yii::t('app', 'Сначала акционные'),
+          'novelty_up' => Yii::t('app', 'Сначала новинки'),
         ],
       ]]
     )); ?>
@@ -30,6 +32,7 @@
       )); ?>
     </span>
   </div>
+
   <div class="catalogue-page__sorting-group catalogue-page__sorting-group--last only-desktop">
     <span class="catalogue-page__sorting-label">Вид:</span>
     <div class="catalogue-page__view-icons">
@@ -43,5 +46,5 @@
       ))?>
     </div>
   </div>
-  <button class="catalogue-page__mobile-filters-link js-toggle-mobile-filters">Фильтры<span class="counter">3</span></button>
+  <button class="catalogue-page__mobile-filters-link js-toggle-mobile-filters">Фильтры<span class="counter"><?php echo count($this->getVarProxy()['filter']->getSelectedItems());?></span></button>
 </div>

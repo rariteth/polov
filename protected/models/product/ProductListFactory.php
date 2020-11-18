@@ -35,6 +35,8 @@ class ProductListFactory
 
      $productList->sortingRange = [
       //'default' => 'dump DESC, position ASC,  price DESC',
+      'action_up' => 'dump DESC, faction DESC',
+      'novelty_up' => 'dump DESC, novelty DESC',
       'popular_up' => 'dump DESC, position ASC, price DESC',
       'price_up' => 'dump DESC, price ASC',
       'price_down' => 'dump DESC, price DESC',

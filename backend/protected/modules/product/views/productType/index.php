@@ -21,8 +21,9 @@ $this->widget('BGridView', [
     ['class' => 'BParentSelector'],
     [
       'name' => 'BProductGroup',
-      'header' => 'Группы',
+      'header' => 'Группы товаров',
       'class' => 'BPopupColumn',
+      'parameters' => ['BProductGroup[type]' => 'product'],
       'iframeAction' => '/product/group/productGroup/index',
     ],
     /*    [

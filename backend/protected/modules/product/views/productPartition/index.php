@@ -17,8 +17,9 @@ $this->widget('BGridView', array(
     array('name' => 'name'),
     [
       'name' => 'BProductGroup',
-      'header' => 'Группы',
+      'header' => 'Группы товаров',
       'class' => 'BPopupColumn',
+      'parameters' => ['BProductGroup[type]' => 'product'],
       'iframeAction' => '/product/group/productGroup/index',
     ],
     array('class' => 'JToggleColumn', 'name' => 'visible'),

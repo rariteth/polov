@@ -1,11 +1,4 @@
 <?php
-/**
- * @author Sergey Glagolev <glagolev@shogo.ru>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2014 Shogo
- * @license http://argilla.ru/LICENSE
- * @package frontend.controllers
- */
 
 use argilla\core\jsonLd\Jsonld;
 
@@ -259,9 +252,9 @@ class ProductController extends FController
      */
     $productModel = Product::model()->visible()->findByUrl($url);
 
-    // $this->breadcrumbs = [
-    //   $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url]
-    // ];
+     $this->breadcrumbs = [
+       $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url]
+     ];
 
     if( !empty($productModel->section) )
     {
@@ -276,27 +269,17 @@ class ProductController extends FController
     if( isset($productModel->type) )
       $this->breadcrumbs[$productModel->type->name] = ['product/type', 'type' => $productModel->type->url];
 
-    // Код нельзя опускать ниже, иначе парамтеры закэширкются без критерии в getSimilarProducts
-    $criteria = new CDbCriteria();
-    $criteria->addCondition('t.product = 1 OR t.system = 1 OR t.section_list = 1');
-    $productModel->getParameters(null, null, $criteria);
-
-    $pickPoint = new argilla\modules\remainder\components\PickpointManager();
-    $pickPointList = $pickPoint->getPickpointListByOffers($productModel->getOffers());
-    $pickpointFilter = new argilla\modules\remainder\components\filters\PickpointWithoutLocationFilter(Yii::app()->location->getCurrentLocation());
-    $pickpointFilter->filter($pickPointList);
-
-    // Исключаем цвет (уже выводятся в карточке)
-    $excludeFromRelatedList = array_map(function ($item) {
-      return $item['productId'];
-    }, $productModel->getColors());
+    $publicationCriteria = new CDbCriteria();
+    $publicationCriteria->compare('visible', '1');
+    $publicationCriteria->order = 'date DESC';
+    $publicationsDataProvider = new FArrayDataProvider($productModel->getAssociationWithMe(\argilla\modules\news\models\News::class)->getModels(), ['pagination' => false]);
 
     $data = array(
       'model' => $productModel,
-      'similarDataProvider' => $productModel->getSimilarProducts(12, 't.dump DESC', $excludeFromRelatedList),
-      // 'relatedDataProvider' => $productModel->getFilteredRelatedHardProducts(),
+      'publicationsDataProvider' => $publicationsDataProvider,
+      'similarDataProvider' => $productModel->getSimilarProducts(12, 't.dump DESC'),
+      'relatedDataProvider' => $productModel->getRelatedProducts(12),
       // 'relatedGroupList' => $productModel->getGroupedRelatedProducts(),
-      'pickpointList' => $pickPointList
     );
 
     $this->registerSocialShare($productModel->getHeader(), $productModel->getImage(), $productModel->notice);

@@ -19,13 +19,11 @@
         <div class="fast-order-popup__product-name">
           <a href="{url}">{name}</a>
         </div>
-        <div class="fast-order-popup__product-article">
-          Арт. 10119
-        </div>
+        {articul}
       </div>
       <div class="fast-order-popup__product-price">
-        <div class="old-price">1 999 руб.</div>
-        <div class="price">1 699 руб.</div>
+<?php /*        <div class="old-price">1 999 руб.</div> */?>
+        <div class="price">{price}</div>
       </div>
     </div>
   <?php $fastOrder->endTemplate()?>

@@ -10,6 +10,7 @@
 <?php 
 $inPack = floatval($model->value_in_pack);
 $unitInPack = ViewHelper::unit($model->unit_in_pack);
+$unit = ViewHelper::unit($model->unit);
 ?>
 
 <price-component :price-base="this.offer.price" :old-price-base="this.offer.oldPrice" :rate-sale="<?php echo $inPack ? $inPack : 1;?>" currency-suffix=" руб." inline-template>
@@ -17,12 +18,20 @@ $unitInPack = ViewHelper::unit($model->unit_in_pack);
 
       <table class="product-card__price-layout">
         <tr>
-          <th>Цена за 1 <?php echo $unitInPack?>:</th>
+          <?php if( $inPack > 1 ) {?>
+            <th>Цена за 1 <?php echo $unitInPack?>:</th>
+          <?php } else {?>
+            <th>Цена:</th>
+          <?php }?>
           <td>
             <div class="product-card__old-price" v-if="oldPriceBase"><span v-html="format(oldPriceBase)"><?php echo PriceHelper::price($model->getPriceOld(), ' руб.');?></span></div>
-            <div class="product-card__price"><span v-html="format(priceBase)"><?php echo PriceHelper::price($model->getPrice(), ' руб.');?></span> / м&sup2;</div>
+            <div class="product-card__price">
+              <span v-html="format(priceBase)"><?php echo PriceHelper::price($model->getPrice(), ' руб.');?></span>
+              <?php if( $unit && $inPack > 1 ) {?>/ <?php echo $unit;?><?php }?>
+            </div>
           </td>
         </tr>
+        <?php if( $inPack > 1 ) {?>
         <tr class="mobile-column">
           <th>Для Вашей площади:</th>
           <td><input type="text" class="inp" v-model.number="userRateSale" > <span class="unit">м&sup2;</span></td>
@@ -67,8 +76,8 @@ $unitInPack = ViewHelper::unit($model->unit_in_pack);
             </i>
           </td>
         </tr>
+        <?php }?>
       </table>
-
 
       <div class="product-card__minimal-offer">Мин. заказ 1,512м2. Предоплата.[не работает]</div>
 

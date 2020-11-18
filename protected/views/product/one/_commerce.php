@@ -97,7 +97,9 @@
     <?php echo $this->basket->ui->getFastOrderUI()->button($model, 'Купить в один клик', ['class' => 'product-card__fast-order-link'], [
       'name' => $model->getName(),
       'url' => $model->getUrl(),
-      'img' => $model->image->pre
+      'img' => $model->image->pre,
+      'price' => PriceHelper::price($model->getPrice(), ' руб.'),
+      'articul' => $model->getArticul() ? '<div class="fast-order-popup__product-article">Арт. '.$model->getArticul().'</div>' : ''
     ])?>
   </div>
 

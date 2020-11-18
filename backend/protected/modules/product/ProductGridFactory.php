@@ -1,4 +1,7 @@
 <?php
+
+use argilla\modules\news\models\BNews;
+
 class ProductGridFactory extends \argilla\core\grid\ImportGridFactory
 {
   public static function create(): \argilla\core\grid\abstracts\ImportGridInterface
@@ -19,8 +22,7 @@ class ProductGridFactory extends \argilla\core\grid\ImportGridFactory
       'dataProvider' => $dataProvider,
       'filter' => $model,
       'buttonsTemplate' => 'buttons/_form_button_create',
-      'columns' => [
-        [
+      'columns' => [        [
           'name' => 'img',
           'class' => 'BImageColumn',
           'htmlOptions' => [
@@ -38,6 +40,12 @@ class ProductGridFactory extends \argilla\core\grid\ImportGridFactory
           'header' => 'Особенности',
           'class' => 'BPopupColumn',
           'iframeAction' => '/product/feature/feature',
+        ],
+        [
+          'name' => BNews::class,
+          'header' => 'Публикаци',
+          'class' => 'BPopupColumn',
+          'iframeAction' => '/news/news',
         ],
         [
           'name' => 'color',

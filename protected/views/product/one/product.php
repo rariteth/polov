@@ -4,6 +4,7 @@
  * @var Product $model
  * @var FActiveDataProvider $similarDataProvider
  * @var FActiveDataProvider $relatedDataProvider
+ * @var FArrayDataProvider $publicationsDataProvider
  * @var array $_data_
  */
 ?>
@@ -79,7 +80,9 @@
         <?php if( $description = $model->content ) {?>
           <li><a href="#description">Описание</a></li>
         <?php }?>
-        <li><a href="#articles">Статьи</a></li>
+        <?php if( $publicationsDataProvider->itemCount ) {?>
+          <li><a href="#articles">Статьи</a></li>
+        <?php }?>
         <li><a href="#delivery">Доставка</a></li>
         <li><a href="#payment">Оплата</a></li>
         <li><a href="#laying">Укладка</a></li>
@@ -99,85 +102,28 @@
         </div>
         <?php }?>
 
+        <?php if( $publicationsDataProvider->itemCount ) {?>
         <div class="tabs-panel mobile-spoiler js-spoiler" id="articles">
           <div class="mobile-spoiler__header js-toggle-spoiler">Статьи<i class="icon"></i></div>
           <div class="mobile-spoiler__body js-spoiler-body">
-            <div class="news-list news-list--scroll js-mobile-news-slider">
-              <div class="item">
-                <a class="item__image" href="">
-                  <img src="/f/news-1.jpg" alt="">
-                </a>
-                <div class="item__content">
-                  <div class="item__date">02.02.2020</div>
-                  <div class="item__name">
-                    <a href="">
-                      Новинка! Замковая LVT плитка Moduleo LayRed с&nbsp;подложкой!
-                    </a>
-                  </div>
-                  <div class="item__text">
-                    <p>
-                      Мы&nbsp;предлагаем безопасные и&nbsp;экологичные продукты, которые прослужат вам долго.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div class="item">
-                <a class="item__image" href="">
-                  <img src="/f/news-2.jpg" alt="">
-                </a>
-                <div class="item__content">
-                  <div class="item__date">02.02.2020</div>
-                  <div class="item__name">
-                    <a href="">
-                      Новинка! Замковая LVT плитка Moduleo LayRed с&nbsp;подложкой!
-                    </a>
-                  </div>
-                  <div class="item__text">
-                    <p>
-                      Мы&nbsp;предлагаем безопасные и&nbsp;экологичные продукты, которые прослужат вам долго.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div class="item">
-                <a class="item__image" href="">
-                  <img src="/f/news-3.jpg" alt="">
-                </a>
-                <div class="item__content">
-                  <div class="item__date">02.02.2020</div>
-                  <div class="item__name">
-                    <a href="">
-                      Новинка! Замковая LVT плитка Moduleo LayRed с&nbsp;подложкой!
-                    </a>
-                  </div>
-                  <div class="item__text">
-                    <p>
-                      Мы&nbsp;предлагаем безопасные и&nbsp;экологичные продукты, которые прослужат вам долго.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div class="item">
-                <a class="item__image" href="">
-                  <img src="/f/news-4.jpg" alt="">
-                </a>
-                <div class="item__content">
-                  <div class="item__date">02.02.2020</div>
-                  <div class="item__name">
-                    <a href="">
-                      Новинка! Замковая LVT плитка Moduleo LayRed с&nbsp;подложкой!
-                    </a>
-                  </div>
-                  <div class="item__text">
-                    <p>
-                      Мы&nbsp;предлагаем безопасные и&nbsp;экологичные продукты, которые прослужат вам долго.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <?php
+            /**
+             * @var FListView $listView
+             */
+            $listView = $this->widget('FListView', array(
+              'id' => 'product_list',
+              'dataProvider' => $publicationsDataProvider,
+              'itemsTagName' => null,
+              'pagerContainerTag' => null,
+              'itemView' => '/news/_view',
+              'template' => '{items}',
+              'htmlOptions' => array('class' => 'news-list news-list--scroll js-mobile-news-slider'),
+              'enableHistory' => true,
+              'ajaxType' => 'POST',
+            )); ?>
           </div>
         </div>
+        <?php }?>
 
         <div class="tabs-panel delivery-tab mobile-spoiler js-spoiler" id="delivery">
           <div class="mobile-spoiler__header js-toggle-spoiler">Доставка<i class="icon"></i></div>
@@ -217,99 +163,34 @@
 
     </section>
 
-    <section class="vitrine-section">
-      <div class="vitrine-section__caption subcaption">Аналоги</div>
-      <div class="vitrine vitrine--two-lines vitrine--handheld-scroll js-mobile-vitrine-slider">
-        <?php for ($i = 0; $i < 8; $i++) {?>
-          <div class="product">
-            <a class="product__image" href="">
-              <img src="/f/product-<?php echo ($i % 4 + 1)?>.jpg" alt="">
-            </a>
-            <div class="product__icons action-icons">
-              <?php if ($i == 0) {?>
-                <div class="item item--gift"></div>
-                <div class="item item--samples"></div>
-                <div class="item item--spc"></div>
-              <?php } else if ($i == 1) {?>
-                <div class="item item--floor"></div>
-                <div class="item item--plinth"></div>
-              <?php } else if ($i == 2) {?>
-                <div class="item item--discount">-5%</div>
-                <div class="item item--spc"></div>
-              <?php } ?>
-            </div>
-            <div class="product__name">
-              <a href="">SPC винил Alpine Floor Grand Sequoia ECO 11-5 Камфора</a>
-            </div>
-            <div class="product__description">
-              122x12, (400-1200)мм, Мербау, Однополосный, Лак, Смешанная, 122x12, (400-1200)мм, Мербау,
-            </div>
-            <div class="product__footer">
-              <div class="product__price">
-                <div class="old-price">2 999 руб.</div>
-                <div class="price">1 999 руб.</div>
-              </div>
-              <div class="product__unit">
-                /м&sup2;
-              </div>
-              <a class="product__buy-button" href="">Купить</a>
-            </div>
-            <div class="product__actions">
-              <a class="item item--favorite" href=""></a>
-              <a class="item item--compare" href=""></a>
-              <a class="item item--zoom" href="/f/product-<?php echo (($i + 1) % 4)?>.jpg" data-fancybox></a>
-            </div>
-          </div>
-        <?php } ?>
-      </div>
-    </section>
+    <?php if( $similarDataProvider->itemCount > 0 ) {?>
+      <section class="vitrine-section">
+        <div class="vitrine-section__caption subcaption">Аналоги</div>
+        <?php $this->widget('FListView', [
+          'pagerContainerTag' => null,
+          'itemsCssClass' => 'vitrine vitrine--two-lines vitrine--handheld-scroll js-mobile-vitrine-slider',
+          'dataProvider' => $similarDataProvider,
+          'template' => '{items}',
+          'itemView' => '/product/_product_block',
+        ]);
+        ?>
+      </section>
+    <?php } ?>
 
-    <section class="vitrine-section">
-      <div class="vitrine-section__caption subcaption">Сопутствующие товары</div>
-      <div class="vitrine vitrine--one-line vitrine--handheld-scroll js-mobile-vitrine-slider">
-        <?php for ($i = 0; $i < 4; $i++) {?>
-          <div class="product">
-            <a class="product__image" href="">
-              <img src="/f/product-<?php echo ($i % 4 + 1)?>.jpg" alt="">
-            </a>
-            <div class="product__icons action-icons">
-              <?php if ($i == 0) {?>
-                <div class="item item--gift"></div>
-                <div class="item item--samples"></div>
-                <div class="item item--spc"></div>
-              <?php } else if ($i == 1) {?>
-                <div class="item item--floor"></div>
-                <div class="item item--plinth"></div>
-              <?php } else if ($i == 2) {?>
-                <div class="item item--discount">-5%</div>
-                <div class="item item--spc"></div>
-              <?php } ?>
-            </div>
-            <div class="product__name">
-              <a href="">SPC винил Alpine Floor Grand Sequoia ECO 11-5 Камфора</a>
-            </div>
-            <div class="product__description">
-              122x12, (400-1200)мм, Мербау, Однополосный, Лак, Смешанная, 122x12, (400-1200)мм, Мербау,
-            </div>
-            <div class="product__footer">
-              <div class="product__price">
-                <div class="old-price">2 999 руб.</div>
-                <div class="price">1 999 руб.</div>
-              </div>
-              <div class="product__unit">
-                /м&sup2;
-              </div>
-              <a class="product__buy-button" href="">Купить</a>
-            </div>
-            <div class="product__actions">
-              <a class="item item--favorite" href=""></a>
-              <a class="item item--compare" href=""></a>
-              <a class="item item--zoom" href="/f/product-<?php echo (($i + 1) % 4)?>.jpg" data-fancybox></a>
-            </div>
-          </div>
-        <?php } ?>
-      </div>
-    </section>
+
+    <?php if( $relatedDataProvider->itemCount > 0 ) {?>
+      <section class="vitrine-section">
+        <div class="vitrine-section__caption subcaption">Сопутствующие товары</div>
+        <?php $this->widget('FListView', [
+          'pagerContainerTag' => null,
+          'itemsCssClass' => 'vitrine vitrine--two-lines vitrine--handheld-scroll js-mobile-vitrine-slider',
+          'dataProvider' => $similarDataProvider,
+          'template' => '{items}',
+          'itemView' => '/product/_product_block',
+        ]);
+        ?>
+      </section>
+    <?php } ?>
 
   </div>
 </div>

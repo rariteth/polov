@@ -97,7 +97,7 @@ class RelatedProductsBehavior extends AssociationBehavior
     $criteria = new CDbCriteria();
     $criteria->compare('t.id', '<>'.$this->owner->id);
 
-    $this->setAvailableProductListCondition($criteria);
+    //$this->setAvailableProductListCondition($criteria);
 
     if( !empty($exclude) )
     {
@@ -205,7 +205,7 @@ class RelatedProductsBehavior extends AssociationBehavior
     $criteria = new CDbCriteria();
     $criteria->addInCondition('t.id', $relatedProductIds);
 
-    $this->setAvailableProductListCondition($criteria);
+    //$this->setAvailableProductListCondition($criteria);
 
     if( !empty($limit) )
       $criteria->limit = $limit;

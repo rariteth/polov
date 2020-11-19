@@ -23,6 +23,8 @@
  */
 class ProductSection extends SActiveRecord
 {
+  use \argilla\core\property\PropertyTrait;
+
   public function behaviors()
   {
     return array(

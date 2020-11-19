@@ -66,6 +66,9 @@ return [
     'promoCode' => [
       'class' => \argilla\modules\promoCode\PromoCodeModule::class,
     ],
+    'project' => [
+      'class' => \argilla\modules\project\ProjectModule::class,
+    ],
   ],
 
   'components' => [

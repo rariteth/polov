@@ -58,8 +58,6 @@ class NewsController extends FController
       $model->name
     ];
 
-
-
     $this->render('news', array(
       'model' => $model,
       'relatedItems' => $this->getRelatedItems($model),

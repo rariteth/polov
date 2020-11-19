@@ -12,5 +12,7 @@ class BProductTypeController extends BController
 
   public $name = 'Типы';
 
+  public $showInMenu = false;
+
   public $modelClass = 'BProductType';
 }

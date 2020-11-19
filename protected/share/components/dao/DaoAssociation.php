@@ -33,6 +33,11 @@ class DaoAssociation extends AbstractDao
     return $this->getAllRecords(self::ASSOCIATION_TABLE, $criteria, $useCache);
   }
 
+  public function getAssociationsByCriteria(CDbCriteria $criteria, $useCache = false)
+  {
+    return $this->getAllRecords(self::ASSOCIATION_TABLE, $criteria, $useCache);
+  }
+
   /**
    * @param int $insertChunkSize
    * @param string $mode

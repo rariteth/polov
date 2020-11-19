@@ -65,6 +65,7 @@ class BMenu extends CComponent
     'logViewer' => 'fa-file-text-o',
     'notification' => 'fa-envelope-o',
 
+    'project' => 'fa-building-o'
     // seo - see SeoModule.php
   ];
 

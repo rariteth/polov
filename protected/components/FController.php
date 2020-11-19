@@ -153,6 +153,48 @@ class FController extends CController
     return null;
   }
 
+  /**
+   * Пытается отрисовать view из массима $views, пока не найдет существующий шаблон
+   * @param array $views
+   * @param null $data
+   * @param bool $return
+   *
+   * @return string|null
+   * @throws CException
+   * @throws ReflectionException
+   */
+  public function renderFirst(array $views =[], $data = null, $return = false)
+  {
+    foreach($views as $view)
+    {
+      if( ($viewFile = $this->getViewFile($view)) !== false )
+        return $this->render($view, $data, $return);
+    }
+
+    return null;
+  }
+
+  /**
+   * Пытается отрисовать view из массима $views, пока не найдет существующий шаблон
+   * @param array $views
+   * @param null $data
+   * @param bool $return
+   *
+   * @return string|null
+   * @throws CException
+   * @throws ReflectionException
+   */
+  public function renderPartialFirst(array $views =[], $data = null, $return = false)
+  {
+    foreach($views as $view)
+    {
+      if( ($viewFile = $this->getViewFile($view)) !== false )
+        return $this->renderPartial($view, $data, $return);
+    }
+
+    return null;
+  }
+
   public function onBeforeRender(CEvent $event)
   {
     $this->raiseEvent('onBeforeRender', $event);

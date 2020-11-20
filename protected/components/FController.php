@@ -306,7 +306,10 @@ class FController extends CController
     if( !($solve = parent::getViewFile($viewName)) )
     {
       // Ищем шаблон в модуле
-      $solve = $this->resolveViewFile($viewName,$this->getControllerViewPath(),$this->getControllerViewPath(), null);
+      if( !($solve = $this->resolveViewFile($viewName, $this->getControllerViewPath(), $this->getControllerViewPath())) )
+      {
+        $solve = $this->resolveViewFile($viewName, $this->getModelControllerViewPath(), $this->getControllerViewPath());
+      }
     }
 
     return $solve;
@@ -325,6 +328,14 @@ class FController extends CController
 
     return $viewPath;
   }
+
+  protected function getModelControllerViewPath()
+  {
+    $viewPath = realpath($this->getControllerViewPath().DIRECTORY_SEPARATOR.'frontend');
+
+    return $viewPath;
+  }
+
 
   protected function beforeAction($action)
   {

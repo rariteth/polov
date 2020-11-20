@@ -117,4 +117,15 @@ class ProductListFactory
     return $productList;
   }
 
+  public function createOrderedProductListByIdList($idList)
+  {
+    $criteria = new CDbCriteria();
+    SqlHelper::setFastInCondition($criteria, 't.id', $idList, SqlHelper::INT_TYPE);
+    $criteria->order = "FIND_IN_SET(t.id, '".implode(',', $idList)."')";
+
+    $productList = new ProductList($criteria, false, false);
+
+    return $productList;
+  }
+
 }

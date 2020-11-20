@@ -178,7 +178,8 @@ class Connection extends \YiiElasticSearch\Connection
 
     if ( is_object($msg->error))
     {
-      $errorMessage[] = 'Error: '.$msg->error->reason;
+      $errorMessage[] = 'Возникла ошибка связанная с elasticSearch. Попробуйте произвести переиндексацию!';
+      $errorMessage[] = 'Error message: '.$msg->error->reason;
 
       if( isset($msg->error->root_cause) && is_array($msg->error->root_cause) )
       {

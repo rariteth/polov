@@ -5,6 +5,7 @@
  * @var FActiveDataProvider $similarDataProvider
  * @var FActiveDataProvider $relatedDataProvider
  * @var FArrayDataProvider $publicationsDataProvider
+ * @var FArrayDataProvider $viewedProductsDataProvider
  * @var array $_data_
  */
 ?>
@@ -192,6 +193,19 @@
       </section>
     <?php } ?>
 
+    <?php if( $viewedProductsDataProvider->itemCount > 0 ) {?>
+      <section class="vitrine-section">
+        <div class="vitrine-section__caption subcaption">Просмотренные товары</div>
+        <?php $this->widget('FListView', [
+          'pagerContainerTag' => null,
+          'itemsCssClass' => 'vitrine vitrine--two-lines vitrine--handheld-scroll js-mobile-vitrine-slider',
+          'dataProvider' => $viewedProductsDataProvider,
+          'template' => '{items}',
+          'itemView' => '/product/_product_block',
+        ]);
+        ?>
+      </section>
+    <?php }?>
   </div>
 </div>
 

@@ -10,7 +10,6 @@ use argilla\core\traits\Singleton;
  */
 class ViewCounter
 {
-
   use Singleton;
 
   protected $modelName;

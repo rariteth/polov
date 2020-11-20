@@ -1,21 +1,18 @@
 <?php
-/**
- * @author Alexey Tatarinov <tatarinov@shogo.ru>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2018 Shogo
- * @license http://argilla.ru/LICENSE
- */
+
 namespace argilla\core\traits;
 
 use ReflectionClass, ReflectionException;
 
+/**
+  Для работы подсказок нужно прописать в phpDock класса: @method static self getInstance()
+ * Trait Singleton
+ */
 trait Singleton
 {
   private static $instance;
 
-  /**
-   * @return mixed
-   */
+
   public static function getInstance()
   {
     if( !isset(self::$instance) )

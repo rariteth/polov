@@ -212,6 +212,9 @@ $config = [
     'choosePickpoint' => [
       'class' => \argilla\modules\choosePickpoint\ChoosePickpointModule::class
     ],
+    'subscribe' => [
+      'class' => \argilla\modules\subscribe\SubscribeModule::class
+    ]
 /*    'viewCounter' => [
       'class' => \argilla\modules\viewCounter\ViewCounterModule::class
     ]*/

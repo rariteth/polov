@@ -18,6 +18,8 @@ class m201120_114141_create_subscribe_table extends CDbMigration
       ADD UNIQUE KEY `email` (`email`);");
 
     $this->execute("ALTER TABLE `{{subscribe}}` MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;");
+
+    $this->execute("ALTER TABLE `{{subscribe}}` ADD `create_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP AFTER `unsubscribed`, ADD INDEX (`create_at`);");
 	}
 
 	public function down()

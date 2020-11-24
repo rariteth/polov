@@ -41,6 +41,7 @@ Yii::import('share.components.dao.DaoParameter');
  * @property integer $recommendable
  * @property integer $unit_in_pack
  * @property float $value_in_pack
+ * @property integer $min_order_count
  * @property BProductAssignment $assignment
  * @property BAssociation[] $associations
  * @mixin BFacetedSearchBehavior
@@ -151,7 +152,7 @@ class BProduct extends BActiveRecord
       array(implode(", ", array_keys(BProductAssignment::model()->getFields())), 'safe'),
 
       array('hit, action', 'safe'),
-      array('unit_in_pack, unit', 'numerical', 'integerOnly' => true),
+      array('unit_in_pack, unit, min_order_count', 'numerical', 'integerOnly' => true),
       array('value_in_pack', 'numerical'),
     );
   }
@@ -256,7 +257,8 @@ class BProduct extends BActiveRecord
       'alt_name' => 'Алт. заголовок',
       'unit_in_pack' => 'Единица',
       'value_in_pack' => 'Кол-во единиц',
-      'unit' => 'Единица продажи'
+      'unit' => 'Единица продажи',
+      'min_order_count' => 'Мин. кол-во для заказа'
     ));
   }
 

@@ -34,6 +34,10 @@ let PriceComponent = {
     rateSale: { // мин число продоваемых едеиниц
       type: Number,
       default: 1
+    },
+    minAmount: { // Минимальное число допустимых для заказа единиц
+      type: Number,
+      default: 1
     }
 
   },
@@ -118,7 +122,7 @@ let PriceComponent = {
   methods: {
     emptyAmountCheck(event) {
       if (!this.amount) {
-        this.amount = 1;
+        this.amount = this.minAmount;
       }
     },
     format(price) {

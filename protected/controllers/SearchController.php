@@ -36,6 +36,12 @@ class SearchController extends FController
       $criteria = $this->createElasticCriteria($query, 500);
       $searchOrder = $criteria->order;
       $criteria->order = null;
+
+      if( is_null($filter) )
+      {
+        ProductAssignment::model()->addAssignmentCondition($criteria);
+      }
+
       $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, null, $filter, true);
       $dataProvider = $productList->getDataProvider();
       $dataProvider->criteria->order = $searchOrder;

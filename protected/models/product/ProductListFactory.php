@@ -34,7 +34,7 @@ class ProductListFactory
     $productList->autoloadOffers = true;
 
      $productList->sortingRange = [
-      //'default' => 'dump DESC, position ASC,  price DESC',
+      'default' => 'dump DESC, position ASC,  price DESC',
       'action_up' => 'dump DESC, faction DESC',
       'novelty_up' => 'dump DESC, novelty DESC',
       'popular_up' => 'dump DESC, position ASC, price DESC',

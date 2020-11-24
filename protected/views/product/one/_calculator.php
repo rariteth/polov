@@ -13,7 +13,13 @@ $unitInPack = ViewHelper::unit($model->unit_in_pack);
 $unit = ViewHelper::unit($model->unit);
 ?>
 
-<price-component :price-base="this.offer.price" :old-price-base="this.offer.oldPrice" :rate-sale="<?php echo $inPack ? $inPack : 1;?>" currency-suffix=" руб." inline-template>
+<price-component
+    :price-base="this.offer.price"
+    :old-price-base="this.offer.oldPrice"
+    :rate-sale="<?php echo $inPack ? $inPack : 1;?>"
+    currency-suffix=" руб."
+    min-amount="<?php echo $model->min_order_count;?>"
+    inline-template>
   <div class="product-card__price-block">
 
       <table class="product-card__price-layout">
@@ -41,7 +47,13 @@ $unit = ViewHelper::unit($model->unit);
           <td>
             <div class="spinner js-spinner">
               <button class="spinner__control spinner__control--down js-spinner-down"></button>
-              <?php echo $this->basket->ui->inputAmountButtonAdd('.js-cart-basket-button', ['class' => 'inp', 'v-model.number' => "amount", '@keyup' => 'emptyAmountCheck', 'onInput' => "$(this).change()"])?>
+              <?php echo $this->basket->ui->inputAmountButtonAdd('.js-cart-basket-button', [
+                  'class' => 'inp',
+                  'v-model.number' => "amount",
+                  '@keyup' => 'emptyAmountCheck',
+                  'onInput' => "$(this).change()",
+                  ]
+              )?>
               <button class="spinner__control spinner__control--up js-spinner-up"></button>
               <span class="spinner__units"><?php echo ViewHelper::unit($model->unit);?> (<?php echo $inPack?>) <?php echo $unitInPack;?></span>
             </div>

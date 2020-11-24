@@ -84,6 +84,21 @@ class SearchDocumentIterator extends ProductDocumentIterator implements Document
 
       //$source[$fieldData['parameter']] = $value;
     }
+
+    // Индексируем assignment.visible всегда, пото му что исползуктся в критерии поиска
+    if( !isset($source['assignment.visible']) )
+    {
+      $assignmentVisible = 0;
+      foreach($assignments as $assignment)
+      {
+        if( $assignment['visible'] )
+        {
+          $assignmentVisible = $assignment['visible'];
+          break;
+        }
+      }
+      $source['assignment.visible'] = $assignmentVisible;
+    }
   }
 
   protected function setProductData(&$source, $product)

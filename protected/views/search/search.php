@@ -9,13 +9,13 @@
 <div class="wrapper wide">
   <?php $this->renderPartial('/_breadcrumbs'); ?>
 
-  <?php if( $dataProvider && $dataProvider->totalItemCount > 0 ) { ?>
+  <?php if( $dataProvider && $dataProvider->itemCount > 0 ) { ?>
     <h1 class="h1 light m20">Результаты поиска по запросу: <?php echo $query?> <span class="caption-amount">Найдено <?php echo $dataProvider->totalItemCount; ?></span></h1>
   <?php } ?>
 </div>
 
 <div class="search-page">
-  <?php if($dataProvider && $dataProvider->totalItemCount > 0 ) { ?>
+  <?php if($dataProvider && $dataProvider->itemCount > 0 ) { ?>
     <?php $this->widget('FListView', array(
     'itemsCssClass' => 'vitrine tile-view',
     'dataProvider' => $dataProvider,

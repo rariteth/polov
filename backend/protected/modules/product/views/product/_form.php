@@ -63,6 +63,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->dropDownListDefaultRow($model, 'unit', $unitList, array('class' => 'span2')); ?>
 
+  <?php echo $form->textFieldRow($model, 'min_order_count'); ?>
+
   <?php //*************************************************** ?>
 
   <?php echo $form->uploadRow($model, 'product_img', true, array(), array('class' => 'ProductImageGrid'))?>

@@ -171,7 +171,7 @@ class ProductOfferManager
     if( !$productList->getDataProvider()->model->asa('offerBehavior') )
       return;
 
-    $this->setOffers($productList->getDataProvider(), Arr::reset($productList->filters));
+    $this->setOffers($productList->getDataProvider(), is_array($productList->filters) ? Arr::reset($productList->filters) : null);
   }
 
   public function onAfterOfferFetchData(CEvent $event)

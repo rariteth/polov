@@ -13,7 +13,11 @@
   <?php if( $offers = $model->getOffersWithParameter(false) ) {?>
 
     <?php if($defaultOffer = $model->getSomeOffer()) {?>
-      <?php $label = implode(' / ', array_map(function (ParameterDto $parameter){ return $parameter->name;}, $defaultOffer->getParameters()))?>
+      <?php $label = implode(' / ', array_map(function (ParameterDto $parameter) {
+                return $parameter->name;
+              },
+              $defaultOffer->getParameters())
+            )?>
       <div class="product-card__variants">
         <div class="product-card__variants-label"><?php echo $label?>:</div>
         <div class="product-card__sizes">

@@ -540,7 +540,11 @@ class CollectionUI
 
   protected function registerScriptInputAmountButton()
   {
-    $this->registerScript("$('body').on('change', '.{$this->classAmount}', function(e){
+    $this->registerScript("
+    document.addEventListener('DOMContentLoaded', function() {
+      $('.{$this->classAmount}').change();
+    });
+    $('body').on('change', '.{$this->classAmount}', function(e){
       e.preventDefault();
 
       if( $.isMouseLoaderActive() )

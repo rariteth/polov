@@ -131,6 +131,11 @@ let PriceComponent = {
     calcAmount(inputRate) {
       let val = Math.ceil(inputRate / this.rate);
       this.amount =  val < this.minAmount ? parseFloat(this.minAmount) : val;
+
+      setTimeout(function(){
+        $('.amount-basket').change();
+      }, 150);
+
     },
     format(price) {
       if (price > 0)

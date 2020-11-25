@@ -13,7 +13,6 @@ $unitInPack = ViewHelper::unit($model->unit_in_pack);
 $unit = ViewHelper::unit($model->unit);
 $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
 ?>
-
 <price-component
     :price-base="this.offer.price"
     :old-price-base="this.offer.oldPrice"
@@ -41,7 +40,7 @@ $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
         <?php if( $inPack > 1 ) {?>
         <tr class="mobile-column">
           <th>Для Вашей площади:</th>
-          <td><input type="text" class="inp" v-model.number="rateCalc" > <span class="unit">м&sup2;</span></td>
+          <td><input type="text" class="inp" v-model.number="rateCalc" onChange="window.changeAmount($('.amount-basket').get(0))" > <span class="unit">м&sup2;</span></td>
         </tr>
         <tr class="mobile-column">
           <th>Нужно использовать:</th>
@@ -53,6 +52,7 @@ $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
                   'v-model.number' => "amountInput",
                   'data-min-value' => $minOrderCount,
                   'onClick' => "this.setSelectionRange(0, this.value.length)",
+                  //'onInput' => "window.changeAmount($('.amount-basket').get(0));", // нужно для корректной смены ко-ва на кнопке корзины
                   ],
                 $minOrderCount
               )?>

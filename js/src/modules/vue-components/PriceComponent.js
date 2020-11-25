@@ -126,7 +126,6 @@ let PriceComponent = {
     changeAmount(event) {
       if(this.amount < this.minAmount)
         this.amount = this.minAmount;
-      console.log('change amount: '+this.amount);
     },
 /*    emptyAmountCheck(event) {
       if (!this.amount || this.amount < this.minAmount) {

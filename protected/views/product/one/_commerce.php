@@ -9,54 +9,13 @@
 ?>
 
 <div id="js-card-price-app" class="product-card__controls-column" data-default-offer='<?=$model->getBasketObjectJson()?>' data-target-button=".js-cart-basket-button">
-  <?php /*
-  <?php if( $offers = $model->getOffersWithParameter(false) ) {?>
-
-    <?php if($defaultOffer = $model->getSomeOffer()) {?>
-      <?php $parameter = $defaultOffer->getParameter()?>
-      <div class="product-card__variants">
-        <div class="product-card__variants-label"><?php echo $parameter->name?>:</div>
-        <div class="product-card__sizes">
-
-          <offers-list-component :offers-list='<?=json_encode($offers)?>' inline-template>
-            <div>
-              <label class="item js-radio"
-                     v-bind:class="getClass(offer)"
-                     v-bind:data-size="offer.text"
-                     v-for="offer in offersList"
-                     @click="click(offer)">{{offer.text}}</label>
-            </div>
-          </offers-list-component>
-        </div>
-        <a class="product-card__sizes-chart-link" href="">Таблица размеров</a>
-      </div>
-    <?php }?>
-
-  <?php }?>
-
-  <?php if( $colors = $model->getColors() ) {?>
-    <div class="product-card__variants">
-      <div class="product-card__variants-label">Цвет:</div>
-      <div class="product-card__colors">
-
-        <?php $currentColorVariantId = ($colorParameter = $model->getParameterByKey('color')) ? $colorParameter->variant->id : null?>
-        <?php foreach($colors as $color) {?>
-          <a class="item<?php echo $currentColorVariantId == $color['variantId'] ? ' is-checked' : ''?>" href="<?php echo $color['url'];?>">
-            <span class="item__color" style="background: <?php echo $color['color']?>"></span>
-          </a>
-        <?php }?>
-      </div>
-    </div>
-  <?php }?>
-
-  */ ?>
 
   <?php if( $offers = $model->getOffersWithParameter(false) ) {?>
 
     <?php if($defaultOffer = $model->getSomeOffer()) {?>
-      <?php $parameter = $defaultOffer->getParameter()?>
+      <?php $label = implode(' / ', array_map(function (ParameterDto $parameter){ return $parameter->name;}, $defaultOffer->getParameters()))?>
       <div class="product-card__variants">
-        <div class="product-card__variants-label"><?php echo $parameter->name?>:</div>
+        <div class="product-card__variants-label"><?php echo $label?>:</div>
         <div class="product-card__sizes">
 
           <offers-list-component :offers-list='<?=json_encode($offers)?>' inline-template>
@@ -78,11 +37,37 @@
 
   <?php } ?>
 
-  <?php //if( $model->value_in_pack > 1 ) {?>
-    <?php $this->renderPartial('one/_calculator', $_data_);?>
-  <?php //} else {?>
-    <?php // $this->renderPartial('one/_price', $_data_);?>
-  <?php //}?>
+  <?php /*if( $offers = $model->getOffersWithParameter(false) ) {?>
+
+    <?php if($defaultOffer = $model->getSomeOffer()) {?>
+      <?php $parameters = $defaultOffer->getParameters()?>
+          <?php foreach($parameters as $parameter) {?>
+              <div class="product-card__variants">
+                <div class="product-card__variants-label"><?php echo $parameter->name?>:</div>
+                <div class="product-card__sizes">
+
+                  <offers-list-component :offers-list='<?=json_encode($offers)?>' inline-template>
+                    <ul class="product-card__variants-list">
+                      <li class="item js-radio"
+                          v-bind:class="getClass(offer)"
+                          v-bind:data-size="offer.text"
+                          v-for="offer in offersList"
+                          @click="click(offer)">
+                        <label class="radio js-radio">
+                          <input type="radio" name="product-color">{{offer.text}}
+                        </label>
+                      </li>
+                    </ul>
+                  </offers-list-component>
+                </div>
+              </div>
+        <?php }?>
+    <?php }?>
+
+  <?php }*/?>
+
+
+  <?php $this->renderPartial('one/_calculator', $_data_);?>
 
   <div class="product-card__controls">
     <?php echo $this->basket->ui->buttonAdd($model,

@@ -12,7 +12,7 @@
 <?php if( $offers = $model->getOffersWithParameter(false) ) {?>
 
     <?php if($defaultOffer = $model->getSomeOffer()) {?>
-      <?php $parameter = $defaultOffer->getParameter()?>
+      <?php $parameter = $defaultOffer->getParameters()?>
       <div class="product-card__variants">
         <div class="product-card__variants-label"><?php echo $parameter->name?>:</div>
         <div class="product-card__sizes">

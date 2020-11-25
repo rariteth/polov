@@ -135,8 +135,14 @@ class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\In
   public function jsonSerialize()
   {
     $text = $this->name;
-    if( $parameter = $this->getParameter() )
-      $text = $parameter->value;
+    //if( $parameter = $this->getParameter() )
+      //$text = $parameter->value;
+    if( $parameters = $this->getParameters() )
+    {
+      $text = implode(' / ', array_map(function (ParameterDto $parameter){
+        return $parameter->value;
+      }, $parameters));
+    }
 
     return [
       'id' => $this->id,

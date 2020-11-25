@@ -16,7 +16,7 @@ $unit = ViewHelper::unit($model->unit);
 <price-component
     :price-base="this.offer.price"
     :old-price-base="this.offer.oldPrice"
-    :rate-sale="<?php echo $inPack ? $inPack : 1;?>"
+    :rate="<?php echo $inPack ? $inPack : 1;?>"
     currency-suffix=" руб."
     min-amount="<?php echo $model->min_order_count;?>"
     inline-template>
@@ -40,7 +40,7 @@ $unit = ViewHelper::unit($model->unit);
         <?php if( $inPack > 1 ) {?>
         <tr class="mobile-column">
           <th>Для Вашей площади:</th>
-          <td><input type="text" class="inp" v-model.number="userRateSale" > <span class="unit">м&sup2;</span></td>
+          <td><input type="text" class="inp" v-model.number="rateCalc" > <span class="unit">м&sup2;</span></td>
         </tr>
         <tr class="mobile-column">
           <th>Нужно использовать:</th>
@@ -49,10 +49,15 @@ $unit = ViewHelper::unit($model->unit);
               <button class="spinner__control spinner__control--down js-spinner-down"></button>
               <?php echo $this->basket->ui->inputAmountButtonAdd('.js-cart-basket-button', [
                   'class' => 'inp',
-                  'v-model.number' => "amount",
-                  '@keyup' => 'emptyAmountCheck',
+                  'v-model.number' => "amountInput",
+                  'data-min' => $model->min_order_count ? $model->min_order_count : 1,
+                  'v-on.change' => "changeAmount()",
+                  'v-on.keyup' => "changeAmount()",
+                  'onClick' => "this.setSelectionRange(0, this.value.length)",
+                  //'@keyup' => 'emptyAmountCheck',
                   'onInput' => "$(this).change()",
-                  ]
+                  ],
+                  $model->min_order_count ? $model->min_order_count : 1
               )?>
               <button class="spinner__control spinner__control--up js-spinner-up"></button>
               <span class="spinner__units"><?php echo ViewHelper::unit($model->unit);?> (<?php echo $inPack?>) <?php echo $unitInPack;?></span>
@@ -63,7 +68,6 @@ $unit = ViewHelper::unit($model->unit);
         <tr class="product-card__price-amount mobile-column">
           <th>В одной упаковке: <span> <?php echo $inPack?> м&sup2;</span></th>
           <td>
-            [не работает]
               <span class="select-container text-select">
                 <select class="js-init-later" v-model="reserve">
                   <option value="0" selected>без запаса</option>
@@ -91,7 +95,9 @@ $unit = ViewHelper::unit($model->unit);
         <?php }?>
       </table>
 
-      <div class="product-card__minimal-offer">Мин. заказ 1,512м2. Предоплата.[не работает]</div>
+      <?php if( $model->min_order_count > 0 ) {?>
+        <div class="product-card__minimal-offer">Мин. заказ <?php echo $model->min_order_count * $inPack;?><?php echo $unitInPack;?>. Предоплата.</div>
+      <?php }?>
 
       <div class="product-card__economy" v-if="economySum">
         Вы экономите: <span v-html="format(economySum)"><?php echo PriceHelper::price(PriceHelper::getEconomy($model->getPriceOld(), $model->getPrice()), ' руб.');?></span>

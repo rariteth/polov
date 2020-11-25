@@ -78,9 +78,9 @@ $DOCUMENT.on('keyup paste', '.js-spinner .inp', function(e) {
 
   if ($input.val() == 0 || $input.val() == '') {
     if (!may_be_zero) {
-      $input.val(1);
+      $input.val(1).change();
     } else {
-      $input.val(0);
+      $input.val(0).change();
     }
   }
 });

@@ -31,36 +31,35 @@ let PriceComponent = {
       type: String,
       default: ' <span class="call">Спец. цена, звоните!</span>'
     },
-    rateSale: { // мин число продоваемых едеиниц
+    rate: { // мин едеиниц (цена задана ни мин единицу)
       type: Number,
       default: 1
     },
     minAmount: { // Минимальное число допустимых для заказа единиц
-      type: Number,
       default: 1
     }
 
   },
   data() {
     return {
-      amount: 1,
-      userRateSaleRaw: 0,
+      amount: this.minAmount,
+      rateInner: this.rate * this.minAmount,
       reserve: 0,
-      checkAmountDelay: null
+      reserveRateBackup: 0,
     }
   },
   computed: {
     price() {
-      return this.round(this.priceBase * this.rateSale);
+      return this.round(this.priceBase * this.rate);
     },
     oldPrice() {
-      return this.round(this.oldPriceBase * this.rateSale);
+      return this.round(this.oldPriceBase * this.rate);
     },
     priceSum() {
-      return this.round(this.priceBase * this.rateSale * this.amount);
+      return this.round(this.priceBase * this.rate * this.amount);
     },
     oldPriceSum() {
-      return this.round(this.oldPriceBase * this.rateSale * this.amount);
+      return this.round(this.oldPriceBase * this.rate * this.amount);
     },
     economySum() {
       if( this.oldPriceSum > 0 && this.oldPriceSum > this.priceSum)
@@ -68,12 +67,25 @@ let PriceComponent = {
 
       return 0;
     },
-    userRateSale: {
+    rateCalc: {
       get() {
-        return this.userRateSaleRaw ? this.userRateSaleRaw : this.rateSale;
+        return isNaN(this.rateInner) ? "" : this.rateInner;
       },
       set(newValue) {
-        this.userRateSaleRaw = parseFloat(newValue);
+        this.setRate(newValue)
+        this.resetReserve();
+      }
+    },
+    amountInput: {
+      get() {
+        return this.amount < this.minAmount ? this.minAmount : this.amount ;
+      },
+      set(newValue) {
+        if( newValue < this.minAmount)
+          newValue = this.minAmount;
+        this.amount = newValue;
+        this.rateInner = this.round(newValue * this.rate, 1);
+        this.resetReserve();
       }
     }
 /*    economyPercent() {
@@ -81,50 +93,46 @@ let PriceComponent = {
         return 0;
       var percent = (this.price - this.oldPrice) * 100 / this.oldPrice;
       return Math.ceil(percent);
-    },
-    areaValue() {
-      return parseFloat(this.area);
-    },
-    reserveValue() {
-      return parseFloat(this.reserve);
-    },
-    reservedArea() {
-      return this.areaValue + this.areaValue * this.reserveValue;
-    },
-    amount: {
-      get() {
-        return Math.ceil(this.itemArea);
-      },
-      set(newValue) {
-        this.area = (newValue * this.itemArea * (1 - this.reserveValue)).toPrecision(3);
-      }
     },*/
   },
   watch: {
-    userRateSale() {
-      if( this.checkAmountDelay )
-        clearTimeout(this.checkAmountDelay);
-
-      let self = this;
-
-      this.checkAmountDelay = setTimeout(function() {
-        self.amount = Math.ceil(self.userRateSaleRaw / self.rateSale);
-        self.checkAmountDelay = null;
-      }, 500)
-    },
-    amount() {
-      this.userRateSaleRaw = this.round(this.amount * this.rateSale, 1);
-    },
     reserve() {
-      //this.amount = Math.ceil(this.reservedArea / this.itemArea);
+      if( this.reserveRateBackup == 0 )
+        this.reserveRateBackup = this.rateCalc;
+
+      if( this.reserve == 0 && this.reserveRateBackup > 0 ) {
+        this.setRate(this.reserveRateBackup)
+        this.reserveRateBackup = 0;
+      }
+      else if(this.reserve > 0) {
+       let result = (this.reserveRateBackup + (parseFloat(this.reserveRateBackup) * parseFloat(this.reserve))).toPrecision(3);
+        this.setRate(result);
+      }
     },
   },
   methods: {
-    emptyAmountCheck(event) {
-      if (!this.amount) {
+    setRate(rate) {
+      this.rateInner = parseFloat(rate);
+      this.calcAmount(this.rateCalc);
+    },
+    resetReserve() {
+      this.reserveRateBackup = 0;
+      $('.js-init-later').val(0).change().selectric("refresh");
+    },
+    calcAmount(inputRate) {
+      let val = Math.ceil(inputRate / this.rate);
+      this.amount = val > this.minAmount ? val : this.minAmount
+    },
+    changeAmount(event) {
+      if(this.amount < this.minAmount)
+        this.amount = this.minAmount;
+      console.log('change amount: '+this.amount);
+    },
+/*    emptyAmountCheck(event) {
+      if (!this.amount || this.amount < this.minAmount) {
         this.amount = this.minAmount;
       }
-    },
+    },*/
     format(price) {
       if (price > 0)
         return price.toLocaleString('ru-RU') + this.currencySuffix;

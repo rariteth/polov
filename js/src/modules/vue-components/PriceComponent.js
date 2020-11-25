@@ -78,13 +78,11 @@ let PriceComponent = {
     },
     amountInput: {
       get() {
-        return this.amount;//this.amount < this.minAmount ? this.minAmount : this.amount ;
+        return this.amount;
       },
       set(newValue) {
-        //if( newValue < this.minAmount)
-        //  newValue = this.minAmount;
         this.amount = newValue;
-        this.rateInner = this.round(this.getAmount() * this.rate, 1);
+        this.rateInner = this.smartRound(this.getAmount() * this.rate);
         this.resetReserve();
       }
     }
@@ -111,8 +109,16 @@ let PriceComponent = {
     },
   },
   methods: {
+    smartRound(val) {
+      if(String(val).indexOf('.') !== -1) {
+         val = val.toFixed(2);
+         val = String(val).replace(/0$/,'');
+         val = Number(val.replace(/.0$/,''));
+      }
+      return val;
+    },
     getAmount() {
-      return this.amount < this.minAmount ? this.minAmount : this.amount
+      return this.amount < this.minAmount ? parseFloat(this.minAmount) : this.amount
     },
     setRate(rate) {
       this.rateInner = parseFloat(rate);
@@ -124,17 +130,8 @@ let PriceComponent = {
     },
     calcAmount(inputRate) {
       let val = Math.ceil(inputRate / this.rate);
-      this.amount = val;
+      this.amount =  val < this.minAmount ? parseFloat(this.minAmount) : val;
     },
-    changeAmount(event) {
-      if(this.amount < this.minAmount)
-        this.amount = this.minAmount;
-    },
-/*    emptyAmountCheck(event) {
-      if (!this.amount || this.amount < this.minAmount) {
-        this.amount = this.minAmount;
-      }
-    },*/
     format(price) {
       if (price > 0)
         return price.toLocaleString('ru-RU') + this.currencySuffix;
@@ -144,9 +141,6 @@ let PriceComponent = {
     formatPercent(percent) {
       return `${percent}%`;
     },
-/*    round(value) {
-      return Math.ceil(value);
-    },*/
     round(a,b) {
       b = b || 0;
       return Math.round(a*Math.pow(10,b))/Math.pow(10,b);

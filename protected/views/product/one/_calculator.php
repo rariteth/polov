@@ -11,6 +11,7 @@
 $inPack = floatval($model->value_in_pack);
 $unitInPack = ViewHelper::unit($model->unit_in_pack);
 $unit = ViewHelper::unit($model->unit);
+$minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
 ?>
 
 <price-component
@@ -18,7 +19,7 @@ $unit = ViewHelper::unit($model->unit);
     :old-price-base="this.offer.oldPrice"
     :rate="<?php echo $inPack ? $inPack : 1;?>"
     currency-suffix=" руб."
-    min-amount="<?php echo $model->min_order_count;?>"
+    min-amount="<?php echo $minOrderCount;?>"
     inline-template>
   <div class="product-card__price-block">
 
@@ -50,14 +51,10 @@ $unit = ViewHelper::unit($model->unit);
               <?php echo $this->basket->ui->inputAmountButtonAdd('.js-cart-basket-button', [
                   'class' => 'inp',
                   'v-model.number' => "amountInput",
-                  'data-min-value' => $model->min_order_count ? $model->min_order_count : 1,
-                  //'v-on.change' => "changeAmount()",
-                  //'v-on.keyup' => "changeAmount()",
+                  'data-min-value' => $minOrderCount,
                   'onClick' => "this.setSelectionRange(0, this.value.length)",
-                  //'@keyup' => 'emptyAmountCheck',
-                  //'onInput' => "$(this).change()",
                   ],
-                  $model->min_order_count ? $model->min_order_count : 1
+                $minOrderCount
               )?>
               <button class="spinner__control spinner__control--up js-spinner-calc-up"></button>
               <span class="spinner__units"><?php echo ViewHelper::unit($model->unit);?> (<?php echo $inPack?>) <?php echo $unitInPack;?></span>

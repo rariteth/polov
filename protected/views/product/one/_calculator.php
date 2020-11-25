@@ -45,21 +45,21 @@ $unit = ViewHelper::unit($model->unit);
         <tr class="mobile-column">
           <th>Нужно использовать:</th>
           <td>
-            <div class="spinner js-spinner">
-              <button class="spinner__control spinner__control--down js-spinner-down"></button>
+            <div class="spinner js-spinner-calc">
+              <button class="spinner__control spinner__control--down js-spinner-calc-down"></button>
               <?php echo $this->basket->ui->inputAmountButtonAdd('.js-cart-basket-button', [
                   'class' => 'inp',
                   'v-model.number' => "amountInput",
-                  'data-min' => $model->min_order_count ? $model->min_order_count : 1,
-                  'v-on.change' => "changeAmount()",
-                  'v-on.keyup' => "changeAmount()",
+                  'data-min-value' => $model->min_order_count ? $model->min_order_count : 1,
+                  //'v-on.change' => "changeAmount()",
+                  //'v-on.keyup' => "changeAmount()",
                   'onClick' => "this.setSelectionRange(0, this.value.length)",
                   //'@keyup' => 'emptyAmountCheck',
-                  'onInput' => "$(this).change()",
+                  //'onInput' => "$(this).change()",
                   ],
                   $model->min_order_count ? $model->min_order_count : 1
               )?>
-              <button class="spinner__control spinner__control--up js-spinner-up"></button>
+              <button class="spinner__control spinner__control--up js-spinner-calc-up"></button>
               <span class="spinner__units"><?php echo ViewHelper::unit($model->unit);?> (<?php echo $inPack?>) <?php echo $unitInPack;?></span>
             </div>
             <span class="unit only-small-mobile"><?php echo ViewHelper::unit($model->unit);?> (<?php echo $inPack?>) <?php echo $unitInPack;?></span>

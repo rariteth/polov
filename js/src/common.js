@@ -2,6 +2,7 @@ import './modules/modals.js';
 import './modules/forms.js';
 import './modules/masks.js';
 import './modules/spinner.js';
+import './modules/spinner-calc.js';
 import './modules/scroll.js';
 import './modules/menus.js';
 import './modules/tabs.js';

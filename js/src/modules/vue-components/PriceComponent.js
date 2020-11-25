@@ -56,10 +56,10 @@ let PriceComponent = {
       return this.round(this.oldPriceBase * this.rate);
     },
     priceSum() {
-      return this.round(this.priceBase * this.rate * this.amount);
+      return this.round(this.priceBase * this.rate * this.getAmount());
     },
     oldPriceSum() {
-      return this.round(this.oldPriceBase * this.rate * this.amount);
+      return this.round(this.oldPriceBase * this.rate * this.getAmount());
     },
     economySum() {
       if( this.oldPriceSum > 0 && this.oldPriceSum > this.priceSum)
@@ -78,13 +78,13 @@ let PriceComponent = {
     },
     amountInput: {
       get() {
-        return this.amount < this.minAmount ? this.minAmount : this.amount ;
+        return this.amount;//this.amount < this.minAmount ? this.minAmount : this.amount ;
       },
       set(newValue) {
-        if( newValue < this.minAmount)
-          newValue = this.minAmount;
+        //if( newValue < this.minAmount)
+        //  newValue = this.minAmount;
         this.amount = newValue;
-        this.rateInner = this.round(newValue * this.rate, 1);
+        this.rateInner = this.round(this.getAmount() * this.rate, 1);
         this.resetReserve();
       }
     }
@@ -111,6 +111,9 @@ let PriceComponent = {
     },
   },
   methods: {
+    getAmount() {
+      return this.amount < this.minAmount ? this.minAmount : this.amount
+    },
     setRate(rate) {
       this.rateInner = parseFloat(rate);
       this.calcAmount(this.rateCalc);
@@ -121,7 +124,7 @@ let PriceComponent = {
     },
     calcAmount(inputRate) {
       let val = Math.ceil(inputRate / this.rate);
-      this.amount = val > this.minAmount ? val : this.minAmount
+      this.amount = val;
     },
     changeAmount(event) {
       if(this.amount < this.minAmount)

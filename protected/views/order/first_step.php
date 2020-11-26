@@ -1,6 +1,7 @@
 <?php
 /**
  * @var BasketController $this
+ * @var FActiveDataProvider $giftsDataProvider
  * @var array $_data_
  */
 ?>
@@ -40,7 +41,7 @@
           'htmlOptions' => array('class' => 'order-page--back-link')
         )) */ ?>
 
-        <?php $this->renderPartial('_gifts', $_data_);?>
+        <?php if(Yii::app()->hasModule('gift')) $this->renderPartial('gift/_order_gifts')?>
 
         <div class="order-page__summary">
           <table class="order-page__summary-table">
@@ -54,6 +55,7 @@
                 <td><?php echo PriceHelper::price($discount, ' руб.');?></td>
               </tr>
             <?php }?>
+            <?php if( Yii::app()->hasModule('promoCode') ) {?>
             <tr class="order-page__summary-promocode">
               <th>Применить промокод</th>
               <td>
@@ -62,6 +64,7 @@
                 </div>
               </td>
             </tr>
+            <?php }?>
             <tr class="order-page__summary-total">
               <th>Итого:</th>
               <td><span id="ajax-total-price"><?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?></td>

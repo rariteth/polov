@@ -11,7 +11,7 @@
     $this->widget('BAssignerButton', [
       'label' => 'Создать',
       'assignerOptions' => [
-        'iframeUrl' => $this->createUrl("/product/product/index", ['popup' => true]),
+        'iframeUrl' => $this->createUrl("/product/product/index", ['popup' => true, 'noChangeId' => true]),
         'updateGridId' => $grid->id,
         'addButton' => false,
         'buttons' => [[

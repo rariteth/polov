@@ -7,6 +7,9 @@ Yii::import('frontend.components.event.FrontendEvent');
 
 class EventManager extends CApplicationComponent
 {
+  /** @var string Создан объект заказа в памяти, не БД*/
+  const ORDER_MAKE = 'order.make';
+
   const CONTROLLER_BEFORE_RENDER = 'controller.beforeRender';
 
   const ORDER_AFTER_UPDATE = 'order.afterUpdate';

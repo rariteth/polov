@@ -100,17 +100,17 @@ class OrderController extends FController
     $this->orderService->setPickpointManager($pickpointManager);
 
     $form->getDeliveryForm()->model->delivery_type_id = \argilla\order\entity\Delivery::TYPE_SELF;
-
-    $this->orderService->listenOrderForm($form);
+    $order = $this->orderService->listenOrderForm($form);
 
     $this->breadcrumbs = ['Ваши контакты'];
 
     $data = [
       'form' => $form,
+      'order' => $order,
       'deliveryJsonData' => json_encode($this->orderService->getDeliveryList($form)),
       'selectedPickpoint' => $this->orderService->getSelectedPickpoint(),
       'pickPointList' => $this->orderService->getPickPointList(),
-      'needWaitDelivery' => $pickpointManager->isNeedWaitDelivery()
+      'needWaitDelivery' => $pickpointManager->isNeedWaitDelivery(),
     ];
 
     $this->render('second_step', $data);

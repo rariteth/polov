@@ -66,6 +66,7 @@ class OrderService
   /**
    * @param FOrderForm $orderForm
    * @param CollectionManager $basket
+   * @param array $vars
    *
    * @return \argilla\order\entity\Order|null
    */
@@ -103,6 +104,8 @@ class OrderService
     {
       $order->setCustomField('roistat', $roistatCookie->value);
     }
+
+    Yii::app()->eventManager->trigger(EventManager::ORDER_MAKE, $order, $basket);
 
     return $order;
   }
@@ -201,17 +204,19 @@ class OrderService
 
   /**
    * @param $form
+   *
+   * @throws CDbException
    */
   public function listenOrderForm($form)
   {
     $this->configureForm($form);
     $isSubmitAndValid = $this->fillAndValidateForm($form);
 
+    $order = $this->createOrder($form, $this->basket);
     if( $isSubmitAndValid )
     {
-      $order = $this->createOrder($form, $this->basket);
       $order = $this->saveOrder($order);
-      //$this->basket->clear();
+      $this->basket->clear();
 
       Yii::app()->session['orderSuccess'] = true;
       Yii::app()->session['orderId'] = $order->getId();
@@ -230,6 +235,8 @@ class OrderService
 
       $this->response($order);
     }
+
+    return $order;
   }
 
   protected function response(\argilla\order\entity\Order $order)

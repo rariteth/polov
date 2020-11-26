@@ -3,6 +3,7 @@
  * @var BasketController $this
  * @var FOrderForm $form
  * @var string $deliveryJsonData
+ * @var \argilla\order\entity\Order $order
  * @var \argilla\modules\remainder\models\Warehouse[] $pickPointList
  */
 ?>
@@ -117,10 +118,12 @@
               <td><?php echo PriceHelper::price($this->basket->getEconomy(), ' руб.');?></td>
             </tr>
           <?php }?>
+          <?php if( $giftsCount = $order->getCustomField('giftsCount') ) {?>
           <tr>
             <th>Количество подарков</th>
-            <td>4</td>
+            <td><?php echo $giftsCount;?></td>
           </tr>
+          <?php }?>
           <tr class="order-page__summary-total">
             <th>Итого:</th>
             <td class="js-total-price" data-price="<?php echo floatval($this->basket->getSumTotal());?>"><?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?></td>

@@ -282,7 +282,8 @@ class ProductController extends FController
       'publicationsDataProvider' => $publicationsDataProvider,
       'similarDataProvider' => $productModel->getSimilarProducts(12, 't.dump DESC'),
       'relatedDataProvider' => $productModel->getRelatedProducts(12),
-      'viewedProductsDataProvider' => $viewedProductsDataProvider
+      'viewedProductsDataProvider' => $viewedProductsDataProvider,
+      'giftsDataProvider' => \argilla\modules\gift\components\GiftManager::getInstance()->getGiftsDataProviderByProductId($productModel->id)
       // 'relatedGroupList' => $productModel->getGroupedRelatedProducts(),
     );
 

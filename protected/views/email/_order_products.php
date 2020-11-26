@@ -138,13 +138,15 @@ Yii::import('frontend.models.order.delivery.OrderDeliveryType');
       </td>
     </tr>
     <?php }?>
+    <?php if( $giftsCount = $order->getCustomField('giftsCount') ) {?>
     <tr>
       <td></td>
       <td colspan="2" style="padding: 10px 25px; font-size: 14px; font-weight: bold; color: #888">Количество подарков</td>
       <td style="padding: 10px 25px; font-size: 14px; color: #595959">
-        4
+        <?php echo $giftsCount;?>
       </td>
     </tr>
+    <?php }?>
     <tr>
       <td></td>
       <td colspan="2" style="padding: 25px 25px 10px; font-size: 18px; font-weight: bold; color: #888">Итог:</td>

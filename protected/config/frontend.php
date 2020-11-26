@@ -214,7 +214,7 @@ $config = [
     ],
     'subscribe' => [
       'class' => \argilla\modules\subscribe\SubscribeModule::class
-    ]
+    ],
 /*    'viewCounter' => [
       'class' => \argilla\modules\viewCounter\ViewCounterModule::class
     ]*/

@@ -6,6 +6,7 @@
  * @var FActiveDataProvider $relatedDataProvider
  * @var FArrayDataProvider $publicationsDataProvider
  * @var FArrayDataProvider $viewedProductsDataProvider
+ * @var FArrayDataProvider $giftsDataProvider
  * @var array $_data_
  */
 ?>
@@ -20,7 +21,7 @@
     <section class="product-card__layout">
       <?php $this->renderPartial('one/_gallery', $_data_)?>
 
-      <?php $this->renderPartial('one/_gift', $_data_)?>
+      <?php $this->renderPartial('gift/_gifts', ['dataProvider' => $giftsDataProvider])?>
 
       <div class="product-card__main">
         <?php if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>

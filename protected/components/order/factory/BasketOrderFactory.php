@@ -142,36 +142,49 @@ class BasketOrderFactory
      */
     foreach($basket->collection->getIterator() as $element)
     {
-      $product = new Product();
-      $product->setName($element->getName());
-      $product->setPrice($element->getPrice());
-
-      // сумма скидки
-      $product->setDiscount($element->getRealDiscountPrice());
-      $product->setCount($element->collectionAmount);
+      $product = $this->createProduct($element);
       $product->setSum($basket->sumManager->getItemSum($element));
-
-      $product->setOwnerId($element->id);
-      $product->setType(get_class($element));
-      $product->setUrl($element->getUrl());
-      $product->setArticul($element->getArticul());
-      $product->setGuid($element->getGetExternalId());
-
-      $productModel = $element instanceof \ProductOffer ? $element->product : $element;
-
-      if( isset($productModel->partition) )
-        $product->setPartitionId($productModel->partition->id);
-
-      $product->setProductId($productModel->id);
-
-      $image = $element->getImage();
-      $product->setImage($image ? $image->pre : '');
-
       $this->setItems($product, $element->collectionItems);
       $this->setItems($product, $element->innerCollectionItems());
 
       $order->addProduct($product);
     }
+  }
+
+  /**
+   * @param \Product|\ProductOffer $element
+   *
+   * @throws \CException
+   * @return Product
+   */
+  public function createProduct($element): Product
+  {
+    $product = new Product();
+    $product->setName($element->getName());
+    $product->setPrice($element->getPrice());
+
+    // сумма скидки
+    $product->setDiscount($element->getRealDiscountPrice());
+    $product->setCount($element->collectionAmount);
+
+
+    $product->setOwnerId($element->id);
+    $product->setType(get_class($element));
+    $product->setUrl($element->getUrl());
+    $product->setArticul($element->getArticul());
+    $product->setGuid($element->getGetExternalId());
+
+    $productModel = $element instanceof \ProductOffer ? $element->product : $element;
+
+    if( isset($productModel->partition) )
+      $product->setPartitionId($productModel->partition->id);
+
+    $product->setProductId($productModel->id);
+
+    $image = $element->getImage();
+    $product->setImage($image ? $image->pre : '');
+
+    return $product;
   }
 
   public function setPaymentSystem(Order $order, Warehouse $warehouse = null, \OrderPayment $orderPayment = null)

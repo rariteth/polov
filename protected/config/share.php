@@ -69,6 +69,9 @@ return [
     'project' => [
       'class' => \argilla\modules\project\ProjectModule::class,
     ],
+    'gift' => [
+      'class' => \argilla\modules\gift\GiftModule::class
+    ]
   ],
 
   'components' => [

@@ -53,7 +53,7 @@ class BPkColumn extends BDataColumn
   {
     if( $this->filter !== false )
     {
-      if( $this->popup )
+      if( $this->isChangeIdForPopup() )
       {
         echo CHtml::label('Привязанные', null);
         echo CHtml::activeDropDownList($this->grid->filter, 'associated', CHtml::listData($this->grid->filter->yesNoList(), 'id', 'name'), array('id' => false, 'prompt' => '', 'class' => 'form-control col-xs-2 input-sm'));
@@ -67,10 +67,11 @@ class BPkColumn extends BDataColumn
 
   protected function renderDataCellContent($row, $data)
   {
-    if( !$this->popup )
-      echo $data->getPrimaryKey();
-    else
+    if( $this->isChangeIdForPopup() )
       $this->renderPkCheckboxContent($data);
+    else
+      echo $data->getPrimaryKey();
+
   }
 
   protected function renderPkCheckboxContent(CActiveRecord $data)
@@ -99,5 +100,10 @@ class BPkColumn extends BDataColumn
       $options['disabled'] = 'disabled';
 
     echo CHtml::tag('input', $options);
+  }
+
+  protected function isChangeIdForPopup()
+  {
+    return $this->popup && !Yii::app()->request->getParam('noChangeId');
   }
 }

@@ -298,6 +298,29 @@
     }
   }
 
+  .vitrine--compact {
+    grid-template-columns: repeat(5, 1fr);
+    grid-column-gap: 45px;
+    grid-row-gap: 48px;
+
+    @media $notebook-and-less {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @media $small-handheld {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media $small-mobile {
+      grid-template-columns: 1fr;
+      grid-row-gap: 65px;
+    }
+
+    .product__name {
+      font-size: 1.6rem;
+    }
+  }
+
   .vitrine--catalogue {
     grid-template-columns: repeat(3, 1fr);
     grid-column-gap: 27px;

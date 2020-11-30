@@ -11,6 +11,7 @@
     font-size: 1.7rem;
     font-weight: $semi-bold;
     color: $beige;
+    position: relative;
 
     @media $small-mobile {
       width: 40px; height: @width;
@@ -73,7 +74,8 @@
     }
   }
 
-  .text-hint__content {
+  .text-hint__content,
+  .hint-content {
     display: none;
     font-size: 1.4rem;
     font-weight: $semi-bold;
@@ -112,8 +114,37 @@
     }
   }
 
+  .hint-content, .ui-tooltip.hint-content {
+    font-weight: $medium;
+    width: 478px !important;
+    max-width: @width;
+    padding: 24px 28px;
+    line-height: $line-height;
+
+    @media $handheld {
+      width: calc(100% - 50px) !important;
+      max-width: width;
+
+      .action-icons & {
+        width: 290px !important;
+        left: 100%; top: 0;
+        transform: none;
+      }
+    }
+
+    @media $small-handheld {
+      width: calc(100% - 20px) !important;
+      padding: 15px 20px;
+
+      .action-icons & {
+        width: calc(100vw - 70px) !important;
+      }
+    }
+  }
+
   @media $touch-device {
-    .text-hint:hover .text-hint__content {
+    .text-hint:hover .text-hint__content,
+    .hint-anchor:hover .hint-content {
       display: block;
     }
   }

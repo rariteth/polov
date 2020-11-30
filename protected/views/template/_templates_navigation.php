@@ -176,7 +176,7 @@
             </li>
             <li><a href="<?php echo $this->createUrl('info/index', array('url' => 'info_example'));?>" data-description="">Инфостраница</a></li>
             <li><a href="<?php echo $this->createUrl('info/index', array('url' => 'collaboration'));?>" data-description="">Сотрудничество</a></li>
-            <li><a href="/templates/quiz/" data-description="">Опрос</a></li>
+            <li><a href="/quiz/" data-description="">Опрос</a></li>
             <?php /*
             <li>
               <a href="<?php echo $this->createUrl('product/section', array('section' => 'wallpapers'));?>" data-description="">Каталог</a>

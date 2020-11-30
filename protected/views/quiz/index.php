@@ -1,11 +1,14 @@
 <div class="quiz-page">
   <div class="wrapper">
     <section class="quiz-widget" id="js-quiz-widget">
-      <div class="quiz-widget__questions-container" v-show="!quizCompleted">
-        <h1 class="quiz-page__caption subcaption">
+      <div class="quiz-widget__questions-container" v-show="!quizCompleted" v-bind:class="{ wide: currentQuestion == 7 }">
+        <h1 class="quiz-page__caption subcaption" v-show="currentQuestion != 7">
           Поможем подобрать напольное покрытие.<br>
           Вы потратите не&nbsp;более <span class="orange">1&nbsp;минуты</span> на&nbsp;тест!
         </h1>
+        <div class="quiz-page__caption subcaption" v-show="currentQuestion == 7">
+          Выберите один или несколько вариантов покрытия
+        </div>
         <div class="quiz-widget__container">
           <div class="quiz-widget__content">
             <form class="quiz-widget__form" action="/" method="post">
@@ -246,17 +249,42 @@
                   </div>
                 </div>
               </fieldset>
+              <fieldset class="quiz-widget__page" style="display: none" v-show="currentQuestion == 7">
+                <div class="quiz-widget__vitrine vitrine vitrine--compact">
+                  <?php for ($i = 0; $i < 10; $i++) {?>
+                    <label class="product checkbox js-checkbox">
+                      <div class="product__image">
+                        <img src="/f/product-<?php echo ($i % 4 + 1)?>.jpg" alt="">
+                      </div>
+                      <div class="product__name">
+                        SPC винил Alpine Floor Grand Sequoia ECO 11-5 Камфора
+                      </div>
+                      <div class="product__footer">
+                        <div class="product__price">
+                          <div class="old-price">2 999 руб.</div>
+                          <div class="price">1 999 руб.</div>
+                        </div>
+                        <div class="product__unit">
+                          /м&sup2;
+                        </div>
+                      </div>
+                      <input type="checkbox">
+                    </label>
+                  <?php } ?>
+                </div>
+              </fieldset>
             </form>
           </div>
           <div class="quiz-widget__footer">
             <div class="quiz-widget__progress">
               <div class="quiz-widget__progressbar" v-bind:style="progressPercentStyle"></div>
             </div>
+            <button class="quiz-widget__prev" @click="prev()" v-show="currentQuestion != 1" v-bind:class="{ visible : currentQuestion != 1 }" style="display: none"><i class="icon"></i></button>
             <button class="quiz-widget__next" @click="next()">Далее<i class="icon"></i></button>
           </div>
         </div>
       </div>
-      <div class="quiz-widget__results" v-show="quizCompleted" style="display: none">
+      <div class="quiz-widget__results" v-show="quizCompleted && !formSended" style="display: none">
         <div class="quiz-widget__results-form-container">
           <div class="subcaption">Не&nbsp;нашли ничего подходящего?</div>
           <div class="quiz-widget__results-text">
@@ -264,7 +292,7 @@
             Мы&nbsp;перезвоним вам и&nbsp;сделаем более индивидуальную подборку.<br>
             Рассчитаем полный бюджет проекта с&nbsp;учетом доставки. доставки.
           </div>
-          <form class="form one-column-form" action="/" method="post">
+          <form class="form one-column-form js-quiz-feedback-form" action="/" method="post">
             <div class="form-row">
               <div class="form-label">
                 <label>Имя*</label>
@@ -294,49 +322,26 @@
             </div>
           </form>
         </div>
-        <div class="subcaption">Мы&nbsp;думаем, вам могут понравиться вот эти товары</div>
-        <div class="vitrine">
-          <?php for ($i = 0; $i < 4; $i++) {?>
-            <div class="product">
-              <a class="product__image" href="">
-                <img src="/f/product-<?php echo ($i % 4 + 1)?>.jpg" alt="">
-              </a>
-              <div class="product__icons action-icons">
-                <?php if ($i == 0) {?>
-                  <div class="item item--gift"></div>
-                  <div class="item item--samples"></div>
-                  <div class="item item--spc"></div>
-                <?php } else if ($i == 1) {?>
-                  <div class="item item--floor"></div>
-                  <div class="item item--plinth"></div>
-                <?php } else if ($i == 2) {?>
-                  <div class="item item--discount">-5%</div>
-                  <div class="item item--spc"></div>
-                <?php } ?>
-              </div>
-              <div class="product__name">
-                <a href="">SPC винил Alpine Floor Grand Sequoia ECO 11-5 Камфора</a>
-              </div>
-              <div class="product__description">
-                122x12, (400-1200)мм, Мербау, Однополосный, Лак, Смешанная, 122x12, (400-1200)мм, Мербау,
-              </div>
-              <div class="product__footer">
-                <div class="product__price">
-                  <div class="old-price">2 999 руб.</div>
-                  <div class="price">1 999 руб.</div>
-                </div>
-                <div class="product__unit">
-                  /м&sup2;
-                </div>
-                <a class="product__buy-button" href="">Купить</a>
-              </div>
-              <div class="product__actions">
-                <a class="item item--favorite" href=""></a>
-                <a class="item item--compare" href=""></a>
-                <a class="item item--zoom" href="/f/product-<?php echo (($i + 1) % 4)?>.jpg" data-fancybox></a>
-              </div>
-            </div>
-          <?php } ?>
+      </div>
+      <div class="quiz-widget__results" v-show="formSended" style="display: none">
+        <div class="quiz-widget__results-form-container">
+          <div class="subcaption">Вы&nbsp;прошли всё до&nbsp;конца</div>
+          <div class="quiz-widget__results-text">
+            <p>
+              Заполните форму!<br>
+              Мы&nbsp;перезвоним вам и&nbsp;сделаем более индивидуальную подборку.<br>
+              Рассчитаем полный бюджет проекта с&nbsp;учетом доставки. доставки.
+            </p>
+            <p>
+              Заполните форму!<br>
+              Мы&nbsp;перезвоним вам и&nbsp;сделаем более индивидуальную подборку.<br>
+              Рассчитаем полный бюджет проекта с&nbsp;учетом доставки. доставки.
+            </p>
+            <p>&nbsp;</p>
+            <p>
+              <button class="quiz-widget__reset-button" @click="reset()">Пройти заново</button>
+            </p>
+          </div>
         </div>
       </div>
     </section>

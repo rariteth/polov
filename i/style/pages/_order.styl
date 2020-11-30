@@ -519,6 +519,7 @@
 
   .order-page__summary-promocode-form {
     display: flex;
+    position: relative;
 
     .inp {
       line-height: 35px;
@@ -548,6 +549,7 @@
       margin-left: 8px;
       position: relative;
       flex-shrink: 0;
+      font-size: 0;
 
       @media $small-mobile {
         margin-left: 6px;
@@ -567,6 +569,29 @@
       &:hover {
         opacity: .8;
       }
+    }
+
+    .clear-btn {
+      @extend .btn;
+      height: 37px;
+      border-radius: 4px;
+      background: $orange;
+      margin-left: 8px;
+      position: relative;
+      padding: 0 10px;
+      flex-shrink: 0;
+      font-size: 1.2rem;
+      color: $white;
+
+      &:hover {
+        opacity: .8;
+      }
+    }
+
+    .promo-code-hint {
+      position: absolute;
+      left: 0; top: 100%;
+      font-size: 1.2rem;
     }
   }
 
@@ -843,5 +868,169 @@
       line-height: 47px;
       margin-top: 3.5em;
     }
+  }
+}
+
+.promocode-float {
+  display: none;
+  position: fixed;
+  left: 0; top: 50%;
+  transform: translateY(-50%);
+  background: $white url(/i/maskot-bg.png) no-repeat 50% calc(100% - 45px) / auto 200px;
+  box-shadow: 0 4px 15px rgba(#000, .25);
+  padding: 40px 70px 267px 57px;
+  z-index: 1000;
+  width: 488px;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  @media $small-handheld {
+    width: 40%;
+    padding: 18px 11px 32px;
+    background-image: none;
+  }
+
+  @media $small-mobile {
+    width: 100%;
+    top: auto; bottom: 0;
+    transform: none;
+  }
+}
+
+.promocode-float__close {
+  @extend .btn;
+  width: 30px; height: @width;
+  position: absolute;
+  top: 10px; right: 10px;
+  transform: rotate(-45deg);
+
+  @media $small-handheld {
+    top: 0; right: 0;
+  }
+
+  &:before, &:after {
+    content: '';
+    display: block;
+    background: $gray;
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  &:before {
+    width: 13px; height: 2px;
+  }
+
+  &:after {
+    width: 2px; height: 13px;
+  }
+}
+
+.promocode-float__caption {
+  font-size: 2.5rem;
+  font-weight: bold;
+  line-height: 1;
+  margin-bottom: .75em;
+
+  @media $small-handheld {
+    font-size: 1.6rem;
+    margin-right: 50px;
+  }
+}
+
+.promocode-float__text {
+  font-size: 1.6rem;
+  font-weight: $semi-bold;
+  margin-bottom: 1.25em;
+
+  @media $small-handheld {
+    font-size: 1.3rem;
+  }
+}
+
+.promocode-float__code {
+  line-height: 50px;
+  border-radius: 4px;
+  background: $orange;
+  color: $white;
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: $semi-bold;
+  position: relative;
+  margin-bottom: 2em;
+  cursor: pointer;
+
+  @media $small-handheld {
+    margin-bottom: 1.5em;
+  }
+
+  &:hover .promocode-float__copy {
+    display: block;
+  }
+}
+
+.promocode-float__copy {
+  display: none;
+  width: 100%;
+  line-height: 50px;
+  background: $orange;
+  position: absolute;
+  left: 0; top: 0;
+  border-radius: 4px;
+
+  @media $touch-device {
+    display: block;
+  }
+}
+
+.timer {
+  display: flex;
+}
+
+.timer__tile {
+  flex: 1;
+  border: 4px solid $orange;
+  height: 92px;
+  line-height: @height;
+  text-align: center;
+  font-size: 4rem;
+  font-weight: $semi-bold;
+  color: $orange;
+
+  @media $small-handheld {
+    height: 76px;
+    line-height: @height;
+    font-size: 3.6rem;
+    border-width: 3px;
+  }
+}
+
+.timer__separator {
+  width: 42px;
+  position: relative;
+
+  @media $small-handheld {
+    width: 35px;
+  }
+
+  &:before, &:after {
+    content: '';
+    display: block;
+    width: 6px; height: @width;
+    background: $gray;
+    border-radius: 50%;
+    position: absolute;
+    left: 50%;
+    margin-left: -3px;
+  }
+
+  &:before {
+    bottom: 50%;
+    margin-bottom: 3px;
+  }
+
+  &:after {
+    top: 50%;
+    margin-top: 3px;
   }
 }

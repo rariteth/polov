@@ -59,9 +59,7 @@
             <tr class="order-page__summary-promocode">
               <th>Применить промокод</th>
               <td>
-                <div class="order-page__summary-promocode-form">
-                  <?php $this->widget(argilla\modules\promoCode\components\widget\PromoCodeWidget::class, ['htmlOptions' => ['placeholder' => 'Введите промокод']]);?>
-                </div>
+                <?php $this->widget(argilla\modules\promoCode\components\widget\PromoCodeWidget::class, ['htmlOptions' => ['placeholder' => 'Введите промокод']]);?>
               </td>
             </tr>
             <?php }?>
@@ -77,6 +75,8 @@
     </div>
   </div>
 </div>
+
+<?php $this->renderPartial('_promocode_popup')?>
 
 <?php // Критические стили для текущей страницы ?>
 <?php Yii::app()->css->head('order-critical.css')?>

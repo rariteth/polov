@@ -101,4 +101,9 @@ class DaoCommon extends AbstractDao
 
     return parent::updateData($this->table, $data, $criteria);
   }
+
+  public function updateByCriteria($data, CDbCriteria $criteria)
+  {
+    return parent::updateData($this->table, $data, $criteria);
+  }
 }

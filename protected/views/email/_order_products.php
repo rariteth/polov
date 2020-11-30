@@ -18,6 +18,9 @@ Yii::import('frontend.models.order.delivery.OrderDeliveryType');
 <?php if( $order->getProducts() ) { ?>
   <table style="border-collapse: collapse; width: 100%; margin-bottom: 20px">
     <?php foreach( $order->getProducts() as $key => $product ) { ?>
+      <?php if( Yii::app()->hasModule('gift') ) {?>
+          <?php if( $product->getType() == \argilla\modules\gift\models\Gift::class ) continue;?>
+      <?php }?>
       <tr>
         <td style="border-top: 1px solid #c4c4c4; border-bottom: 1px solid #c4c4c4; padding: 13px 25px 14px 0">
           <?php if( $product->getImage() ) {?>

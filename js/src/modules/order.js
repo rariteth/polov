@@ -34,3 +34,106 @@ if ($orderAside.length && !IS_LANDSCAPE_MOBILE_WIDTH()) {
     }
   });
 }
+
+$('.js-copy').click(function() {
+  const $block = $(this).find('.js-code');
+  const text = $block.text();
+  copyToClipboard(text);
+});
+
+function copyToClipboard(text) {
+  if (window.clipboardData && window.clipboardData.setData) {
+    // Internet Explorer-specific code path to prevent textarea being shown while dialog is visible.
+    return clipboardData.setData('Text', text);
+  }
+  else if (document.queryCommandSupported && document.queryCommandSupported('copy')) {
+    const textarea = document.createElement('textarea');
+    textarea.textContent = text;
+    textarea.style.position = 'fixed';  // Prevent scrolling to bottom of page in Microsoft Edge.
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      return document.execCommand('copy');  // Security exception may be thrown by some browsers.
+    }
+    catch (ex) {
+      console.warn('Copy to clipboard failed.', ex);
+      return false;
+    }
+    finally {
+      document.body.removeChild(textarea);
+    }
+  }
+}
+
+(() => {
+  const $promocodePopup = $('.js-promocode-float');
+
+  if (!$promocodePopup.length) return;
+
+  const timeToShow = $promocodePopup.data('inactiveTime') * 1000;
+  const $timer = $('.js-promocode-timer');
+  const $minutes = $('.js-promocode-timer-minutes');
+  const $seconds = $('.js-promocode-timer-seconds');
+  const startTime = $timer.data('timer');
+  let seconds;
+  let minutes;
+  let countdownFunction;
+  let timerFunction
+
+  function initTimer() {
+    seconds = startTime % 60;
+    minutes = (startTime - seconds) / 60;
+    setTime();
+  }
+
+  function setTime() {
+    $minutes.text(toTwoDigits(minutes));
+    $seconds.text(toTwoDigits(seconds));
+  }
+
+  function toTwoDigits(number) {
+    if (number < 10) {
+      return '0' + number;
+    }
+    return number;
+  }
+
+  function startTimer() {
+    countdownFunction = setInterval(() => {
+      seconds -= 1;
+      if (seconds < 0) {
+        seconds = 59;
+        minutes -= 1;
+      }
+      if (minutes == 0 && seconds == 0) {
+        stopTimer();
+      }
+      setTime();
+    }, 1000);
+  }
+
+  function stopTimer() {
+    clearInterval(countdownFunction);
+  }
+
+  initTimer();
+
+  function setShowTime() {
+    timerFunction = setTimeout(() => {
+      $promocodePopup.fadeIn();
+      startTimer();
+      $(document).off('click.timer keypress.timer');
+    }, timeToShow);
+  }
+  setShowTime();
+
+  $(document).on('click.timer keypress.timer', function() {
+    clearTimeout(timerFunction);
+    setShowTime();
+  });
+
+  $('.js-close-promocode-float').click(function() {
+    $promocodePopup.stop(true, true).fadeOut();
+  });
+
+})();

@@ -76,5 +76,7 @@
   </div>
 </div>
 
+<?php $this->renderPartial('_promocode_popup')?>
+
 <?php // Критические стили для текущей страницы ?>
 <?php Yii::app()->css->head('order-critical.css')?>

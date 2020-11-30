@@ -6,11 +6,27 @@
  */
 ?>
 <?php if( $data->hasGift() ) {?>
-  <div class="item item--gift"></div>
+  <div class="item item--gift hint-anchor">
+    <div class="hint-content">
+      <p class="bb black m3">Подарок при покупке</p>
+      <p>
+        Текст особенностей и&nbsp;стартовые привязки&nbsp;&mdash; предоставляет Заказчик.
+        На&nbsp;фронтенде будут суммироваться ярлыки спецпредложений + особенностей. В&nbsp;карточке можно выводить побольше&nbsp;&mdash; 5&nbsp;штук.
+      </p>
+    </div>
+  </div>
 <?php }?>
 
 <?php if( $data->spec ) { ?>
-  <div class="item item--spc"></div>
+  <div class="item item--spc">
+    <div class="hint-content hint-anchor">
+      <p class="bb black m3">Подарок при покупке</p>
+      <p>
+        Текст особенностей и&nbsp;стартовые привязки&nbsp;&mdash; предоставляет Заказчик.
+        На&nbsp;фронтенде будут суммироваться ярлыки спецпредложений + особенностей. В&nbsp;карточке можно выводить побольше&nbsp;&mdash; 5&nbsp;штук.
+      </p>
+    </div>
+  </div>
 <?php }?>
 
 <?php /*

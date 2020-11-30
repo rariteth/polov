@@ -224,15 +224,72 @@
               </a>
               <div class="product__icons action-icons">
                 <?php if ($i == 0) {?>
-                  <div class="item item--gift"></div>
-                  <div class="item item--samples"></div>
-                  <div class="item item--spc"></div>
+                  <div class="item item--gift hint-anchor">
+                    <div class="hint-content">
+                      <p class="bb black m3">Подарок при покупке</p>
+                      <p>
+                        Текст особенностей и&nbsp;стартовые привязки&nbsp;&mdash; предоставляет Заказчик.
+                        На&nbsp;фронтенде будут суммироваться ярлыки спецпредложений + особенностей. В&nbsp;карточке можно выводить побольше&nbsp;&mdash; 5&nbsp;штук.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="item item--samples hint-anchor">
+                    <div class="hint-content">
+                      <p class="bb black m3">Есть образец в салоне</p>
+                      <p>
+                        Текст особенностей и&nbsp;стартовые привязки&nbsp;&mdash; предоставляет Заказчик.
+                        На&nbsp;фронтенде будут суммироваться ярлыки спецпредложений + особенностей. В&nbsp;карточке можно выводить побольше&nbsp;&mdash; 5&nbsp;штук.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="item item--spc hint-anchor">
+                    <div class="hint-content">
+                      <p class="bb black m3">SPC</p>
+                      <p>
+                        Текст особенностей и&nbsp;стартовые привязки&nbsp;&mdash; предоставляет Заказчик.
+                        На&nbsp;фронтенде будут суммироваться ярлыки спецпредложений + особенностей. В&nbsp;карточке можно выводить побольше&nbsp;&mdash; 5&nbsp;штук.
+                      </p>
+                    </div>
+                  </div>
                 <?php } else if ($i == 1) {?>
-                  <div class="item item--floor"></div>
-                  <div class="item item--plinth"></div>
+                  <div class="item item--floor hint-anchor">
+                    <div class="hint-content">
+                      <p class="bb black m3">Укладка на специальную подложку</p>
+                      <p>
+                        Текст особенностей и&nbsp;стартовые привязки&nbsp;&mdash; предоставляет Заказчик.
+                        На&nbsp;фронтенде будут суммироваться ярлыки спецпредложений + особенностей. В&nbsp;карточке можно выводить побольше&nbsp;&mdash; 5&nbsp;штук.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="item item--plinth hint-anchor">
+                    <div class="hint-content">
+                      <p class="bb black m3">Есть «родной» плинтус</p>
+                      <p>
+                        Текст особенностей и&nbsp;стартовые привязки&nbsp;&mdash; предоставляет Заказчик.
+                        На&nbsp;фронтенде будут суммироваться ярлыки спецпредложений + особенностей. В&nbsp;карточке можно выводить побольше&nbsp;&mdash; 5&nbsp;штук.
+                      </p>
+                    </div>
+                  </div>
                 <?php } else if ($i == 2) {?>
-                  <div class="item item--discount">-5%</div>
-                  <div class="item item--spc"></div>
+                  <div class="item item--discount hint-anchor">
+                    -5%
+                    <div class="hint-content">
+                      <p class="bb black m3">Скидка</p>
+                      <p>
+                        Текст особенностей и&nbsp;стартовые привязки&nbsp;&mdash; предоставляет Заказчик.
+                        На&nbsp;фронтенде будут суммироваться ярлыки спецпредложений + особенностей. В&nbsp;карточке можно выводить побольше&nbsp;&mdash; 5&nbsp;штук.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="item item--spc hint-anchor">
+                    <div class="hint-content">
+                      <p class="bb black m3">SPC</p>
+                      <p>
+                        Текст особенностей и&nbsp;стартовые привязки&nbsp;&mdash; предоставляет Заказчик.
+                        На&nbsp;фронтенде будут суммироваться ярлыки спецпредложений + особенностей. В&nbsp;карточке можно выводить побольше&nbsp;&mdash; 5&nbsp;штук.
+                      </p>
+                    </div>
+                  </div>
                 <?php } ?>
               </div>
               <div class="product__name">

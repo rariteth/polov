@@ -31,6 +31,19 @@ $(function() {
     },
   });
 
+  $(document).tooltip({
+    items: '.hint-anchor',
+    position: { my: 'left top', at: 'right top', collision: 'flipfit' },
+    classes: {
+      'ui-tooltip': 'hint-content'
+    },
+    content: function() {
+      const $element = $(this);
+      const $content = $element.find('.hint-content').clone().html();
+      return $content;
+    },
+  });
+
   if (IS_TOUCH_DEVICE) {
     $(document).tooltip('disable');
   }

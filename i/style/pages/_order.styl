@@ -519,6 +519,7 @@
 
   .order-page__summary-promocode-form {
     display: flex;
+    position: relative;
 
     .inp {
       line-height: 35px;
@@ -548,6 +549,7 @@
       margin-left: 8px;
       position: relative;
       flex-shrink: 0;
+      font-size: 0;
 
       @media $small-mobile {
         margin-left: 6px;
@@ -567,6 +569,29 @@
       &:hover {
         opacity: .8;
       }
+    }
+
+    .clear-btn {
+      @extend .btn;
+      height: 37px;
+      border-radius: 4px;
+      background: $orange;
+      margin-left: 8px;
+      position: relative;
+      padding: 0 10px;
+      flex-shrink: 0;
+      font-size: 1.2rem;
+      color: $white;
+
+      &:hover {
+        opacity: .8;
+      }
+    }
+
+    .promo-code-hint {
+      position: absolute;
+      left: 0; top: 100%;
+      font-size: 1.2rem;
     }
   }
 

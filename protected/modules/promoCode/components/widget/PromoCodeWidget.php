@@ -29,9 +29,9 @@ class PromoCodeWidget extends CWidget
 
   public $htmlOptions = ['class' => 'inp'];
 
-  public $submitButtonCssClass = '';
+  public $submitButtonCssClass = 'btn';
 
-  public $clearButtonCssClass = '';
+  public $clearButtonCssClass = 'clear-btn';
 
   protected $submitSelector = 'js-submit-promo-code';
 
@@ -49,7 +49,7 @@ class PromoCodeWidget extends CWidget
 
   public function run()
   {
-    $inputOptions = Arr::mergeElement($this->htmlOptions, ['class' => 'promo-code-input']);
+    $inputOptions = Arr::mergeElement($this->htmlOptions, ['class' => 'inp promo-code-input']);
 
     if( $this->promo->getCode() )
       $inputOptions = Arr::mergeElement($inputOptions, ['class' => 'success']);
@@ -66,7 +66,7 @@ class PromoCodeWidget extends CWidget
   {
     $html = CHtml::beginForm(Yii::app()->createUrl('promoCode/apply'), 'post', [
       'id' => $this->getId(),
-      'class' => 'form two-columns-form basket-form promo-code-form'
+      'class' => 'order-page__summary-promocode-form'
     ]);
 
     $html .= ViewHelper::replace($this->template, array(
@@ -89,7 +89,7 @@ class PromoCodeWidget extends CWidget
     if( $this->promo->getCode() )
       $htmlOptions['style'] = 'display: none;';
 
-    return CHtml::button('Применить', $htmlOptions);
+    return CHtml::htmlButton('Применить', $htmlOptions);
   }
 
   private function getClearButton()
@@ -114,17 +114,17 @@ class PromoCodeWidget extends CWidget
       var submitSelector = '.{$this->submitSelector}';
       var clearSelector = '.{$this->clearSelector}';
       var promoCodeErrors = ".CJSON::encode($errors).";
-              
+
       var processResponse = function(data, action) {
         if(action == 'clear')
         {
           codeInput.val('');
           $('.promo-code-input').removeClass('success').removeClass('error');
-          $('.js-promo-code-message').hide();   
+          $('.js-promo-code-message').hide();
           showSubmit();
         }
         else if( data.error === '".PromoMessages::SUCCESS."' )
-        {      
+        {
           $('.promo-code-input').removeClass('error').addClass('success');
           $('.js-promo-code-message').html(promoCodeErrors[data.error]);
           $('.js-promo-code-message').show();
@@ -144,45 +144,45 @@ class PromoCodeWidget extends CWidget
 
           $('.js-promo-code-message').html(promoCodeErrors[data.error]);
           $('.js-promo-code-message').show();
-          showSubmit();    
+          showSubmit();
         }
-      };      
-      
+      };
+
       var showSubmit = function() {
         $(submitSelector).show();
-        $(clearSelector).hide();   
+        $(clearSelector).hide();
       };
 
       var hideSubmit = function() {
         $(submitSelector).hide();
-        $(clearSelector).show();      
+        $(clearSelector).show();
       };
-      
+
       var doAction = function(action) {
         var data = {
           action : action,
           promoCode : codeInput.val()
         };
-        
+
         $.post(form.attr('action'), data, function(responseData) {
           processResponse(responseData, action);
-          
+
           $.fn.collection('".Yii::app()->controller->basket->keyCollection."').send({
             'action' : 'refresh',
             'beforeAjaxScript' : function(element, data, action) {{$this->beforeAjaxScript}},
             'afterAjaxScript' : function(element, data, action, response) {{$this->afterAjaxScript}}
           });
-        }, 'json');        
+        }, 'json');
       };
-      
+
       var submit = function() {
         doAction('submit');
       };
-      
+
       var clear = function() {
         doAction('clear');
       };
-      
+
       $('body').on('keypress', '#".$this->fieldName."', function(e) {
         if( e.which == '13' ) {
           e.preventDefault();
@@ -194,7 +194,7 @@ class PromoCodeWidget extends CWidget
         e.preventDefault();
         submit();
       });
-      
+
       $('body').on('click', clearSelector, function(e) {
         e.preventDefault();
         clear();

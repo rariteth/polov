@@ -1,0 +1,10 @@
+<svg width="112" height="85" viewBox="0 0 112 85" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="41.5" cy="43.5" r="41.5" fill="#DDFDB4"/>
+<path d="M84.9998 47.5C84.9998 49.433 83.4328 51 81.4998 51L51.4998 51C49.5668 51 47.9998 49.433 47.9998 47.5V47.5C47.9998 45.567 49.5668 44 51.4998 44L81.4998 44C83.4328 44 84.9998 45.567 84.9998 47.5V47.5Z" stroke="#595959" stroke-width="5" stroke-linejoin="round"/>
+<path d="M59.9998 75.001H71.9998" stroke="#595959" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M101 23.609C101 23.8255 100.824 24.001 100.608 24.001L32.3918 24.001C32.1753 24.001 31.9998 23.8255 31.9998 23.609V23.609C31.9998 12.2275 41.2263 3.00098 52.6078 3.00097L80.3918 3.00097C91.7732 3.00097 101 12.2275 101 23.609V23.609Z" stroke="#595959" stroke-width="5" stroke-linejoin="round"/>
+<path d="M34 75.001V60.001M34 60.001L24.5 40.001M34 60.001H49V75.001" stroke="#595959" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 75.001V60.001M100 60.001L109.5 40.001M100 60.001H85V75.001" stroke="#595959" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66 75.001L66 51.001" stroke="#595959" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66 42.001L66 24.001" stroke="#595959" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

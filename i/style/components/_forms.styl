@@ -18,7 +18,7 @@
   .textarea {
     box-sizing: border-box;
     width: 100%;
-    padding: 1.1em 16px;
+    padding: .75em 16px;
     line-height: 1.25em;
     color: lighten($text-color, 5);
     border: 1px solid $gray;
@@ -306,6 +306,10 @@
     }
   }
 
+  .form-row--huge-margin {
+    margin-bottom: 2.25em;
+  }
+
   .form-label {
     font-size: 1.2rem;
     font-weight: $semi-bold;
@@ -320,8 +324,31 @@
     }
   }
 
+  .form-label--big {
+    font-size: 2rem;
+    color: $black;
+
+    .one-column-form & {
+      margin-bottom: .75em;
+    }
+
+    @media $small-mobile {
+      font-size: 1.4rem;
+    }
+  }
+
   .form-field {
     position: relative;
+
+    .selectric {
+      height: 44px;
+      line-height: @height;
+
+      .label {
+        height: 44px;
+        line-height: @height;
+      }
+    }
 
     .two-columns-form & {
       float: right;

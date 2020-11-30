@@ -2,12 +2,15 @@
 
 namespace argilla\modules\gift\components;
 
+use Yii;
 use argilla\collection\components\CollectionManager;
 use argilla\core\db\Transaction;
 use argilla\core\traits\Singleton;
 use argilla\modules\gift\models\Gift;
 use argilla\modules\gift\models\GiftGroup;
 use SqlIterator;
+
+Yii::import('protected.share.components.SqlIterator');
 
 /**
  * Class GiftManager

@@ -10,7 +10,7 @@ use argilla\modules\gift\models\Gift;
 use argilla\modules\gift\models\GiftGroup;
 use SqlIterator;
 
-Yii::import('protected.share.components.SqlIterator');
+Yii::import('share.components.SqlIterator');
 
 /**
  * Class GiftManager

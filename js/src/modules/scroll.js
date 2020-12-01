@@ -10,7 +10,7 @@ $DOCUMENT.on('click.scroll-to', '.js-scroll-to', function(e) {
   const $lnk = $(this);
   const $elem_to_scroll = $($lnk.attr('href'));
   const speed = $lnk.data('speed') || 150;
-  const offset = $lnk.data('offset') || -$('.header__catalogue').height();
+  const offset = $lnk.data('offset') || IS_MOBILE_WIDTH() ? -$('.header').height() : -$('.header__catalogue').height();
 
   $WINDOW.scrollTo($elem_to_scroll, { duration: speed, offset: offset });
 });

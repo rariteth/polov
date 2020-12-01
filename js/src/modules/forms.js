@@ -62,3 +62,12 @@ $BODY.on('change', '.js-fileinput input', function(event) {
     console.log(event);
   $(event.target).closest('.js-fileinput').parent().find('.js-fileinput-filename').text($(this).val());
 });
+
+
+$('.js-select-service').click(function() {
+  const service = $(this).data('service');
+  const $select = $('.js-services-list');
+
+  $select.find(`option[value="${service}"]`).prop('selected', true);
+  $select.selectric('refresh');
+});

@@ -23,7 +23,7 @@
         </div>
         <div class="item__content">
           <div class="item__caption">Укладка напольных покрытий</div>
-          <a class="item__more-button" href="">Подробнее</a>
+          <a class="item__more-button js-scroll-to js-select-service" data-service="1" href="#service-order">Заказать</a>
         </div>
       </div>
       <div class="item">
@@ -32,7 +32,7 @@
         </div>
         <div class="item__content">
           <div class="item__caption">Монтаж террасной доски, ступеней, ограждений из&nbsp;ДПК</div>
-          <a class="item__more-button" href="">Подробнее</a>
+          <a class="item__more-button js-scroll-to js-select-service" data-service="2" href="#service-order">Заказать</a>
         </div>
       </div>
       <div class="item">
@@ -41,7 +41,7 @@
         </div>
         <div class="item__content">
           <div class="item__caption">Просчет материалов для обустройства террасы</div>
-          <a class="item__more-button" href="">Подробнее</a>
+          <a class="item__more-button js-scroll-to js-select-service" data-service="3" href="#service-order">Заказать</a>
         </div>
       </div>
       <div class="item">
@@ -50,7 +50,7 @@
         </div>
         <div class="item__content">
           <div class="item__caption">Выезд менеджера с&nbsp;образцами</div>
-          <a class="item__more-button" href="">Подробнее</a>
+          <a class="item__more-button js-scroll-to js-select-service" data-service="4" href="#service-order">Заказать</a>
         </div>
       </div>
       <div class="item">
@@ -59,7 +59,7 @@
         </div>
         <div class="item__content">
           <div class="item__caption">Услуги дизайнера</div>
-          <a class="item__more-button" href="">Подробнее</a>
+          <a class="item__more-button js-scroll-to js-select-service" data-service="5" href="#service-order">Заказать</a>
         </div>
       </div>
       <div class="item">
@@ -68,7 +68,7 @@
         </div>
         <div class="item__content">
           <div class="item__caption">Доставка напольных покрытий</div>
-          <a class="item__more-button" href="">Подробнее</a>
+          <a class="item__more-button js-scroll-to js-select-service" data-service="6" href="#service-order">Заказать</a>
         </div>
       </div>
     </div>
@@ -76,7 +76,7 @@
     <p>&nbsp;</p>
     <p>&nbsp;</p>
 
-    <section class="feedback-section feedback-section--with-bg">
+    <section class="feedback-section feedback-section--with-bg" id="service-order">
       <div class="subcaption">Заказать услугу</div>
       <form class="form one-column-form" action="/" method="post">
         <div class="form-row form-row--huge-margin">
@@ -84,11 +84,13 @@
             <label>Выберите услугу</label>
           </div>
           <div class="form-field">
-            <select>
-              <option>Укладка</option>
-              <option>Монтаж террасной доски</option>
-              <option>Услуги дизайнера</option>
-              <option>Доставка</option>
+            <select class="js-services-list">
+              <option value="1">Укладка напольных покрытий</option>
+              <option value="2">Монтаж террасной доски, ступеней, ограждений из&nbsp;ДПК</option>
+              <option value="3">Просчет материалов для обустройства террасы</option>
+              <option value="4">Выезд менеджера с&nbsp;образцами</option>
+              <option value="5">Услуги дизайнера</option>
+              <option value="6">Доставка напольных покрытий</option>
             </select>
           </div>
         </div>

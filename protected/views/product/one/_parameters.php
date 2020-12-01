@@ -9,8 +9,28 @@
 <table class="product-card__params">
   <?php foreach($parameters as $parameter) {?>
       <tr>
-        <th><span><?php echo $parameter->name?></span></th>
-        <td><?php echo $parameter->value?></td>
+        <th>
+          <span>
+            <?php echo $parameter->name?>
+            <i class="text-hint hint-anchor">
+              <div class="text-hint__content hint-content">
+                <div class="text-container">
+                  <p>После того, как вы сделаете заказ в нашем магазине, мы проверим, достаточно ли товара на складе поставщика и свяжемся с вами.<br>Не волнуйтесь, мы всегда предложим альтернативу или сориентируем по сроку готовности вашего заказа, если по какой-то причине выбранного товара не окажется в наличии.</p>
+                </div>
+              </div>
+            </i>
+          </span>
+        </th>
+        <td>
+          <?php echo $parameter->value?>
+          <i class="text-hint hint-anchor">
+            <div class="text-hint__content hint-content">
+              <div class="text-container">
+                <p>После того, как вы сделаете заказ в нашем магазине, мы проверим, достаточно ли товара на складе поставщика и свяжемся с вами.<br>Не волнуйтесь, мы всегда предложим альтернативу или сориентируем по сроку готовности вашего заказа, если по какой-то причине выбранного товара не окажется в наличии.</p>
+              </div>
+            </div>
+          </i>
+        </td>
       </tr>
   <?php } ?>
  </table>

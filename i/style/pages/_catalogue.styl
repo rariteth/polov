@@ -57,6 +57,11 @@
 
     @media $small-handheld {
       display: none;
+      background: $white;
+      position: absolute;
+      width: 100%; top: $mobile-header-height !important;
+      height: 'calc(100% - %s)' % $mobile-header-height;
+      overflow-y: auto;
     }
   }
 

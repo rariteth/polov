@@ -27,8 +27,8 @@
     <h1 class="catalogue-page__caption caption">
       <?php echo Yii::app()->meta->setHeader($headerManager->createHeader())?>
       <?php if( $hint = trim($this->getHeaderHint()) ) {?>
-      <i class="text-hint">
-        <div class="text-hint__content">
+      <i class="text-hint hint-anchor">
+        <div class="text-hint__content hint-content">
           <div class="text-container">
             <?php echo $hint;?>
           </div>

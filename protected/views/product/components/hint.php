@@ -4,8 +4,8 @@
  */
 ?>
 <?php if( !empty($hint) ) {?>
-  <i class="text-hint">
-    <div class="text-hint__content">
+  <i class="text-hint hint-anchor">
+    <div class="text-hint__content hint-content">
       <div class="text-container">
         <?php echo $hint;?>
       </div>

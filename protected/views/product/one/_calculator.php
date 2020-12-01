@@ -7,7 +7,7 @@
  * @var array $_data_
  */
 ?>
-<?php 
+<?php
 $inPack = floatval($model->value_in_pack);
 $unitInPack = ViewHelper::unit($model->unit_in_pack);
 $unit = ViewHelper::unit($model->unit);
@@ -71,8 +71,8 @@ $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
                   <option value="0.1">с запасом 10%</option>
                 </select>
               </span>
-            <i class="text-hint">
-              <div class="text-hint__content text-hint__content--small">
+            <i class="text-hint hint-anchor">
+              <div class="text-hint__content text-hint__content--small hint-content">
                 <div class="text-container">
                   <p class="sb">Запас на подрезку</p>
                   <p class="nn">
@@ -101,8 +101,8 @@ $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
     <div class="product-card__total-price-label">Ваша цена:</div>
     <div class="product-card__total-price">
       <span v-html="format(priceSum)"><?php echo PriceHelper::price($model->getPrice() * $inPack , ' руб.');?></span>
-      <i class="text-hint">
-        <div class="text-hint__content">
+      <i class="text-hint hint-anchor">
+        <div class="text-hint__content hint-content">
           <div class="text-container">
             <p>Lorem ipsum dolor sit amet, consectetur, adipisicing elit. In autem cupiditate similique, molestias quisquam, vero quasi nisi praesentium amet nemo sit doloremque ea alias reprehenderit modi incidunt est ipsa aliquid?</p>
           </div>

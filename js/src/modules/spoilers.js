@@ -8,6 +8,7 @@ $(function() {
       const isExpanded = $this.hasClass('is-expanded');
       const isInsideHiddenTab = $this.closest('.tabs-panel:not(.is-active)').length;
       const isInsideCollapsedSpoiler = $this.closest('.js-spoiler:not(.is-expanded)').length;
+      const isInsideFilter = $this.closest('.filter').length;
       const $el = $this.find('.js-spoiler-body').first();
       const el = $el[0];
       $('.js-spoiler-body').each(function() {
@@ -17,11 +18,13 @@ $(function() {
       if (!isExpanded) $this.addClass('is-expanded-for-calc');
       if (isInsideCollapsedSpoiler) $this.closest('.js-spoiler').addClass('is-expanded');
       if (isInsideHiddenTab) $this.closest('.tabs-panel').addClass('is-active');
+      if (isInsideFilter) $this.closest('.catalogue-page__aside')[0].style.setProperty('display', 'block');
       el.style.setProperty('--max-height', '');
       el.style.setProperty('--max-height', $el.outerHeight() + 'px');
       if (!isExpanded) $this.removeClass('is-expanded-for-calc');
       if (isInsideCollapsedSpoiler) $this.closest('.js-spoiler').removeClass('is-expanded');
       if (isInsideHiddenTab) $this.closest('.tabs-panel').removeClass('is-active');
+      if (isInsideFilter) $this.closest('.catalogue-page__aside')[0].style.setProperty('display', '');
       $('.js-spoiler-body').each(function() {
         $(this)[0].style.setProperty('transition', '');
         $(this).find('ul').removeClass('is-expanded-for-calc');

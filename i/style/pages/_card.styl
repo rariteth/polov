@@ -934,8 +934,16 @@
     }
 
     .text-hint {
-      margin-top: -10px;
-      margin-bottom: -10px;
+      @media $not-small-mobile {
+        margin-top: -10px;
+        margin-bottom: -10px;
+      }
+
+      @media $small-mobile {
+        border: none;
+        width: 12px; height: @width;
+        line-height: @height;
+      }
     }
   }
 
@@ -1228,5 +1236,37 @@
     @media $handheld {
       background: none;
     }
+  }
+}
+
+.product-card__instruction-link {
+  display: inline-block;
+  margin-left: 56px;
+  position: relative;
+  text-decoration: none;
+  border-bottom: 2px dotted $gray;
+  margin-bottom: 3em;
+  font-size: 2rem;
+  font-weight: $semi-bold;
+
+  @media $handheld {
+    font-size: 1.6rem;
+  }
+
+  @media $small-mobile {
+    margin-top: 1em;
+    font-size: 1.4rem;
+  }
+
+  &:hover {
+    border-bottom-color: $black;
+  }
+
+  .icon {
+    width: width('i/instruction-icon.svg'); height: height('i/instruction-icon.svg');
+    background: url(/i/instruction-icon.svg) no-repeat 50%;
+    position: absolute;
+    left: -56px; top: 50%;
+    transform: translateY(-50%);
   }
 }

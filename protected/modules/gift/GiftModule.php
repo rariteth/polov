@@ -20,7 +20,7 @@ class GiftModule extends BModule implements UseConsoleCommand
 
   public $showInMenu = true;
 
-  //public $controllerNamespace = 'argilla\modules\gift\controllers';
+  public $controllerNamespace = 'argilla\modules\gift\controllers';
 
   public function init()
   {

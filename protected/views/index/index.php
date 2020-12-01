@@ -14,7 +14,7 @@
 
 <section class="shop-features">
   <div class="wrapper">
-    <div class="shop-features__list js-mobile-features-slider">
+    <div class="shop-features__list js-mobile-features-slider js-scrollbar">
       <div class="item">
         <div class="item__icon">
           <img src="/i/shop-feature-1.svg" alt="">

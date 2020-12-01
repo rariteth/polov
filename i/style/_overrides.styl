@@ -191,3 +191,32 @@ a.ui-button:active,
     width: 300px !important;
   }
 }
+
+
+.js-scrollbar {
+  padding-bottom: 100px;
+
+  &.slick-slider {
+    .ps__rail-x {
+      display: none !important;
+    }
+  }
+
+  .ps__rail-x {
+    opacity: 1 !important;
+    height: 8px;
+    margin-bottom: 47px;
+    margin-left: 28px;
+    margin-right: 28px;
+    background: rgba($orange, .4) !important;
+    border-radius: 20px;
+  }
+
+  .ps__thumb-x {
+    background: $white !important;
+    height: 8px !important;
+    bottom: 0;
+    border-radius: 20px;
+    box-shadow: 0 1px 4px rgba($orange, .6);
+  }
+}

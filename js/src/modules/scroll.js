@@ -53,3 +53,15 @@ $(window).scroll(_.throttle(() => {
 
   lastScrollPosition = scrollPosition;
 }, 300));
+
+
+// Custom scrollbar
+// ----------------
+
+$('.js-scrollbar').each(function() {
+  const ps = new PerfectScrollbar($(this)[0]);
+
+  $(window).resize(function() {
+    ps.update();
+  });
+});

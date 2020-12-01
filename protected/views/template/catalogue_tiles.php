@@ -217,6 +217,8 @@
               </a>
               <div class="product__icons action-icons">
                 <?php if ($i == 0) {?>
+                  <div class="item item--discount item--discount-red">-10%</div>
+                  <div class="item item--discount item--discount-purple">-30%</div>
                   <div class="item item--gift hint-anchor">
                     <div class="hint-content">
                       <p class="bb black m3">Подарок при покупке</p>
@@ -263,17 +265,10 @@
                       </p>
                     </div>
                   </div>
+                  <div class="item item--new"></div>
+                  <div class="item item--discount-percent"></div>
                 <?php } else if ($i == 2) {?>
-                  <div class="item item--discount hint-anchor">
-                    -5%
-                    <div class="hint-content">
-                      <p class="bb black m3">Скидка</p>
-                      <p>
-                        Текст особенностей и&nbsp;стартовые привязки&nbsp;&mdash; предоставляет Заказчик.
-                        На&nbsp;фронтенде будут суммироваться ярлыки спецпредложений + особенностей. В&nbsp;карточке можно выводить побольше&nbsp;&mdash; 5&nbsp;штук.
-                      </p>
-                    </div>
-                  </div>
+                  <div class="item item--discount">-5%</div>
                   <div class="item item--spc hint-anchor">
                     <div class="hint-content">
                       <p class="bb black m3">SPC</p>
@@ -283,6 +278,8 @@
                       </p>
                     </div>
                   </div>
+                  <div class="item item--leader"></div>
+                  <div class="item item--recommended"></div>
                 <?php } ?>
               </div>
               <div class="product__name">

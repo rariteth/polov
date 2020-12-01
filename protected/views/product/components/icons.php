@@ -18,8 +18,8 @@
 <?php }?>
 
 <?php if( $data->spec ) { ?>
-  <div class="item item--spc">
-    <div class="hint-content hint-anchor">
+  <div class="item item--spc hint-anchor">
+    <div class="hint-content">
       <p class="bb black m3">Подарок при покупке</p>
       <p>
         Текст особенностей и&nbsp;стартовые привязки&nbsp;&mdash; предоставляет Заказчик.

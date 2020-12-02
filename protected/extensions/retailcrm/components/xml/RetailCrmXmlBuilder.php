@@ -122,21 +122,32 @@ class RetailCrmXmlBuilder extends AbstractXmlBuilder
     if( isset($offer['quantity']) )
       $this->xmlWriter->writeAttribute('quantity', $offer['quantity']);
 
-    foreach(Arr::extract($offer, array('url', 'price', 'purchasePrice', 'categories', 'picture', 'name', 'xmlId', 'productName', 'vendor', 'productActivity'))  as $attribute => $value)
+    foreach(Arr::extract($offer, $this->getExtractKeys())  as $attribute => $value)
     {
       if( empty($value) )
         continue;
 
-      if( $attribute == 'categories' )
+      switch($attribute)
       {
-        foreach($value as $categoryId)
-        {
-          $this->xmlWriter->writeElement('categoryId', XmlHelper::escape($categoryId));
-        }
-      }
-      else
-      {
-        $this->xmlWriter->writeElement($attribute, $value);
+        case 'categories':
+          foreach($value as $categoryId)
+          {
+            $this->xmlWriter->writeElement('categoryId', XmlHelper::escape($categoryId));
+          }
+          break;
+
+        case 'unit':
+          $this->xmlWriter->startElement('unit');
+          foreach($value as $key => $item)
+          {
+            $this->xmlWriter->writeAttribute($key, $item);
+          }
+          $this->xmlWriter->endElement();
+
+          break;
+
+        default:
+          $this->xmlWriter->writeElement($attribute, $value);
       }
     }
 
@@ -163,5 +174,22 @@ class RetailCrmXmlBuilder extends AbstractXmlBuilder
 
       $this->xmlWriter->endElement();
     }
+  }
+
+  protected function getExtractKeys()
+  {
+    return [
+      'url',
+      'price',
+      'purchasePrice',
+      'categories',
+      'picture',
+      'name',
+      'xmlId',
+      'productName',
+      'vendor',
+      'productActivity',
+      'unit'
+    ];
   }
 }

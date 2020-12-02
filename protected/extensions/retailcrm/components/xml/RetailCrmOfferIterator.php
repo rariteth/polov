@@ -77,6 +77,8 @@ class RetailCrmOfferIterator extends SqlIterator
 
   protected $variants = [];
 
+  protected $units = [];
+
   public function init()
   {
     $this->daoProductImage = new DaoProductImage();
@@ -88,6 +90,10 @@ class RetailCrmOfferIterator extends SqlIterator
 
     $this->structureIndexerCreator = new StructureIndexCreator();
     $this->retailParameter = new RetailCrmParameters();
+
+    $daoUnits = new \DaoCommon('{{product_unit}}');
+    $this->units = Arr::indexBy($daoUnits->getAll(), 'id');
+
     $this->getParamNames();
   }
 
@@ -155,6 +161,8 @@ class RetailCrmOfferIterator extends SqlIterator
 
     $this->fillProductParameters($product, $ret);
 
+    $this->setUnit($ret, $product);
+
     return $ret;
   }
 
@@ -187,7 +195,27 @@ class RetailCrmOfferIterator extends SqlIterator
 
       $this->fillOfferParameters($product, $offer, $ret);
 
+      $this->setUnit($ret, $product);
+
       return $ret;
+  }
+
+  protected function setUnit(&$item, $product)
+  {
+    if( empty($product['unit']) )
+      return;
+
+    if( !($unitData = Arr::get($this->units, $product['unit'])) )
+      return;
+
+    if( empty($unitData['retailcrm_code']) )
+      return;
+
+    $item['unit'] = [
+      'code' => $unitData['retailcrm_code'],
+      //'name' => '',
+      //'sym' => '',
+    ];
   }
 
   protected function getQuantity($product, $offer = null)

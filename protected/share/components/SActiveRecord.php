@@ -138,7 +138,8 @@ class SActiveRecord extends CActiveRecord
       'sysname' => 'Системное имя',
       'model' => 'Модель',
       'attribute' => 'Атрибут',
-      'last_modified' => 'Изменено'
+      'last_modified' => 'Изменено',
+      'retailcrm_code' => 'Код в RetailCrm'
     ];
   }
 

@@ -11,6 +11,7 @@ use argilla\ext\retailCrm\components\api\elements\Store;
 use argilla\ext\retailCrm\components\RetailCrmHelper;
 use argilla\ext\retailCrm\components\RetailCrmLogger;
 use argilla\ext\retailCrm\components\api\elements\Prices;
+use argilla\ext\retailCrm\handlers\Events;
 use argilla\order\entity\Order;
 use argilla\order\entity\Status;
 use argilla\order\entity\Payment;
@@ -111,7 +112,12 @@ class RetailCrmApi
       return;
     }
 
+
     $this->setCustomerData($data);
+
+    $arrayObject = new \ArrayObject($data);
+    Yii::app()->eventManager->trigger(Events::MAKE_ORDER, $arrayObject, $order);
+    $data = $arrayObject->getArrayCopy();
     if( $retailCrmOrderId = $this->sendOrder($data, $order) )
     {
       $order->setRetailCrmId($retailCrmOrderId);
@@ -336,6 +342,27 @@ class RetailCrmApi
     $result = $this->client->storeProducts($filter, $page, null);
     $this->checkResponse($result);
     $resultText = print_r($result, true);
+  }
+
+  public function getDeliveryList(): array
+  {
+    $result = $this->client->deliveryTypesList();
+    $this->checkResponse($result);
+    return $result->deliveryTypes;
+  }
+
+  public function getPaymentList(): array
+  {
+    $result = $this->client->paymentTypesList();
+    $this->checkResponse($result);
+    return $result->paymentTypes;
+  }
+
+  public function getUnitList(): array
+  {
+    $result = $this->client->unitsList();
+    $this->checkResponse($result);
+    return $result->units;
   }
 
   /**

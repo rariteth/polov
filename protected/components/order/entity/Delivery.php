@@ -9,11 +9,13 @@ namespace argilla\order\entity;
 
 use argilla\order\factory\ConfigurationTrait;
 use argilla\order\interfaces\IOrderDelivery;
+use argilla\order\traits\RetailCrmCodeTrait;
 
 class Delivery implements IOrderDelivery
 {
   use ConfigurationTrait;
   use GetSetTrait;
+  use RetailCrmCodeTrait;
 
   const TYPE_SELF = 1;
 

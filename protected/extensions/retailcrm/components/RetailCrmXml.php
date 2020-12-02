@@ -44,7 +44,7 @@ class RetailCrmXml
       $dataProvider->catalogStructure = [
         'partition',
         'section',
-        'type'
+        //'type'
       ];
       $dataProvider->setShop(new ShopXmlElement(env('APP_NAME'), env('APP_ID'), env('APP_BASE_URL')));
 
@@ -63,7 +63,6 @@ class RetailCrmXml
       $xmlBuilder->cacheDurationInSeconds = 3600 * 24;
       $xmlBuilder->setFilePath('f/xml/retail_crm.icml');
       $xmlBuilder->build();
-
     }
     catch(CException $e)
     {

@@ -34,6 +34,7 @@ class BOrderPaymentType extends BActiveRecord
     return array(
       array('name', 'required'),
       array('notice, hint, position, visible, parent_id', 'safe'),
+      array('retailcrm_code', 'length', 'max' => 255),
       array('1c_id, 1c_name', 'safe')
     );
   }
@@ -49,7 +50,8 @@ class BOrderPaymentType extends BActiveRecord
   {
     return CMap::mergeArray(parent::attributeLabels(), [
       'hint' => 'Подсказка',
-      'payment_id' => 'Родитель'
+      'payment_id' => 'Родитель',
+      'retailcrm_code' => 'Код в RetailCrm',
     ]);
   }
 
@@ -62,7 +64,8 @@ class BOrderPaymentType extends BActiveRecord
   {
     $criteria->compare('name', $this->name, true);
     $criteria->compare('visible', $this->visible);
-
+    if (!empty($this->retailcrm_code))
+      $criteria->compare('retailcrm_code', $this->retailcrm_code);
     return $criteria;
   }
 }

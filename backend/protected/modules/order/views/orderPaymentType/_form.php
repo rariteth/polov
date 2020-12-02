@@ -4,6 +4,10 @@
  * @var BOrderPaymentType $model
  * @var BActiveForm $form
 */
+
+use argilla\ext\retailCrm\components\Dictionaries;
+use argilla\ext\retailCrm\components\RetailCrmHelper;
+
 ?>
 
 <?php Yii::app()->breadcrumbs->show(); ?>
@@ -24,6 +28,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
     <?php echo $form->textFieldRow($model, 'name'); ?>
 
     <?php echo $form->textFieldRow($model, 'position', array('class' => 'span1')); ?>
+
+    <?php echo RetailCrmHelper::getInstance()->fromElement($form, $model, Dictionaries::getInstance()->getPaymentListByTemplate()); ?>
 
     <?php echo $form->ckeditorRow($model, 'notice'); ?>
 

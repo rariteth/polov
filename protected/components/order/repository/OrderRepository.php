@@ -194,6 +194,7 @@ class OrderRepository implements IOrderRepository
     {
       $paymentTypesData = $this->daoOrder->getOrderPaymentTypes([], false, 'id');
       $paymentType = Arr::get($paymentTypesData, $paymentData['payment_type_id']);
+      $payment->setRetailCrmCode($paymentType['retailcrm_code']);
       $payment->setName($paymentType['name']);
       $payment->setTypeId($paymentData['payment_type_id']);
       $payment->setId($paymentData['id']);
@@ -414,6 +415,7 @@ class OrderRepository implements IOrderRepository
       {
         $deliveryTypeData = $this->daoOrder->getOrderDeliveryTypes([], false, 'id');
         $delivery->setName($deliveryTypeData[$deliveryData['delivery_type_id']]['name']);
+        $delivery->setRetailCrmCode($deliveryTypeData[$deliveryData['delivery_type_id']]['retailcrm_code']);
       }
     }
     $order->setDelivery($delivery);

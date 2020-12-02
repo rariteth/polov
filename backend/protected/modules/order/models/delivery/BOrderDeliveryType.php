@@ -32,7 +32,9 @@ class BOrderDeliveryType extends BActiveRecord
       array('price, free_delivery_price_limit, minimal_price, distance_price', 'length', 'max' => 10),
       array('notice, short_text', 'safe'),
 
+      array('retailcrm_code', 'length', 'max' => 255),
       array('id, name, position, price, visible', 'safe', 'on' => 'search'),
+
     );
   }
 
@@ -70,6 +72,9 @@ class BOrderDeliveryType extends BActiveRecord
     $criteria->compare('price', $this->price, true);
     $criteria->compare('notice', $this->notice, true);
     $criteria->compare('visible', $this->visible);
+
+    if (!empty($this->retailcrm_code))
+      $criteria->compare('retailcrm_code', $this->retailcrm_code);
 
     return $criteria;
   }

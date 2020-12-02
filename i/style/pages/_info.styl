@@ -55,4 +55,129 @@
       background: none;
     }
   }
+
+  .collaboration-header {
+    background: $orange;
+    color: $white;
+    padding-top: 40px;
+    padding-bottom: 106px;
+    font-size: 2rem;
+    margin-top: -.75em;
+
+    @media $small-mobile {
+      padding-top: 26px;
+      padding-bottom: 30px;
+      font-size: 1.2rem;
+    }
+
+    .text-container .big-text {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: .25em;
+
+      @media $small-mobile {
+        font-size: 1.4rem;
+      }
+    }
+  }
+
+  .collaboration-content {
+    margin-top: -67px;
+    margin-bottom: 100px;
+    background: url(/i/collaboration-bg.jpg) no-repeat 95% 75% / 35% auto;
+
+    @media $small-mobile {
+      padding-bottom: 90vw;
+      background-position: 50% 100%;
+      background-size: 100% auto;
+      margin-bottom: 35px;
+      margin-top: 30px;
+    }
+
+    .item {
+      background: $white;
+      box-shadow: 0 4px 15px rgba(#000, .1);
+      padding: 38px 57px;
+      box-sizing: border-box;
+      width: 60%;
+
+      @media $small-mobile {
+        width: 100%;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+
+    .item + .item {
+      @media $not-small-mobile {
+        margin-top: 40px;
+      }
+
+      @media $small-mobile {
+        margin-top: -1px;
+      }
+    }
+
+    .item__caption {
+      font-size: 2.4rem;
+      font-weight: bold;
+      line-height: 1;
+      margin-bottom: .75em;
+
+      @media $small-handheld {
+        font-size: 2rem;
+      }
+
+      @media $small-mobile {
+        padding-top: 10px;
+        padding-bottom: 12px;
+        font-size: 1.3rem;
+        margin-bottom: 0;
+        position: relative;
+        padding-right: 40px;
+
+        .icon {
+          width: 13px; height: @width;
+          position: absolute;
+          top: 50%; right: 14px;
+          transform: translateY(-50%);
+          transition: all .25s ease;
+
+          &:before, &:after {
+            content: '';
+            display: block;
+            background: $gray;
+            position: absolute;
+            left: 50%; top: 50%;
+            transform: translate(-50%, -50%);
+          }
+
+          &:before {
+            width: 13px; height: 2px;
+          }
+
+          &:after {
+            width: 2px; height: 13px;
+          }
+        }
+      }
+    }
+
+    @media $small-mobile {
+      .item.is-expanded .item__caption .icon {
+        transform: translateY(-50%) rotate(45deg);
+      }
+    }
+
+    @media $small-mobile {
+      .item__text {
+        font-size: 1.2rem;
+      }
+
+      .item.is-expanded .item__text {
+        padding-top: 10px;
+        padding-bottom: 35px;
+      }
+    }
+  }
 }

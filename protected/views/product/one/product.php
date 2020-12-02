@@ -97,6 +97,7 @@
         <div class="tabs-panel mobile-spoiler js-spoiler" id="description">
           <div class="mobile-spoiler__header js-toggle-spoiler">Описание<i class="icon"></i></div>
           <div class="mobile-spoiler__body js-spoiler-body">
+            <a class="product-card__instruction-link" href="" download><i class="icon"></i>Инструкции по укладке</a>
             <div class="text-container">
               <?php echo $description;?>
             </div>

@@ -5,10 +5,20 @@
 
   .filter__group {
     border-bottom: 1px solid $gray;
+
+    @media $small-handheld {
+      padding-left: 15px;
+      padding-right: 15px;
+    }
   }
 
   .filter__group--reset {
     padding-bottom: 32px;
+
+    @media $small-handheld {
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
   }
 
   .filter__reset {
@@ -100,6 +110,11 @@
 
     ul:not(.is-expanded):not(.is-expanded-for-calc) li:nth-child(10) ~ li {
       display: none;
+    }
+
+    .text-hint {
+      margin-right: auto;
+      margin-left: 10px;
     }
   }
 

@@ -6,8 +6,8 @@
   <div class="wrapper">
     <h1 class="catalogue-page__caption caption">
       <?php echo Yii::app()->meta->setHeader('Каменно-полимерная плитка Alpine Floor')?>
-      <i class="text-hint">
-        <div class="text-hint__content">
+      <i class="text-hint hint-anchor">
+        <div class="text-hint__content hint-content">
           <div class="text-container">
             <p>После того, как вы сделаете заказ в нашем магазине, мы проверим, достаточно ли товара на складе поставщика и свяжемся с вами.<br>Не волнуйтесь, мы всегда предложим альтернативу или сориентируем по сроку готовности вашего заказа, если по какой-то причине выбранного товара не окажется в наличии.</p>
             <p>Мы стремимся продавать по наиболее выгодной цене на рынке за счет прямого сотрудничества с поставщиками. К сожалению, не все из них могут в режиме online передавать нам остатки. Спасибо, что выбрали нас!</p>
@@ -29,15 +29,11 @@
               <button class="filter__reset">Очистить фильтры<i class="icon"></i></button>
             </fieldset>
 
-
-
-
             <fieldset class="filter__group filter__group--collapsible js-spoiler is-expanded">
               <legend class="filter__group-caption js-toggle-spoiler">
                 Цена
                 <i class="filter__group-toggler"></i>
               </legend>
-
 
               <div class="filter__group-body filter__slider js-spoiler-body">
                 <div class="filter__slider-inputs">
@@ -60,18 +56,6 @@
               </div>
             </fieldset>
 
-
-
-
-
-
-
-
-
-
-
-
-
             <fieldset class="filter__group filter__group--collapsible js-spoiler is-expanded">
               <legend class="filter__group-caption js-toggle-spoiler">
                 Оттенок
@@ -79,7 +63,16 @@
               </legend>
               <div class="filter__group-body js-spoiler-body">
                 <ul>
-                  <li><label class="checkbox js-checkbox"><input type="checkbox" checked>Тёмный</label></li>
+                  <li>
+                    <label class="checkbox js-checkbox"><input type="checkbox" checked>Тёмный</label>
+                    <i class="text-hint hint-anchor">
+                      <div class="text-hint__content hint-content">
+                        <div class="text-container">
+                          <p>После того, как вы сделаете заказ в нашем магазине, мы проверим, достаточно ли товара на складе поставщика и свяжемся с вами.<br>Не волнуйтесь, мы всегда предложим альтернативу или сориентируем по сроку готовности вашего заказа, если по какой-то причине выбранного товара не окажется в наличии.</p>
+                        </div>
+                      </div>
+                    </i>
+                  </li>
                   <li><label class="checkbox js-checkbox"><input type="checkbox">Светлый</label></li>
                   <li><label class="checkbox js-checkbox"><input type="checkbox" disabled>Радужный</label></li>
                 </ul>
@@ -224,6 +217,8 @@
               </a>
               <div class="product__icons action-icons">
                 <?php if ($i == 0) {?>
+                  <div class="item item--discount item--discount-red">-10%</div>
+                  <div class="item item--discount item--discount-purple">-30%</div>
                   <div class="item item--gift hint-anchor">
                     <div class="hint-content">
                       <p class="bb black m3">Подарок при покупке</p>
@@ -270,17 +265,10 @@
                       </p>
                     </div>
                   </div>
+                  <div class="item item--new"></div>
+                  <div class="item item--discount-percent"></div>
                 <?php } else if ($i == 2) {?>
-                  <div class="item item--discount hint-anchor">
-                    -5%
-                    <div class="hint-content">
-                      <p class="bb black m3">Скидка</p>
-                      <p>
-                        Текст особенностей и&nbsp;стартовые привязки&nbsp;&mdash; предоставляет Заказчик.
-                        На&nbsp;фронтенде будут суммироваться ярлыки спецпредложений + особенностей. В&nbsp;карточке можно выводить побольше&nbsp;&mdash; 5&nbsp;штук.
-                      </p>
-                    </div>
-                  </div>
+                  <div class="item item--discount">-5%</div>
                   <div class="item item--spc hint-anchor">
                     <div class="hint-content">
                       <p class="bb black m3">SPC</p>
@@ -290,6 +278,8 @@
                       </p>
                     </div>
                   </div>
+                  <div class="item item--leader"></div>
+                  <div class="item item--recommended"></div>
                 <?php } ?>
               </div>
               <div class="product__name">

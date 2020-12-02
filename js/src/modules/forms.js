@@ -71,3 +71,16 @@ $('.js-select-service').click(function() {
   $select.find(`option[value="${service}"]`).prop('selected', true);
   $select.selectric('refresh');
 });
+
+
+$(document).on('click', '.js-toggle-mobile-filters', function() {
+  if ($('html').hasClass('uniloader-overlay-html')) {
+    $.overlayLoader(false);
+  } else {
+    $.overlayLoader(true, {
+      node: '#filter-aside',
+      hideSelector: '.js-close-popup',
+      fixedElements: '.js-fixed-element',
+    });
+  }
+});

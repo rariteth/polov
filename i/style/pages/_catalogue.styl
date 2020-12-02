@@ -57,6 +57,11 @@
 
     @media $small-handheld {
       display: none;
+      background: $white;
+      position: absolute;
+      width: 100%; top: $mobile-header-height !important;
+      height: 'calc(100% - %s)' % $mobile-header-height;
+      overflow-y: auto;
     }
   }
 
@@ -207,5 +212,19 @@
     @media $small-handheld {
       margin-top: 90px;
     }
+  }
+}
+
+.list-view-loading {
+  position: relative;
+
+  &:before {
+    content: '';
+    display: block;
+    width: 100%; height: 100%;
+    position: absolute;
+    left: 0; top: 0;
+    z-index: 100;
+    background: rgba($white, .5) url(/i/ajax/ajax.gif) no-repeat 50% 200px;
   }
 }

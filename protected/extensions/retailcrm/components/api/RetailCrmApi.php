@@ -358,6 +358,12 @@ class RetailCrmApi
     return $result->paymentTypes;
   }
 
+  public function getUnitList(): array
+  {
+    $result = $this->client->unitsList();
+    $this->checkResponse($result);
+    return $result->units;
+  }
 
   /**
    * @param Prices[] $prices

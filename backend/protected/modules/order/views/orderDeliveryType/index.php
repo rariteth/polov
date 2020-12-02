@@ -3,6 +3,10 @@
  * @var BOrderDeliveryTypeController $this
  * @var BOrderDeliveryType $model
  */
+
+use argilla\ext\retailCrm\components\Dictionaries;
+use argilla\ext\retailCrm\components\RetailCrmHelper;
+
 Yii::app()->breadcrumbs->show();
 
 $columns = [
@@ -46,16 +50,7 @@ $columns = [
   ),
 ];
 
-if( env('RETAILCRM_ENABLED') )
-{
-  Arr::insertAfter($columns, 'reatilcrm_code', [
-    'name' => 'retailcrm_code',
-    'htmlOptions' => array('class' => 'span2'),
-    'filter' => \argilla\ext\retailCrm\components\Dictionaries::getInstance()->getDeliveryListByTemplate(),
-    'type' => 'html',
-    'value' => 'empty($data->retailcrm_code) ? "" : (isset($this->filter[$data->retailcrm_code]) ? $this->filter[$data->retailcrm_code] : "<span style=\"color:#ff0000\">[{$data->retailcrm_code}] НЕИЗВЕСТНЫЙ КОД</span>")',
-  ], 2);
-}
+RetailCrmHelper::getInstance()->mergeGridColumn($columns, 2, Dictionaries::getInstance()->getDeliveryListByTemplate());
 
 $this->widget('BGridView', array(
   'filter' => $model,

@@ -6,6 +6,7 @@ class m010101_000019_add_retailcrm_codes extends CDbMigration
 	{
 	  $this->execute("ALTER TABLE `{{order_delivery_type}}` ADD `retailcrm_code` VARCHAR(255) NOT NULL");
 	  $this->execute("ALTER TABLE `{{order_payment_type}}` ADD `retailcrm_code` VARCHAR(255) NOT NULL");
+	  $this->execute("ALTER TABLE `{{product_unit}}` ADD `retailcrm_code` VARCHAR(255) NOT NULL");
 	}
 
 	public function down()

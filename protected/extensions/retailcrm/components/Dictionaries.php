@@ -52,6 +52,21 @@ class Dictionaries
     return is_array($list) ? $list : [];
   }
 
+  public function getUnitListByTemplate($template = '{code} - {name}')
+  {
+    return $this->getTemplateList($template, $this->getUnitList());
+  }
+
+  public function getUnitList(): array
+  {
+    static $list;
+
+    if (null === $list)
+      $list = $this->api->getUnitList();
+
+    return is_array($list) ? $list : [];
+  }
+
   protected function getTemplateList($template, $array)
   {
     return array_combine(array_keys($array), array_map(function (array $item) use($template) {

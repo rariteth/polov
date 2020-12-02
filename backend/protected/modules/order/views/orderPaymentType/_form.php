@@ -4,6 +4,10 @@
  * @var BOrderPaymentType $model
  * @var BActiveForm $form
 */
+
+use argilla\ext\retailCrm\components\Dictionaries;
+use argilla\ext\retailCrm\components\RetailCrmHelper;
+
 ?>
 
 <?php Yii::app()->breadcrumbs->show(); ?>
@@ -25,16 +29,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'position', array('class' => 'span1')); ?>
 
-    <?php
-    if( env('RETAILCRM_ENABLED') )
-    {
-      $list = \argilla\ext\retailCrm\components\Dictionaries::getInstance()->getPaymentListByTemplate();
-      if( !empty($model->retailcrm_code) && !isset($list[$model->retailcrm_code]) )
-      {
-        $list = array_merge([$model->retailcrm_code => "[{$model->retailcrm_code}] НЕВЕРНЫЙ КОД"], $list);
-      }
-      echo $form->dropDownListDefaultRow($model, 'retailcrm_code', $list);
-    }?>
+    <?php echo RetailCrmHelper::getInstance()->fromElement($form, $model, Dictionaries::getInstance()->getPaymentListByTemplate()); ?>
 
     <?php echo $form->ckeditorRow($model, 'notice'); ?>
 

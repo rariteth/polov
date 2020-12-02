@@ -13,4 +13,11 @@ class BUnit extends SActiveRecord
   {
     return '{{product_unit}}';
   }
+
+  public function rules()
+  {
+    return [
+      ['name, retailcrm_code', 'length', 'max' => 255],
+    ];
+  }
 }

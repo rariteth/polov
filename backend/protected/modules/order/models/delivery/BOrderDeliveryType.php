@@ -56,7 +56,6 @@ class BOrderDeliveryType extends BActiveRecord
       'distance_price' => 'Стоимость достваки за МКАД<br/>(за 1 км)',
       'min_delivery_period' => 'Срок доставки от (дней)',
       'max_delivery_period' => 'Срок доставки до (дней)',
-      'retailcrm_code' => 'Код в RetailCrm',
     ));
   }
 

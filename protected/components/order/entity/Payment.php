@@ -8,11 +8,13 @@ use argilla\modules\paymentSystem\abstracts\PaymentInterface;
 use argilla\modules\paymentSystem\abstracts\PaymentServiceInterface;
 use argilla\modules\paymentSystem\abstracts\PaymentSystemInterface;
 use argilla\order\factory\ConfigurationTrait;
+use argilla\order\traits\RetailCrmCodeTrait;
 
 class Payment
 {
   use ConfigurationTrait;
   use GetSetTrait;
+  use RetailCrmCodeTrait;
 
   const BUY_ON_CREDIT = 4;
 

@@ -1,13 +1,8 @@
 <?php
 
-namespace argilla\modules\promoCode\components;
+namespace argilla\modules\promoCode\components\events;
 
-/**
- * @author Alexey Tatarinov <tatarinov@shogo.ru>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2016 Shogo
- * @license http://argilla.ru/LICENSE
- */
+use argilla\modules\promoCode\components\DaoOrderPromoCode;
 use argilla\order\entity\Order;
 use Yii;
 

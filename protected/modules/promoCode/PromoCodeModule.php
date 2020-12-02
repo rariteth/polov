@@ -2,7 +2,9 @@
 
 namespace argilla\modules\promoCode;
 
-use argilla\modules\promoCode\components\PromoCodeEventHandler;
+use argilla\ext\retailCrm\handlers\Events;
+use argilla\modules\promoCode\components\events\PromoCodeEventHandler;
+use argilla\modules\promoCode\components\events\RetailCrmMakeOrderHandler;
 use argilla\modules\promoCode\components\PromoManager;
 use argilla\modules\promoCode\controllers\BPromoCodeController;
 use argilla\modules\promoCode\controllers\PromoCodeController;
@@ -33,6 +35,7 @@ class PromoCodeModule extends BModule
       $promo = Yii::createComponent(['class' => PromoManager::class]);
       Yii::app()->setComponent('promo', $promo);
       Yii::app()->eventManager->attach(EventManager::ORDER_CREATED, new PromoCodeEventHandler());
+      Yii::app()->eventManager->attach(Events::MAKE_ORDER, new RetailCrmMakeOrderHandler());
     }
 
     parent::init();

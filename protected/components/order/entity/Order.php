@@ -342,7 +342,7 @@ class Order implements \JsonSerializable
   }
 
   /**
-   * @return IOrderDelivery
+   * @return Delivery
    */
   public function getDelivery()
   {

@@ -11,7 +11,6 @@ namespace argilla\ext\retailCrm\components\api;
 
 use argilla\ext\retailCrm\components\RetailCrmHelper;
 use argilla\order\entity\Order;
-use argilla\order\entity\Delivery;
 use argilla\order\entity\Product;
 use argilla\order\entity\Payment;
 
@@ -76,8 +75,7 @@ class RetailCrmDataManager
 
     if( !$order->getDelivery()->isEmpty() )
     {
-      $code = $order->getCustomField('retailCrmDeliveryCode') ? $order->getCustomField('retailCrmDeliveryCode') : $this->getDeliveryCode($order);
-      $data['delivery']['code'] = $code;
+      $data['delivery']['code'] = $order->getDelivery()->getRetailCrmCode();
       //$data['delivery']['address']['city'] = $order->getDelivery()->getAddress();
       $data['delivery']['address']['text'] = $order->getDelivery()->getAddress();
       $data['delivery']['cost'] = $order->getDelivery()->getPrice();
@@ -96,7 +94,7 @@ class RetailCrmDataManager
 
     if( !$order->getPayment()->isEmpty() )
     {
-      if( $paymentCode = $this->getPaymentType($order->getPayment()) )
+      if( $paymentCode = ($order->getPayment()->getRetailCrmCode()) )
       {
         $payment = [
           'type' => $paymentCode,
@@ -118,19 +116,6 @@ class RetailCrmDataManager
     return $data;
   }
 
-  public function getPaymentType(Payment $payment)
-  {
-    $paymentCodeList = [
-      //Payment::TYPE_CASH => 'cash',
-      Payment::NON_CASH => 'shop-payment',
-      Payment::TYPE_ECASH => 'e-money',
-      Payment::TYPE_CARD => 'bank-card',
-      Payment::BUY_ON_CREDIT => 'credit',
-    ];
-
-    return Arr::get($paymentCodeList, $payment->getTypeId());
-  }
-
   public function getPaymentStatus(Payment $payment)
   {
     $retailStatuses = [
@@ -148,7 +133,7 @@ class RetailCrmDataManager
   {
     $paymentData = [
       'amount' => $payment->getAmount(),
-      'type' => $this->getPaymentType($payment),
+      'type' => $payment->getRetailCrmCode(),
       'status' => $this->getPaymentStatus($payment),
       //'externalId' => $payment->getId(),
       'order' => [
@@ -263,26 +248,6 @@ class RetailCrmDataManager
       $productData[$index]['quantity'] = $item->getAmount();
       $productData[$index]['productName'] = $item->getValue().' (Опция)';
     }
-  }
-
-  /**
-   * @param Order $order
-   *
-   * @return string
-   */
-  private function getDeliveryCode(Order $order)
-  {
-    if( $order->getDelivery()->isEmpty() )
-      return '';
-
-    $deliverCodeList = [
-      Delivery::TYPE_SELF => 'self-delivery-krekshino',
-      Delivery::TYPE_MOSCOW => 'courier-moscow-ontime',
-      \OrderDeliveryType::DELIVERY_MOSCOW_REGION => 'courier-mo-ontime',
-      \OrderDeliveryType::DELIVERY_REGION => 'courier-ru-point'
-    ];
-
-    return Arr::get($deliverCodeList, $order->getDelivery()->getTypeId(), '');
   }
 
   private function getOrderMethod(Order $order)

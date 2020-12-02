@@ -61,6 +61,8 @@ $(window).scroll(_.throttle(() => {
 $('.js-scrollbar').each(function() {
   const ps = new PerfectScrollbar($(this)[0]);
 
+  $(this).data('ps', ps);
+
   $(window).resize(function() {
     ps.update();
   });

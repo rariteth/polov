@@ -24,6 +24,7 @@
           vm.currentQuestion -= 1;
         }
         $(window).scrollTo(0, 200);
+        setTimeout(() => { vm.updateVitrineScrollbar(); }, 200);
       },
       next() {
         vm.currentQuestion += 1;
@@ -31,6 +32,7 @@
           console.log('submit form here');
         }
         $(window).scrollTo(0, 200);
+        setTimeout(() => { vm.updateVitrineScrollbar(); }, 200);
       },
       reset() {
         vm.currentQuestion = 1;
@@ -39,12 +41,26 @@
           $(this).prop('checked', false).trigger('change');
         });
       },
+      updateVitrineScrollbar() {
+        $(this.$el).find('.js-scrollbar').data('ps').update();
+      },
     },
     mounted() {
       this.questionsCounter = $(this.$el).find('fieldset').length;
       $('.js-quiz-feedback-form').submit(function(e) {
         e.preventDefault();
         vm.formSended = true;
+      });
+      $(this.$el).find('.js-scrollbar').each(function() {
+        $(this).find('.ps__rail-x, .ps__rail-y').remove();
+
+        const ps = new PerfectScrollbar($(this)[0]);
+
+        $(this).data('ps', ps);
+
+        $(window).resize(function() {
+          ps.update();
+        });
       });
     },
   });

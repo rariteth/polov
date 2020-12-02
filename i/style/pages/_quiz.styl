@@ -22,7 +22,7 @@
       background: none;
 
       .quiz-widget__container {
-        padding: 20px 0 50px;
+        padding: 20px 0 60px;
         width: 100%;
         max-width: 100%;
         box-shadow: none;
@@ -280,6 +280,25 @@
   }
 
   .quiz-widget__vitrine {
+    overflow-y: auto;
+    max-height: calc(100vh - 500px);
+    overflow: hidden;
+    padding-top: 30px;
+    margin-top: -30px;
+    box-sizing: border-box;
+    position: relative;
+    padding-bottom: 0 !important;
+
+    @media $not-small-handheld {
+      padding-left: 5px;
+      padding-right: 50px;
+      padding-bottom: 30px !important;
+    }
+
+    @media $small-handheld {
+      max-height: none;
+    }
+
     .product {
       position: relative;
 
@@ -302,6 +321,16 @@
         width: 52px; height: @width;
         left: auto; right: -12px; top: -13px;
         background-size: 16px auto;
+      }
+    }
+
+    .ps__rail-x {
+      display: none !important;
+    }
+
+    @media $not-small-handheld {
+      .ps__rail-y {
+        display: block !important;
       }
     }
   }

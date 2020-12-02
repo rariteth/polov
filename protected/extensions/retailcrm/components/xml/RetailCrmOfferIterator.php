@@ -5,6 +5,7 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
 namespace argilla\ext\retailCrm\components\xml;
 
 use argilla\ext\retailCrm\components\RetailCrmHelper;
@@ -103,14 +104,14 @@ class RetailCrmOfferIterator extends SqlIterator
     $product = $this->getProduct(parent::current());
     $productId = $product['id'];
 
-    if (isset($this->offersGroupByProduct[$productId]))
+    if( isset($this->offersGroupByProduct[$productId]) )
     {
-        foreach ($this->offersGroupByProduct[$productId] as $data)
-            $offers[] = $this->buildOfferOffer($product, $data);
+      foreach($this->offersGroupByProduct[$productId] as $data)
+        $offers[] = $this->buildOfferOffer($product, $data);
     }
     else
     {
-        $offers[] = $this->buildProductOffer($product);
+      $offers[] = $this->buildProductOffer($product);
     }
 
     $this->onReadItem(new CEvent($this, ['item' => $product]));
@@ -145,7 +146,7 @@ class RetailCrmOfferIterator extends SqlIterator
       'id' => RetailCrmHelper::getInstance()->createOfferId($productId),
       'xmlId' => $product['sync_id'],
       'productId' => RetailCrmHelper::getInstance()->createProductId($productId),
-      'price' => round($product['price']),
+      'price' => $this->getPrice($product['price']),
       'url' => $this->getProductUrl($product),
       'categories' => $this->buildAssociationIdList($this->catalogStructure, $productId),
       'name' => XmlHelper::escape($product['name']),
@@ -157,7 +158,7 @@ class RetailCrmOfferIterator extends SqlIterator
     ];
 
     if( isset($product['purchase_price']) )
-        $ret['purchasePrice'] = round($product['purchase_price']);
+      $ret['purchasePrice'] = round($product['purchase_price']);
 
     $this->fillProductParameters($product, $ret);
 
@@ -174,7 +175,7 @@ class RetailCrmOfferIterator extends SqlIterator
     $ret = [
       'id' => RetailCrmHelper::getInstance()->createOfferId($offerId),
       'productId' => RetailCrmHelper::getInstance()->createProductId($productId),
-      'price' => round($offer['price']),
+      'price' => $this->getPrice($product, $offer),
       'url' => $this->getOfferUrl($product, $offer),
       'categories' => $this->buildAssociationIdList($this->catalogStructure, $productId),
       'name' => XmlHelper::escape($offer['name'].' '.$offer['name_suffix']),
@@ -185,19 +186,19 @@ class RetailCrmOfferIterator extends SqlIterator
       'productActivity' => (int)$offer['dump'] === 0 ? 'N' : 'Y',
     ];
 
-    if(!empty($offer['sync_id']))
+    if( !empty($offer['sync_id']) )
       $ret['xmlId'] = $offer['sync_id'];
 
-      if( isset($offer['purchase_price']) )
-          $ret['purchasePrice'] = round($offer['purchase_price']);
-      elseif( isset($product['purchase_price']) )
-          $ret['purchasePrice'] = round($product['purchase_price']);
+    if( isset($offer['purchase_price']) )
+      $ret['purchasePrice'] = round($offer['purchase_price']);
+    elseif( isset($product['purchase_price']) )
+      $ret['purchasePrice'] = round($product['purchase_price']);
 
-      $this->fillOfferParameters($product, $offer, $ret);
+    $this->fillOfferParameters($product, $offer, $ret);
 
-      $this->setUnit($ret, $product);
+    $this->setUnit($ret, $product);
 
-      return $ret;
+    return $ret;
   }
 
   protected function setUnit(&$item, $product)
@@ -218,17 +219,31 @@ class RetailCrmOfferIterator extends SqlIterator
     ];
   }
 
+  protected function getPrice($product, $offer = null)
+  {
+    $price = is_null($offer) ? $product['price'] : $offer['price'];
+    $price = floatval($price);
+
+    if( !empty($product['value_in_pack']) ) //количество едичиц в упаковке или канистке и т. д.
+    {
+      $price = $price * $product['value_in_pack'];
+    }
+
+    return round($price);
+  }
+
   protected function getQuantity($product, $offer = null)
   {
-    if ($offer)
-        return (int) Arr::get($offer, 'amount', 0);
+    if( $offer )
+      return (int)Arr::get($offer, 'amount', 0);
 
     $productId = $product['id'];
 
-    if (isset($this->offersGroupByProduct[$productId]))
+    if( isset($this->offersGroupByProduct[$productId]) )
     {
-        $amounts = Arr::getColumn($this->offersGroupByProduct[$productId], 'amount');
-        return array_sum($amounts);
+      $amounts = Arr::getColumn($this->offersGroupByProduct[$productId], 'amount');
+
+      return array_sum($amounts);
     }
 
     /*if( ($quantity = Arr::get($product, 'amount_main')) !== null )
@@ -269,31 +284,31 @@ class RetailCrmOfferIterator extends SqlIterator
     $ret['params'] = $parameters;
   }
 
-    /**
-     * @param array $product
-     * @param array $offer
-     * @param array $ret
-     *
-     * @return array
-     */
-    protected function fillOfferParameters(array $product, array $offer,  array &$ret)
-    {
-      $parameters = array_merge(
-          Arr::get($this->parametersGroupByProduct, $product['id'], []),
-          Arr::get($this->offerParametersGroupByOffer, $offer['id'], [])
-      );
+  /**
+   * @param array $product
+   * @param array $offer
+   * @param array $ret
+   *
+   * @return array
+   */
+  protected function fillOfferParameters(array $product, array $offer, array &$ret)
+  {
+    $parameters = array_merge(
+      Arr::get($this->parametersGroupByProduct, $product['id'], []),
+      Arr::get($this->offerParametersGroupByOffer, $offer['id'], [])
+    );
 
-      //$this->retailParameter->setArticul($parameters, Arr::get($offer, 'articul'));
-      //$this->retailParameter->setArticul($parameters, Arr::get($product, 'articul'));
-      $this->retailParameter->setArticul($parameters, Arr::get($product, 'id'));
-      $this->retailParameter->setAvailable($parameters, Arr::get($offer, 'dump'));
-      $this->retailParameter->setParameter($parameters, Arr::get($product, 'vendor_code'), 'Код производителя', 'vendor');
+    //$this->retailParameter->setArticul($parameters, Arr::get($offer, 'articul'));
+    //$this->retailParameter->setArticul($parameters, Arr::get($product, 'articul'));
+    $this->retailParameter->setArticul($parameters, Arr::get($product, 'id'));
+    $this->retailParameter->setAvailable($parameters, Arr::get($offer, 'dump'));
+    $this->retailParameter->setParameter($parameters, Arr::get($product, 'vendor_code'), 'Код производителя', 'vendor');
 
-      //if ($value = Arr::get($parameters, ProductOfferParam::SIZE_INT))
-        //$this->retailParameter->setSize($parameters, $value);
+    //if ($value = Arr::get($parameters, ProductOfferParam::SIZE_INT))
+    //$this->retailParameter->setSize($parameters, $value);
 
-      $ret['params'] = $parameters;
-    }
+    $ret['params'] = $parameters;
+  }
 
   protected function buildAssociationIdList(array $structure, $productId)
   {
@@ -368,31 +383,31 @@ class RetailCrmOfferIterator extends SqlIterator
     $offerList = $this->daoOffer->getOffersByAttributes(['product_id' => $this->keys]);
 
     $offerKeys = [];
-    if ($offerList)
+    if( $offerList )
     {
-        foreach ($offerList as $item)
-        {
-            $this->offersGroupByProduct[$item['product_id']][$item['id']] = $item;
-            $offerKeys[$item['id']] = $item['id'];
-        }
+      foreach($offerList as $item)
+      {
+        $this->offersGroupByProduct[$item['product_id']][$item['id']] = $item;
+        $offerKeys[$item['id']] = $item['id'];
+      }
     }
 
-    if (!empty($offerKeys))
+    if( !empty($offerKeys) )
     {
-        $opList = $this->daoOfferParameter->getParametersByAttributes(['offer_id' => $offerKeys, 'param_id' => array_keys($this->paramNameList)]);
-        foreach ($opList as $item)
-        {
-            $value = !empty($item['variant_id']) ? Arr::getValue($this->variants, [$item['variant_id'], 'name']) : $item['value'];
-            $paramId = $item['param_id'];
-            $offerId = $item['offer_id'];
-            $paramName = Arr::get($this->paramNameList, $paramId);
+      $opList = $this->daoOfferParameter->getParametersByAttributes(['offer_id' => $offerKeys, 'param_id' => array_keys($this->paramNameList)]);
+      foreach($opList as $item)
+      {
+        $value = !empty($item['variant_id']) ? Arr::getValue($this->variants, [$item['variant_id'], 'name']) : $item['value'];
+        $paramId = $item['param_id'];
+        $offerId = $item['offer_id'];
+        $paramName = Arr::get($this->paramNameList, $paramId);
 
-            $this->offerParametersGroupByOffer[$offerId][$paramId] = [
-                'code' => $paramName['key'],
-                'name' => $paramName['name'],
-                'value' => $value,
-            ];
-        }
+        $this->offerParametersGroupByOffer[$offerId][$paramId] = [
+          'code' => $paramName['key'],
+          'name' => $paramName['name'],
+          'value' => $value,
+        ];
+      }
     }
   }
 

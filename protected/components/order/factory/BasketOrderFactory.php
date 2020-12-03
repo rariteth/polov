@@ -167,7 +167,6 @@ class BasketOrderFactory
     $product->setDiscount($element->getRealDiscountPrice());
     $product->setCount($element->collectionAmount);
 
-
     $product->setOwnerId($element->id);
     $product->setType(get_class($element));
     $product->setUrl($element->getUrl());
@@ -180,6 +179,8 @@ class BasketOrderFactory
       $product->setPartitionId($productModel->partition->id);
 
     $product->setProductId($productModel->id);
+
+    $product->setPropertyValue('unitId', $productModel->unit);
 
     $image = $element->getImage();
     $product->setImage($image ? $image->pre : '');

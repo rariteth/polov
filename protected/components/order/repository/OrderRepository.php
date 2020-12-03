@@ -327,6 +327,7 @@ class OrderRepository implements IOrderRepository
     foreach($productsData as $orderProductId => $item)
     {
       $product = Product::createFromArray($item);
+      $product->setPropertiesFromJson($item['properties']);
 
       if( isset($productsHistoryData[$orderProductId]) )
       {
@@ -353,6 +354,8 @@ class OrderRepository implements IOrderRepository
         $products[$productId]->items()->addItem($productItem);
       }
     }
+
+    $this->setUnits($products, $productsData);
 
     return $products;
   }
@@ -431,5 +434,29 @@ class OrderRepository implements IOrderRepository
     }
 
     return $order;
+  }
+
+  /**
+   * @param Product[] $products
+   * @param array $productsData
+   *
+   * @throws \Exception
+   */
+  protected function setUnits(array $products)
+  {
+    $daoUnits = new \DaoCommon('{{product_unit}}');
+    $units = Arr::indexBy($daoUnits->getAll(), 'id');
+
+    array_walk($products, function (Product $product) use($units) {
+       if( $unitId = $product->getProperty('unitId'))
+       {
+         if($unitData = Arr::get($units, $unitId))
+         {
+           $product->getUnit()->setId($unitData['id']);
+           $product->getUnit()->setName($unitData['name']);
+           $product->getUnit()->setRetailCrmCode($unitData['retailcrm_code']);
+         }
+       }
+    });
   }
 }

@@ -89,7 +89,7 @@ class RetailCrmDataManager
       if( $onTimeDeliveryPrice = $order->getCustomField('onTimeDeliveryPrice') )
         $data['delivery']['netCost'] = $onTimeDeliveryPrice;
 
-      $data['shipmentStore'] = $order->getDelivery()->getPickpointId();
+      //$data['shipmentStore'] = $order->getDelivery()->getPickpointId();
     }
 
     if( !$order->getPayment()->isEmpty() )
@@ -182,6 +182,14 @@ class RetailCrmDataManager
       $productData[$index]['discountManualAmount'] = $product->getDiscount();
       $productData[$index]['quantity'] = $product->getCount();
       $productData[$index]['productName'] = $product->getName();
+
+      if($unitCode = $product->getUnit()->getRetailCrmCode())
+      {
+        $productData[$index]['unit'] = [
+          'code' => $unitCode
+        ];
+      }
+
       $productData[$index]['properties'] = [];
       $this->setParameters($productData[$index]['properties'], $product);
       $this->setOptions($productData, $index, $product);

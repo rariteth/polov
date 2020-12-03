@@ -62,6 +62,7 @@ class OrderDataMapper
       'count' => $product->getCount(),
       'discount' => $product->getDiscount(),
       'sum' => $product->getSum(),
+      'properties' => $product->getPropertiesJson()
     ];
   }
 

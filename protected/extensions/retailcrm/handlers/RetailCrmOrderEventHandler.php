@@ -7,6 +7,7 @@
  */
 namespace argilla\ext\retailCrm\handlers;
 
+use argilla\ext\retailCrm\components\RetailCrmHelper;
 use argilla\order\repository\OrderRepository;
 use League\Event\AbstractListener;
 use League\Event\EventInterface;
@@ -16,19 +17,12 @@ class RetailCrmOrderEventHandler extends AbstractListener
 {
   /**
    * @param EventInterface $event
-   * @param \argilla\order\entity\Order $param
+   * @param \argilla\order\entity\Order $order
    *
    * @throws \CException
    */
-  public function handle(EventInterface $event, $param = null)
+  public function handle(EventInterface $event, $order = null)
   {
-    $retailCrmManager = new RetailCrmApi(true);
-    $retailCrmManager->createOrder($param);
-
-    if( $param->getRetailCrmId() )
-    {
-      $repository = new OrderRepository();
-      $repository->updateOrder($param);
-    }
+    RetailCrmHelper::getInstance()->sendOrderToRetail($order);
   }
 }

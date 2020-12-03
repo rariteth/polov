@@ -216,7 +216,8 @@ class OrderService
     if( $isSubmitAndValid )
     {
       $order = $this->saveOrder($order);
-      $this->basket->clear();
+      if( !env('APP_DISABLE_CLEAR_ORDER', false) )
+        $this->basket->clear();
 
       Yii::app()->session['orderSuccess'] = true;
       Yii::app()->session['orderId'] = $order->getId();

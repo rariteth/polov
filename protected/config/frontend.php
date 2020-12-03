@@ -121,10 +121,6 @@ $config = [
       'class' => 'frontend.components.metatag.Meta',
     ],
 
-    'eventManager' => [
-      'class' => 'frontend.components.event.EventManager',
-    ],
-
     'session' => [
       'timeout' => 60 * 60 * 24 * 30, // месяц
       'cookieParams' => [

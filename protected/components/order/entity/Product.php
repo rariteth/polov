@@ -8,6 +8,8 @@
 
 namespace argilla\order\entity;
 
+use argilla\core\property\PropertyJsonTrait;
+use argilla\core\property\PropertyTrait;
 use argilla\order\factory\ConfigurationTrait;
 
 /**
@@ -25,6 +27,8 @@ class Product implements \JsonSerializable
 {
   use ConfigurationTrait;
   use GetSetTrait;
+  use PropertyTrait;
+  use PropertyJsonTrait;
 
   /** @var integer */
   protected $id;
@@ -75,6 +79,8 @@ class Product implements \JsonSerializable
 
   protected $productId;
 
+  protected $unit;
+
   public function __construct()
   {
     $this->setId(null);
@@ -91,6 +97,7 @@ class Product implements \JsonSerializable
     $this->setGuid(null);
     $this->setProductId(null);
     $this->itemCollection = new ProductItemCollection();
+    $this->unit = new Unit();
   }
 
   public function calcSum()
@@ -423,5 +430,15 @@ class Product implements \JsonSerializable
     $this->productId = $productId;
 
     return $this;
+  }
+
+  public function getUnit(): Unit
+  {
+    return $this->unit;
+  }
+
+  public function setUnit(Unit $unit): void
+  {
+    $this->unit = $unit;
   }
 }

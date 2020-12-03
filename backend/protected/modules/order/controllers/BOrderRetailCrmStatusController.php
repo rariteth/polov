@@ -54,6 +54,18 @@ class BOrderRetailCrmStatusController extends BController
     Yii::app()->end();
   }
 
+  public function actionSendToRetail($id)
+  {
+    $orderRepository = new \argilla\order\repository\OrderRepository();
+    if( !($order = $orderRepository->getOrderById($id)) )
+      throw new Http404Exception();
+
+    \argilla\ext\retailCrm\components\RetailCrmHelper::getInstance()->sendOrderToRetail($order);
+
+    if( !headers_sent() )
+      $this->redirect(Yii::app()->request->urlReferrer);
+  }
+
   private function getDaoRetailStatus()
   {
     return new DaoCommon('{{retailcrm_status}}');

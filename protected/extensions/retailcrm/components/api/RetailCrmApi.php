@@ -25,6 +25,8 @@ Yii::import('frontend.share.helpers.Arr');
 
 class RetailCrmApi
 {
+  protected $endRequest;
+
   /**
    * @var RetailCrmLogger
    */
@@ -61,11 +63,14 @@ class RetailCrmApi
    *
    * @param bool $catchErrors
    * @param bool $showDisplayErrors - выводить ошибки в выходной поток, а не только в лог
+   * @param bool $endRequest - отдвать браузеру ответ перед созданием заказав, и дальше рабоатать в фоне
    *
    * @throws CException
    */
-  public function __construct($catchErrors = false, $showDisplayErrors = true)
+  public function __construct($catchErrors = false, $showDisplayErrors = true, $endRequest = true)
   {
+    $this->endRequest = $endRequest;
+
     $this->logger = new RetailCrmLogger('retail_crm.log', $catchErrors, false);
     $this->logger->showLog = $showDisplayErrors;
 
@@ -100,7 +105,8 @@ class RetailCrmApi
     if( $this->config->isDisabled() )
       return;
 
-    Utils::finishRequest();
+    if( $this->endRequest )
+      Utils::finishRequest();
 
     try
     {
@@ -131,7 +137,8 @@ class RetailCrmApi
     if( $this->config->isDisabled() )
       return;
 
-    Utils::finishRequest();
+    if( $this->endRequest )
+      Utils::finishRequest();
 
     try
     {

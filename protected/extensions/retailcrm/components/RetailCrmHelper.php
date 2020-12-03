@@ -1,9 +1,14 @@
 <?php
+
 namespace argilla\ext\retailCrm\components;
 
 use argilla\core\traits\Singleton;
+use argilla\ext\retailCrm\components\api\RetailCrmApi;
+use argilla\order\entity\Order;
+use argilla\order\repository\OrderRepository;
 use Arr;
 use BActiveForm;
+use Yii;
 
 /**
  * Class RetailCrmHelper
@@ -42,6 +47,39 @@ class RetailCrmHelper
     ], $index);
   }
 
+  public function mergeGridColumnSend(&$columns, $index)
+  {
+    if( !env('RETAILCRM_ENABLED') )
+      return;
+
+    Arr::insertAfter($columns, 'retail_crm_id', [
+      'name' => 'retail_crm_id',
+      'header' => 'RetailCrm Id',
+      'class' => 'BConditionDataColumn',
+      'htmlOptions' => ['class' => 'button-column'],
+      'columns' => [
+        [
+          'class' => 'CLinkColumn',
+          'urlExpression' => 'Yii::app()->createUrl("order/orderRetailCrmStatus/SendToRetail", ["id" => $data->id])',
+          'labelExpression' => '',
+          'linkHtmlOptions' => [
+            'class' => 'update btn btn-primary btn-flat btn-xs fa fa-send',
+            'rel' => 'tooltip',
+            //'target' => '_blank',
+            'title' => 'Отправить заказ в RetailCrm'
+          ],
+        ],
+        [
+          'class' => 'CLinkColumn',
+          'linkHtmlOptions' => ['target' => '_blank'],
+          'urlExpression' => '$data->retail_crm_url',
+          'labelExpression' => '"$data->retail_crm_id"'
+        ],
+      ],
+      'condition' => '($data->retail_crm_id) ? 1 : 0;'
+    ], $index);
+  }
+
   public function fromElement(BActiveForm $form, $model, $list, $htmlOptions = [])
   {
     if( !env('RETAILCRM_ENABLED') )
@@ -53,5 +91,18 @@ class RetailCrmHelper
     }
 
     return $form->dropDownListDefaultRow($model, 'retailcrm_code', $list, $htmlOptions);
+  }
+
+  public function sendOrderToRetail(Order $order)
+  {
+    $isFrontend = Yii::app()->params['mode'] == 'frontend';
+    $retailCrmManager = new RetailCrmApi($isFrontend, false, $isFrontend);
+    $retailCrmManager->createOrder($order);
+
+    if( $order->getRetailCrmId() )
+    {
+      $repository = new OrderRepository();
+      $repository->updateOrder($order);
+    }
   }
 }

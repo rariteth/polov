@@ -14,6 +14,7 @@ return [
 
   'preload' => [
     'log',
+    'eventManager'
   ],
 
   'import' => [
@@ -75,6 +76,10 @@ return [
   ],
 
   'components' => [
+
+    'eventManager' => [
+      'class' => 'frontend.components.event.EventManager',
+    ],
 
     'db' => [
       'connectionString' => 'mysql:host='.env('DB_HOST', 'argilla').';dbname='.env('DB_NAME', 'argilla'),

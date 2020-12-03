@@ -38,6 +38,7 @@ Yii::import('frontend.models.product.components.RelatedProductData');
  * @property string $vendor_code
  * @property string $model
  * @property integer $day_offer
+ * @property integer $unit
  * @property integer $unit_in_pack
  * @property float $value_in_pack
  * @property integer $min_order_count

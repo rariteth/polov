@@ -11,44 +11,49 @@ class BOrderController extends BController implements \argilla\core\grid\abstrac
   {
     $model = $this->createFilterModel();
 
+    $columns = [
+      array('name' => 'id', 'class' => 'BPkColumn'),
+      array('name' => 'date_create', 'class' => 'BDatePickerColumn'),
+      array(
+        'name' => 'userProfile',
+        'value' => '$data->user ? $data->user->getFullName() : $data->name',
+        'attribute' => 'user_id',
+        'class' => 'BOrderUserColumn',
+        'iframeAction' => '/user/BFrontendUser/update',
+        'htmlOptions' => array('class' => 'span3')
+      ),
+
+      array('name' => 'email', 'filter' => false),
+      array('name' => 'phone', 'filter' => false),
+
+      array('name' => 'comment', 'filter' => false, 'value' => 'Utils::stripText($data->comment, 50)'),
+      array('name' => 'type', 'htmlOptions' => array('class' => 'span2'), 'value' => 'isset($data->typeLabel[$data->type]) ? $data->typeLabel[$data->type] : $data->type', 'filter' => false),
+      array('name' => 'totalSum', 'class' => 'BOrderPopupColumn', 'type' => 'number', 'iframeAction' => '/order/BOrder/orderProducts', 'filter' => false),
+
+      array(
+        'name' => 'status_id',
+        'class' => 'OnFlyEditField',
+        'dropDown' => BOrderStatus::model()->listData('id', 'name', new CDbCriteria(array('order' => 'id'))),
+        'value' => '$data->status ? $data->status->name : ""',
+        'filter' => BOrderStatus::model()->listData('id', 'name', new CDbCriteria(array('order' => 'id'))),
+      ),
+
+      //array('name' => 'date_export', 'header' => 'Дата выгрузки', 'filter' => false),
+
+      array(
+        'class' => 'BOrderButtonColumn',
+        'template' => '{setUser} {update} {delete}',
+      )
+    ];
+
+
+    \argilla\ext\retailCrm\components\RetailCrmHelper::getInstance()->mergeGridColumnSend($columns, 8);
+
+
     $properties = [
       'filter' => $model,
       'dataProvider' => $model->search(),
-      'columns' => array(
-        array('name' => 'id', 'class' => 'BPkColumn'),
-        array('name' => 'date_create', 'class' => 'BDatePickerColumn'),
-
-        array(
-          'name' => 'userProfile',
-          'value' => '$data->user ? $data->user->getFullName() : $data->name',
-          'attribute' => 'user_id',
-          'class' => 'BOrderUserColumn',
-          'iframeAction' => '/user/BFrontendUser/update',
-          'htmlOptions' => array('class' => 'span3')
-        ),
-
-        array('name' => 'email', 'filter' => false),
-        array('name' => 'phone', 'filter' => false),
-
-        array('name' => 'comment', 'filter' => false, 'value' => 'Utils::stripText($data->comment, 50)'),
-        array('name' => 'type', 'htmlOptions' => array('class' => 'span2'), 'value' => 'isset($data->typeLabel[$data->type]) ? $data->typeLabel[$data->type] : $data->type', 'filter' => false),
-        array('name' => 'totalSum', 'class' => 'BOrderPopupColumn', 'type' => 'number', 'iframeAction' => '/order/BOrder/orderProducts', 'filter' => false),
-
-        array(
-          'name' => 'status_id',
-          'class' => 'OnFlyEditField',
-          'dropDown' => BOrderStatus::model()->listData('id', 'name', new CDbCriteria(array('order' => 'id'))),
-          'value' => '$data->status ? $data->status->name : ""',
-          'filter' => BOrderStatus::model()->listData('id', 'name', new CDbCriteria(array('order' => 'id'))),
-        ),
-
-        array('name' => 'date_export', 'header' => 'Дата выгрузки', 'filter' => false),
-
-        array(
-          'class' => 'BOrderButtonColumn',
-          'template' => '{setUser} {update} {delete}',
-        ),
-      )
+      'columns' => $columns
     ];
 
     return \argilla\core\grid\ImportGridFactory::createImportGrid(BOrderGridView::class, $properties);

@@ -7,7 +7,7 @@
           Вы потратите не&nbsp;более <span class="orange">1&nbsp;минуты</span> на&nbsp;тест!
         </h1>
         <div class="quiz-page__caption subcaption" v-show="currentQuestion == 7">
-          Выберите один или несколько вариантов покрытия
+          Выберите один или несколько вариантов покрытия<br><br>
         </div>
         <div class="quiz-widget__container">
           <div class="quiz-widget__content">
@@ -250,27 +250,29 @@
                 </div>
               </fieldset>
               <fieldset class="quiz-widget__page" style="display: none" v-show="currentQuestion == 7">
-                <div class="quiz-widget__vitrine vitrine vitrine--compact">
-                  <?php for ($i = 0; $i < 10; $i++) {?>
-                    <label class="product checkbox js-checkbox">
-                      <div class="product__image">
-                        <img src="/f/product-<?php echo ($i % 4 + 1)?>.jpg" alt="">
-                      </div>
-                      <div class="product__name">
-                        SPC винил Alpine Floor Grand Sequoia ECO 11-5 Камфора
-                      </div>
-                      <div class="product__footer">
-                        <div class="product__price">
-                          <div class="old-price">2 999 руб.</div>
-                          <div class="price">1 999 руб.</div>
+                <div class="quiz-widget__vitrine js-scrollbar">
+                  <div class="vitrine vitrine--compact">
+                    <?php for ($i = 0; $i < 10; $i++) {?>
+                      <label class="product checkbox js-checkbox">
+                        <div class="product__image">
+                          <img src="/f/product-<?php echo ($i % 4 + 1)?>.jpg" alt="">
                         </div>
-                        <div class="product__unit">
-                          /м&sup2;
+                        <div class="product__name">
+                          SPC винил Alpine Floor Grand Sequoia ECO 11-5 Камфора
                         </div>
-                      </div>
-                      <input type="checkbox">
-                    </label>
-                  <?php } ?>
+                        <div class="product__footer">
+                          <div class="product__price">
+                            <div class="old-price">2 999 руб.</div>
+                            <div class="price">1 999 руб.</div>
+                          </div>
+                          <div class="product__unit">
+                            /м&sup2;
+                          </div>
+                        </div>
+                        <input type="checkbox">
+                      </label>
+                    <?php } ?>
+                  </div>
                 </div>
               </fieldset>
             </form>

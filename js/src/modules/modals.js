@@ -60,4 +60,12 @@ $(function() {
   if (IS_TOUCH_DEVICE) {
     $(document).tooltip('disable');
   }
+
+  $(window).resize(function() {
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      $(document).tooltip('disable');
+    } else {
+      $(document).tooltip('enable');
+    }
+  });
 });

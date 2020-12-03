@@ -34,4 +34,8 @@ return [
   EventManager::ORDER_AFTER_UPDATE => [
 
   ],
+
+  \argilla\ext\retailCrm\handlers\Events::MAKE_XML_OFFER => [
+    new \site\polov\events\RetailCrmOfferHandler()
+  ]
 ];

@@ -9,6 +9,7 @@
 namespace argilla\ext\retailCrm\components\xml;
 
 use argilla\ext\retailCrm\components\RetailCrmHelper;
+use argilla\ext\retailCrm\handlers\Events;
 use \Yii, \CEvent;
 
 Yii::import('frontend.share.components.dao.*');
@@ -142,7 +143,7 @@ class RetailCrmOfferIterator extends SqlIterator
   {
     $productId = $product['id'];
 
-    $ret = [
+    $retailOffer = [
       'id' => RetailCrmHelper::getInstance()->createOfferId($productId),
       'xmlId' => $product['sync_id'],
       'productId' => RetailCrmHelper::getInstance()->createProductId($productId),
@@ -158,13 +159,17 @@ class RetailCrmOfferIterator extends SqlIterator
     ];
 
     if( isset($product['purchase_price']) )
-      $ret['purchasePrice'] = round($product['purchase_price']);
+      $retailOffer['purchasePrice'] = round($product['purchase_price']);
 
-    $this->fillProductParameters($product, $ret);
+    $this->fillProductParameters($product, $retailOffer);
 
-    $this->setUnit($ret, $product);
+    $this->setUnit($retailOffer, $product);
 
-    return $ret;
+    $arrayObject = new \ArrayObject($retailOffer);
+    Yii::app()->eventManager->trigger(Events::MAKE_XML_OFFER, $arrayObject, $product);
+    $retailOffer = $arrayObject->getArrayCopy();
+
+    return $retailOffer;
   }
 
   protected function buildOfferOffer($product, $offer)
@@ -172,7 +177,7 @@ class RetailCrmOfferIterator extends SqlIterator
     $productId = $product['id'];
     $offerId = $offer['id'];
 
-    $ret = [
+    $retailOffer = [
       'id' => RetailCrmHelper::getInstance()->createOfferId($offerId),
       'productId' => RetailCrmHelper::getInstance()->createProductId($productId),
       'price' => $this->getPrice($product, $offer),
@@ -187,18 +192,22 @@ class RetailCrmOfferIterator extends SqlIterator
     ];
 
     if( !empty($offer['sync_id']) )
-      $ret['xmlId'] = $offer['sync_id'];
+      $retailOffer['xmlId'] = $offer['sync_id'];
 
     if( isset($offer['purchase_price']) )
-      $ret['purchasePrice'] = round($offer['purchase_price']);
+      $retailOffer['purchasePrice'] = round($offer['purchase_price']);
     elseif( isset($product['purchase_price']) )
-      $ret['purchasePrice'] = round($product['purchase_price']);
+      $retailOffer['purchasePrice'] = round($product['purchase_price']);
 
-    $this->fillOfferParameters($product, $offer, $ret);
+    $this->fillOfferParameters($product, $offer, $retailOffer);
 
-    $this->setUnit($ret, $product);
+    $this->setUnit($retailOffer, $product);
 
-    return $ret;
+    $arrayObject = new \ArrayObject($retailOffer);
+    Yii::app()->eventManager->trigger(Events::MAKE_XML_OFFER, $arrayObject, $product, $offer);
+    $retailOffer = $arrayObject->getArrayCopy();
+
+    return $retailOffer;
   }
 
   protected function setUnit(&$item, $product)

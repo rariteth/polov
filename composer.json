@@ -51,7 +51,8 @@
             "argilla\\elasticSearch\\": "protected/modules/elasticSearch/",
             "backend\\dashboard\\": "backend/protected/components/dashboard/",
             "backend\\order\\widgets\\": "backend/protected/modules/order/widgets/",
-            "backend\\product\\widgets\\": "backend/protected/modules/product/widgets/"
+            "backend\\product\\widgets\\": "backend/protected/modules/product/widgets/",
+            "site\\": "protected/"
         }
     },
     "require-dev": {

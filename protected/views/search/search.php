@@ -6,14 +6,74 @@
  * @var CDataProvider $dataProvider
  */
 ?>
-<div class="wrapper wide">
-  <?php $this->renderPartial('/_breadcrumbs'); ?>
+<div class="catalogue-page">
+  <div class="wrapper">
+    <?php $this->renderPartial('/_breadcrumbs');?>
+  </div>
 
-  <?php if( $dataProvider && $dataProvider->itemCount > 0 ) { ?>
-    <h1 class="h1 light m20">Результаты поиска по запросу: <?php echo $query?> <span class="caption-amount">Найдено <?php echo $dataProvider->totalItemCount; ?></span></h1>
+  <?php if (isset($model->brag) && !empty($model->brag)) { ?>
+    <div class="attention-block">
+      <div class="attention-block--content">
+        <?php echo $model->brag; ?>
+      </div>
+    </div>
   <?php } ?>
+
+  <div class="wrapper">
+    <?php if( $dataProvider && $dataProvider->itemCount > 0 ) { ?>
+      <h1 class="catalogue-page__caption caption">Результаты поиска по запросу: <?php echo $query?> <span class="caption-amount">Найдено <?php echo $dataProvider->totalItemCount; ?></span></h1>
+    <?php } ?>
+  </div>
+
+  <div class="wrapper">
+
+    <div class="catalogue-page__layout">
+      <?php $this->renderPartial('/product/filter/_filters', $_data_);?>
+
+      <?php if( $dataProvider->totalItemCount != 0 ) {?>
+        <div class="catalogue-page__content">
+            <?php $this->widget('FListView', [
+              'id' => 'product_list',
+              'pagerContainerTag' => null,
+              'itemsCssClass' => 'vitrine  vitrine--catalogue',
+              'dataProvider' => $dataProvider,
+              'template' => ' {sorter} {items} <div class="catalogue-page__pager">{pager}</div>',
+              'itemView' => '/product/_product_block',
+              'ajaxUpdate' => 'filter-aside',
+              'enableHistory' => true,
+              'ajaxType' => 'POST',
+              'pager' => [
+                'class' => 'IASPager',
+                'maxButtonCount' => 10,
+                'itemsContainer' => '.vitrine',
+                'showButtonNextAfter' => 0
+              ]
+            ]);
+            ?>
+        </div>
+      <?php } else {?>
+        <div class="text-container" style="margin-top: 30px;">
+          <p>По запросу <span class="bb"><?php echo $query?></span> совпадений не найдено.</p>
+        </div>
+      <?php }?>
+      <?php if(!$dataProvider) { ?>
+        <div class="text-container"><p>Введите запрос</p></div>
+      <?php } ?>
+
+    </div>
+
+  </div>
+
 </div>
 
+<?php $this->renderOverride('_subscribe', $_data_);?>
+
+<?php // Критические стили для текущей страницы ?>
+<?php Yii::app()->css->head('catalogue-critical.css')?>
+<?php Yii::app()->css->head('filter-critical.css')?>
+<?php Yii::app()->css->head('vitrine-critical.css')?>
+
+<?php /*
 <div class="search-page">
   <?php if($dataProvider && $dataProvider->itemCount > 0 ) { ?>
     <?php $this->widget('FListView', array(
@@ -67,3 +127,5 @@
     });
 </script>
 <?php } ?>
+
+ */?>

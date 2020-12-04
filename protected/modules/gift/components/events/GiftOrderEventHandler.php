@@ -19,6 +19,8 @@ class GiftOrderEventHandler extends \League\Event\AbstractListener
     foreach($gifts as $gift)
     {
       $gift->price = 0;
+      $gift->discount = 0;
+      $gift->discountPercent = 0;
       $gift->setType(Gift::class);
       $products[] = $gift;
     }

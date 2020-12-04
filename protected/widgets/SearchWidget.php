@@ -56,68 +56,17 @@ class SearchWidget extends CWidget
           // position: { my : 'left top+4', collision: 'flip flip' },
           appendTo: '#search-results',
           source: function(query, setData) {
-            // var array = [];
-            // $.post('".$this->url."', {'query' : query.term}, function(resp) {
-            //   for(i in resp)
-            //   {
-            //     array.push({
-            //       label : resp[i].label,
-            //       value : resp[i].value,
-            //       url : resp[i].url
-            //     });
-            //   }
-            //   setData(array);
-            // }, 'json');
-            array = [
-              {
-                label: 'SPC винил Alpine Floor Grand Sequoia ECO 11-5 Камфора',
-                price: 1999,
-                oldPrice: 2999,
-                unit: '/м&sup2;',
-                img: '/f/product-1.jpg',
-                url: '/'
-              },
-              {
-                label: 'SPC винил Alpine Floor Grand Sequoia ECO 11-5 Камфора',
-                price: 1999,
-                oldPrice: 2999,
-                unit: '/м&sup2;',
-                img: '/f/product-1.jpg',
-                url: '/'
-              },
-              {
-                label: 'SPC винил Alpine Floor Grand Sequoia ECO 11-5 Камфора',
-                price: 1999,
-                oldPrice: 2999,
-                unit: '/м&sup2;',
-                img: '/f/product-1.jpg',
-                url: '/'
-              },
-              {
-                label: 'SPC винил Alpine Floor Grand Sequoia ECO 11-5 Камфора',
-                price: 1999,
-                oldPrice: 2999,
-                unit: '/м&sup2;',
-                img: '/f/product-1.jpg',
-                url: '/'
-              },
-              {
-                label: 'SPC винил Alpine Floor Grand Sequoia ECO 11-5 Камфора',
-                price: 1999,
-                oldPrice: 2999,
-                unit: '/м&sup2;',
-                img: '/f/product-1.jpg',
-                url: '/'
-              },
-              {
-                label: 'SPC винил Alpine Floor Grand Sequoia ECO 11-5 Камфора',
-                price: 1999,
-                oldPrice: 2999,
-                unit: '/м&sup2;',
-                img: '/f/product-1.jpg',
-                url: '/'
-              }
-            ];
+             var array = [];
+             $.post('".$this->url."', {'query' : query.term}, function(resp) {
+               $('#".$this->id."').data('counter', resp.count);
+               for(i in resp.items)
+               {
+                 array.push(resp.items[i]);
+               }
+               setData(array);
+             }, 'json');
+           
+            console.log(array);
             setData(array);
           },
           select: function( event, ui ) {
@@ -142,9 +91,11 @@ class SearchWidget extends CWidget
     Yii::app()->clientScript->registerScript('ScriptAutocompletePath', "
       function autocompletePatch() {
         $.ui.autocomplete.prototype._renderItem = function (ul, item) {
-          return $('<li>').append($('<a class=\"item\">').html(
-            '<div class=\"item__image\"><img src=\"' + item.img + '\"></div><div class=\"item__content\"><div class=\"item__caption\">' + item.label + '</div><div class=\"item__old-price\">' + item.oldPrice + 'руб.</div><div class=\"item__price\">' + item.price + 'руб.<span class=\"item__unit\">' + item.unit + '</span></div></div>'
-          )).appendTo(ul);
+          var html = '<div class=\"item__image\"><img src=\"' + item.img + '\"></div><div class=\"item__content\"><div class=\"item__caption\">' + item.label + '</div>';
+          if(item.oldPrice)
+            html += '<div class=\"item__old-price\">' + item.oldPrice + 'руб.</div>';
+          html += '<div class=\"item__price\">' + item.price + ' руб.<span class=\"item__unit\">' + item.unit + '</span></div></div>'; 
+          return $('<li>').append($('<a class=\"item\">').html(html)).appendTo(ul);
         };
         $.ui.autocomplete.prototype._renderMenu = function(ul, items) {
           var self = this;

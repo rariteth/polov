@@ -29,11 +29,12 @@ class SearchController extends FController
     //$dataSearch = $this->getData($query);
 
     //Yii::app()->filter->changeStorageType('session');
-    $filter = Yii::app()->filter->createByGroups(['search'], 'search');
+    //$filter = Yii::app()->filter->createByGroups(['search'], 'search');
+    $filter = Yii::app()->filter->createCommon();
 
     try
     {
-      $criteria = $this->createElasticCriteria($query, 500);
+      $criteria = $this->createElasticCriteria($query, 1000);
       $searchOrder = $criteria->order;
       $criteria->order = null;
 
@@ -48,7 +49,7 @@ class SearchController extends FController
     }
     catch(Exception $exception)
     {
-      $dataProvider  = new CArrayDataProvider([]);
+      $dataProvider = new CArrayDataProvider([]);
     }
 
     $data = [
@@ -73,17 +74,23 @@ class SearchController extends FController
 
     if( Yii::app()->request->isAjaxRequest && !empty($query) )
     {
-     // $dataSearch = $this->getData($query, 10);
-      $dataSearch = $this->getDataElastic($query, 10);
+      $dataSearch = $this->getDataElastic($query, 1000);
+      $data = [
+        'count' => $dataSearch->totalItemCount,
+        'items' => []
+      ];
 
-      $data = array();
-
+      /** @var Product $product */
       foreach($dataSearch->getData() as $product)
       {
-        $data[] = array(
-          'label' => $this->createTemplate($product, $query),
+        $data['items'][] = array(
+          'label' => $this->markKeyword($product->getHeader(), $query),//$this->createTemplate($product, $query),
           'value' => $product->name,
           'url' => $product->getUrl(),
+          'price' => PriceHelper::price($product->getPrice()),
+          'oldPrice' => PriceHelper::isNotEmpty($product->getPriceOld()) ?  PriceHelper::price($product->getPriceOld()) : null,
+          'unit' => $product->unit ? ViewHelper::unit($product->unit) : '',
+          'img' => $product->getImage()->pre,
         );
       }
 
@@ -145,6 +152,7 @@ class SearchController extends FController
     $productList->pagination->validateCurrentPage = false;
     $productList->pagination->pageSize = 60;
     Product::model()->resetScope()->setDbCriteria($criteria);
+
     $dataProvider = $productList->getDataProvider();
 
     return $dataProvider;

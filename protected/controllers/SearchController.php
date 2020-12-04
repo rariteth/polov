@@ -29,8 +29,7 @@ class SearchController extends FController
     //$dataSearch = $this->getData($query);
 
     //Yii::app()->filter->changeStorageType('session');
-    //$filter = Yii::app()->filter->createByGroups(['search'], 'search');
-    $filter = Yii::app()->filter->createCommon();
+    $filter = Yii::app()->filter->createByGroups(['search'], 'search');
 
     try
     {

@@ -8,6 +8,7 @@
 
 namespace argilla\order\factory;
 
+use argilla\core\property\PropertiesListInterface;
 use argilla\deliveryCalculator\interfaces\IOrderDeliveryCalculator;
 use argilla\modules\remainder\models\Warehouse;
 use \Yii;
@@ -179,11 +180,18 @@ class BasketOrderFactory
       $product->setPartitionId($productModel->partition->id);
 
     $product->setProductId($productModel->id);
-
     $product->setPropertyValue('unitId', $productModel->unit);
 
     $image = $element->getImage();
     $product->setImage($image ? $image->pre : '');
+
+    if( $productModel instanceof PropertiesListInterface)
+    {
+      foreach($productModel->getPropertiesList() as $name => $value)
+      {
+        $product->setPropertyValue($name, $value);
+      }
+    }
 
     return $product;
   }

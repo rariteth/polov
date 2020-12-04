@@ -1,11 +1,6 @@
 <?php
-/**
- * @author Sergey Glagolev <glagolev@shogo.ru>, Alexey Tatarinov <tatarinov@shogo.ru>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2014 Shogo
- * @license http://argilla.ru/LICENSE
- * @package frontend.models.product
- */
+use argilla\core\property\PropertiesListInterface;
+
 Yii::import('frontend.models.product.components.RelatedProductData');
 /**
  * Class Product
@@ -63,7 +58,7 @@ Yii::import('frontend.models.product.components.RelatedProductData');
  * @mixin OfferBehavior
  * @mixin ColorBehavior
  */
-class Product extends SActiveRecord implements argilla\basket\interfaces\InterfaceBasketElement
+class Product extends SActiveRecord implements argilla\basket\interfaces\InterfaceBasketElement, PropertiesListInterface
 {
   /**
    * @var RelatedProductData
@@ -203,5 +198,29 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
   public function hasGift()
   {
     return $this->has_gift;
+  }
+
+  public function innerCollectionItems()
+  {
+    $retailCrmParams = [];
+
+    return $retailCrmParams;
+  }
+
+  /**
+   * Возврашенные свойства будут записаны в \argilla\order\entity\Product в properties
+   * @return array
+   */
+  public function getPropertiesList(): array
+  {
+    $propertiesList = [];
+
+    if( floatval($this->value_in_pack) > 0 )
+      $propertiesList['value_in_pack'] = $this->value_in_pack;
+
+    if( floatval($this->min_order_count) > 0 )
+      $propertiesList['min_order_count'] = $this->min_order_count;
+
+    return $propertiesList;
   }
 }

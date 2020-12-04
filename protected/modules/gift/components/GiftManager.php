@@ -49,7 +49,8 @@ class GiftManager
 
     $giftIdList = array_unique(array_merge(
       $this->getGiftIdListByProductIdList($productIdList),
-      $this->getGiftIdListByProductIdListThroughGroups($productIdList, $collectionManager->getSumTotal())
+      $this->getGiftIdListByProductIdListThroughGroups($productIdList, $collectionManager->getSumTotal()),
+      $this->getGiftIdListByProductIdListThroughGroups($productIdList, 0)
     ));
 
     return $this->createDataProvider($giftIdList);

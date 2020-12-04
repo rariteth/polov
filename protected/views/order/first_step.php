@@ -6,7 +6,7 @@
  */
 ?>
 
-<?php $this->basket->ui->ajaxUpdate(['ajax-basket-amount', 'ajax-total-price'])?>
+<?php $this->basket->ui->ajaxUpdate(['ajax-basket-amount', 'ajax-total-price', 'ajax-gift'])?>
 
 <div class="order-page">
   <div class="order-page__wrapper wrapper">
@@ -41,7 +41,11 @@
           'htmlOptions' => array('class' => 'order-page--back-link')
         )) */ ?>
 
-        <?php if(Yii::app()->hasModule('gift')) $this->renderPartial('gift/_order_gifts')?>
+        <?php if(Yii::app()->hasModule('gift')) {?>
+          <div id="ajax-gift">
+            <?php $this->renderPartial('gift/_order_gifts')?>
+          </div>
+        <?php }?>
 
         <div class="order-page__summary">
           <table class="order-page__summary-table">

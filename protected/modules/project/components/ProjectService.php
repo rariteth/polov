@@ -36,7 +36,7 @@ class ProjectService
   public function getProjectsDataProvider(string $sectionId = null): \FActiveDataProvider
   {
     $criteria = new CDbCriteria();
-    $criteria->order = 'date DESC, IF(position = 0, 1, 0), position';
+    $criteria->order = 'date DESC, IF(position = 0, 1, 0), position, id DESC';
     if($sectionId)
     {
       if($productIdList = $this->getIdListProductsBySectionId($sectionId))
@@ -59,11 +59,11 @@ class ProjectService
     $nextCriteria->limit = 4;
 
     $previousCriteria = clone $nextCriteria;
-    $nextCriteria->addCondition('date >= '.$project->date);
-    $nextCriteria->order = 'date ASC, IF(position = 0, 1, 0), position ASC';
+    $nextCriteria->addCondition("date >= '{$project->date}'");
+    $nextCriteria->order = 'date ASC, IF(position = 0, 1, 0), position ASC, id ASC';
 
-    $previousCriteria->addCondition('date <= '.$project->date);
-    $previousCriteria->order = 'date DESC, IF(position = 0, 1, 0), position DESC';
+    $previousCriteria->addCondition("date <= '{$project->date}'");
+    $previousCriteria->order = 'date DESC, IF(position = 0, 1, 0), position DESC, id DESC';
 
     $next = Project::model()->visible()->findAll($nextCriteria);
 
@@ -71,8 +71,8 @@ class ProjectService
     {
       $previousCriteria->addNotInCondition('id', \CHtml::listData($next, 'id', 'id'));
       $previousCriteria->limit = $previousCriteria->limit - count($next);
-      $previous = Project::model()->visible()->findAll($previousCriteria);
-      $next = $next + $previous;
+      $previous = array_reverse(Project::model()->visible()->findAll($previousCriteria));
+      $next = array_merge($previous, $next);
     }
 
     return array_reverse($next);

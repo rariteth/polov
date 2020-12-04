@@ -32,7 +32,7 @@ class NewsController extends FController
     return array_merge(parent::behaviors(), [
       'paginationBehavior' => array(
         'class' => 'PaginationBehavior',
-        'pageSizeRange' => [10, PaginationBehavior::IAS => ['label' => 'Все', 'size' => 10]],
+        'pageSizeRange' => [12, PaginationBehavior::IAS => ['label' => 'Все', 'size' => 12]],
         'defaultIndex' => 1
       ),
      'questionFormBehavior' => array('class' => 'QuestionFormBehavior')
@@ -115,10 +115,10 @@ class NewsController extends FController
     $nextCriteria->limit = 4;
 
     $previousCriteria = clone $nextCriteria;
-    $nextCriteria->addCondition('date >= '.$news->date);
+    $nextCriteria->addCondition("date >= '{$news->date}'");
     $nextCriteria->order = 'date ASC, position ASC';
 
-    $previousCriteria->addCondition('date <= '.$news->date);
+    $previousCriteria->addCondition("date <= '{$news->date}'");
     $previousCriteria->order = 'date DESC, position DESC';
 
     $next = News::model()->visible()->findAll($nextCriteria);
@@ -127,8 +127,8 @@ class NewsController extends FController
     {
       $previousCriteria->addNotInCondition('id', \CHtml::listData($next, 'id', 'id'));
       $previousCriteria->limit = $previousCriteria->limit - count($next);
-      $previous = News::model()->visible()->findAll($previousCriteria);
-      $next = $next + $previous;
+      $previous = array_reverse(News::model()->visible()->findAll($previousCriteria));
+      $next = array_merge($previous, $next);
     }
 
     return array_reverse($next);

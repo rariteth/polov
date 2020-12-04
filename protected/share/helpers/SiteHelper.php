@@ -25,4 +25,15 @@ class SiteHelper
       \argilla\collection\ui\BasketUI::BT_ADD_ALWAYS
     );
   }
+
+  public static function getDiscountColorClass($discount)
+  {
+    if( $discount <= 10)
+      return '';
+
+    if( $discount <= 30 )
+      return 'item--discount-red';
+
+    return 'item--discount-purple';
+  }
 }

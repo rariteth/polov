@@ -17,7 +17,7 @@
   </div>
 <?php }?>
 
-<?php if( $data->spec ) { ?>
+<?php /*if( 0 ) { ?>
   <div class="item item--spc hint-anchor">
     <div class="hint-content">
       <p class="bb black m3">Подарок при покупке</p>
@@ -27,7 +27,18 @@
       </p>
     </div>
   </div>
+<?php }*/?>
+
+<?php if( $data->novelty) {?>
+  <div class="item item--new"></div>
 <?php }?>
+<?php if( $data->recommendable ) {?>
+  <div class="item item--recommended"></div>
+<?php }?>
+<?php if( $data->spec) {?>
+  <div class="item item--leader"></div>
+<?php }?>
+
 
 <?php /*
   <div class="item item--samples"></div>
@@ -37,7 +48,7 @@
 
 <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) {?>
   <?php if( $discount = PriceHelper::getEconomyPercent($data->getPriceOld(), $data->getPrice()) ) { ?>
-    <div class="item item--discount">-<?php echo $discount;?>%</div>
+    <div class="item item--discount <?php echo SiteHelper::getDiscountColorClass($discount);?>">-<?php echo $discount;?>%</div>
   <?php }?>
 <?php }?>
 <?php /*

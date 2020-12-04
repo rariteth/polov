@@ -248,12 +248,12 @@ class BProduct extends BActiveRecord
 
       'action' => 'Акция',
       'novelty' => 'Новинка',
-      'spec' => 'Хит продаж',
+      'spec' => 'Лидер продаж',
       'discount' => 'Лучшая цена',
       'free_delivery' => 'Бесплатная доставка',
 
       'model' => 'Модель',
-      'recommendable' => 'Рекомендуем',
+      'recommendable' => 'Рекомендуемое',
       'alt_name' => 'Алт. заголовок',
       'unit_in_pack' => 'Единица',
       'value_in_pack' => 'Кол-во единиц',

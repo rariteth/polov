@@ -161,19 +161,61 @@ class GiftManager
    */
   protected function getGroupList($productIdList, $currentSum = 0): array
   {
+    $giftGroupIdList = $this->getGroupIdListWithAssociation($productIdList);
+
+    $allGroups = $this->getGiftGroupList([], $currentSum);
+    $allIdList = array_map(function (GiftGroup $giftGroup){
+      return $giftGroup->id;
+    }, $allGroups);
+
+    $giftGroupIdList = array_merge($giftGroupIdList, $this->getGroupIdListWithOutAssociation($allIdList));
+
+    return array_filter($allGroups, function (GiftGroup $giftGroup) use ($giftGroupIdList) {
+      return array_search($giftGroup->id, $giftGroupIdList) !== false;
+    });
+  }
+
+  protected function getGroupIdListWithAssociation($productIdList)
+  {
     $criteria = new \CDbCriteria();
     $criteria->select = 'src_id';
     $criteria->addColumnCondition([
       'src_frontend' => GiftGroup::class,
       'dst_frontend' => 'Product',
     ]);
+
     $criteria->addInCondition('dst_id', $productIdList);
     $data = $this->dao->getAssociationsByCriteria($criteria);
     $giftGroupIdList = array_map(function ($item) {
       return $item['src_id'];
     }, $data);
 
-    return $this->getGiftGroupList($giftGroupIdList, $currentSum);
+    return $giftGroupIdList;
+  }
+
+  /**
+   * Выбираем группы которые не привязанные ни к одному товару, значит они будт действовать для всех
+   * @param $allGiftGroupIdList
+   *
+   * @return array
+   */
+  protected function getGroupIdListWithOutAssociation($allGiftGroupIdList)
+  {
+    $criteria = new \CDbCriteria();
+    $criteria->select = 'src_id';
+    $criteria->addColumnCondition([
+      'src_frontend' => GiftGroup::class,
+      'dst_frontend' => 'Product',
+    ]);
+
+    $criteria->addInCondition('src_id', $allGiftGroupIdList);
+
+    $data = $this->dao->getAssociationsByCriteria($criteria);
+    $giftGroupIdList = array_map(function ($item) {
+      return $item['src_id'];
+    }, $data);
+
+    return array_diff($allGiftGroupIdList, $giftGroupIdList);
   }
 
   /**

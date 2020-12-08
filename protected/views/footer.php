@@ -47,7 +47,8 @@
         <div class="footer-menu">
             <?php ViewHelper::menu($this->getMenuBuilder()->getMenu('bottom')) ?>
         </div>
-        <a class="footer__policy-link" href="privacy_policy/">Политика конфиденциальности</a>
+        <div><a class="footer__policy-link" href="/politika_konfidencialnosti/">Политика конфиденциальности</a></div>
+        <div><a class="footer__policy-link" href="/publichnaya_oferta/">Публичная оферта</a></div>
       </div>
 
     </div>

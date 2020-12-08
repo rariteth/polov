@@ -1,5 +1,5 @@
 <?php
-namespace site\polov\events;
+namespace site\events;
 
 use argilla\core\traits\Singleton;
 use Arr;

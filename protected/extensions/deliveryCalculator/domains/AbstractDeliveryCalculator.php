@@ -117,8 +117,18 @@ class AbstractDeliveryCalculator
       return;
     }
 
-    $delivery->setFree(false);
     $delivery->setPrice($deliveryRule->getPrice());
+    if( $dependedSumList = $deliveryRule->getDependentSum() )
+    {
+      $dependedSum = Arr::reset(array_filter($dependedSumList, function ($data) use($sum) {
+        return intval($data['from']) <= $sum && intval($data['to']) > $sum;
+      }));
+
+      if( $dependedSum )
+        $delivery->setPrice($dependedSum['price']);
+    }
+
+    $delivery->setFree(false);
     $delivery->setMaxPeriod($deliveryRule->getMaxPeriod());
     $delivery->setMinPeriod($deliveryRule->getMinPeriod());
   }
@@ -214,6 +224,12 @@ class AbstractDeliveryCalculator
       $deliveryRule->setDistancePrice($data['distance_price']);
       $deliveryRule->setMinPeriod($data['min_delivery_period']);
       $deliveryRule->setMaxPeriod($data['max_delivery_period']);
+
+      if($data['price_dependent_sum'])
+      {
+         $dependentSum = !empty($data['price_dependent_sum_data']) ? json_decode($data['price_dependent_sum_data'], true) : [];
+         $deliveryRule->setDependentSum($dependentSum);
+      }
 
       $this->deliveryTypeRules[$id] = $deliveryRule;
     }

@@ -41,6 +41,8 @@ class DeliveryRule implements IDeliveryRule
 
   protected $customFields;
 
+  protected $dependentSum = [];
+
   /**
    * @param $field
    * @param $value
@@ -277,7 +279,21 @@ class DeliveryRule implements IDeliveryRule
     $this->valid = true;
   }
 
+  /**
+   * @return array
+   */
+  public function getDependentSum(): array
+  {
+    return $this->dependentSum;
+  }
 
+  /**
+   * @param array $dependentSum
+   */
+  public function setDependentSum(array $dependentSum): void
+  {
+    $this->dependentSum = $dependentSum;
+  }
 
   public function jsonSerialize()
   {

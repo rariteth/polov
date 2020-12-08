@@ -13,14 +13,32 @@ Yii::import('bootstrap.widgets.input.BootInput');
 
 class BInputHorizontal extends BInput
 {
+  public $trHtmlOptions = [];
+
+  protected function processHtmlOptions()
+  {
+    if( isset($this->htmlOptions['trHtmlOptions']) )
+    {
+      $this->trHtmlOptions = $this->htmlOptions['trHtmlOptions'];
+      unset($this->htmlOptions['trHtmlOptions']);
+    }
+
+    parent::processHtmlOptions();
+  }
+
   /**
    * Runs the widget.
    */
   public function run()
   {
-    echo CHtml::openTag('tr', array('class' => $this->getContainerCssClass()));
+    $this->trHtmlOptions['class'] =
+      !empty($this->trHtmlOptions['class']) ?
+        implode(' ', [$this->trHtmlOptions['class'], $this->getContainerCssClass()])
+        : $this->getContainerCssClass();
+
+    echo CHtml::openTag('tr', $this->trHtmlOptions);
     parent::run();
-    echo '</tr>';
+    echo CHtml::closeTag('tr');
   }
 
   /**

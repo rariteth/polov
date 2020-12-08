@@ -9,7 +9,7 @@
 <?php $this->renderPartial('//layouts/head')?>
 
 <body class="hold-transition skin-blue sidebar-mini<?php echo Yii::app()->menu->menuIsCollapsed() ? ' sidebar-collapse' : ''?>">
-  <div class="wrapper">
+  <div class="wrapper" id="vue-app-backend">
 
     <header class="main-header">
       <a href="<?php echo Yii::app()->getFrontendUrl()?>" target="_blank" class="logo">

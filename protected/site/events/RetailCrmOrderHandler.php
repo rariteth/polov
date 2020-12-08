@@ -1,6 +1,6 @@
 <?php
 
-namespace site\polov\events;
+namespace site\events;
 
 use argilla\order\entity\Order;
 use argilla\order\entity\Product;

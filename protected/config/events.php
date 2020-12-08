@@ -36,10 +36,10 @@ return [
   ],
 
   \argilla\ext\retailCrm\handlers\Events::MAKE_XML_OFFER => [
-    new \site\polov\events\RetailCrmOfferHandler()
+    new \site\events\RetailCrmOfferHandler()
   ],
 
   \argilla\ext\retailCrm\handlers\Events::MAKE_ORDER => [
-    new \site\polov\events\RetailCrmOrderHandler
+    new \site\events\RetailCrmOrderHandler()
   ]
 ];

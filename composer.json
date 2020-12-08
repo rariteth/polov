@@ -52,7 +52,7 @@
             "backend\\dashboard\\": "backend/protected/components/dashboard/",
             "backend\\order\\widgets\\": "backend/protected/modules/order/widgets/",
             "backend\\product\\widgets\\": "backend/protected/modules/product/widgets/",
-            "site\\": "protected/"
+            "site\\": "protected/site"
         }
     },
     "require-dev": {

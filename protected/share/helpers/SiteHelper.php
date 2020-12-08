@@ -36,4 +36,16 @@ class SiteHelper
 
     return 'item--discount-purple';
   }
+
+  public static function isRegionFreedDelivery(): bool
+  {
+    foreach(Yii::app()->controller->basket->getCollection() as $item)
+    {
+      $product = $item->getProduct();
+      if( isset($product->category) && $product->category->free_delivery )
+        return true;
+    }
+
+    return false;
+  }
 }

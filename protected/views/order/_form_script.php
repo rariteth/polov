@@ -264,7 +264,7 @@
           'action': 'show',
           'dest': 'OrderDelivery[distance]',
           'src': 'OrderDelivery[delivery_type_id]',
-          'srcValues': delivery.moscow
+          'srcValues': delivery.moscowRegion
         },
         {
           'action': 'call', 'src': 'OrderDelivery[delivery_type_id]', 'callback': function(element, value) {
@@ -278,7 +278,20 @@
           'callback': function(element, value) {
             checkDelivery($('[name=OrderDelivery\\[delivery_type_id\\]]:checked').val(), element);
           }
-        }
+        },
+        {
+          'action': 'call',
+          'src': 'OrderDelivery[delivery_type_id]',
+          'callback': function(element, value) {
+            if($('#js-action-delivery-message').length)
+            {
+              if(value == delivery.region)
+                $('#js-action-delivery-message').show();
+              else
+                $('#js-action-delivery-message').hide();
+            }
+          }
+        },
       ]
     });
 

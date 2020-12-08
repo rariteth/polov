@@ -22,8 +22,9 @@ $columns = [
     'columns' => array(
       array('class' => 'BDataColumn', 'value' => '"бесплатно"'),
       array('class' => 'OnFlyEditField'),
+      array('class' => 'BDataColumn', 'value' => '"зависит от цены"'),
     ),
-    'condition' => '!empty($data["always_free_delivery"]) ? 0 : 1;'
+    'condition' => ' ($data["price_dependent_sum"] && !$data["always_free_delivery"] ? 2 : (!empty($data["always_free_delivery"]) ? 0 : 1));'
   ),
   array(
     'name' => 'free_delivery_price_limit',

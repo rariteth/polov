@@ -61,9 +61,18 @@
             <?php echo $form->getDeliveryForm()->renderElement('pickpoint_id');?>
           </div>
 
+          <?php if( SiteHelper::isRegionFreedDelivery() ) {?>
+            <div id="js-action-delivery-message"><?php echo $this->textBlockRegister('Акция на доставку', 'На доставку данного товара действует акция! Подробности сообщит менеджер при подтверждении заказа. Спасибо, что выбрали ПоловЪ!', null);?></div>
+          <?php }?>
+
           <div class="form__fieldset-part">
             <?php echo $form->getDeliveryForm()->renderElement('address');?>
           </div>
+
+          <div class="form__fieldset-part">
+            <?php echo $form->getDeliveryForm()->renderElement('distance');?>
+          </div>
+
         </fieldset>
 
         <fieldset class="form__fieldset">

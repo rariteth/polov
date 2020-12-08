@@ -37,6 +37,7 @@ class BProductCategory extends BProductStructure
       array('position', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
       array('notice', 'safe'),
+      array('free_delivery', 'numerical', 'integerOnly' => true),
     );
   }
 
@@ -57,6 +58,7 @@ class BProductCategory extends BProductStructure
       'warranty' => 'Гарантия производителя',
       'country' => 'Страна',
       'popular' => 'Выводить в популярных',
+      'free_delivery' => 'Бесплатная доставка'
     ));
   }
 }

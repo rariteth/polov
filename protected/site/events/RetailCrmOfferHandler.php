@@ -1,5 +1,5 @@
 <?php
-namespace site\polov\events;
+namespace site\events;
 
 use League\Event\AbstractListener;
 use League\Event\EventInterface;

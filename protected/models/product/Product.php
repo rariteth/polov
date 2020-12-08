@@ -223,4 +223,9 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
 
     return $propertiesList;
   }
+
+  public function getProduct(): self
+  {
+    return $this;
+  }
 }

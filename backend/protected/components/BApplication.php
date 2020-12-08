@@ -95,13 +95,16 @@ class BApplication extends CWebApplication
    */
   protected function init()
   {
+
     $this->params->project = preg_replace("/^www./", '', Yii::app()->request->serverName);
 
     $clientScript = Yii::app()->getClientScript();
     $clientScript->registerScriptFile(Yii::app()->request->baseUrl.'/js/adminlte/bootstrap.min.js', SClientScript::POS_HEAD);
     $clientScript->registerScriptFile(Yii::app()->request->baseUrl.'/js/adminlte/adminlte.min.js', SClientScript::POS_HEAD);
     $clientScript->registerScriptFile(Yii::app()->request->baseUrl.'/js/adminlte/chart.js', SClientScript::POS_HEAD);
-
+    $clientScript->registerScriptFile(Yii::app()->request->baseUrl.'/js/vue/vue_2_6_12.js', SClientScript::POS_HEAD);
+    if( env('APP_DEBUG') )
+      $clientScript->registerScript('VUE_DEBUG', "Vue.config.devtools = true");
     $moduleManager = new argilla\core\module\ModuleManager();
     $this->setModules($moduleManager->getBackendModules());
     $moduleManager->initializeMenu();

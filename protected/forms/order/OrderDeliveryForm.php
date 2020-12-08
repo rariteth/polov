@@ -1,4 +1,7 @@
 <?php
+$deliveryTypeList = OrderDeliveryType::model()->findAll();
+(new site\filters\OrderDeliveryTypeFilter)->filter($deliveryTypeList);
+
 return array(
   'type' => 'form',
 
@@ -10,7 +13,7 @@ return array(
       'layout' => '<div class="form-row radio-form-row">{input}{error}</div>',
       'type' => 'radiolist',
       'separator' => '',
-      'items' => CHtml::listData(OrderDeliveryType::model()->findAll(), 'id', 'name'),
+      'items' => CHtml::listData($deliveryTypeList, 'id', 'name'),
       'template' => '<div class="radio-input"><label class="radio js-radio">{input}{labelTitle}</label></div>',
     ),
 
@@ -29,11 +32,11 @@ return array(
     ),
 
 
-    /*    'distance' => array(
+        'distance' => array(
           'type' => 'text',
           'class' => 'inp delivery-distance-inp',
-          'layout' => '<div class="form-label">{label}</div><div class="form-field">{input} + 20 руб за км: введите расстояние (км){error}</div>',
-        ),*/
+          'layout' => '<div class="form-label">{label}</div><div class="form-field">{input} + 45 руб за км: введите расстояние (км){error}</div>',
+        ),
 
     /*  'rememberAddress' => array(
           'label' => Yii::t('template', 'Адрес доставки'),

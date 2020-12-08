@@ -23,6 +23,13 @@
  */
 class BOrderDeliveryType extends BActiveRecord
 {
+  public function behaviors()
+  {
+    return array_merge([
+      'jsonFieldBehavior' => ['class' => \argilla\core\json\JsonFieldBehavior::class, 'field' => 'price_dependent_sum_data']
+    ], parent::behaviors());
+  }
+
   public function rules()
   {
     return array(
@@ -31,6 +38,7 @@ class BOrderDeliveryType extends BActiveRecord
       array('name', 'length', 'max' => 128),
       array('price, free_delivery_price_limit, minimal_price, distance_price', 'length', 'max' => 10),
       array('notice, short_text', 'safe'),
+      array('price_dependent_sum', 'safe'),
 
       array('retailcrm_code', 'length', 'max' => 255),
       array('id, name, position, price, visible', 'safe', 'on' => 'search'),
@@ -56,6 +64,7 @@ class BOrderDeliveryType extends BActiveRecord
       'distance_price' => 'Стоимость достваки за МКАД<br/>(за 1 км)',
       'min_delivery_period' => 'Срок доставки от (дней)',
       'max_delivery_period' => 'Срок доставки до (дней)',
+      'price_dependent_sum' => 'В зависмости от суммы заказа'
     ));
   }
 

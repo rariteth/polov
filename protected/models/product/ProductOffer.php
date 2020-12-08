@@ -149,4 +149,9 @@ class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\In
       'disabled' => $this->isNotAvailable()
     ];
   }
+
+  public function getProduct()
+  {
+    return $this->product;
+  }
 }

@@ -113,7 +113,7 @@ return array(
   'productType' => array('product/type', 'class' => 'DBRule', 'pattern' => '<type:[\w\-]+>/<page:\d+>', 'models' => array('type' => 'ProductType'), 'defaultParams' => array('page' => 1)),
   //'productNovelty' => array('product/novelty', 'class' => 'DBRule', 'pattern' => 'novelty/<page:\d+>', 'defaultParams' => array('page' => 1)),
   //'productSale' => array('product/sale', 'class' => 'DBRule', 'pattern' => 'sale/<page:\d+>', 'defaultParams' => array('page' => 1)),
-  'productIcon' => array('product/icon',  'pattern' => '<icon>/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  'productIcon' => array('product/icon',  'pattern' => '<icon:(novelties|discounts|leaders|recommend)>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   //'productTypeCategory' => array('product/typeCategory', 'class' => 'DBRule', 'pattern' => 'brands/<category:\w+>/<type:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('category' => 'ProductCategory', 'type' => 'ProductType')),
   //'productCollection' => array('product/collection', 'class' => 'DBRule', 'pattern' => 'catalog/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection'), 'defaultParams' => array('page' => 1)),
   //'productCollectionCategory' => array('product/collectionCategory', 'class' => 'DBRule', 'pattern' => 'brands/<category:\w+>/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection', 'category' => 'ProductCategory'), 'defaultParams' => array('page' => 1)),

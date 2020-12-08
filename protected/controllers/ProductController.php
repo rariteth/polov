@@ -209,32 +209,43 @@ class ProductController extends FController
     $this->renderPage([$model], $criteria, [], $filter);
   }
 
-  public function actionNovelty()
+  public function actionIcon($icon)
   {
-    $this->breadcrumbs = ['Новинки'];
+    $icons = [
+      'novelties' => [
+        'breadcrumbs' => 'Новинки',
+        'condition' => 't.novelty = 1',
+        'header' => 'Новинки'
+      ],
+      'discounts' => [
+        'breadcrumbs' => 'Скидки',
+        'condition' => 't.discounts = 1',
+        'header' => 'Скидки'
+      ],
+      'leaders' => [
+        'breadcrumbs' => 'Лидеры продаж',
+        'condition' => 't.spec = 1',
+        'header' => 'Лидеры продаж'
+      ],
+      'recommend' => [
+        'breadcrumbs' => 'Рекомендуемое',
+        'condition' => 't.recommendable = 1',
+        'header' => 'Рекомендуемое'
+      ],
+    ];
+
+    if( !($data = Arr::get($icons, $icon)) )
+      throw new Http404Exception();
+
+    $this->breadcrumbs = [$data['breadcrumbs']];
 
     $criteria = new CDbCriteria();
-    $criteria->addCondition('t.novelty = 1');
+    $criteria->addCondition($data['condition']);
 
-    $filter = Yii::app()->filter->createByGroups(['novelty_sale']);
-
-    $headerManager = new HeaderManager();
-    $headerManager->setTemplate('Новинки{%declension: бренда | брендов | брендов , {%count:{category}%}%}{category}');
-
-    $this->renderPage([], $criteria, [], $filter, $headerManager);
-  }
-
-  public function actionSale()
-  {
-    $this->breadcrumbs = ['Распродажа'];
-
-    $criteria = new CDbCriteria();
-    $criteria->addCondition('t.sale_by_price = 1');
-
-    $filter = Yii::app()->filter->createByGroups(['novelty_sale']);
+    $filter = Yii::app()->filter->createByGroups(['simple']);
 
     $headerManager = new HeaderManager();
-    $headerManager->setTemplate('Распродажа товаров {category}');
+    $headerManager->setTemplate($data['header']);
 
     $this->renderPage([], $criteria, [], $filter, $headerManager);
   }

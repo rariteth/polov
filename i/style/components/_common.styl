@@ -340,8 +340,29 @@
     line-height: 0;
     font-size: 0;
 
+    &.js-scrollbar .ps__rail-x {
+      margin-left: 97px;
+      margin-right: @margin-left;
+
+      @media $notebook {
+        margin-left: 32px;
+        margin-right: @margin-left;
+      }
+
+      @media $handheld {
+        margin-left: 41px;
+        margin-right: @margin-left;
+      }
+
+      @media $small-handheld {
+        margin-left: 13px;
+        margin-right: @margin-left;
+      }
+    }
+
     @media $small-mobile {
       overflow: visible;
+      padding-bottom: 5px !important;
     }
 
     @media $notebook {

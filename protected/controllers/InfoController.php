@@ -9,9 +9,16 @@
 /**
  * Class InfoController
  * @mixin PartnerFormBehavior
+ * @mixin QuestionFormBehavior
  */
 class InfoController extends FController
 {
+
+  public function behaviors()
+  {
+    return array_merge(parent::behaviors(), ['questionFormBehavior' => ['class' => 'QuestionFormBehavior']]);
+  }
+
   public function actionIndex($url)
   {
     $model = Info::model()->findByAttributes(array('url' => $url));

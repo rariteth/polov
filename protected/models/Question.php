@@ -18,6 +18,9 @@
  */
 class Question extends SActiveRecord
 {
+
+  public $categoryId;
+
   public function tableName()
   {
     return 'question_form';
@@ -30,7 +33,7 @@ class Question extends SActiveRecord
       array('viewed', 'numerical', 'integerOnly' => true),
       array('name, phone, email, url', 'length', 'max' => 255),
       array('email', 'email'),
-      array('question', 'safe'),
+      array('question, category', 'safe'),
     );
   }
 
@@ -44,6 +47,7 @@ class Question extends SActiveRecord
       'date' => 'Create At',
       'viewed' => 'Viewed',
       'url' => 'Sended From Url',
+      'category' => 'Нужно',
     ));
   }
 }

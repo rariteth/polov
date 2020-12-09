@@ -21,18 +21,18 @@ class QuestionFormBehavior extends SBehavior
   public function init()
   {
     $this->setQuestionForm();
-    $this->owner->attachEventHandler('onBeforeRender', [$this, 'setDefaultValue']);
   }
 
   /**
-  * @return FForm
-  * @throws CException
-  */
-  public function getQuestionForm()
+   * @param string $template
+   *
+   * @return FForm
+   */
+  public function getQuestionForm($template = 'QuestionForm')
   {
     if( is_null($this->form) )
     {
-      $this->form = new FForm('QuestionForm', new Question(), $this->owner);
+      $this->form = new FForm($template, new Question(), $this->owner);
     }
 
     return $this->form;
@@ -40,11 +40,16 @@ class QuestionFormBehavior extends SBehavior
 
   public function setQuestionForm()
   {
-    $form = $this->getQuestionForm();
-
     if( Yii::app()->request->getPost('Question') )
     {
+      $form = $this->getQuestionForm();
       $form->ajaxValidation();
+      $form->model->attachEventHandler('onBeforeSave', function ($event) {
+        /** @var CActiveRecord $model */
+        $model = $event->sender;
+        if( $model->getTableSchema()->getColumn('url') )
+          $model->url = Yii::app()->request->getUrlReferrer();
+      });
 
       if( $form->save() )
       {
@@ -56,17 +61,5 @@ class QuestionFormBehavior extends SBehavior
 
       Yii::app()->end();
     }
-  }
-
-  /**
-  * В этом методе заполняем поля формы значениями по умолчанию
-  * Пример:
-  * $this->form->model->url = $this->owner->getCurrentAbsoluteUrl();
-  *
-  * @throws CException
-  */
-  public function setDefaultValue()
-  {
-    $this->form->model->url = $this->owner->getCurrentAbsoluteUrl();
   }
 }

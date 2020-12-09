@@ -27,6 +27,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'email'); ?>
 
+    <?php echo $form->textAreaRow($model, 'category'); ?>
+
     <?php echo $form->textAreaRow($model, 'question'); ?>
 
     <?php echo $form->checkBoxRow($model, 'viewed'); ?>

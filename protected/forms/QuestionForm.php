@@ -14,9 +14,6 @@ return array(
     'question' => array(
       'type' => 'textarea',
     ),
-    'url' => array(
-      'type' => 'hidden',
-    ),
   ),
 
   'buttons' => array(

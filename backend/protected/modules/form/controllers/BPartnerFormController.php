@@ -12,4 +12,6 @@ class BPartnerFormController extends BController
   public $name = 'Партнерство';
 
   public $modelClass = 'BPartnerForm';
+
+  public $enabled = false;
 }

@@ -14,7 +14,14 @@
       array('name' => 'name', 'htmlOptions' => array('class' => 'span6'), 'class' => 'OnFlyEditField'),
       array('name' => 'phone'),
       array('name' => 'email'),
+      array('name' => 'category'),
       array('name' => 'question'),
+      [
+        'class' => 'CLinkColumn',
+        'linkHtmlOptions' => ['target' => '_blank'],
+        'urlExpression' => '$data->url',
+        'labelExpression' => '"Url"'
+      ],
       array('class' => 'JToggleColumn', 'name' => 'viewed'),
       array('class' => 'BButtonColumn'),
     ),

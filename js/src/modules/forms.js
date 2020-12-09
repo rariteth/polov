@@ -68,7 +68,7 @@ $('.js-select-service').click(function() {
   const service = $(this).data('service');
   const $select = $('.js-services-list');
 
-  $select.find(`option[value="${service}"]`).prop('selected', true);
+  $select.find(`option[value="${service}"]`).prop('selected', true).change();
   $select.selectric('refresh');
 });
 

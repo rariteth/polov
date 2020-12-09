@@ -21,18 +21,18 @@ class <?php echo $class?> extends <?php echo $baseClass."\r\n"; ?>
   public function init()
   {
     $this->set<?php echo $form?>();
-    $this->owner->attachEventHandler('onBeforeRender', [$this, 'setDefaultValue']);
   }
 
   /**
+  * @param string $template
+  *
   * @return FForm
-  * @throws CException
   */
-  public function get<?php echo $form?>()
+  public function get<?php echo $form?>($template = '<?php echo $form?>')
   {
     if( is_null($this->form) )
     {
-      $this->form = new FForm('<?php echo $form?>', new <?php echo $model?>(), $this->owner);
+      $this->form = new FForm($template, new <?php echo $model?>(), $this->owner);
     }
 
     return $this->form;
@@ -40,11 +40,16 @@ class <?php echo $class?> extends <?php echo $baseClass."\r\n"; ?>
 
   public function set<?php echo $form?>()
   {
-    $form = $this->get<?php echo $form?>();
-
     if( Yii::app()->request->getPost('<?php echo $model?>') )
     {
+      $form = $this->get<?php echo $form?>();
       $form->ajaxValidation();
+      $form->model->attachEventHandler('onBeforeSave', function ($event) {
+        /** @var CActiveRecord $model */
+        $model = $event->sender;
+        if( $model->getTableSchema()->getColumn('url') )
+          $model->url = Yii::app()->request->getUrlReferrer();
+      });
 
       if( $form->save() )
       {
@@ -56,17 +61,5 @@ class <?php echo $class?> extends <?php echo $baseClass."\r\n"; ?>
 
       Yii::app()->end();
     }
-  }
-
-  /**
-  * В этом методе заполняем поля формы значениями по умолчанию
-  * Пример:
-  * $this->form->model->url = $this->owner->getCurrentAbsoluteUrl();
-  *
-  * @throws CException
-  */
-  public function setDefaultValue()
-  {
-    $this->form->model->url = $this->owner->getCurrentAbsoluteUrl();
   }
 }

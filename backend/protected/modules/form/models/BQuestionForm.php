@@ -15,6 +15,7 @@
  * @property string $date
  * @property integer $viewed
  * @property string $url
+ * @property string $category
  */
 class BQuestionForm extends BActiveRecord
 {
@@ -36,7 +37,7 @@ class BQuestionForm extends BActiveRecord
       array('viewed', 'numerical', 'integerOnly' => true),
       array('name, phone, email, url', 'length', 'max' => 255),
       array('email', 'email'),
-      array('question', 'safe'),
+      array('question, category', 'safe'),
       array('id, name, phone, email, question, date, viewed, url', 'safe', 'on' => 'search'),
     );
   }
@@ -48,6 +49,7 @@ class BQuestionForm extends BActiveRecord
       'date' => 'Создано',
       'viewed' => 'Просмотрено',
       'url' => 'Отправлено со страницы',
+      'category' => 'Нужно'
     ));
   }
 
@@ -66,6 +68,7 @@ class BQuestionForm extends BActiveRecord
     $criteria->compare('date', $this->date, true);
     $criteria->compare('viewed', $this->viewed);
     $criteria->compare('url', $this->url, true);
+    $criteria->compare('category', $this->category, true);
 
     return $criteria;
   }

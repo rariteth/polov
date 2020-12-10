@@ -99,6 +99,18 @@ class ViewHelper
     Yii::app()->controller->widget('FMenu', CMap::mergeArray($menuOptions, array('items' => $items)));
   }
 
+  public static function mergeMenu(...$menus)
+  {
+    $merged = [];
+
+    foreach($menus as $menu)
+      $merged = array_merge($merged, $menu);
+
+    usort($merged, SortingHelper::sortByPosition());
+
+    return $merged;
+  }
+
   public static function header($header, $tag = 'h1', $htmlOptions = array())
   {
     echo CHtml::tag($tag, $htmlOptions, Yii::app()->meta->setHeader($header));

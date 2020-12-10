@@ -85,20 +85,64 @@ class MenuBuilder extends BaseMenuBuilder
         $menu[$item['partition_id']]['items'][$item['section_id']] = $this->buildSectionItem($item);
       }
 
-      if( empty($item['type_id']) )
+/*      if( empty($item['type_id']) )
         continue;
 
       if( !isset($menu[$item['partition_id']]['items'][$item['section_id']]['items'][$item['type_id']]) )
       {
         $menu[$item['partition_id']]['items'][$item['section_id']]['items'][$item['type_id']] = $this->buildTypeItem($item);
         $menu[$item['partition_id']]['level3'] = true;
-      }
+      }*/
     }
 
     $this->sortRecursive($menu);
     $this->setCache($cacheKey, $menu);
 
     return $menu;
+  }
+
+  public function getCatalogExtendedMenu()
+  {
+    $catalogMenu = $this->getCatalogMenu();
+    $extendedData = $this->getMenu('catalog-merge');
+
+    foreach($extendedData as $item)
+    {
+      if( $parentIndex = $this->findParentIndex($item->getSysname(), $catalogMenu) )
+      {
+        if( empty($item['items']) )
+          continue;
+
+        $catalogMenu[$parentIndex]['items'][$item->getSysname()]['items'] = $item['items'];
+/*        $subMenu = [];
+        foreach($item['items'] as $item)
+        {
+          //if( $item->getSysname() == 'column' )
+            $catalogMenu[$parentIndex][$item->getSysname()]['items'] = [];
+        }*/
+      }
+
+    }
+
+    $mergeLineExtendData = $this->getMenu('catalog');
+    unset($mergeLineExtendData[0]);
+    return ViewHelper::mergeMenu($catalogMenu, $mergeLineExtendData);
+  }
+
+  protected function findParentIndex($index, $menu)
+  {
+    foreach($menu as $level1Id => $level1)
+    {
+      if( empty($level1['items']) )
+        continue;
+
+      foreach($level1['items'] as $level2Id => $level2)
+      {
+        if($level2Id == $index)
+          return $level1Id;
+      }
+    }
+    return null;
   }
 
   /**

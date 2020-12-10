@@ -79,15 +79,8 @@ class SortingHelper
           $sortingType = $value;
         }
 
-        if( $a instanceof \argilla\core\property\IProperty && $a->is($key) )
-          $aValue = $a->getProperty($key);
-        else
-          $aValue = is_object($a) && !($a instanceof ArrayObject) ? $a->{$key} : $a[$key];
-
-        if( $b instanceof \argilla\core\property\IProperty && $b->is($key) )
-          $bValue = $b->getProperty($key);
-        else
-          $bValue = is_object($b) && !($b instanceof ArrayObject) ? $b->{$key} : $b[$key];
+        $aValue = self::getAttribute($a, $key);
+        $bValue = self::getAttribute($b, $key);
 
         $result = self::cmp($aValue, $bValue, $sortingType);
 
@@ -97,6 +90,24 @@ class SortingHelper
 
       return 0;
     };
+  }
+
+  protected static function getAttribute($element, $attribute)
+  {
+    if( $element instanceof \argilla\core\property\IProperty && $element->is($attribute) )
+      return $element->getProperty($attribute);
+
+    if( is_array($element) )
+      return $element[$attribute];
+
+    $method = 'get'.lcfirst($attribute);
+    if( method_exists($element, $method))
+      return $element->$method();
+
+    if( property_exists($element, $attribute))
+      return $element->{$attribute};
+
+    throw new RuntimeException('Метод или элемент с '.$attribute.' не найден!');
   }
 
   /**

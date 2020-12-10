@@ -138,7 +138,25 @@ class ViewHelper
     if( $clearNotReplaced )
       $template = preg_replace('/({[^{}]*})/', '', $template);
 
+    self::replaceSvg($template);
+
     return $template;
+  }
+
+  public static function replaceSvg(&$text)
+  {
+    $replaces = [];
+
+    if(preg_match_all('/(svg\([^\)]+\))/', $text, $matches) )
+    {
+      foreach($matches[0] as $item)
+      {
+        $svgPath = strtr($item, ['svg(' => '', ')' => '', '"' => '', "'" => '']);
+        $replaces[$item] = svg($svgPath);
+      }
+    }
+
+    $text = strtr($text, $replaces);
   }
 
   /**

@@ -126,6 +126,8 @@ class TextBlockBehavior extends SBehavior
 
       if( $replace )
         $data[$key] = strtr($text, $replace);
+
+      ViewHelper::replaceSvg($data[$key]);
     }
 
     return $data;

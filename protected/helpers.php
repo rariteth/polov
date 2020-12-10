@@ -78,6 +78,11 @@ function setTestDbName(&$config) {
   $config['components']['db']['connectionString'] = preg_replace("/dbname=([\w\-_]+)/", "dbname=".$testDbName, $config['components']['db']['connectionString']);
 }
 
+function svg($path)
+{
+  return file_get_contents(GlobalConfig::instance()->rootPath.'/'.ltrim($path, '/'));
+}
+
 /**
  * Class GlobalConfig
  *

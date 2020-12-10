@@ -17,6 +17,7 @@ class IndexController extends FController
   public function actionIndex()
   {
     $bannerList = new BannerList(Banner::model()->active()->getByLocationAll('main_banner'));
+    $bannerSolutionsList = new BannerList(Banner::model()->active()->getByLocationAll('main_solutions'));
 
 /*    $popularCriteria = new CDbCriteria();
     $popularCriteria->compare('t.popular', 1);
@@ -25,21 +26,32 @@ class IndexController extends FController
 
     $this->render('index', array(
       'bannerList' => $bannerList,
-      'publicationGroupList' => $this->getPublicationGroups()
+      'publicationGroupList' => $this->getPublicationGroups(),
+      'bannerSolutionsList' => $bannerSolutionsList
   //    'popularCategories' => $popularCategories,
     ));
   }
 
   public function getShowCase()
   {
-    $criteria = new CDbCriteria(array('limit' => 10));
+    $criteria = new CDbCriteria(array('limit' => 6));
     $criteria->compare('t.main', 1);
     $criteria->compare('t.dump', ProductDump::AVAILABLE);
 
     $showcase = new Showcase($criteria);
-    $showcase->createTabByCondition('Скидки', 't.action', 1);
+    $discountCriteria = new CDbCriteria();
+    $discountCriteria->condition = "t.price_old > 0 AND t.price_old > t.price";
     $showcase->createTabByCondition('Новинки', 't.novelty', 1);
-    $showcase->createTabByCondition('Лидеры продаж', 't.hit', 1);
+    $showcase->createTabByCondition('Лидеры продаж', 't.spec', 1);
+    $showcase->createTabByCriteria('Товары со скидкой', $discountCriteria);
+
+    /** @var ShowcaseTab[] $showcase */
+    if($showcase['Новинки'])
+      $showcase['Новинки']->setPropertyValue('url', $this->createUrl('product/icon', ['icon' => 'novelties']));
+    if($showcase['Лидеры продаж'])
+      $showcase['Лидеры продаж']->setPropertyValue('url', $this->createUrl('product/icon', ['icon' => 'leaders']));
+    if($showcase['Товары со скидкой'])
+      $showcase['Товары со скидкой']->setPropertyValue('url', $this->createUrl('product/icon', ['icon' => 'discounts']));
 
     return $showcase;
   }

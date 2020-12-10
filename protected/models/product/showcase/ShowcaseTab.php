@@ -15,6 +15,8 @@
  */
 class ShowcaseTab extends CComponent
 {
+  use \argilla\core\property\PropertyTrait;
+
   /**
    * @var string
    */
@@ -44,11 +46,6 @@ class ShowcaseTab extends CComponent
    * @var integer
    */
   private $index;
-
-  /**
-   * @var string
-   */
-  private $customData;
 
   private $route;
 
@@ -142,16 +139,6 @@ class ShowcaseTab extends CComponent
   public function getRandomDataProvider()
   {
     return new FArrayDataProvider($this->getDataProvider()->getDataRandom(), array('pagination' => false));
-  }
-
-  public function setCustomData($customData)
-  {
-    $this->customData = $customData;
-  }
-
-  public function getCustomData()
-  {
-    return $this->customData;
   }
 
   public function __sleep()

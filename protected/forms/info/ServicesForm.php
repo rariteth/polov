@@ -34,18 +34,18 @@ return array(
     'email' => array(
       'type' => 'text',
     ),
-    /*    'question' => array(
-          'layout' => '<div class="form-row">
-          <div class="form-label form-label--big">
-            <label>Оставьте комментарий</label>
-          </div>
-          <div class="form-field" => '
-            {input}{error}
-          </div>
-        </div>',
-          'type' => 'textarea',
-          'rows' => 3
-        ),*/
+    'question' => array(
+      'layout' => '<div class="form-row">
+      <div class="form-label form-label--big">
+        <label>Оставьте комментарий</label>
+      </div>
+      <div class="form-field">
+        {input}{error}
+      </div>
+    </div>',
+      'type' => 'textarea',
+      'rows' => 3
+    ),
   ),
 
   'buttons' => array(

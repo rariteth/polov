@@ -31,7 +31,7 @@ return array(
     'email' => array(
       'type' => 'text',
     ),
-/*    'question' => array(
+    'question' => array(
       'layout' => '<div class="form-row">
       <div class="form-label form-label--big">
         <label>Оставьте комментарий</label>
@@ -42,7 +42,7 @@ return array(
     </div>',
       'type' => 'textarea',
       'rows' => 3
-    ),*/
+    ),
   ),
 
   'buttons' => array(

@@ -29,6 +29,13 @@ class BQuestionForm extends BActiveRecord
     );
   }
 
+  public function defaultScope()
+  {
+    return [
+      'order' => 'date DESC'
+    ];
+  }
+
 
   public function rules()
   {

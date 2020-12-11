@@ -58,7 +58,7 @@ class IndexController extends FController
 
   protected function getPublicationGroups(): \argilla\core\group\GroupList
   {
-    $news = argilla\modules\news\models\News::model()->findAll();
+    $news = argilla\modules\news\models\News::model()->sort()->findAll();
     $groupList = new \argilla\core\group\GroupList();
 
     array_walk($news, function(\argilla\modules\news\models\News $item) use($groupList) {

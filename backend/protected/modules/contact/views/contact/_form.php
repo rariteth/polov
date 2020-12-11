@@ -36,6 +36,8 @@ echo $form->renderRequire();
 
   <?php echo $form->ckeditorRow($model, 'notice'); ?>
 
+  <?php echo $form->ckeditorRow($model, 'parking'); ?>
+
   <?php echo $form->uploadRow($model, 'img', false); ?>
 
   <?php echo $form->uploadRow($model, 'img_big', false); ?>

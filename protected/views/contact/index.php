@@ -2,6 +2,7 @@
 /**
  * @var ContactController $this
  * @var Contact $model
+ * @var Contact[] $items
  */
 ?>
 
@@ -30,31 +31,24 @@
           map.behaviors.disable('drag');
         }
 
+        var markers = <?php echo json_encode($items)?>;
         var placemarks = [];
-        placemarks.push(new ymaps.Placemark([55.712431, 37.420293], {
-            balloonContentBody: 'Контакты магазина'
-          }, {
-            iconLayout: 'default#image',
-            iconImageHref: '/i/map-mark.svg',
-            iconImageSize: [81,101],
-            iconImageOffset: [-80, 0],
-            iconImageShape: null,
-            // balloonPanelMaxMapArea: 'Infinity',
-            // balloonPanelMaxHeightRatio: $(window).width() > 480 ? .85 : .5,
-            shopId: 'moscow'
-        }));
-        placemarks.push(new ymaps.Placemark([55.664588, 37.284459], {
-            balloonContentBody: 'Контакты магазина'
-          }, {
-            iconLayout: 'default#image',
-            iconImageHref: '/i/map-mark.svg',
-            iconImageSize: [81,101],
-            iconImageOffset: [-80, 0],
-            iconImageShape: null,
-            // balloonPanelMaxMapArea: 'Infinity',
-            // balloonPanelMaxHeightRatio: $(window).width() > 480 ? .85 : .5,
-            shopId: 'odintsovo'
-        }));
+
+        $.each(markers, function(items) {
+          var self = this;
+           placemarks.push(new ymaps.Placemark(this.coordinates, {
+                balloonContentBody: self.address
+              }, {
+                iconLayout: 'default#image',
+                iconImageHref: '/i/map-mark.svg',
+                iconImageSize: [81,101],
+                iconImageOffset: [-80, 0],
+                iconImageShape: null,
+                // balloonPanelMaxMapArea: 'Infinity',
+                // balloonPanelMaxHeightRatio: $(window).width() > 480 ? .85 : .5,
+                shopId: 'shop-id-' + self.id
+            }));
+          });
 
         $.map(placemarks, function(placemark) {
           // placemark.events.add('balloonopen', function(e) {
@@ -88,115 +82,65 @@
       <div class="contact-page__panel">
         <div class="tabs contact-tabs tabs--default tabs--small js-tabs">
           <ul class="tabs-nav">
-            <li><a class="js-show-on-map" data-id="moscow" href="#moscow-tab">Москва</a></li>
-            <li><a class="js-show-on-map" data-id="odintsovo" href="#odintsovo-tab">Одинцово</a></li>
+            <?php foreach($items as $item) {?>
+              <li><a class="js-show-on-map" data-id="shop-id-<?php echo $item->id;?>" href="#<?php echo $item->id;?>-tab"><?php echo $item->name?></a></li>
+            <?php }?>
           </ul>
+
           <div class="tabs-content">
-            <div class="tabs-panel" id="moscow-tab">
-              <div class="contact-group">
-                <div class="contact-group__label">Магазин-салон и пункт самовывоза</div>
-                <p>
-                  Москва, Дорогобужская 14, корпус 1, подъезд 33,<br>
-                  проходная Мосточлегмаш
-                </p>
-              </div>
-              <div class="contact-group">
-                <span class="orange mm">Пн – Вс,</span> с 10 – 19
-              </div>
-              <?php /* if( $work_hours = $model->getFields('work_hours') ) { ?>
+            <?php foreach($items as $item) {?>
+              <div class="tabs-panel" id="<?php echo $item->id;?>-tab">
                 <div class="contact-group">
-                  <?php foreach($work_hours as $item) { ?>
-                    <?php echo $item->description?>
-                    <?php echo $item->value?>
-                  <?php } ?>
+                  <div class="contact-group__label">Магазин-салон и пункт самовывоза</div>
+                    <?php echo $item->address;?>
                 </div>
-              <?php } */ ?>
-              <p>&nbsp;</p>
-              <p>&nbsp;</p>
-              <?php if( $phones = $model->getFields('phones') ) { ?>
                 <div class="contact-group">
-                  <?php foreach($phones as $phone) { ?>
-                    <p><a href="tel:<?php echo $phone->getClearPhone(); ?>"><?php echo $phone->value?> <?php echo $phone->description?></a></p>
-                  <?php } ?>
+                  <?php echo $item->work_time;?>
                 </div>
-              <?php } ?>
-              <p>&nbsp;</p>
-              <?php if( $emails = $model->getFields('emails') ) { ?>
-                <div class="contact-group">
-                  <?php foreach($emails as $email) { ?>
-                    <p>
-                      <a href="mailto:<?php echo $email->value?>"><?php echo $email->value?></a>
-                      <?php echo $email->description?>
-                    </p>
-                  <?php } ?>
+                <p>&nbsp;</p>
+                <p>&nbsp;</p>
+                <?php if( $phones = $model->getFields('phones') ) { ?>
+                  <div class="contact-group">
+                    <?php foreach($phones as $phone) { ?>
+                      <p><a href="tel:<?php echo $phone->getClearPhone(); ?>"><?php echo $phone->value?> <?php echo $phone->description?></a></p>
+                    <?php } ?>
+                  </div>
+                <?php } ?>
+                <p>&nbsp;</p>
+                <?php if( $emails = $model->getFields('emails') ) { ?>
+                  <div class="contact-group">
+                    <?php foreach($emails as $email) { ?>
+                      <p>
+                        <?php echo $email->description?> <a href="mailto:<?php echo $email->value?>"><?php echo $email->value?></a>
+
+                      </p>
+                    <?php } ?>
+                  </div>
+                <?php } ?>
+                <div class="contact-page__panel-footer">
+                  <?php if( !empty($item->notice) ) {?>
+                    <a class="contact-page__scheme-link js-overlay" href="#how-to-get-<?php echo $item->id;?>-popup">Как добраться</a>
+                  <?php }?>
+                  <?php if( !empty($item->parking) ) {?>
+                    <a class="contact-page__parking-link js-overlay" href="#parking-<?php echo $item->id;?>-popup">Информация о парковке</a>
+                  <?php }?>
                 </div>
-              <?php } ?>
-              <div class="contact-page__panel-footer">
-                <a class="contact-page__scheme-link js-overlay" href="#how-to-get-moscow-popup">Как добраться</a>
-                <a class="contact-page__parking-link js-overlay" href="#parking-moscow-popup">Информация о парковке</a>
-              </div>
-              <div class="popup info-popup" id="how-to-get-moscow-popup">
-                <button class="popup__close js-close-popup"></button>
-                <div class="how-to-get-info">
-                  <div class="item">
-                    <div class="item__content">
-                      <div class="item__caption">1. Проезд на&nbsp;общественном транспорте:</div>
-                      <div class="item__text text-container">
-                        <p>1) от&nbsp;ст.&nbsp;м. Кунцевская: маршрутка 556Н (ост.&nbsp;ул.Дорогобужская, 19), 575М (ост. з-д КИМ), автобусы 610, 612 (ост. з-д КИМ)</p>
-                        <p>2) от&nbsp;платф. Рабочий посёлок: автобус 104, 779 (ост. з-д КИМ)</p>
-                        <p>3) от&nbsp;ст.&nbsp;м. Юго-Западная: автобус 610 (ост. з-д КИМ)</p>
-                        <p>4) от&nbsp;ст. Очаково: автобус 622 (ост. з-д КИМ)</p>
-                        <p>5) от&nbsp;ст.&nbsp;м. Тёплый стан: автобус 781 (ост. з-д КИМ)</p>
-                      </div>
-                    </div>
-                    <div class="item__image">
-                      <a href="/f/scheme-1.jpg" data-fancybox>
-                        <img src="/f/scheme-1.jpg" alt="">
-                      </a>
+                <?php if( !empty($item->notice) ) {?>
+                  <div class="popup info-popup" id="how-to-get-<?php echo $item->id;?>-popup">
+                    <button class="popup__close js-close-popup"></button>
+                    <div class="how-to-get-info">
+                      <?php echo $item->notice;?>
                     </div>
                   </div>
-                  <div class="item">
-                    <div class="item__content">
-                      <div class="item__caption">2. Магазин-салон и&nbsp;пункт самовывоза:</div>
-                      <div class="item__text text-container">
-                        <p class="h3">Одинцово, Маковского&nbsp;20. Магазин-салон и&nbsp;Пункт самовывоза</p>
-                        <p>Мы&nbsp;работаем для клиентов Москвы, Московской области, а&nbsp;также любого города любого региона РФ. Быстро и&nbsp;качетсвенно доставим Ваш заказ в&nbsp;любую точку России.</p>
-                        <p class="h3">Способы доставки до&nbsp;Вас:</p>
-                        <p>1. По&nbsp;Москве и&nbsp;Московской области доставка осуществляется нашими курьерами.</p>
-                        <p>2. В&nbsp;другие регионы&nbsp;РФ доставка осуществляется с&nbsp;помощью транспортных компаний, на&nbsp;Ваш выбор.</p>
-                      </div>
-                    </div>
-                    <div class="item__image">
-                      <a href="/f/scheme-2.jpg" data-fancybox>
-                        <img src="/f/scheme-2.jpg" alt="">
-                      </a>
-                    </div>
+                <?php }?>
+                <?php if( !empty($item->parking) ) {?>
+                  <div class="popup info-popup" id="parking-<?php echo $item->id;?>-popup">
+                    <button class="popup__close js-close-popup"></button>
+                    <?php echo $item->parking;?>
                   </div>
-                </div>
-              </div>
-              <div class="popup info-popup" id="parking-moscow-popup">
-                <button class="popup__close js-close-popup"></button>
-
-              </div>
+              <?php }?>
             </div>
-            <div class="tabs-panel" id="odintsovo-tab">
-              <div class="contact-group">
-                <div class="contact-group__label">Магазин-салон и пункт самовывоза</div>
-                <p>МО, Одинцово, Маковского 20</p>
-              </div>
-              <div class="contact-page__panel-footer">
-                <a class="contact-page__scheme-link js-overlay" href="#how-to-get-odintsovo-popup">Как добраться</a>
-                <a class="contact-page__parking-link js-overlay" href="#parking-odintsovo-popup">Информация о парковке</a>
-              </div>
-              <div class="popup info-popup" id="how-to-get-odintsovo-popup">
-                <button class="popup__close js-close-popup"></button>
-
-              </div>
-              <div class="popup info-popup" id="parking-odintsovo-popup">
-                <button class="popup__close js-close-popup"></button>
-
-              </div>
-            </div>
+            <?php }?>
           </div>
         </div>
       </div>
@@ -215,42 +159,19 @@
           </div>
         <?php } ?>
         <?php if( $emails = $model->getFields('emails') ) { ?>
+          <?php foreach($emails as $email) { ?>
           <div class="contact-page__content-group">
-            <div class="contact-page__content-label">Наша электронная почта:</div>
-            <?php foreach($emails as $email) { ?>
+            <div class="contact-page__content-label"><?php echo $email->description?>:</div>
               <p>
                 <a href="mailto:<?php echo $email->value?>"><?php echo $email->value?></a>
-                <?php echo $email->description?>
               </p>
-            <?php } ?>
           </div>
+          <?php } ?>
         <?php } ?>
-        <div class="contact-page__content-group">
-          <div class="contact-page__content-label">По вопросам рекламы, продвижения:</div>
-          <p>
-            <a href="mailto:it@polov.ru">it@polov.ru</a>
-          </p>
-        </div>
       </div>
       <div class="contact-page__form">
         <div class="contact-page__form-caption">Поделитесь своим мнением о нашем магазине:</div>
-        <form class="form one-column-form" action="/" method="post">
-          <div class="form-row">
-            <div class="form-label"><label>Имя*</label></div>
-            <div class="form-field">
-              <input class="inp" type="text">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-label"><label>Ваш отзыв</label></div>
-            <div class="form-field">
-              <textarea class="textarea" rows="3"></textarea>
-            </div>
-          </div>
-          <div class="form-submit">
-            <input class="submit-button" type="submit" value="Отправить">
-          </div>
-        </form>
+        <?php echo $this->getContactForm()->render();?>
       </div>
       <div class="contact-page__requisites">
         <div class="contact-page__requisites-caption">Наши реквизиты:</div>

@@ -16,6 +16,7 @@
  * @property string $work_time
  * @property integer $coordinates
  * @property string $notice
+ * @property string $parking
  * @property string $img
  * @property string $img_big
  * @property string $map
@@ -45,7 +46,7 @@ class BContact extends BActiveRecord
       array('name', 'required'),
       array('position, visible, parent', 'numerical', 'integerOnly' => true),
       array('url, name, work_time, coordinates', 'length', 'max' => 255),
-      array('notice, map, mobile_map, address', 'length', 'max' => 65535),
+      array('notice, map, mobile_map, address, parking', 'length', 'max' => 65535),
       array('name, sysname, url, address, notice, map', 'safe'),
 
       array('name, sysname, url, visible', 'safe', 'on' => 'search'),
@@ -79,6 +80,7 @@ class BContact extends BActiveRecord
       'contact_image' => 'Фото',
       'coordinates' => 'Координаты',
       'work_time' => 'Время работы',
+      'parking' => 'О парковке'
     );
 
     return CMap::mergeArray(parent::attributeLabels(), $labels);

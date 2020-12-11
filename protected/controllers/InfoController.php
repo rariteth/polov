@@ -13,7 +13,6 @@
  */
 class InfoController extends FController
 {
-
   public function behaviors()
   {
     return array_merge(parent::behaviors(), ['questionFormBehavior' => ['class' => 'QuestionFormBehavior']]);

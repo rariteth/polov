@@ -31,7 +31,7 @@ Yii::import('frontend.share.components.SActiveRecord');
  *
  * @mixin ActiveImageBehavior
  */
-class Contact extends SActiveRecord
+class Contact extends SActiveRecord implements JsonSerializable
 {
   public $image;
 
@@ -181,4 +181,16 @@ class Contact extends SActiveRecord
       'city_position' => ''
     ];
   }
+
+  public function jsonSerialize()
+  {
+    return [
+      'id' => $this->id,
+      'name' => $this->name,
+      'address' => $this->address,
+      'coordinates' => explode(',', $this->coordinates),
+    ];
+  }
+
+
 }

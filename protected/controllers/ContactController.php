@@ -8,11 +8,20 @@
  */
 class ContactController extends FController
 {
+  public function behaviors()
+  {
+    return array_merge(parent::behaviors(), ['contactFormBehavior' => ['class' => ContactFormBehavior::class]]);
+  }
+
   public function actionIndex()
   {
     $model = Contact::model()->findByAttributes(['sysname' => 'base']);
+    $items = Contact::model()->findAllByAttributes(['parent' => $model->id]);
     $this->breadcrumbs = ['Контакты'];
 
-    $this->render('index', ['model' => $model]);
+    $this->render('index', [
+      'model' => $model,
+      'items' => $items
+    ]);
   }
 }

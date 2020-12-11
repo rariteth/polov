@@ -46,6 +46,15 @@ class ImportDataProcessor
     {
       $value = $filter['callback']($value, $data);
     }
+    if( isset($filter['call']) )
+    {
+      $helper = GlobalConfig::instance()->rootPath.'/protected/site/import/helper.php';
+      if(file_exists($helper))
+      {
+        require_once $helper;
+        $value =  $filter['call']($value,$data);
+      }
+    }
     if( isset($filter['price']) )
     {
       $value = PriceHelper::clear($value);
@@ -130,7 +139,8 @@ class ImportDataProcessor
       'isset',
       'formatDate:inputFormat',
       'prefix:value',
-      'valueDelimiter:";"'
+      'valueDelimiter:";"',
+      'call:replaceUnit(вызов функции из файла /protected/site/import/helper.php передается $value, $data)'
     );
 
     return implode('|', $help);

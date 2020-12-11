@@ -72,7 +72,9 @@ class ClearTable
       {
         $command = Yii::app()->db->createCommand(Yii::app()->db->schema->truncateTable($table));
         if( $command->execute() )
+        {
           throw new WarningException("Не удаллсь очистить таблицу ".$table);
+        }
       }
 
       $this->log('Таблица '.$table.' очищена');

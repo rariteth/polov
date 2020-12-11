@@ -154,6 +154,7 @@ class BProduct extends BActiveRecord
       array('hit, action', 'safe'),
       array('unit_in_pack, unit, min_order_count', 'numerical', 'integerOnly' => true),
       array('value_in_pack', 'numerical'),
+      array('delivery_time, xml_sales_notes', 'safe'),
     );
   }
 
@@ -258,7 +259,9 @@ class BProduct extends BActiveRecord
       'unit_in_pack' => 'Единица',
       'value_in_pack' => 'Кол-во единиц',
       'unit' => 'Единица продажи',
-      'min_order_count' => 'Мин. кол-во для заказа'
+      'min_order_count' => 'Мин. кол-во для заказа',
+      'delivery_time' => 'Время доставки',
+      'xml_sales_notes' => 'XML описание'
     ));
   }
 

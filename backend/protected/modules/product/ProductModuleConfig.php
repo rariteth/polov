@@ -13,12 +13,12 @@ class ProductModuleConfig
    * */
   protected $structureDeclaration = [
     'section' => 'partition',
-    //'type' => 'section',
+    'collection' => 'category',
   ];
 
   protected $parameterFilterChain = [
     'section',
-    'type'
+    'type',
   ];
 
   protected $structureLabels = [
@@ -37,6 +37,10 @@ class ProductModuleConfig
     'category' => [
       'Производитель',
       'Производители'
+    ],
+    'collection' => [
+      'Коллекции',
+      'Коллекция'
     ],
   ];
 

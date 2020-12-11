@@ -191,8 +191,10 @@ class ImportCommand extends AbstractImportCommand
 
   protected function importProductsFromCsv()
   {
-/*    if( $this->confirm('Вы желаете предварительно очистить базу?', false) )
+    if( $this->confirm('Вы желаете предварительно очистить базу?', false) )
     {
+      Yii::app()->db->schema->commandBuilder->createSqlCommand('SET foreign_key_checks = 0')->execute();
+
       $clearTable = new \argilla\core\db\ClearTable($this->logger);
       $clearTable->setTablesList([
         '{{product}}',
@@ -200,8 +202,6 @@ class ImportCommand extends AbstractImportCommand
         '{{product_param}}',
         '{{product_param_variant}}',
         '{{product_tree_assignment}}',
-        '{{product_region}}',
-        '{{product_district}}',
         '{{product_partition}}',
         '{{product_type}}',
         '{{product_country}}',
@@ -211,12 +211,18 @@ class ImportCommand extends AbstractImportCommand
         '{{product_param_name}}',
         '{{product_offer_param}}',
         '{{product_offer}}',
-        '{{association}}',
+        //'{{association}}',
         '{{product_common_association}}',
-        //'{{product_img}}',
+        '{{product_img}}',
       ]);
       $clearTable->clear();
-    }*/
+
+      $dao = new DaoAssociation();
+      $dao->deleteAssociationByAttributes(['dst' => 'BProduct']);
+      $dao->deleteAssociationByAttributes(['src' => 'BProduct']);
+
+      Yii::app()->db->schema->commandBuilder->createSqlCommand('SET foreign_key_checks = 1')->execute();
+    }
 
     $import = new ImportManager(new ImportFromCsv($this->logger));
     $import->run();

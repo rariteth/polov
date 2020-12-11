@@ -65,6 +65,10 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'min_order_count'); ?>
 
+  <?php echo $form->textFieldRow($model, 'delivery_time'); ?>
+
+  <?php echo $form->textFieldRow($model, 'xml_sales_notes'); ?>
+
   <?php //*************************************************** ?>
 
   <?php echo $form->uploadRow($model, 'product_img', true, array(), array('class' => 'ProductImageGrid'))?>
@@ -112,7 +116,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php //echo $form->checkBoxRow($model, 'free_delivery');?>
 
-  <?php //echo $form->checkBoxRow($model, 'xml');?>
+  <?php echo $form->checkBoxRow($model, 'xml');?>
 
   <?php //*************************************************** ?>
 

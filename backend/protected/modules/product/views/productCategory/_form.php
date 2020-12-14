@@ -21,6 +21,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'name'); ?>
 
+    <?php echo $form->autocompleteRow($model, 'country'); ?>
+
     <?php if( !$model->isNewRecord ) echo $form->textFieldRow($model, 'seoHeader', ['label' => 'h1']); ?>
 
     <?php echo $form->urlRow($model, 'url'); ?>
@@ -37,9 +39,9 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->ckeditorRow($model, 'content');?>
 
-    <?php echo $form->checkBoxRow($model, 'main');?>
+    <?php //echo $form->checkBoxRow($model, 'main');?>
 
-    <?php //echo $form->checkBoxRow($model, 'popular');?>
+    <?php echo $form->checkBoxRow($model, 'popular');?>
 
     <?php echo $form->checkBoxRow($model, 'free_delivery');?>
 

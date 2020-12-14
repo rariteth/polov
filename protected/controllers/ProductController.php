@@ -68,14 +68,11 @@ class ProductController extends FController
 
     $this->breadcrumbs = [$modelCategory->name];
 
-    $criteria = new CDbCriteria();
-    $criteria->compare('a.category_id', $modelCategory->id);
-
-    $filter = Yii::app()->filter->createByGroups(['category']);
-
-    Yii::app()->filter->changeStorageType('session');
-
-    $this->renderPage([$modelCategory], $criteria, [], $filter);
+    $this->render('category', [
+      'menu' => $this->getMenuBuilder()->getPartitionMenuByCategory($modelCategory->id),
+      'header' => 'Бренд: '.$modelCategory->name,
+      'category' => $modelCategory,
+    ]);
   }
 
   public function actionPartition($partition)

@@ -97,7 +97,7 @@ return array(
   //'productFastOrder' => array('product/fastOrder', 'pattern' => 'fastorder/<id:\d+>'),
   //'productAddThroughPopup' => array('product/addThroughPopup', 'pattern' => 'choose_pickpoint'),
   'productRelatedProducts' => array('product/relatedProducts', 'pattern' => 'related_products'),
-  //'productCategories' => array('product/categories', 'pattern' => 'brands'),
+  'productCategories' => array('product/categories', 'pattern' => 'brands'),
   'productCategory' => array('product/category', 'pattern' => 'brands/<category:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'productTag' => array('product/tag', 'pattern' => 'tag/<url:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   //'productSelection' => array('product/selection', 'pattern' => 'bikes/catalog/<page:\d+>', 'defaultParams' => array('page' => 1)),

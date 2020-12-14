@@ -12,6 +12,7 @@ $this->widget('BGridView', array(
     array('name' => 'id', 'class' => 'BPkColumn'),
     array('name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false),
     array('name' => 'name'),
+    array('name' => 'country'),
     ['name' => 'facetAlias', 'class' => 'OnFlyEditField', 'header' => 'Алиас фильтра', 'htmlOptions' => ['class' => 'span2'], 'filter' => false],
     ['name' => 'facetPosition', 'class' => 'OnFlyEditField', 'header' => 'Позиция фильтра', 'htmlOptions' => ['class' => 'span2'], 'filter' => false],
     ['name' => 'seoHeader', 'class' => 'OnFlyEditField', 'header' => 'h1', 'htmlOptions' => ['class' => 'span4'], 'filter' => false],

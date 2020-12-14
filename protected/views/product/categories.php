@@ -9,6 +9,61 @@
 <div class="brands-page">
   <div class="wrapper">
     <?php $this->renderPartial('/_breadcrumbs');?>
+  </div>
+
+  <div class="wrapper">
+    <h1 class="brands-page__caption subcaption">
+      <?php echo Yii::app()->meta->setHeader('Все бренды')?>
+    </h1>
+  </div>
+
+  <div class="wrapper">
+
+    <div class="alphabet-filter js-alphabet-filter"></div>
+
+
+    <?php if( !empty($popularCategories) ) {?>
+      <div class="main-brands">
+        <?php foreach($popularCategories as $popularCategory) {?>
+          <a class="item" href="<?php echo $this->createUrl('product/category', ['category' => $popularCategory->url]);?>">
+            <img src="<?php echo $popularCategory->imagePopular;?>" alt="<?php echo CHtml::encode($popularCategory->name);?>">
+          </a>
+        <?php }?>
+      </div>
+    <?php }?>
+
+    <div class="country-filter js-country-filter"></div>
+
+    <?php if( !empty($categories) ) { ?>
+    <div class="brands-list">
+      <?php foreach($categories as $letter => $items) { ?>
+      <div class="brands-list__group" data-letter="<?php echo $letter;?>">
+        <div class="brands-list__letter"><?php echo $letter?></div>
+        <ul>
+          <?php foreach($items as $category) { ?>
+            <li data-country="<?php echo $category->country ? $category->country : '';?>"><a href="<?php echo $this->createUrl('product/category', ['category' => $category->url]);?>"><?php echo $category->name?></a></li>
+          <?php }?>
+        </ul>
+      </div>
+      <?php } ?>
+    </div>
+    <?php } ?>
+  </div>
+
+</div>
+
+<?php $this->renderOverride('_subscribe', $_data_);?>
+
+<?php // Критические стили для текущей страницы ?>
+<?php Yii::app()->css->head('brands-critical.css')?>
+
+
+
+<?php /*
+
+<div class="brands-page">
+  <div class="wrapper">
+    <?php $this->renderPartial('/_breadcrumbs');?>
 
     <h1 class="brands-page--caption"><?php echo Yii::app()->meta->setHeader('Популярные бренды')?></h1>
 
@@ -47,3 +102,4 @@
     <?php } ?>
   </div>
 </div>
+ */

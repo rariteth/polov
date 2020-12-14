@@ -12,11 +12,12 @@
  * @property string  $img
  * @property string  $img_popular
  * @property string  $notice
- * @property integer $main
+  * @property integer $main
  * @property integer $popular
  * @property integer $visible
  *
  * @property integer $position
+ * @property string  $country
  *
  * @property FActiveImage $image
  * @property FActiveImage $imagePopular

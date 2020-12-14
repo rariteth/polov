@@ -101,6 +101,23 @@ class MenuBuilder extends BaseMenuBuilder
     return $menu;
   }
 
+  public function getPartitionMenuByCategory($categoryId)
+  {
+    $menuData = array_filter($this->getAssignments(['partition', 'category']), function ($item) use($categoryId){
+      return isset($item['category_id']) && $categoryId == $item['category_id'];
+    });
+
+    $menu = array_map(function ($item) {
+      $data = $this->buildPartitionItem($item);
+      $data['url'] = CHtml::normalizeUrl($data['url'])."f/category_id-".$item['category_id']."/";
+      return $data;
+    }, $menuData);
+
+    $this->sortRecursive($menu);
+
+    return $menu;
+  }
+
   public function getCatalogExtendedMenu()
   {
     $catalogMenu = $this->getCatalogMenu();

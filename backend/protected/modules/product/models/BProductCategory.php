@@ -20,6 +20,8 @@
  * @property integer $visible
  *
  * @property integer $position
+ * @property string $country
+ *
  */
 class BProductCategory extends BProductStructure
 {
@@ -35,7 +37,7 @@ class BProductCategory extends BProductStructure
       array('url', 'unique'),
       array('visible, main, popular', 'numerical', 'integerOnly' => true),
       array('position', 'numerical', 'integerOnly' => true),
-      array('url', 'length', 'max' => 255),
+      array('url, country', 'length', 'max' => 255),
       array('notice', 'safe'),
       array('free_delivery', 'numerical', 'integerOnly' => true),
     );
@@ -58,7 +60,7 @@ class BProductCategory extends BProductStructure
       'warranty' => 'Гарантия производителя',
       'country' => 'Страна',
       'popular' => 'Выводить в популярных',
-      'free_delivery' => 'Бесплатная доставка'
+      'free_delivery' => 'Бесплатная доставка',
     ));
   }
 }

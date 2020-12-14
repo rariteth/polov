@@ -154,8 +154,11 @@ class BaseMenuBuilder
     Yii::app()->cache->set($this->cachePrefix.$key, $data, $this->cacheExpire, Utils::getDependency());
   }
 
-  protected function getAssignments()
+  protected function getAssignments($structure = null)
   {
-    return $this->daoAassignment->getAssignmentByStructure($this->structure);
+    if( is_null($structure) )
+      $structure = $this->structure;
+
+    return $this->daoAassignment->getAssignmentByStructure($structure);
   }
 }

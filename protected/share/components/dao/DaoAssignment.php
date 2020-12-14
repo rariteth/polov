@@ -153,7 +153,6 @@ class DaoAssignment extends AbstractDao
       $this->assignments[$key][] = $data;
     }
 
-
     return $this->assignments[$key];
   }
 

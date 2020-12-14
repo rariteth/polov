@@ -25,12 +25,64 @@ class BRelatedActionDelete extends CAction
   {
     $id = Yii::app()->request->getPost('id');
     $relation = Yii::app()->request->getPost('relation');
+    $modelId = Yii::app()->request->getPost('modelId');
 
     /**
      * @var BActiveRecord $model
      * @var BActiveRecord $relatedModel
      */
     $model = new $this->controller->modelClass;
+
+    if($result = $this->deleteJsonField($id, $relation, $model, $modelId));
+      return $result;
+
+    return $this->deleteRelation($id, $relation, $model);
+  }
+
+  /**
+   * @param $id
+   * @param $relation
+   * @param BActiveRecord $model
+   * @param $modelId
+   *
+   * @return null
+   */
+  private function deleteJsonField($id, $relation, $model, $modelId)
+  {
+    if( $model->asa('jsonFieldBehavior') )
+    {
+      if($model->field == $relation)
+      {
+        try
+        {
+          $record = $model->findByPk($modelId);
+          $data = $record->{$relation};
+          unset($data[$id]);
+          $record->{$relation} = $data;
+          $record->save(false);
+
+          return true;
+        }
+        catch(Throwable $throwable)
+        {
+          return null;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  /**
+   * @param $id
+   * @param $relation
+   * @param $model
+   *
+   * @return mixed
+   * @throws CDbException
+   */
+  public function deleteRelation($id, $relation, $model)
+  {
     $className = $model->getActiveRelation($relation)->className;
     $relatedModel = $className::model()->findByPk($id);
 

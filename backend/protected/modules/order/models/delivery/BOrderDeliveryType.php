@@ -58,7 +58,7 @@ class BOrderDeliveryType extends BActiveRecord
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
       'notice' => 'Описание',
-      'short_text' => 'Примечание',
+      'short_text' => 'Подсказка',
       'items' => 'Зависимые поля',
       'free_delivery_price_limit' => 'Лимит беспл. доставки',
       'distance_price' => 'Стоимость достваки за МКАД<br/>(за 1 км)',

@@ -61,6 +61,11 @@ class OrderDeliveryType extends SActiveRecord
     ];
   }
 
+  public function getHint()
+  {
+    return $this->short_text;
+  }
+
   public function getLabel()
   {
     $html = '<span class="bb item--name">'.$this->name.'</span>';

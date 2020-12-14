@@ -133,12 +133,12 @@ class SHtml extends CHtml
       {
         $label = static::label($element, $htmlOptions['id'], $labelOptions);
         $labelTitle = $element;
-        unset($element);
+        $element = null;
       }
       else
       {
-        $attributeValue = Arr::get($htmlOptions, 'attributeValue');
-        $attributeLabel = Arr::get($htmlOptions, 'attributeLabel');
+        $attributeValue = Arr::cut($htmlOptions, 'attributeValue', 'id');
+        $attributeLabel = Arr::cut($htmlOptions, 'attributeLabel', 'name');
 
         $value = $element->{$attributeValue};
         $labelTitle = $element->{$attributeLabel};
@@ -147,12 +147,13 @@ class SHtml extends CHtml
 
       $checked = !strcmp($value, $select);
       $htmlOptions['value'] = $value;
+      $options = Arr::cut($htmlOptions, 'options', []);
 
       $option = static::radioButton($name, $checked, $htmlOptions);
       $beginLabel = static::openTag('label', $labelOptions);
       $endLabel = static::closeTag('label');
 
-      if( $item = static::buildItem($template, $option, $beginLabel, $label, $labelTitle, $endLabel, $element, $htmlOptions, $name) )
+      if( $item = static::buildItem($template, $option, $beginLabel, $label, $labelTitle, $endLabel, $element, $htmlOptions,  $options) )
         $items[] = $item;
     }
     if( empty($container) )
@@ -161,14 +162,34 @@ class SHtml extends CHtml
       return static::tag($container, array('id' => $baseID), implode($separator, $items));
   }
 
-  protected static function buildItem($template, $option, $beginLabel, $label, $labelTitle, $endLabel, $element = null, $htmlOptions = [])
+  protected static function buildItem($template, $option, $beginLabel, $label, $labelTitle, $endLabel, $element = null, $htmlOptions = [], $options = [])
   {
+    $hintTemplate = Arr::cut($htmlOptions, 'hintTemplate', '{hint}');
+
+    $hint = null;
+    if( isset($options['hint']))
+    {
+      $hints = Arr::cut($options, 'hint');
+      $id = $htmlOptions['value'];
+      $hint = Arr::get($hints, $id);
+    }
+    elseif($element)
+    {
+      if( method_exists($element, 'getHint') )
+        $hint = $element->getHint();
+      elseif(  property_exists($element, 'hint') )
+        $hint = $element->hint;
+      elseif( $element->hasAttribute('hint') )
+        $hint = $element->hint;
+    }
+
     $replace = [
       'input' => $option,
       'beginLabel' => $beginLabel,
       'label' => $label,
       'labelTitle' => $labelTitle,
       'endLabel' => $endLabel,
+      'hint' => $hint ? ViewHelper::replace($hintTemplate, ['hint' => $hint]) : ''
     ];
 
     if( is_callable($template) )

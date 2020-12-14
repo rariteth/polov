@@ -270,19 +270,35 @@ class RelatedItemsWidget extends CWidget
 
   protected function renderAjaxButton($id)
   {
-    echo CHtml::ajaxLink('', $this->controller->createUrl('deleteRelated'),
-      array(
-        'type' => 'post',
-        'data' => array('id' => $id, 'relation' => $this->relation),
-        'update' => '#'.$this->encodedClassName.'-'.$id,
-        'beforeSend' => "function(){return confirm('Вы действительно хотите удалить данный элемент?')}",
-        'error' => 'function(){alert("Невозможно удалить элемент!")}'),
-      array(
-        'class' => 'btn btn-primary btn-flat fa fa-remove',
-        'rel' => 'tooltip',
-        'data-original-title' => 'Удалить элемент'
-      )
-    );
+    if( is_numeric($id) )
+    {
+      echo CHtml::ajaxLink('', $this->controller->createUrl('deleteRelated'),
+        array(
+          'type' => 'post',
+          'data' => array('id' => $id, 'relation' => $this->relation, 'modelId' => $this->model->id),
+          'update' => '#'.$this->encodedClassName.'-'.$id,
+          'beforeSend' => "function(){return confirm('Вы действительно хотите удалить данный элемент?')}",
+          'error' => 'function(){alert("Невозможно удалить элемент!")}'),
+        array(
+          'class' => 'btn btn-primary btn-flat fa fa-remove',
+          'rel' => 'tooltip',
+          'data-original-title' => 'Удалить элемент',
+
+        )
+      );
+    }
+    else
+    {
+      echo CHtml::link('', false,
+        array(
+          'class' => 'btn btn-primary btn-flat fa fa-remove',
+          'rel' => 'tooltip',
+          'data-original-title' => 'Удалить элемент',
+          'onClick' => "$(this).closest('li.no-gutters').hide().find('input').val('');"
+        )
+      );
+    }
+
   }
 
   protected function renderCloneScript()

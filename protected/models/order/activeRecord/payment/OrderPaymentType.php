@@ -50,7 +50,7 @@ class OrderPaymentType extends SActiveRecord
     ];
   }
 
-  public function getLabel()
+/*  public function getLabel()
   {
     $html = '';
     $html .= '<span class="item--icon"><img src="/i/pay-icon-'.$this->id.'.png" alt=""></span>';
@@ -66,7 +66,7 @@ class OrderPaymentType extends SActiveRecord
     }
 
     return $html;
-  }
+  }*/
 
   public function getTypesByBasketContent()
   {

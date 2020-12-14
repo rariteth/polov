@@ -8,17 +8,23 @@ return array(
   'elements' => array(
 
     'payment_type_id' => array(
-      'layout' => '<div class="form-row"><div class="form-field form-field--radio">{input}{error}</div></div>',
-      'separator' => '',
+      'layout' => '<div class="form-row"><div class="form-field form-field--radio">{input}{error}{hint}</div></div>',
       'type' => 'radiolist',
-      'items' => CHtml::listData(OrderPaymentType::model()->findAll(), 'id', 'name'),
-      'template' => '<div class="radio-input"><label class="radio js-radio">{input}{labelTitle}</label><i class="text-hint hint-anchor">
-              <div class="text-hint__content hint-content">
-                <div class="text-container">
-                  <p>После того, как вы сделаете заказ в нашем магазине, мы проверим, достаточно ли товара на складе поставщика и свяжемся с вами.<br>Не волнуйтесь, мы всегда предложим альтернативу или сориентируем по сроку готовности вашего заказа, если по какой-то причине выбранного товара не окажется в наличии.</p>
+      'items' => OrderPaymentType::model()->findAll(),
+      'attributes' => [
+        'template' => '<div class="radio-input"><label class="radio js-radio">{input}{labelTitle}</label>{hint}</div>',
+        'separator' => '',
+        'hintTemplate' => '<i class="text-hint hint-anchor">
+                <div class="text-hint__content hint-content">
+                  <div class="text-container">
+                  {hint}
+                  </div>
                 </div>
-              </div>
-            </i></div>'
+              </i>',
+/*        'options' => [
+          'hint' => [1 => 'test2']
+          ]*/
+        ]
     ),
     'system_payment_type_id' => array(
       'template' => '<div class="payment-input">{input}{label}</div> ',

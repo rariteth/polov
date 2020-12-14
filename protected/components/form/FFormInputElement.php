@@ -1,14 +1,9 @@
 <?php
-/**
- * @author Alexey Tatarinov <tatarinov@shogo.ru>, Sergey Glagolev <glagolev@shogo.ru>, Nikita Melnikov <melnikov@shogo.ru>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2014 Shogo
- * @license http://argilla.ru/LICENSE
- * @package frontend.components.form
- */
-class FFormInputElement extends CFormInputElement
+class FFormInputElement extends ExtendedBaseFormInputElement
 {
   public $layout = null;
+
+  public $hintTemplate = '<div class="hint">{hint}</div>';
 
   protected $defaultLayout = FormLayouts::ELEMENTS_LAYOUT;
 
@@ -57,6 +52,16 @@ class FFormInputElement extends CFormInputElement
   public function getLayout()
   {
     return $this->layout ? $this->layout : $this->getElementsLayout($this->parent);
+  }
+
+  public function renderHint()
+  {
+    $hint = is_callable($this->hint) ? call_user_func($this->hint, $this) : $this->hint;
+
+    if( empty($hint) )
+      return '';
+
+    return ViewHelper::replace($this->hintTemplate, ['hint' => $hint]);
   }
 
   /**

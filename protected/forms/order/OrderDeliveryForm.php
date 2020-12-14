@@ -12,9 +12,18 @@ return array(
     'delivery_type_id' => array(
       'layout' => '<div class="form-row radio-form-row">{input}{error}</div>',
       'type' => 'radiolist',
-      'separator' => '',
-      'items' => CHtml::listData($deliveryTypeList, 'id', 'name'),
-      'template' => '<div class="radio-input"><label class="radio js-radio">{input}{labelTitle}</label></div>',
+      'items' => $deliveryTypeList,
+      'attributes' => [
+        'separator' => '',
+        'template' => '<div class="radio-input"><label class="radio js-radio">{input}{labelTitle}</label>{hint}</div>',
+        'hintTemplate' => '<i class="text-hint hint-anchor">
+                <div class="text-hint__content hint-content">
+                  <div class="text-container">
+                  {hint}
+                  </div>
+                </div>
+              </i>',
+      ]
     ),
 
     'address' => array(

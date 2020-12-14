@@ -55,6 +55,23 @@
     }
   }
 
+  @media $not-small-mobile {
+    .text-spoiler--mobile {
+      .text-spoiler__body {
+        max-height: none !important;
+        opacity: 1 !important;
+      }
+
+      .text-spoiler__trigger {
+        display: none !important;
+      }
+
+      .text-spoiler__announce:after {
+        display: none !important;
+      }
+    }
+  }
+
   .text-spoiler__trigger {
     @extend .btn, .gray-bordered-btn;
     line-height: 45px;

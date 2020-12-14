@@ -142,4 +142,127 @@
       font-size: 1.3rem;
     }
   }
+
+  .brands-page__text-block {
+    display: flex;
+    padding-bottom: 4em;
+    position: relative;
+    margin-bottom: 3em;
+
+    @media $small-mobile {
+      flex-direction: column;
+    }
+
+    &:after {
+      content: '';
+      display: block;
+      width: 1015px;
+      max-width: 100%;
+      border-bottom: 1px dashed $gray;
+      position: absolute;
+      left: 0; bottom: 0;
+    }
+
+    .text-container {
+      flex: 1;
+
+      @media $small-mobile {
+        order: 2;
+        font-size: 1.2rem;
+      }
+
+      * + p,
+      * + div,
+      * + ul {
+        margin-top: 2.5em;
+
+        @media $small-mobile {
+          margin-top: 1.5em;
+        }
+      }
+    }
+  }
+
+  .brands-page__logo {
+    flex: .7;
+    margin-left: 10vw;
+    position: relative;
+
+    @media $small-mobile {
+      order: 1;
+      margin-left: 0;
+      margin-bottom: 30px;
+    }
+
+    &:after {
+      content: '';
+      display: block;
+      width: 15vw;
+      padding-bottom: 19vw;
+      background: url(/i/brands-bg.png) no-repeat 50% / contain;
+      position: absolute;
+      right: 0; top: -2vw;
+
+      @media $small-mobile {
+        display: none;
+      }
+    }
+  }
+
+  .brands-page__logo-canvas {
+    line-height: 130px;
+    padding: 10px;
+    box-sizing: border-box;
+    margin-right: 10vw;
+    box-shadow: 0 2px 16px rgba(#000, .15);
+    text-align: center;
+
+    @media $handheld {
+      line-height: 70px;
+      padding: 20px;
+    }
+
+    @media $small-mobile {
+      margin-right: 0;
+      line-height: 50px;
+    }
+
+    img {
+      vertical-align: middle;
+
+      @media $small-mobile {
+        max-width: 65%;
+      }
+    }
+  }
+
+  .brands-page__categories-caption {
+    margin-bottom: .5em;
+  }
+
+  .brands-page__categories-list {
+    font-size: 1.8rem;
+    font-weight: bold;
+
+    @media $small-mobile {
+      font-size: 1.4rem;
+    }
+
+    li + li {
+      margin-top: .75em;
+    }
+
+    a {
+      color: $black !important;
+      border-bottom-color: $orange !important;
+
+      &:hover {
+        color: $orange !important;
+      }
+
+      @media $small-mobile {
+        border-bottom: 1px dashed $orange;
+      }
+    }
+  }
 }

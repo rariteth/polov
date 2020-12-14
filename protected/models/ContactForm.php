@@ -32,4 +32,12 @@ class ContactForm extends Question
     );
   }
 
+  public function attributeLabels()
+  {
+    return array_merge(parent::attributeLabels(), [
+      'question' => 'Ваш отзыв'
+    ]);
+  }
+
+
 }

@@ -10,7 +10,7 @@ class BProductCollectionController extends BController
 {
   public $enabled = true;
 
-  public $position = 35;
+  public $position = 47;
 
   public $name = 'Коллекции';
 

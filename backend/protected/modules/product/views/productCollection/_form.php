@@ -23,6 +23,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->urlRow($model, 'url'); ?>
 
+  <?php echo $form->structureListRow($model)?>
+
   <?php echo $form->ckeditorRow($model, 'notice');?>
 
   <?php echo $form->checkBoxRow($model, 'visible');?>

@@ -227,6 +227,9 @@ class ElementFactory
     if( $element instanceof FilterElementUrlParameter || $element instanceof FilterElementParameter )
     {
       $element->setVariants($elementData['items']);
+
+      if( empty($element->notice) && !empty($elementData['elementHint']) )
+        $element->notice = $elementData['elementHint'];
     }
 
     if( $elementData['show_popular'] )
@@ -302,6 +305,8 @@ class ElementFactory
         {
           $elementList[$index]['name'] = Arr::get($parametersData, $element['parameter'], ['name' => ''])['name'];
         }
+
+        $elementList[$index]['elementHint'] = Arr::get($parametersData, $element['parameter'], ['notice' => ''])['notice'];
       }
       else if( $element['field_type'] == 'assignment' )
       {

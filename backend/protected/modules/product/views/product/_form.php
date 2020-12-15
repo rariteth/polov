@@ -49,7 +49,10 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->dependedInputsChainRow($model, ['partition_id', 'section_id']); ?>
 
-  <?php echo $form->dropDownListDefaultRow($model, 'category_id', BProductCategory::listData()); ?>
+
+  <?php echo $form->dependedInputsChainRow($model, ['category_id', 'collection_id']); ?>
+
+  <?php //echo $form->dropDownListDefaultRow($model, 'category_id', BProductCategory::listData()); ?>
 
   <?php echo $form->textFieldRow($model, 'price', array('class' => 'span2 auto-change')); ?>
 

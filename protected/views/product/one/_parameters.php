@@ -12,24 +12,28 @@
         <th>
           <span>
             <?php echo $parameter->name?>
+            <?php if( $parameter->notice ) {?>
             <i class="text-hint hint-anchor">
               <div class="text-hint__content hint-content">
                 <div class="text-container">
-                  <p>После того, как вы сделаете заказ в нашем магазине, мы проверим, достаточно ли товара на складе поставщика и свяжемся с вами.<br>Не волнуйтесь, мы всегда предложим альтернативу или сориентируем по сроку готовности вашего заказа, если по какой-то причине выбранного товара не окажется в наличии.</p>
+                  <?php echo $parameter->notice;?>
                 </div>
               </div>
             </i>
+            <?php }?>
           </span>
         </th>
         <td>
           <?php echo $parameter->value?>
+          <?php if( $parameter->variant && $parameter->variant->hint ) {?>
           <i class="text-hint hint-anchor">
             <div class="text-hint__content hint-content">
               <div class="text-container">
-                <p>После того, как вы сделаете заказ в нашем магазине, мы проверим, достаточно ли товара на складе поставщика и свяжемся с вами.<br>Не волнуйтесь, мы всегда предложим альтернативу или сориентируем по сроку готовности вашего заказа, если по какой-то причине выбранного товара не окажется в наличии.</p>
+                <?php echo $parameter->variant->hint?>
               </div>
             </div>
           </i>
+          <?php }?>
         </td>
       </tr>
   <?php } ?>

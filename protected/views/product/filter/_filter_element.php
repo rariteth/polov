@@ -9,6 +9,15 @@
 <?php echo $element->ui()->begin('filter__group filter__group--collapsible js-spoiler is-expanded');?>
     <legend class="filter__group-caption <?php echo $element->ui()->collapseTogglerClass()?>">
       <?php echo $element->label?>
+      <?php if( !empty($element->notice) ) {?>
+        <i class="text-hint hint-anchor">
+          <div class="text-hint__content hint-content">
+            <div class="text-container">
+              <?php echo $element->notice?>
+            </div>
+          </div>
+        </i>
+      <?php }?>
       <i class="filter__group-toggler"></i>
     </legend>
       <div class="filter__group-body js-spoiler-body">
@@ -21,6 +30,15 @@
             else
               echo $item->render('{beginLabel}{labelTitle} {input}{endLabel}', ['class' => 'checkbox js-checkbox']);
             ?>
+            <?php if( $hint = $item->getHint() ) {?>
+              <i class="text-hint hint-anchor">
+                <div class="text-hint__content hint-content">
+                  <div class="text-container">
+                    <?php echo $hint?>
+                  </div>
+                </div>
+              </i>
+            <?php }?>
             <span class="filter__counter">(<?php echo $item->amount; ?>)</span>
           </li>
         <?php } ?>

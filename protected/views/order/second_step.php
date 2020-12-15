@@ -140,7 +140,7 @@
         </table>
         <button class="order-page__summary-submit"onclick="$('.js-form-submit-button').click()">Отправить заказ</button>
         <div class="order-page__summary-disclaimer">
-          <label class="checkbox  is-checked">Нажимая кнопку Отправить заказ, я даю согласие на обработку своих персональных данных. Подробнее о <a  target="_blank" href="<?php echo $this->createUrl('info/index', ['url' => 'privacy_policy']);?>">защите персональной информации</a>.</label>
+          <label class="checkbox  is-checked">Нажимая кнопку Отправить заказ, я даю согласие на обработку своих персональных данных. Подробнее о <a  target="_blank" href="<?php echo $this->createUrl('info/index', ['url' => 'politika_konfidencialnosti']);?>">защите персональной информации</a>.</label>
         </div>
       </div>
 

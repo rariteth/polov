@@ -8,6 +8,7 @@
   }
 
   .compare-nav {
+    @extend .menu;
     display: flex;
     flex-wrap: wrap;
     margin-bottom: 1.5em;
@@ -179,6 +180,7 @@
     position: relative;
     transition: left .5s ease;
     left: 0;
+    width: auto;
 
     @media $small-mobile {
       margin-right: -7px;

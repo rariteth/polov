@@ -106,7 +106,7 @@ $(function() {
       slidesToShow: 6,
       slidesToScroll: 1,
       infinite: false,
-      arrows: false,
+      arrows: true,
       dots: false,
       asNavFor: '.js-gallery-slider',
       focusOnSelect: true,

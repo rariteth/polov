@@ -12,6 +12,8 @@ Yii::import('frontend.models.product.components.RelatedProductManager');
 
 class ProductListFactory
 {
+  const PRODUCT_LIST_FETCH_DATA = 'productList.fetchData';
+
   public static function getInstance()
   {
     return new static();
@@ -100,6 +102,8 @@ class ProductListFactory
      */
     $dataProvider = $event->sender;
     // Здесь подгуржем связанные данные
+
+    Yii::app()->eventManager->trigger(self::PRODUCT_LIST_FETCH_DATA, $dataProvider);
   }
 
   /**

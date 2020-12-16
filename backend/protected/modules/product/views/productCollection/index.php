@@ -14,6 +14,12 @@ $this->widget('BGridView', array(
     array('name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false),
     array('name' => 'name'),
     ['class' => 'BParentSelector'],
+    [
+      'name' => 'BFeature',
+      'header' => 'Особенности',
+      'class' => 'BPopupColumn',
+      'iframeAction' => '/product/feature/feature',
+    ],
     array('class' => 'JToggleColumn', 'name' => 'visible'),
     array('class' => 'BButtonColumn'),
   ),

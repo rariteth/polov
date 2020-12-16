@@ -139,7 +139,8 @@ class SActiveRecord extends CActiveRecord
       'model' => 'Модель',
       'attribute' => 'Атрибут',
       'last_modified' => 'Изменено',
-      'retailcrm_code' => 'Код в RetailCrm'
+      'retailcrm_code' => 'Код в RetailCrm',
+      'hint' => 'Подсказка'
     ];
   }
 

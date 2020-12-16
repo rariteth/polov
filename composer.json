@@ -49,6 +49,7 @@
             "argilla\\share\\helpers\\": "protected/share/helpers/",
             "argilla\\controllers\\":  "protected/controllers/",
             "argilla\\elasticSearch\\": "protected/modules/elasticSearch/",
+            "backend\\protected\\": "backend/",
             "backend\\dashboard\\": "backend/protected/components/dashboard/",
             "backend\\order\\widgets\\": "backend/protected/modules/order/widgets/",
             "backend\\product\\widgets\\": "backend/protected/modules/product/widgets/",

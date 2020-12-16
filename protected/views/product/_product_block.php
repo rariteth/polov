@@ -25,7 +25,7 @@
     </a>
   <?php }?>
   <div class="product__icons action-icons">
-    <?php $this->renderPartial('/product/components/icons', ['data' => $data]);?>
+    <?php $this->renderPartial('/product/components/icons', ['data' => $data, 'limit' => 4]);?>
   </div>
   <div class="product__name">
     <a href="<?php echo $data->getUrl()?>"><?php echo $data->getHeader();?></a>

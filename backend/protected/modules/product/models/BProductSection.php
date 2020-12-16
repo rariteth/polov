@@ -37,7 +37,7 @@ class BProductSection extends BProductStructure
       array('url', 'unique'),
       array('position, visible', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
-      array('name, notice, minimal_price', 'safe'),
+      array('name, notice, minimal_price, hint', 'safe'),
     );
   }
 

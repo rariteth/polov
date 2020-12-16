@@ -67,6 +67,7 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
 
   use argilla\basket\traits\PriceTrait;
   use argilla\basket\traits\DiscountPromoCode;
+  use site\traits\ProductIcons;
 
   public function __get($name)
   {
@@ -101,6 +102,7 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
       'section' => array(self::HAS_ONE, 'ProductSection', array('section_id' => 'id'), 'through' => 'assignment'),
       'type' => array(self::HAS_ONE, 'ProductType', array('type_id' => 'id'), 'through' => 'assignment'),
       'category' => array(self::HAS_ONE, 'ProductCategory', array('category_id' => 'id'), 'through' => 'assignment'),
+      'collection' => array(self::HAS_ONE, 'ProductCollection', array('collection_id' => 'id'), 'through' => 'assignment'),
       'offerRelations' => array(self::HAS_MANY, 'ProductOffer', array('product_id' => 'id')),
       'associations' => array(self::HAS_MANY, 'Association', 'src_id', 'on' => 'src_frontend="Product"'),
     );

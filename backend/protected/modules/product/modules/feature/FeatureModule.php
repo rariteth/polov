@@ -9,7 +9,7 @@ Yii::import('backend.modules.product.ProductModule');
 
 class FeatureModule extends ProductModule
 {
-  public $enabled = false;
+  public $enabled = true;
 
   public $defaultController = 'BFeature';
 }

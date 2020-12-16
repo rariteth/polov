@@ -285,6 +285,8 @@ class ProductController extends FController
     $viewedIdList = \argilla\modules\viewCounter\ViewedPage::getInstance()->rememberAndGet($productModel, 12, 'products');
     $viewedProductsDataProvider = ProductListFactory::getInstance()->createOrderedProductListByIdList($viewedIdList)->getDataProvider();
 
+    $productModel->setFeatureForMy();
+
     $data = array(
       'model' => $productModel,
       'publicationsDataProvider' => $publicationsDataProvider,
@@ -425,14 +427,16 @@ class ProductController extends FController
 
     $headerManager->setFilter($filter);
 
+    $model = Arr::reset($models);
+
     $data = CMap::mergeArray($renderData, [
       'headerManager' => $headerManager,
-      'model' => Arr::reset($models),
+      'model' => $model,
       'models' => $models,
       'dataProvider' => $dataProvider,
       'filter' => $filter,
       'banners' => Banner::model()->active()->getByCurrentUrlAll('catalog'),
-      'menuAssignment' => $menuAssignment
+      'menuAssignment' => $menuAssignment,
     ]);
 
     $this->setVarProxy($data);

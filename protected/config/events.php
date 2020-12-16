@@ -1,5 +1,6 @@
 <?php
 Yii::import('frontend.components.event.listeners.*');
+Yii::import('frontend.models.product.ProductListFactory');
 
 return [
   EventManager::CONTROLLER_BEFORE_RENDER => [
@@ -41,5 +42,9 @@ return [
 
   \argilla\ext\retailCrm\handlers\Events::MAKE_ORDER => [
     new \site\events\RetailCrmOrderHandler()
+  ],
+
+  ProductListFactory::PRODUCT_LIST_FETCH_DATA => [
+    new \backend\modules\product\modules\feature\components\ProductListFetchDataHandler()
   ]
 ];

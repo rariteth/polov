@@ -1,20 +1,12 @@
 <?php
 /**
- * @author Alexey Tatarinov <tatarinov@shogo.ru>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2013 Shogo
- * @license http://argilla.ru/LICENSE
- *
  * @method static Feature model(string $class = __CLASS__)
  *
  * @property integer $id
  * @property integer $position
  * @property string $image
- * @property string $blackImage
  * @property string $name
  * @property string $notice
- *
- * @property Association[] $associations
  */
 class Feature extends SActiveRecord
 {
@@ -27,21 +19,15 @@ class Feature extends SActiveRecord
   {
     return array(
       'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'product/feature'),
-      'imageBlackBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'product/feature', 'imagePathProperty' => 'blackImage', 'imageNameProperty' => 'img_black'),
-    );
-  }
-
-  public function relations()
-  {
-    return array(
-      'associations' => array(self::HAS_MANY, 'Association', 'dst_id', 'on' => 'dst_frontend="Feature"')
     );
   }
 
   public function defaultScope()
   {
+    $alias = $this->getTableAlias(false, false);
+
     return array(
-      'order' => "IF(position=0, 999999999, position), id",
+      'order' => "IF({$alias}.position=0, 999999999, {$alias}.position), {$alias}.id",
     );
   }
 

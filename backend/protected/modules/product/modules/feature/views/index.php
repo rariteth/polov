@@ -15,7 +15,7 @@ $this->widget('BGridView', array(
     array('name' => 'id', 'class' => 'BPkColumn'),
     array('name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false),
     array('name' => 'name'),
-    array('name' => 'notice', 'filter' => false),
+    array('name' => 'notice', 'type' => 'html', 'filter' => false),
     array('class' => 'BButtonColumn'),
   ),
 ));?>

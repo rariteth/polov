@@ -108,6 +108,7 @@
   text-decoration: none;
   font-size: 0;
   background: url(/i/polov-logo.svg) no-repeat 50%;
+  flex-shrink: 0;
 }
 
 .popup__tagline {
@@ -132,6 +133,11 @@
   flex: 1;
   padding-top: 114px;
   padding-bottom: 114px;
+
+  @media $small-mobile {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
 }
 
 .search-popup__form {
@@ -148,6 +154,12 @@
     font-weight: $semi-bold;
     padding: 0 60px;
     flex: 1;
+
+    @media $small-mobile {
+      line-height: 46px;
+      padding: 0 10px;
+      font-size: 2rem;
+    }
   }
 
   .btn {
@@ -156,6 +168,11 @@
     background: $light-gray;
     margin-left: 20px;
     position: relative;
+
+    @media $small-mobile {
+      width: 46px; height: @width;
+      margin-left: 10px;
+    }
 
     &:hover {
       background: $gray;
@@ -171,6 +188,13 @@
       position: absolute;
       left: 50%; top: 50%;
       transform: translate(-70%, -50%) rotate(45deg);
+
+      @media $small-mobile {
+        width: 10px; height: @width;
+        border-top-width: 3px;
+        border-right-width: 3px;
+        border-radius: 0;
+      }
     }
   }
 }
@@ -184,6 +208,10 @@
     position: static !important;
     max-height: none;
 
+    @media $small-mobile {
+      grid-template-columns: 1fr;
+    }
+
     li {
       padding: 0;
     }
@@ -194,6 +222,11 @@
     margin-top: 27px;
     margin-bottom: 60px;
     margin-left: 3vw
+
+    @media $small-mobile {
+      grid-column-end: 2;
+      margin-bottom: 0;
+    }
 
     a {
       display: inline-block;
@@ -216,32 +249,59 @@
   .item__image {
     flex-basis: 1;
     line-height: 0;
+
+    @media $small-mobile {
+      flex-basis: 120px;
+      flex-shrink: 0;
+    }
   }
 
   .item__content {
     flex-basis: 1.25;
     padding: 10px 29px;
+
+    @media $small-mobile {
+      padding: 10px 10px 10px 20px;
+    }
   }
 
   .item__caption {
     font-size: 1.8rem;
     margin-bottom: 2em;
+
+    @media $small-mobile {
+      font-size: 1.4rem;
+      margin-bottom: 1em;
+    }
   }
 
   .item__old-price {
     font-size: 1.3rem;
     font-weight: normal
     color: $dark-gray;
+
+    @media $small-mobile {
+      font-size: 1.1rem;
+    }
   }
 
   .item__price {
     font-size: 1.8rem;
+
+    @media $small-mobile {
+      font-size: 1.4rem;
+    }
   }
 
   .item__unit {
     font-size: 1.8rem;
     color: $dark-gray;
     margin-left: 30px;
+
+    @media $small-mobile {
+      font-size: 1.4rem;
+      margin-left: 10px;
+    }
   }
 }
 

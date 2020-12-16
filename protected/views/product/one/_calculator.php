@@ -71,18 +71,11 @@ $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
                   <option value="0.1">с запасом 10%</option>
                 </select>
               </span>
+
             <i class="text-hint hint-anchor">
               <div class="text-hint__content text-hint__content--small hint-content">
                 <div class="text-container">
-                  <p class="sb">Запас на подрезку</p>
-                  <p class="nn">
-                    5% При прямой укладке<br>
-                    10% При Диагональной укладке
-                  </p>
-                  <p class="nn">
-                    Рекомендуемый запас к&nbsp;чистой площади пола<br>
-                    кратно пачке в&nbsp;большую сторону.
-                  </p>
+                  <?php echo $this->textTemplateRegister('Подсказка в карточке (Запас в калькуляторе)', 'frontend.views.default.product.card.calculator');?>
                 </div>
               </div>
             </i>
@@ -101,6 +94,8 @@ $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
     <div class="product-card__total-price-label">Ваша цена:</div>
     <div class="product-card__total-price">
       <span v-html="format(priceSum)"><?php echo PriceHelper::price($model->getPrice() * $inPack , ' руб.');?></span>
+
+      <?php /*
       <i class="text-hint hint-anchor">
         <div class="text-hint__content hint-content">
           <div class="text-container">
@@ -108,6 +103,8 @@ $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
           </div>
         </div>
       </i>
+      */?>
+
     </div>
   </div>
 </price-component>

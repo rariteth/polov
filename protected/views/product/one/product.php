@@ -26,35 +26,35 @@
       <div class="product-card__main">
         <?php if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
           <div class="product-card__availability product-card__availability--not-avail only-small-handheld">
-            Под заказ
-            <?php $this->renderPartial('components/hint', ['hint' => $this->renderPartial('/default/product/default_card_hint', null, true)]);?>
+            Нет в наличии
+            <?php $this->renderPartial('components/hint', ['hint' => $this->textBlock('hint-not-available')]);?>
           </div>
         <?php } else if ( $model->dump == ProductDump::AVAILABLE_ORDER ) { ?>
           <div class="product-card__availability product-card__availability--not-avail only-small-handheld">
             Под заказ
-            <?php $this->renderPartial('components/hint', ['hint' => $this->renderPartial('/default/product/default_card_hint', null, true)]);?>
+            <?php //$this->renderPartial('components/hint', ['hint' => $this->renderPartial('/default/product/default_card_hint', null, true)]);?>
           </div>
         <?php } else { ?>
           <div class="product-card__availability product-card__availability--avail only-small-handheld">
             В наличии
-            <?php $this->renderPartial('components/hint', ['hint' => $this->renderPartial('/default/product/default_card_hint', null, true)]);?>
+            <?php $this->renderPartial('components/hint', ['hint' => $this->textBlock('hint-available')]);?>
           </div>
         <?php }?>
         <div class="product-card__main-header">
           <?php if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
             <div class="product-card__availability product-card__availability--not-avail not-small-handheld">
-              Под заказ
-              <?php $this->renderPartial('components/hint', ['hint' => $this->renderPartial('/default/product/default_card_hint', null, true)]);?>
+              Нет в наличии
+              <?php $this->renderPartial('components/hint', ['hint' => $this->textBlock('hint-not-available')]);?>
             </div>
           <?php } else if ( $model->dump == ProductDump::AVAILABLE_ORDER ) { ?>
             <div class="product-card__availability product-card__availability--not-avail not-small-handheld">
               Под заказ
-              <?php $this->renderPartial('components/hint', ['hint' => $this->renderPartial('/default/product/default_card_hint', null, true)]);?>
+              <?php //$this->renderPartial('components/hint', ['hint' => $this->renderPartial('/default/product/default_card_hint', null, true)]);?>
             </div>
           <?php } else { ?>
             <div class="product-card__availability product-card__availability--avail not-small-handheld">
               В наличии
-              <?php $this->renderPartial('components/hint', ['hint' => $this->renderPartial('/default/product/default_card_hint', null, true)]);?>
+              <?php $this->renderPartial('components/hint', ['hint' => $this->textBlock('hint-available')]);?>
             </div>
           <?php }?>
           <div class="product-card__actions">

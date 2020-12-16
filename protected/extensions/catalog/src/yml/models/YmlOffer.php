@@ -1,0 +1,195 @@
+<?php
+
+
+namespace argilla\catalog\yml\models;
+
+
+use argilla\catalog\yml\activeRecord\Offer;
+use argilla\catalog\yml\activeRecord\OfferParam;
+use argilla\catalog\yml\activeRecord\Product;
+use argilla\catalog\yml\activeRecord\ProductParam;
+use CUrlManager;
+
+/**
+ * Class YmlOffer
+ * @package argilla\catalog\yml\models
+ * @property-read integer $id
+ * @property-read string $available
+ * @property-read integer|null $group_id
+ * @property-read string $url
+ * @property-read float|null $price
+ * @property-read float|null $oldprice
+ * @property-read string $currencyId
+ * @property-read string $categoryId
+ * @property-read string|null $picture
+ * @property-read string $name
+ * @property-read string|null $typeName
+ * @property-read string|null $vendor
+ * @property-read string|null $vendorCode
+ * @property-read string|null $description
+ */
+class YmlOffer extends \CComponent
+{
+  /** @var Offer */
+  public $offer;
+  
+  /** @var Offer|Product */
+  public $product;
+  
+  /** @var CUrlManager */
+  public $urlManager;
+  
+  /**
+   * YmlOffer constructor.
+   *
+   * @param Offer|Product $record
+   * @param CUrlManager $urlManager
+   */
+  public function __construct($record, CUrlManager $urlManager)
+  {
+    if( $record instanceof Offer )
+    {
+      $this->offer = $record;
+      $this->product = $this->offer->product;
+    }
+    else
+    {
+      $this->offer = new Offer();
+      $this->product = $record;
+    }
+    
+    $this->urlManager = $urlManager;
+  }
+  
+  public function getId(): int
+  {
+    return sprintf("1%'.08d%'.08d", $this->product->id, $this->offer->id);
+  }
+  
+  public function getAvailable(): string
+  {
+    $element = $this->isOffer() ? $this->offer : $this->product;
+    
+    return in_array($element->dump, [9, 10]) ? 'true' : 'false';
+  }
+  
+  public function getGroup_id(): ?int
+  {
+    return sprintf("1%'.08d%'.08d", $this->product->id, null);
+  }
+  
+  public function getUrl(): string
+  {
+    $urlParameters = [
+      'url' => $this->product->url
+    ];
+    
+    if( $this->isOffer() )
+      $urlParameters['offer'] = $this->offer->id;
+    
+    return $this->urlManager->createUrl('product/one', $urlParameters);
+  }
+  
+  public function getPrice(): ?float
+  {
+    $price = !empty($this->offer->price) ? $this->offer->price : $this->product->price;
+    
+    return $price;
+  }
+  
+  public function getOldprice(): ?float
+  {
+    $price = $this->price;
+    $oldPrice = !empty($this->offer->price_old) ? $this->offer->price_old : $this->product->price_old;
+    $oldPrice = ($oldPrice > $price) && ($price / $oldPrice < 0.955) ? $oldPrice : null;
+    
+    return $oldPrice;
+  }
+  
+  public function getCurrencyId(): string
+  {
+    return 'RUR';
+  }
+  
+  public function getCategoryId(): int
+  {
+    return sprintf("1%'.03d%'.03d%'.03d",
+      $this->product->partition->id ?? null,
+      $this->product->section->id ?? null,
+      $this->product->type->id ?? null
+    );
+  }
+
+  public function getPartitionId(): int
+  {
+    return sprintf("1%'.03d%'.03d%'.03d",
+      $this->product->partition->id ?? null,
+      null,
+      null
+    );
+  }
+
+  public function getSectionId(): int
+  {
+    return sprintf("1%'.03d%'.03d%'.03d",
+      $this->product->partition->id ?? null,
+      $this->product->section->id ?? null,
+      null
+    );
+  }
+
+  public function getTypeName(): string
+  {
+    $ret = '';
+    if( isset($this->product->type->name) && !empty($this->product->type->name) )
+      $ret = $this->product->type->name;
+    
+    return $ret;
+  }
+  
+  public function getPicture(): ?string
+  {
+    if( $this->product->image )
+    {
+      return $this->urlManager->createUrl('f/product/'.$this->product->image->name);
+    }
+    
+    return null;
+  }
+  
+  public function getName(): string
+  {
+    return !empty($this->product->yandex_name) ? $this->product->yandex_name : trim(strip_tags($this->product->name));
+  }
+  
+  public function getVendor(): ?string
+  {
+    return $this->product->category->name ?? null;
+  }
+  
+  public function getVendorCode(): ?string
+  {
+    return $this->isOffer() ? $this->offer->articul : $this->product->articul;
+  }
+  
+  public function getDescription(): ?string
+  {
+    return !empty($this->product->content) ? '<![CDATA['.$this->product->content.']]>' : null;
+  }
+  
+  /**
+   * @return ProductParam[]|OfferParam[]
+   */
+  public function getParameters(): array
+  {
+    if( $this->isOffer() )
+      return $this->offer->params;
+    else
+      return $this->product->params;
+  }
+  
+  public function isOffer()
+  {
+    return !empty($this->offer->id);
+  }
+}

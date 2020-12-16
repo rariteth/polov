@@ -61,7 +61,7 @@ abstract class BaseXmlBuilder extends CComponent
    */
   public function getFilePath()
   {
-    return Yii::getPathOfAlias('frontend') . '/../f/xml/' . $this->file . '.xml';
+    return Yii::getPathOfAlias('frontend') . '/../../../f/xml/' . $this->file . '.xml';
   }
 
   /**

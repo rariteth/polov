@@ -1,0 +1,42 @@
+<?php
+
+
+namespace argilla\catalog\yml\activeRecord;
+
+/**
+ * Class Type
+ * @package argilla\catalog\yml\activeRecord
+ *
+ * @property-read integer $id
+ * @property-read integer $yml
+ * @property-read integer $position
+ * @property-read string $url
+ * @property-read string $name
+ * @property-read string $yandex_name
+ * @property-read integer $market_category
+ *
+ * @property-read Assignment[] | null $assignments
+ * @property-read Product[] | null $products
+ */
+class Type extends \CActiveRecord
+{
+
+  // ------------------------------
+  public function relations(): array
+  {
+    return [
+      'assignments' => [self::HAS_MANY, Assignment::class, 'type_id'],
+      'products' => [self::HAS_MANY, Product::class, ['product_id' => 'id'], 'through' => 'assignments'],
+    ];
+  }
+
+  public static function model($className = __CLASS__)
+  {
+    return parent::model(self::class);
+  }
+
+  public function tableName(): string
+  {
+    return '{{product_type}}';
+  }
+}

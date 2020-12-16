@@ -72,6 +72,9 @@ return [
     ],
     'gift' => [
       'class' => \argilla\modules\gift\GiftModule::class
+    ],
+    'yandexXml' => [
+      'class' => \argilla\modules\yandexYml\YandexYmlModule::class
     ]
   ],
 

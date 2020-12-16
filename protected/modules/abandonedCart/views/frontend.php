@@ -3,7 +3,7 @@ use \argilla\modules\abandonedCart\components\AbandonedCartService;
 $model = AbandonedCartService::getInstance()->getModel()
 ?>
 <?php if( $model->enabled ) {?>
-<div class="promocode-float js-promocode-float" data-inactive-time="<?php echo $model->getTimeSeconds();?>">
+<div class="promocode-float js-promocode-float" data-inactive-time="<?php echo $model->getTimeShowSeconds();?>">
   <button class="promocode-float__close js-close-promocode-float"></button>
   <div class="promocode-float__caption">
     <?php echo $model->header;?>

@@ -80,7 +80,7 @@
   </div>
 </div>
 
-<?php $this->renderPartial('_promocode_popup')?>
+<?php $this->renderPartial('frontend.modules.abandonedCart.views.frontend')?>
 
 <?php // Критические стили для текущей страницы ?>
 <?php Yii::app()->css->head('order-critical.css')?>

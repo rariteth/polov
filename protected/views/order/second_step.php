@@ -150,7 +150,7 @@
 
 <?php $this->renderPartial('_form_script', $_data_);?>
 
-<?php $this->renderPartial('_promocode_popup')?>
+<?php $this->renderPartial('frontend.modules.abandonedCart.views.frontend')?>
 
 <?php // Критические стили для текущей страницы ?>
 <?php Yii::app()->css->head('order-critical.css')?>

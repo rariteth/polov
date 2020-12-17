@@ -34,7 +34,7 @@ class IndexController extends FController
 
   public function getShowCase()
   {
-    $criteria = new CDbCriteria(array('limit' => 6));
+    $criteria = new CDbCriteria(array('limit' => 8));
     $criteria->compare('t.main', 1);
     $criteria->compare('t.dump', ProductDump::AVAILABLE);
 

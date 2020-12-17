@@ -9,8 +9,27 @@
 ?>
 <?php
 $inPack = floatval($model->value_in_pack);
-$unitInPack = ViewHelper::unit($model->unit_in_pack);
-$unit = ViewHelper::unit($model->unit);
+$unitInPack = ViewHelper::unit($model->unit_in_pack); //единица измерения
+$unit = ViewHelper::unit($model->unit); //единица продажи
+
+$showInPack = $inPack != 1 && !empty($inPack);
+$mainUnit = $unitInPack ? $unitInPack : $unit; // подставляется единаца в зависимосте от условия
+$otherUnit = $unitInPack;
+$calc = $unitInPack && $showInPack;
+$reserve = $model->unit_in_pack == 1 && $model->unit == 4;// 1 - м2; 4 - уп
+$amountLabel = $calc ? 'Нужно использовать' : 'Количество';
+
+if( $unitInPack != $unit )
+{
+  $amountSuffix = $unit;
+  if($showInPack)
+    $amountSuffix .= ' ('.$inPack.') '.$unitInPack;
+}
+else
+{
+  $amountSuffix = $unit;
+}
+
 $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
 ?>
 <price-component
@@ -24,26 +43,22 @@ $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
 
       <table class="product-card__price-layout">
         <tr>
-          <?php if( $inPack > 1 ) {?>
-            <th>Цена за 1 <?php echo $unitInPack?>:</th>
-          <?php } else {?>
-            <th>Цена:</th>
-          <?php }?>
+            <th>Цена за 1 <?php echo $mainUnit?>:</th>
           <td>
             <div class="product-card__old-price" v-if="oldPriceBase"><span v-html="format(oldPriceBase)"><?php echo PriceHelper::price($model->getPriceOld(), ' руб.');?></span></div>
             <div class="product-card__price">
-              <span v-html="format(priceBase)"><?php echo PriceHelper::price($model->getPrice(), ' руб.');?></span>
-              <?php if( $unit && $inPack > 1 ) {?>/ <?php echo $unit;?><?php }?>
+              <span v-html="format(priceBase)"><?php echo PriceHelper::price($model->getPrice(), ' руб.');?></span> / <?php echo $mainUnit;?>
             </div>
           </td>
         </tr>
-        <?php if( $inPack > 1 ) {?>
+        <?php if( $calc ) {?>
+          <tr class="mobile-column">
+            <th>Для Вашей площади:</th>
+            <td><input type="text" class="inp" v-model.number="rateCalc"> <span class="unit">м&sup2;</span></td>
+          </tr>
+        <?php }?>
         <tr class="mobile-column">
-          <th>Для Вашей площади:</th>
-          <td><input type="text" class="inp" v-model.number="rateCalc"> <span class="unit">м&sup2;</span></td>
-        </tr>
-        <tr class="mobile-column">
-          <th>Нужно использовать:</th>
+          <th><?php echo $amountLabel?>:</th>
           <td>
             <div class="spinner js-spinner-calc">
               <button class="spinner__control spinner__control--down js-spinner-calc-down"></button>
@@ -56,13 +71,14 @@ $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
                 $minOrderCount
               )?>
               <button class="spinner__control spinner__control--up js-spinner-calc-up"></button>
-              <span class="spinner__units"><?php echo ViewHelper::unit($model->unit);?> (<?php echo $inPack?>) <?php echo $unitInPack;?></span>
+              <span class="spinner__units"><?php echo $amountSuffix;?></span>
             </div>
-            <span class="unit only-small-mobile"><?php echo ViewHelper::unit($model->unit);?> (<?php echo $inPack?>) <?php echo $unitInPack;?></span>
+            <span class="unit only-small-mobile"><?php echo $amountSuffix?></span>
           </td>
         </tr>
+        <?php if( $reserve ) {?>
         <tr class="product-card__price-amount mobile-column">
-          <th>В одной упаковке: <span> <?php echo $inPack?> м&sup2;</span></th>
+          <th>В одной <?php echo $otherUnit;?>: <span> <?php echo $inPack?> <?php echo $mainUnit?></span></th>
           <td>
               <span class="select-container text-select">
                 <select class="js-init-later" v-model="reserve">
@@ -84,9 +100,12 @@ $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
         <?php }?>
       </table>
 
-      <?php if( $model->min_order_count > 0 ) {?>
+      <?php /*if( $model->min_order_count > 0 ) {?>
         <div class="product-card__minimal-offer">Мин. заказ <?php echo $model->min_order_count * $inPack;?><?php echo $unitInPack;?>. Предоплата.</div>
-      <?php }?>
+      <?php }*/?>
+    <?php if( $model->xml_sales_notes ) {?>
+      <div class="product-card__minimal-offer"><?php echo $model->xml_sales_notes;?></div>
+    <?php }?>
 
       <div class="product-card__economy" v-if="economySum">
         Вы экономите: <span v-html="format(economySum)"><?php echo PriceHelper::price(PriceHelper::getEconomy($model->getPriceOld(), $model->getPrice()), ' руб.');?></span>

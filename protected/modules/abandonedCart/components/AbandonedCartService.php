@@ -26,7 +26,9 @@ class AbandonedCartService
      {
        $this->model = AbandonedCart::model()->findByPk(1);
        $pm = new PromoManager();
-       if($this->getPromoCodeModel()->code == $pm->getCode())
+       if( !($promoCodeModel = $this->getPromoCodeModel()) )
+         $this->model->enabled = false;
+       if($promoCodeModel && $promoCodeModel->code == $pm->getCode())
          $this->model->enabled = false;
        if($this->model->getTimeShowSeconds() == 0 )
          $this->model->enabled = false;
@@ -35,7 +37,7 @@ class AbandonedCartService
      return $this->model;
   }
 
-  public function getPromoCodeModel(): PromoCode
+  public function getPromoCodeModel(): ?PromoCode
   {
     return PromoCode::model()->findByPk($this->getModel()->code_id);
   }

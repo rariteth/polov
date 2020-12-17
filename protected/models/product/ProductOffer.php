@@ -124,6 +124,11 @@ class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\In
     return $this->product->unit_in_pack;
   }
 
+  public function getUnit()
+  {
+    return $this->product->unit;
+  }
+
   /**
    * @return array|mixed
    * @throws CException

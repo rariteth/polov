@@ -37,7 +37,9 @@
       <button class="spinner__control spinner__control--down js-spinner-down"></button>
       <?php echo $this->basket->ui->inputAmountCollection($data, array('class' => 'inp')) ?>
       <button class="spinner__control spinner__control--up js-spinner-up"></button>
-      <?php if( $data->value_in_pack > 1 ) {?>
+      <?php if( floatval($data->value_in_pack) ==  1 ) {?>
+        <span class="spinner__units"><?php echo ViewHelper::unit($data->unit);?></span>
+      <?php } else {?>
         <span class="spinner__units"><?php echo $data->value_in_pack*$data->collectionAmount;?> <?php echo ViewHelper::unit($data->unit_in_pack);?></span>
       <?php }?>
     </div>

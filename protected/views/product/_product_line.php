@@ -48,7 +48,7 @@
         <div class="price"><?php echo PriceHelper::price($data->getPrice(), ' руб.')?></div>
       </div>
       <div class="product__unit">
-        /м&sup2;
+        / <?php echo $data->unit_in_pack ? ViewHelper::unit($data->unit_in_pack) : ViewHelper::unit($data->unit);?>
       </div>
     </div>
     <?php echo $this->basket->ui->buttonAdd(

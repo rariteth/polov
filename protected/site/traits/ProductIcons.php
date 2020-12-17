@@ -42,7 +42,7 @@ trait ProductIcons
     {
       if( $discount = PriceHelper::getEconomyPercent($this->getPriceOld(), $this->getPrice()) ) {
         $icons[] = [
-          'class' => 'item item--discount'.SiteHelper::getDiscountColorClass($discount),
+          'class' => 'item item--discount '.SiteHelper::getDiscountColorClass($discount),
           'text' => '-'.$discount.'%'
         ];
       }

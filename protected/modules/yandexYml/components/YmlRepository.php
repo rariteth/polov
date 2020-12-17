@@ -26,8 +26,8 @@ class YmlRepository implements YmlRepositoryOffersInterface
   ];
 
   public $productCondition = [
-    'condition' => "t.archive = 0 and t.visible = 1 and t.dump in(".\ProductDump::AVAILABLE.")  and t.price > 0",
-    //'condition' => "t.xml = 1 AND t.archive = 0 and t.visible = 1 and t.dump in(".\ProductDump::AVAILABLE.")  and t.price > 0",
+    //'condition' => "t.archive = 0 and t.visible = 1 and t.dump in(".\ProductDump::AVAILABLE.")  and t.price > 0",
+    'condition' => "t.xml = 1 AND t.archive = 0 and t.visible = 1 and t.dump in(".\ProductDump::AVAILABLE.")  and t.price > 0",
     //'condition' => "t.archive = 0 and t.visible = 1 and t.id IN (103220)",
   ];
 
@@ -133,7 +133,7 @@ class YmlRepository implements YmlRepositoryOffersInterface
   {
     $this->setProducts($productIdList);
     $this->setProductParams($paramNameIdList);
-    $this->setProductsMinList($productIdList);
+    //$this->setProductsMinList($productIdList);
     //$this->setOffers($productIdList);
     //$this->setOfferParams($paramNameIdList);
     //$this->setProductParamsForOffer();
@@ -147,7 +147,7 @@ class YmlRepository implements YmlRepositoryOffersInterface
     $productCriteria->with = [
       'partition',
       'section',
-      'type',
+      //'type',
       'image',
     ];
 

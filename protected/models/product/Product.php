@@ -181,7 +181,7 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
 
   public function getArticul()
   {
-    return $this->getCode();
+    return $this->articul;
   }
 
   /**

@@ -16,6 +16,7 @@
  * @property string $img
  * @property string $notice
  * @property integer $visible
+ * @property integer $xml_exclude
  *
  * @mixin BTreeAssignmentBehavior
  */
@@ -36,7 +37,7 @@ class BProductCollection extends BProductStructure
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('position, visible', 'numerical', 'integerOnly' => true),
+      array('position, visible, xml_exclude', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
       array('name, notice', 'safe'),
     );
@@ -48,5 +49,10 @@ class BProductCollection extends BProductStructure
     $criteria->compare('t.name', $this->name, true);
 
     return $criteria;
+  }
+
+  public function attributeLabels()
+  {
+    return array_merge(parent::attributeLabels(), ['xml_exclude' => 'Не выгружать в маркет']);
   }
 }

@@ -13,6 +13,7 @@ namespace argilla\catalog\yml\activeRecord;
  * @property-read string $url
  * @property-read string $name
  * @property-read string $img
+ * @property-read string $country
  * @property-read integer $notice
  *
  * @property-read Assignment[] | null $assignments

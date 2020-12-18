@@ -20,6 +20,7 @@ $this->widget('BGridView', array(
       'class' => 'BPopupColumn',
       'iframeAction' => '/product/feature/feature',
     ],
+    array('class' => 'JToggleColumn', 'name' => 'xml_exclude'),
     array('class' => 'JToggleColumn', 'name' => 'visible'),
     array('class' => 'BButtonColumn'),
   ),

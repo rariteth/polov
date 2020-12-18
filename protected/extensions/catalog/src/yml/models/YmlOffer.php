@@ -8,6 +8,7 @@ use argilla\catalog\yml\activeRecord\Offer;
 use argilla\catalog\yml\activeRecord\OfferParam;
 use argilla\catalog\yml\activeRecord\Product;
 use argilla\catalog\yml\activeRecord\ProductParam;
+use argilla\catalog\yml\CountryValidator;
 use CUrlManager;
 
 /**
@@ -65,6 +66,11 @@ class YmlOffer extends \CComponent
   {
     return sprintf("1%'.08d%'.08d", $this->product->id, $this->offer->id);
   }
+
+  public function getRealProductId(): int
+  {
+    return $this->product->id;
+  }
   
   public function getAvailable(): string
   {
@@ -81,7 +87,8 @@ class YmlOffer extends \CComponent
   public function getUrl(): string
   {
     $urlParameters = [
-      'url' => $this->product->url
+      'url' => $this->product->url,
+      'ref' => 'yml'
     ];
     
     if( $this->isOffer() )
@@ -110,7 +117,20 @@ class YmlOffer extends \CComponent
   {
     return 'RUR';
   }
-  
+
+  public function getsales_notes()
+  {
+    return $this->product->xml_sales_notes;
+  }
+
+  public function getcountry_of_origin()
+  {
+    if( empty($this->product->category) )
+      return '';
+
+    return CountryValidator::getInstance()->validate($this->product->category->country) ? $this->product->category->country : '';
+  }
+
   public function getCategoryId(): int
   {
     return sprintf("1%'.03d%'.03d%'.03d",
@@ -169,7 +189,8 @@ class YmlOffer extends \CComponent
   
   public function getVendorCode(): ?string
   {
-    return $this->isOffer() ? $this->offer->articul : $this->product->articul;
+    $articul = $this->isOffer() ? $this->offer->articul : $this->product->articul;
+    return $articul ? $articul : $this->product->articul;
   }
   
   public function getDescription(): ?string

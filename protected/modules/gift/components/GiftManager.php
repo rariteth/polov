@@ -238,13 +238,30 @@ class GiftManager
     return GiftGroup::model()->findAll($giftGroupCriteria);
   }
 
-  protected function getGiftIdListByGiftGroupIdList($giftGroupIdList)
+  public function getGiftIdListByGiftGroupIdList($giftGroupIdList)
   {
     $criteria = new \CDbCriteria();
     $criteria->select = 'dst_id';
     $criteria->addColumnCondition([
       'src_frontend' => GiftGroup::class,
       'dst_frontend' => Gift::class,
+    ]);
+    $criteria->addInCondition('src_id', $giftGroupIdList);
+
+    $data = $this->dao->getAssociationsByCriteria($criteria);
+
+    return array_map(function ($item) {
+      return $item['dst_id'];
+    }, $data);
+  }
+
+  public function getProductIdListByGiftGroupIdList($giftGroupIdList)
+  {
+    $criteria = new \CDbCriteria();
+    $criteria->select = 'dst_id';
+    $criteria->addColumnCondition([
+      'src_frontend' => GiftGroup::class,
+      'dst_frontend' => \Product::class,
     ]);
     $criteria->addInCondition('src_id', $giftGroupIdList);
 

@@ -318,6 +318,7 @@
               <div class="form-field">
                 <input class="inp" type="email">
               </div>
+
             </div>
             <div class="form-submit">
               <input class="submit-button" type="submit" value="Отправить">

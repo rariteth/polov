@@ -69,6 +69,12 @@ class Product extends \CActiveRecord
         ['category_id' => 'id'],
         'through' => 'assignment',
       ],
+      'collection' => [
+        self::HAS_ONE,
+        Collection::class,
+        ['collection_id' => 'id'],
+        'through' => 'assignment',
+      ],
       'offers' => [
         self::HAS_MANY,
         Offer::class,

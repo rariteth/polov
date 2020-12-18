@@ -26,9 +26,9 @@ class YmlRepository implements YmlRepositoryOffersInterface
   ];
 
   public $productCondition = [
-    //'condition' => "t.archive = 0 and t.visible = 1 and t.dump in(".\ProductDump::AVAILABLE.")  and t.price > 0",
     'condition' => "t.xml = 1 AND t.archive = 0 and t.visible = 1 and t.dump in(".\ProductDump::AVAILABLE.")  and t.price > 0",
-    //'condition' => "t.archive = 0 and t.visible = 1 and t.id IN (103220)",
+//    'condition' => "t.id IN (16291, 16290, 16289) AND t.xml = 1 AND t.archive = 0 and t.visible = 1 and t.dump in(".\ProductDump::AVAILABLE.")  and t.price > 0",
+
   ];
 
   /**
@@ -67,8 +67,15 @@ class YmlRepository implements YmlRepositoryOffersInterface
       $productElement = $this->productList[$productId];
       if (!isset($productElement) )
         continue;
-      //if (!isset($productElement, $productElement->section, $productElement->type))
-        //continue;
+
+      if (!isset($productElement, $productElement->section, $productElement->partition))
+        continue;
+
+      if( isset($productElement->collection) && $productElement->collection->xml_exclude )
+        continue;
+
+      if( empty($productElement->image->name) )
+        continue;
 
       /** @var Offer[] $offerList */
       $offerList = \Arr::get($this->offerListGroupedByProductId, $productId, []);
@@ -134,7 +141,7 @@ class YmlRepository implements YmlRepositoryOffersInterface
     $this->setProducts($productIdList);
     $this->setProductParams($paramNameIdList);
     //$this->setProductsMinList($productIdList);
-    //$this->setOffers($productIdList);
+    $this->setOffers($productIdList);
     //$this->setOfferParams($paramNameIdList);
     //$this->setProductParamsForOffer();
   }
@@ -147,7 +154,7 @@ class YmlRepository implements YmlRepositoryOffersInterface
     $productCriteria->with = [
       'partition',
       'section',
-      //'type',
+      'collection',
       'image',
     ];
 

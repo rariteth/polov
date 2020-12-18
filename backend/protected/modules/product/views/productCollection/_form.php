@@ -27,6 +27,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->ckeditorRow($model, 'notice');?>
 
+  <?php echo $form->checkBoxRow($model, 'xml_exclude');?>
+
   <?php echo $form->checkBoxRow($model, 'visible');?>
 
 </tbody>

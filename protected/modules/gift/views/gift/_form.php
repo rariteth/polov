@@ -23,9 +23,13 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textAreaRow($model, 'description'); ?>
 
+    <?php echo $form->urlRow($model, 'url'); ?>
+
     <?php echo $form->textFieldRow($model, 'min_order_sum', array('class' => 'span1')); ?>
 
     <?php $this->widget('backend.modules.filter.components.BFilterGridWidget', ['model' => $model, 'destination' => 'BProduct'])?>
+
+    <?php echo $form->checkBoxRow($model, 'market_xml'); ?>
 
     <?php echo $form->checkBoxRow($model, 'visible'); ?>
 

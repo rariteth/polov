@@ -5,6 +5,9 @@ namespace argilla\catalog\yml\builder;
 use argilla\catalog\yml\models\YmlOffer;
 use argilla\catalog\yml\repository\YmlRepository;
 use argilla\catalog\yml\repository\YmlRepositoryOffersInterface;
+use argilla\modules\gift\components\MarketPromo;
+use argilla\modules\gift\entity\PromoGift;
+use argilla\modules\yandexYml\components\Promo;
 use CFileHelper;
 use CUrlManager;
 use DomainException;
@@ -19,6 +22,7 @@ use Yii;
  * @property XMLWriter $xml
  * @property string $tmpOffersFilePath
  * @property string $tmpCategoriesFilePath
+ * @property string $tmpPromosFilePath
  * @property YmlRepositoryOffersInterface $repository
  * @property YmlOfferBuilder $offerBuilder
  */
@@ -29,6 +33,8 @@ class YmlBuilder extends \CComponent
   /** @var array Массив элементов которые могут быть использованы внутри тега shop*/
   public $shopOptions = [];
 
+  /** @var MarketPromo */
+  public $promo;
 
   /** @var XMLWriter */
   protected $_xml;
@@ -49,6 +55,8 @@ class YmlBuilder extends \CComponent
    * Если не задано явно, будет создан файл по умолчанию f/xml/{$this->fileName}.categories.xml
    */
   protected $_tmpCategoriesFilePath;
+
+  protected $_tmpPromosFilePath;
 
   /** @var CUrlManager TODO: ref */
   public $urlManager;
@@ -72,10 +80,12 @@ class YmlBuilder extends \CComponent
     $this->xml->startElement('offers');
 
     $categories = [];
+    $productIdList = [];
     foreach ($this->repository->getOffers() as $offer) {
       $ymlOffer = new YmlOffer($offer, $this->urlManager);
       $this->collectCategories($ymlOffer, $categories);
       $this->offerBuilder->writeOffer($ymlOffer);
+      $productIdList[$ymlOffer->getId()] = $ymlOffer->getRealProductId();
     }
 
     $this->xml->endElement();
@@ -91,6 +101,8 @@ class YmlBuilder extends \CComponent
     $this->xml->endElement();
     fwrite($resource, $this->xml->outputMemory(true));
     fclose($resource);
+
+    $this->buildPromos($productIdList);
 
     //собираем xml. Сначала во временный файл, потом переименовываем
     $tempFile = $this->filePath . '_' . date('Y-m-d H:i:s');
@@ -114,12 +126,86 @@ class YmlBuilder extends \CComponent
     stream_copy_to_stream(fopen($this->tmpCategoriesFilePath, 'r'), $resource);
     stream_copy_to_stream(fopen($this->tmpOffersFilePath, 'r'), $resource);
 
+    if( file_exists($this->tmpPromosFilePath) )
+    stream_copy_to_stream(fopen($this->tmpPromosFilePath, 'r'), $resource);
+
     $this->xml->endElement();
     $this->xml->endElement();
 
     fwrite($resource, $this->xml->outputMemory(true));
     fclose($resource);
     rename($tempFile, $this->filePath);
+  }
+
+  public function buildPromos($productIdList = [])
+  {
+    if( file_exists($this->tmpPromosFilePath) )
+      unlink($this->tmpPromosFilePath);
+
+    if( !$this->promo )
+      return;
+
+    $this->promo->setAllowedProductIdList($productIdList);
+
+    if( !($promos = $this->promo->getPromos()))
+      return;
+
+    /** @var PromoGift[] $gifts */
+    $gifts = [];
+    foreach($promos as $promo)
+    {
+      $gifts = array_merge($gifts, $promo->getGiftList());
+    }
+
+    if( !$gifts )
+      return;
+
+    $resource = fopen($this->tmpPromosFilePath, 'w');
+    $this->xml->startElement('gifts');
+    foreach($gifts as $gift)
+    {
+      $this->xml->startElement('gift');
+      $this->xml->writeAttribute('id', $gift->getId());
+      $this->xml->writeElement('name', $gift->getName());
+      if( $picture = $gift->getPicture() )
+        $this->xml->writeElement('picture', $this->shopOptions['url'].$gift->getPicture());
+      $this->xml->endElement();
+    }
+    $this->xml->endElement();
+
+    $this->xml->startElement('promos');
+    foreach($promos as $promo)
+    {
+      $this->xml->startElement('promo');
+      $this->xml->writeAttribute('id', $promo->getId());
+      $this->xml->writeAttribute('type', $promo->getType());
+      if( $description = $promo->getDescription() )
+        $this->xml->writeElement('description', $description);
+      if( $url = $promo->getUrl() )
+        $this->xml->writeElement('url', $this->shopOptions['url'].$url);
+      $this->xml->startElement('purchase');
+      foreach($promo->getPurchaseList() as $purchase)
+      {
+        $this->xml->startElement('product');
+        $this->xml->writeAttribute('offer-id', $purchase->getId());
+        $this->xml->endElement();
+      }
+      $this->xml->endElement();
+      $this->xml->startElement('promo-gifts');
+      foreach($promo->getGiftList() as $gift)
+      {
+        $this->xml->startElement('promo-gift');
+        $this->xml->writeAttribute('gift-id', $gift->getId());
+        $this->xml->endElement();
+      }
+      $this->xml->endElement();
+      $this->xml->endElement();
+    }
+
+    $this->xml->endElement();
+
+    fwrite($resource, $this->xml->outputMemory(true));
+    fclose($resource);
   }
 
   private function collectCategories(YmlOffer $ymlOffer, &$categories)
@@ -277,6 +363,21 @@ class YmlBuilder extends \CComponent
     }
     return $this->_tmpCategoriesFilePath;
   }
+
+  public function getTmpPromosFilePath()
+  {
+    if ($this->_tmpPromosFilePath === null) {
+      $this->_tmpPromosFilePath = sprintf('%s/%s.promos.%s',
+        pathinfo($this->filePath, PATHINFO_DIRNAME),
+        pathinfo($this->filePath, PATHINFO_FILENAME),
+        pathinfo($this->filePath, PATHINFO_EXTENSION)
+      );
+    }
+    return $this->_tmpPromosFilePath;
+  }
+
+
+
 
   public function setRepository($repository)
   {

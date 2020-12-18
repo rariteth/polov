@@ -8,6 +8,7 @@ use argilla\catalog\yml\builder\GoogleXmlBuilder;
 use argilla\catalog\yml\builder\YmlBuilder;
 use argilla\catalog\yml\builder\YmlCategoryBuilder;
 use argilla\catalog\yml\builder\YmlOfferBuilder;
+use argilla\modules\gift\components\MarketPromo;
 use argilla\modules\yandexYml\components\YmlRepository;
 use argilla\modules\yandexYml\components\YmlSearchRepository;
 use CConsoleCommand;
@@ -66,6 +67,8 @@ class YmlCommand extends CConsoleCommand
       'class' => YmlCategoryBuilder::class,
       'xml' => $builder->xml,
     ]);
+
+    $builder->promo = new MarketPromo();
     
     $builder->build();
   }

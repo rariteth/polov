@@ -17,8 +17,9 @@ class BGiftGroup extends GiftGroup
   {
     return [
       ['name', 'required'],
+      ['url', 'length', 'max' => 255],
+      ['market_xml','numerical'],
       ['description,min_order_sum,visible', 'safe']
-
     ];
   }
 
@@ -26,7 +27,9 @@ class BGiftGroup extends GiftGroup
   {
     return array_merge(parent::attributeLabels(), [
       'min_order_sum' => 'Минимальная сумма заказа',
-      'description' => 'Описание'
+      'description' => 'Описание',
+      'market_xml' => 'Выгружить в маркет',
+      'url' => 'Ссылка на страницу с полными текстом'
     ]);
   }
 }

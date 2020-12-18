@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <base href="<?php echo Yii::app()->homeUrl?>" />
   <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="mask-icon" href="fav.svg" color="blue">
+  <link rel="icon" type="image/svg+xml" href="fav.svg">
 
   <?php if( $canonicalUrl = Yii::app()->controller->getCanonicalUrlManager()->getUrl() ) echo CHtml::linkTag("canonical", null, $canonicalUrl);?>
 

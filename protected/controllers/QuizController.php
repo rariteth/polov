@@ -1,14 +1,18 @@
 <?php
 /**
- * @author Alexey Tatarinov <tatarinov@shogo.ru>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2014 Shogo
- * @license http://argilla.ru/LICENSE
- * @package frontend.controllers
+ * Class QuizController
+ * @mixin QuizFormBehavior
  */
 class QuizController extends FController
 {
   public $layout = 'lite';
+
+ public function behaviors()
+ {
+   return CMap::mergeArray(parent::behaviors(), [
+     'quizFormBehavior' => ['class' => QuizFormBehavior::class]
+   ]);
+ }
 
   public function actionIndex()
   {

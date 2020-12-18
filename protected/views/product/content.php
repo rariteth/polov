@@ -23,7 +23,7 @@
   </div>
   <?php } ?>
 
-  <div class="wrapper">
+  <div class="wrapper" id="ajax-header">
     <h1 class="catalogue-page__caption caption">
       <?php echo Yii::app()->meta->setHeader($headerManager->createHeader())?>
       <?php if( $hint = trim($this->getHeaderHint()) ) {?>
@@ -66,7 +66,7 @@
             'template' => $this->renderPartial('_list_template', $_data_, true),
             'sorterTemplate' => '_sorting',
             'itemView' => $this->getViewTemplate(),
-            'ajaxUpdate' => 'filter-aside',
+            'ajaxUpdate' => 'filter-aside,ajax-header',
             'enableHistory' => true,
             'ajaxType' => 'POST',
             'pager' => [

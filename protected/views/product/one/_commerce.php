@@ -92,7 +92,7 @@
     ])?>
   </div>
 
-  <?php $this->renderPartial('one/_buy_with_popup', $_data_);?>
+  <?php //$this->renderPartial('one/_buy_with_popup', $_data_);?>
 
   <div class="product-card__order-disclaimer">
     <div class="product-card__order-disclaimer-text">

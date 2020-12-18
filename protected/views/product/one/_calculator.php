@@ -18,12 +18,12 @@ $otherUnit = $unitInPack;
 $calc = $unitInPack && $showInPack;
 $reserve = $model->unit_in_pack == 1 && $model->unit == 4;// 1 - м2; 4 - уп
 $amountLabel = $calc ? 'Нужно использовать' : 'Количество';
-
+$calcLabel = $model->unit_in_pack == 1 ? 'Для Вашего метража' : 'Сколько вам нужно';
 if( $unitInPack != $unit )
 {
   $amountSuffix = $unit;
   if($showInPack)
-    $amountSuffix .= ' ('.$inPack.') '.$unitInPack;
+    $amountSuffix .= ' (<span v-html="needUse">'.$inPack.'</span>) '.$unitInPack;
 }
 else
 {
@@ -53,7 +53,7 @@ $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
         </tr>
         <?php if( $calc ) {?>
           <tr class="mobile-column">
-            <th>Для Вашей площади:</th>
+            <th><?php echo $calcLabel;?>:</th>
             <td><input type="text" class="inp" v-model.number="rateCalc"> <span class="unit"><?php echo $mainUnit;?></span></td>
           </tr>
         <?php }?>

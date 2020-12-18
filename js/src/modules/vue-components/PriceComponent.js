@@ -85,6 +85,9 @@ let PriceComponent = {
         this.rateInner = this.smartRound(this.getAmount() * this.rate);
         this.resetReserve();
       }
+    },
+    needUse() {
+      return this.smartRound(this.amount * this.rate);
     }
 /*    economyPercent() {
       if( !this.oldPrice )

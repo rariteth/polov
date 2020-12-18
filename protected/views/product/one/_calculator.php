@@ -54,7 +54,7 @@ $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
         <?php if( $calc ) {?>
           <tr class="mobile-column">
             <th>Для Вашей площади:</th>
-            <td><input type="text" class="inp" v-model.number="rateCalc"> <span class="unit">м&sup2;</span></td>
+            <td><input type="text" class="inp" v-model.number="rateCalc"> <span class="unit"><?php echo $mainUnit;?></span></td>
           </tr>
         <?php }?>
         <tr class="mobile-column">
@@ -76,9 +76,9 @@ $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
             <span class="unit only-small-mobile"><?php echo $amountSuffix?></span>
           </td>
         </tr>
-        <?php if( $reserve ) {?>
         <tr class="product-card__price-amount mobile-column">
-          <th>В одной <?php echo $otherUnit;?>: <span> <?php echo $inPack?> <?php echo $mainUnit?></span></th>
+          <th>В 1 <?php echo $unit;?> = <span> <?php echo $inPack?> <?php echo $mainUnit?></span></th>
+          <?php if( $reserve ) {?>
           <td>
               <span class="select-container text-select">
                 <select class="js-init-later" v-model="reserve">
@@ -96,8 +96,9 @@ $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
               </div>
             </i>
           </td>
+          <?php }?>
         </tr>
-        <?php }?>
+
       </table>
 
       <?php /*if( $model->min_order_count > 0 ) {?>

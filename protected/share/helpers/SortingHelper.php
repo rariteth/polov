@@ -107,6 +107,9 @@ class SortingHelper
     if( property_exists($element, $attribute))
       return $element->{$attribute};
 
+    if( $element instanceof \CActiveRecord && $element->hasAttribute($attribute) )
+      return $element->getAttribute($attribute);
+
     throw new RuntimeException('Метод или элемент с '.$attribute.' не найден!');
   }
 

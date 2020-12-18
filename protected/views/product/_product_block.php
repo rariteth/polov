@@ -73,5 +73,5 @@
 
 <?php
 // Подключаем шаблона полсе последниго элемента
-  //if( !empty($widget->skin['showBanner']) && $widget->dataProvider->getItemCount() == $index + 1 ) $this->renderPartial('_after_last_product_block', ['data' => $_data_])
+  // if( !empty($widget->skin['showBanner']) && $widget->dataProvider->getItemCount() == $index + 1 ) $this->renderPartial('_after_last_product_block', ['data' => $_data_])
 ?>

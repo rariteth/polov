@@ -51,7 +51,7 @@ class BOffer extends BActiveRecord
     return array(
       array('product_id, name', 'required'),
       array('position, product_id, visible', 'numerical', 'integerOnly' => true),
-      array('content, price, price_old, name_suffix', 'safe'),
+      array('content, price, price_old, name_suffix, articul', 'safe'),
       array('dump', 'numerical', 'integerOnly' => true),
     );
   }

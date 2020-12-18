@@ -55,7 +55,7 @@ class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\In
 
   public function getArticul()
   {
-    return $this->product->articul;
+    return $this->articul ? $this->articul : $this->product->articul;
   }
 
   public function getUrl()

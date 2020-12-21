@@ -29,7 +29,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textAreaRow($model, 'comment'); ?>
 
-    <?php echo $form->textFieldRow($model, 'result'); ?>
+    <?php echo $form->textAreaRow($model, 'result', ['rows' => 20]); ?>
 
   </tbody>
 </table>

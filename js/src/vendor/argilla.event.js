@@ -30,6 +30,9 @@ if (argilla) {
   };
 
   argilla.event.attachEventHandler = function(eventName, callback) {
+    if(!argilla.event.list.includes(eventName))
+      argilla.event.list.push(eventName);
+
     document.addEventListener(eventName, function(event) {
       callback(event.detail);
     });

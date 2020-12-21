@@ -1,4 +1,10 @@
 <?php
+
+use argilla\elasticSearch\common\components\ElasticQueryBuilder;
+use argilla\elasticSearch\common\components\ESHelper;
+use argilla\elasticSearch\common\components\terms\TermBuilder;
+use argilla\elasticSearch\common\ElasticFactory;
+
 /**
 * @author Alexey Tatarinov <tatarinov@shogo.ru>
 * @link https://github.com/shogodev/argilla/
@@ -55,8 +61,12 @@ class QuizFormBehavior extends SBehavior
       {
         $form->sendNotificationBackend();
 
+        $this->getProducts();
+
+
         $responseData = new ResponseData();
-        $responseData->call('quizSend', []);
+        $responseData->addEvent('quizFromSubmit', ['result' => 'quizSentSuccess']);
+
 
         Yii::app()->response->json($responseData);
         $form->responseSuccess(
@@ -66,5 +76,29 @@ class QuizFormBehavior extends SBehavior
 
       Yii::app()->end();
     }
+  }
+
+  protected function getProducts()
+  {
+    $condition = Yii::app()->request->getPost(Quiz::class)['condition'];
+    $condition = !empty($condition) ? json_encode($condition) : [];
+
+    //$elastic = new  argilla\elasticSearch\facet\FacetClient();
+    //$elastic->search();
+/*
+    $searchBuilder = new ElasticQueryBuilder(ESHelper::getIndexPrefix().ElasticFactory::FACET_INDEXER, ElasticFactory::TYPE_PRODUCT);
+    $searchBuilder->buildSize($size);
+    $searchBuilder->buildOffset($offset);
+    $searchBuilder->buildQueryFromDbCriteria($criteria);
+    $searchBuilder->buildSortingFromDbCriteria($criteria);
+
+
+    $searchBuilder->setTermBuilder(new TermBuilder($filterTypeList));
+    $searchBuilder->buildPostFilter($stateArray);
+    $searchBuilder->buildAggregations($stateArray, $facetList);
+
+    $result = $this->getConnection()->search($searchBuilder->build());
+    $amounts = $this->extractFacet($result, $filterTypeList);
+    $productIdList = $this->extractIdList($result);*/
   }
 }

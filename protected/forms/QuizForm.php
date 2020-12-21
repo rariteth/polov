@@ -15,7 +15,12 @@ return array(
       'type' => 'textarea',
     ),*/
     'result' => [
-      'type' => 'hidden'
+      'type' => 'hidden',
+      'visible' => true
+    ],
+    'condition' => [
+      'type' => 'hidden',
+      'visible' => true
     ]
   ),
 

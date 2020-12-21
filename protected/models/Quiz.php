@@ -17,6 +17,8 @@
  */
 class Quiz extends SActiveRecord
 {
+  public $condition;
+
   public function tableName()
   {
     return 'quiz_form';
@@ -28,7 +30,7 @@ class Quiz extends SActiveRecord
       array('name, phone, email', 'required'),
       array('name, phone, email', 'length', 'max' => 255),
       array('email', 'email'),
-      array(' comment', 'safe'),
+      array('result, comment', 'safe'),
     );
   }
 

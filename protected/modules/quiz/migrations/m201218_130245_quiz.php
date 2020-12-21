@@ -9,7 +9,7 @@ class m201218_130245_quiz extends CDbMigration
         `name` varchar(255) NOT NULL,
         `phone` varchar(255) NOT NULL,
         `email` varchar(255) NOT NULL,
-        `date` datetime NOT NULL,
+        `date` timestamp NOT NULL,
         `comment` text NOT NULL,
         `result` mediumtext NOT NULL
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8;");

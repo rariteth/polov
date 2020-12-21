@@ -1,4 +1,7 @@
 <?php
+
+use argilla\modules\quiz\QuizService;
+
 Yii::import('frontend.components.event.listeners.*');
 Yii::import('frontend.models.product.ProductListFactory');
 
@@ -46,5 +49,8 @@ return [
 
   ProductListFactory::PRODUCT_LIST_FETCH_DATA => [
     new \backend\modules\product\modules\feature\components\ProductListFetchDataHandler()
+  ],
+  QuizService::EVENT_QUIZ_SAVE => [
+    new \argilla\modules\quiz\components\events\QuizEventHandler()
   ]
 ];

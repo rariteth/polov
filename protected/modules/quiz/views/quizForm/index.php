@@ -3,7 +3,11 @@
   * @var BQuizFormController $this
   * @var BQuizForm $model
   */
-  Yii::app()->breadcrumbs->show();
+
+use argilla\modules\quiz\controllers\BQuizFormController;
+use argilla\modules\quiz\models\BQuizForm;
+
+Yii::app()->breadcrumbs->show();
 
   $this->widget('BGridView', array(
   'filter' => $model,

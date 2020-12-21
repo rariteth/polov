@@ -76,7 +76,8 @@ return [
     'yandexXml' => [
       'class' => \argilla\modules\yandexYml\YandexYmlModule::class
     ],
-    'abandonedCart' => ['class' => \argilla\modules\abandonedCart\AbandonedCartModule::class]
+    'abandonedCart' => ['class' => \argilla\modules\abandonedCart\AbandonedCartModule::class],
+    'quiz' => ['class' => \argilla\modules\quiz\QuizModule::class]
   ],
 
   'components' => [

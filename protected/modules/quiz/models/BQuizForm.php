@@ -1,12 +1,13 @@
 <?php
+
+namespace argilla\modules\quiz\models;
+
+use BActiveRecord;
+use CDbCriteria;
+use CMap;
+
 /**
- * @author Alexey Tatarinov <tatarinov@shogo.ru>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2020 Shogo
- * @license http://argilla.ru/LICENSE
- *
  * @method static BQuizForm model(string $class = __CLASS__)
- *
  * @property integer $id
  * @property string $name
  * @property string $phone

@@ -18,7 +18,7 @@ return array(
       'type' => 'hidden',
       'visible' => true
     ],
-    'condition' => [
+    'products' => [
       'type' => 'hidden',
       'visible' => true
     ]

@@ -132,8 +132,6 @@ return array(
   'linkSection' => array('link/section', 'pattern' => 'resources/<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'linkAdd' => array('link/add', 'pattern' => 'links/add'),
 
-  'quiz' => array('quiz/index', 'pattern' => 'quiz'),
-
   // captcha
   //'captchaImg' => array('index/captcha', 'pattern' => '<model:\w+>/captcha/v/<code:\w+>'),
   //'captchaRef' => array('index/captcha', 'pattern' => '<model:\w+>/captcha/<refresh:refresh>/<code:\w+>'),

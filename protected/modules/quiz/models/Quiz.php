@@ -1,10 +1,11 @@
 <?php
+
+namespace argilla\modules\quiz\models;
+
+use CMap;
+use SActiveRecord;
+
 /**
- * @author Alexey Tatarinov <tatarinov@shogo.ru>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2020 Shogo
- * @license http://argilla.ru/LICENSE
- *
  * @method static Quiz model(string $class = __CLASS__)
  *
  * @property integer $id
@@ -14,10 +15,11 @@
  * @property string $date
  * @property string $comment
  * @property string $result
+ * @property string $products
  */
 class Quiz extends SActiveRecord
 {
-  public $condition;
+  public $products;
 
   public function tableName()
   {
@@ -30,7 +32,7 @@ class Quiz extends SActiveRecord
       array('name, phone, email', 'required'),
       array('name, phone, email', 'length', 'max' => 255),
       array('email', 'email'),
-      array('result, comment', 'safe'),
+      array('result, comment, products', 'safe'),
     );
   }
 

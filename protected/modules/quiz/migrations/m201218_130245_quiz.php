@@ -1,5 +1,5 @@
 <?php
-
+//bin/yiic migratemodule up quiz
 class m201218_130245_quiz extends CDbMigration
 {
 	public function up()

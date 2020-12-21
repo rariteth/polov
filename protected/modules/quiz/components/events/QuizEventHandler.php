@@ -17,6 +17,7 @@ class QuizEventHandler extends \League\Event\AbstractListener
 
     $order = new Order();
     $order->setId($quiz->id);
+    //$order->setExternalId()
     $order->setComment($quiz->result);
     $order->setType('quiz');
     $order->getBuyer()->setName($quiz->name);
@@ -39,6 +40,7 @@ class QuizEventHandler extends \League\Event\AbstractListener
 
     $dataManager = new RetailCrmDataManager();
     $dataManager->orderPrefix = 'quiz-';
+    $dataManager->orderExternalIdPrefix = 'quiz-';
     $retailCrmApi = new RetailCrmApi();
     $retailCrmApi->setDataManager($dataManager);
     $retailCrmApi->createOrder($order);

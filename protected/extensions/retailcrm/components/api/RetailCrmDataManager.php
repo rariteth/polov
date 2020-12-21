@@ -23,7 +23,10 @@ class RetailCrmDataManager
 {
   public $orderPrefix = 'order-';
 
+  public $orderExternalIdPrefix = '';
+
   public $callbackPrefix = 'call-';
+
 
   /**
    * @var string $idPrefix
@@ -60,7 +63,11 @@ class RetailCrmDataManager
   public function getOrderData(Order $order)
   {
     $data = [];
-    $data['externalId'] = $order->getId();
+
+    //Если orderExternalIdPrefix == null, то не будем передовать externalId
+    if(!is_null($this->orderExternalIdPrefix))
+      $data['externalId'] = $this->orderExternalIdPrefix.$order->getId();
+
     $data['call'] = false;
     $data['contragentType'] = 'individual';
     $data['orderMethod'] = $this->getOrderMethod($order);

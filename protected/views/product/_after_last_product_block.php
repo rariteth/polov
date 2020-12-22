@@ -1,9 +1,15 @@
-  <a class="vitrine-teaser vitrine-teaser--pos-2-1" href="">
-    <img src="/f/vitrine-teaser.jpg" alt="">
-    <div class="vitrine-teaser__label">Новинка!</div>
-    <div class="vitine-teaser__caption">
-      <div style="font-size: 1.4em; margin-bottom: .1em;">SPC</div>
-      Каменный ламинат
-    </div>
-    <div class="vitrine-teaser__button">Смотреть</div>
+<?php
+/**
+ * @var ProductController $this
+ * @var Banner|null $banner
+ */
+?>
+<?php if( $banner = Arr::get($this->getVarProxy(), 'productListBanner') ) {?>
+  <a class="vitrine-teaser vitrine-teaser--pos-2-1" href="<?php echo $banner->url;?>" <?php echo $banner->new_window ? ' target="__blank"' : ""?>>
+    <?php if($banner->code) {?>
+      <?php echo $banner->code?>
+    <?php } else if($banner->image) {?>
+      <img src="<?php echo $banner->image;?>" alt="">
+    <?php }?>
   </a>
+<?php }?>

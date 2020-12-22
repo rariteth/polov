@@ -1,6 +1,6 @@
 <?php
 /**
- * @var FController $this
+ * @var ProductController $this
  * @var Product $data
  * @var int $index
  * @var FListView $widget
@@ -73,5 +73,9 @@
 
 <?php
 // Подключаем шаблона полсе последниго элемента
-  // if( !empty($widget->skin['showBanner']) && $widget->dataProvider->getItemCount() == $index + 1 ) $this->renderPartial('_after_last_product_block', ['data' => $_data_])
+   if( !empty($widget->skin['showBanner'])
+     && $widget->dataProvider->getItemCount() == $index + 1
+     && $widget->dataProvider->getPagination()->getCurrentPage() == 0
+   )
+      $this->renderPartial('_after_last_product_block')
 ?>

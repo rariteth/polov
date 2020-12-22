@@ -431,7 +431,7 @@ class ProductController extends FController
       'models' => $models,
       'dataProvider' => $dataProvider,
       'filter' => $filter,
-      'banners' => Banner::model()->active()->getByCurrentUrlAll('catalog'),
+      'productListBanner' => Banner::model()->active()->getByCurrentUrl('catalog'),
       'menuAssignment' => $menuAssignment,
     ]);
 

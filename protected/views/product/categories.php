@@ -26,7 +26,7 @@
       <div class="main-brands">
         <?php foreach($popularCategories as $popularCategory) {?>
           <a class="item" href="<?php echo $this->createUrl('product/category', ['category' => $popularCategory->url]);?>">
-            <img src="<?php echo $popularCategory->imagePopular;?>" alt="<?php echo CHtml::encode($popularCategory->name);?>">
+            <img src="<?php echo $popularCategory->image;?>" alt="<?php echo CHtml::encode($popularCategory->name);?>">
           </a>
         <?php }?>
       </div>

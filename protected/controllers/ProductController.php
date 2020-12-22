@@ -90,20 +90,13 @@ class ProductController extends FController
       array('product/partition', 'partition' => $partitionModel->url),
     );
 
-    //Yii::app()->filter->changeStorageType('session');
+    Yii::app()->filter->changeStorageType('session');
 
     $criteria = new CDbCriteria();
     $criteria->compare('a.partition_id', $partitionModel->id);
-    $this->renderPage([$partitionModel], $criteria);
-    /*    $productList = ProductListFactory::getInstance()->createPartitionDataProvider(11, $partitionModel->id);
-
-        $banners = Banner::model()->getByCurrentUrlAll('partition_rotator');
-
-        $this->render('partition', [
-          'banners' => $banners,
-          'partition' => $partitionModel,
-          'dataProvider' => $productList->getDataProvider()
-        ]);*/
+    $this->renderPage([$partitionModel], $criteria, [
+      'filterMenu' => Arr::get($this->getMenuBuilder()->getCatalogMenu()[$partitionModel->id], 'items', [])
+    ]);
   }
 
   public function actionSection($section)

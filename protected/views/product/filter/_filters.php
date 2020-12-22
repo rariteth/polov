@@ -11,6 +11,9 @@
   <div class="catalogue-page__aside" id="filter-aside">
     <button class="filter-close-button js-toggle-mobile-filters"></button>
     <div class="catalogue-page__filter">
+
+      <?php if( !empty($_data_['filterMenu']) ) $this->renderPartial('_filter_menu', ['menu' => $_data_['filterMenu']]);?>
+
       <?php $form = $filter->ui()->form()?>
 
       <?php echo $form->begin(null, null, null, 'product_list',  ['class' => 'filter']) ?>

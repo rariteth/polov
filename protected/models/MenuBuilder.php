@@ -103,12 +103,12 @@ class MenuBuilder extends BaseMenuBuilder
 
   public function getPartitionMenuByCategory($categoryId)
   {
-    $menuData = array_filter($this->getAssignments(['partition', 'category']), function ($item) use($categoryId){
+    $menuData = array_filter($this->getAssignments(['section', 'category']), function ($item) use($categoryId){
       return isset($item['category_id']) && $categoryId == $item['category_id'];
     });
 
     $menu = array_map(function ($item) {
-      $data = $this->buildPartitionItem($item);
+      $data = $this->buildSectionItem($item);
       $data['url'] = CHtml::normalizeUrl($data['url'])."f/category_id-".$item['category_id']."/";
       return $data;
     }, $menuData);

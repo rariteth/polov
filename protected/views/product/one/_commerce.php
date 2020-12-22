@@ -27,11 +27,15 @@
               <li class="item js-radio"
                   v-bind:class="getClass(offer)"
                   v-bind:data-size="offer.text"
-                  v-for="offer in offersList"
+                  v-for="(offer, index) in offersList"
+                  v-show="index < 3 || expanded"
                   @click="click(offer)">
                 <label class="radio js-radio">
                   <input type="radio" name="product-color">{{offer.text}}
                 </label>
+              </li>
+              <li class="item-more" v-if="offersList.length > 3">
+                <button @click="expanded = !expanded" v-text="expanded ? 'свернуть' : 'показать ещё'"></button>
               </li>
             </ul>
           </offers-list-component>

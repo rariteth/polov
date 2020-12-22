@@ -2,7 +2,7 @@
 return array(
   'class' => 'subscribe-form',
 
-   'elementsLayout' => '<div class="form-row"><div class="form-field">{input}{error}<div class="form-field-hint">{hint}</div></div></div>',
+  'elementsLayout' => '{input}{error}{hint}',
 
   'layout' => "{elements}{buttons}",
 

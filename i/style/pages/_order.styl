@@ -240,6 +240,26 @@
       }
     }
 
+    .product__amount {
+      .unit-bottom {
+        width: 115px;
+        text-align: center;
+        color: $dark-gray;
+        font-size: 1.2rem;
+        margin-top: .25em;
+
+        @media $not-small-mobile {
+          margin-bottom: -1.5em;
+        }
+
+        @media $handheld {
+          width: 86px;
+          margin-top: -.25em;
+          font-size: 1.1rem;
+        }
+      }
+    }
+
     @media $small-mobile {
       .product__amount {
         grid-column: 1 / 3;

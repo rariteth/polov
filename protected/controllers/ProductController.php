@@ -90,13 +90,16 @@ class ProductController extends FController
       array('product/partition', 'partition' => $partitionModel->url),
     );
 
+    $filter = Yii::app()->filter->createByGroups(['partition']);
     Yii::app()->filter->changeStorageType('session');
 
     $criteria = new CDbCriteria();
     $criteria->compare('a.partition_id', $partitionModel->id);
-    $this->renderPage([$partitionModel], $criteria, [
+
+    $data = [
       'filterMenu' => Arr::get($this->getMenuBuilder()->getCatalogMenu()[$partitionModel->id], 'items', [])
-    ]);
+    ];
+    $this->renderPage([$partitionModel], $criteria, $data, $filter);
   }
 
   public function actionSection($section)

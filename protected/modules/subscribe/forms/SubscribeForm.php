@@ -1,6 +1,6 @@
 <?php
 return array(
-  'class' => 'subscribe-form',
+  'class' => 'email-form',
 
   'elementsLayout' => '{input}{error}{hint}',
 

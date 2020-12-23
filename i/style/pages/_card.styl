@@ -739,6 +739,18 @@
     li + li {
       margin-top: 1em;
     }
+
+    .item-more button {
+      @extend .btn;
+      font-size: 1.2rem;
+      border-bottom: 1px dashed $gray;
+      color: $dark-gray;
+
+      &:hover {
+        border-bottom-color: $orange;
+        color: $black;
+      }
+    }
   }
 
   .product-card__amount {

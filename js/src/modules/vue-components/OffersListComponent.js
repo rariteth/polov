@@ -13,6 +13,11 @@
  * @type {{props: {selectedId: {type: NumberConstructor}, offersList: {type: ArrayConstructor}}, methods: {isActive(*): *}}}
  */
 let OffersListComponent = {
+  data() {
+    return {
+      expanded: false,
+    };
+  },
   props: {
     selectedId: {
       type: Number,

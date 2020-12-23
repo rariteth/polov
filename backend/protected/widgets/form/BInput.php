@@ -34,6 +34,10 @@ abstract class BInput extends TbInput
         $this->datePicker();
         break;
 
+      case 'time':
+        $this->time();
+        break;
+
       case 'files':
         $this->files();
         break;

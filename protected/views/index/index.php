@@ -7,6 +7,7 @@
  * @var \argilla\core\group\GroupList $publicationGroupList
  * @var \argilla\modules\news\models\News $item
  * @var BannerList $bannerSolutionsList
+ * @var \argilla\modules\review\models\Review[] $reviewList
  */
 ?>
 
@@ -54,58 +55,21 @@
   </section>
 <?php }?>
 
-<section class="reviews-section">
-  <div class="wrapper">
-    <div class="reviews-section__header">
-      <div class="caption">Отзывы о нас</div>
-      <a class="reviews-section__more-link" href="">Смотреть все <i class="icon"></i></a>
-    </div>
-    <div class="reviews-list reviews-list--handheld-scroll js-mobile-reviews-slider">
-      <div class="item">
-        <div class="item__header">
-          <div class="item__name">Максим К</div>
-          <div class="item__date">02.02.2020</div>
-        </div>
-        <div class="item__body text-container">
-          <p>
-            Спасибо за&nbsp;быструю доставку и&nbsp;качественное обслуживание! Материал привезли в&nbsp;целости, коробок даже царапанных не&nbsp;было.
-          </p>
-          <p>
-            Альпайн Флор&nbsp;&mdash; очень качественный и&nbsp;красивый материал. У&nbsp;многих знакомых лежит и&nbsp;все довольны
-          </p>
-        </div>
+<?php if( $reviewList ) {?>
+  <section class="reviews-section">
+    <div class="wrapper">
+      <div class="reviews-section__header">
+        <div class="caption">Отзывы о нас</div>
+        <a class="reviews-section__more-link" href="<?php echo $this->createUrl('review/index')?>">Смотреть все <i class="icon"></i></a>
       </div>
-      <div class="item">
-        <div class="item__header">
-          <div class="item__name">Максим К</div>
-          <div class="item__date">02.02.2020</div>
-        </div>
-        <div class="item__body text-container">
-          <p>
-            Спасибо за&nbsp;быструю доставку и&nbsp;качественное обслуживание! Материал привезли в&nbsp;целости, коробок даже царапанных не&nbsp;было.
-          </p>
-          <p>
-            Альпайн Флор&nbsp;&mdash; очень качественный и&nbsp;красивый материал. У&nbsp;многих знакомых лежит и&nbsp;все довольны
-          </p>
-        </div>
-      </div>
-      <div class="item">
-        <div class="item__header">
-          <div class="item__name">Максим К</div>
-          <div class="item__date">02.02.2020</div>
-        </div>
-        <div class="item__body text-container">
-          <p>
-            Спасибо за&nbsp;быструю доставку и&nbsp;качественное обслуживание! Материал привезли в&nbsp;целости, коробок даже царапанных не&nbsp;было.
-          </p>
-          <p>
-            Альпайн Флор&nbsp;&mdash; очень качественный и&nbsp;красивый материал. У&nbsp;многих знакомых лежит и&nbsp;все довольны
-          </p>
-        </div>
+      <div class="reviews-list reviews-list--handheld-scroll js-mobile-reviews-slider">
+        <?php foreach($reviewList as $review) {?>
+          <?php $this->renderPartial('review/_view', ['data' => $review]);?>
+        <?php }?>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+<?php }?>
 
 <?php if( $publicationGroupList->isNotEmpty() ) {?>
   <section class="news-section">

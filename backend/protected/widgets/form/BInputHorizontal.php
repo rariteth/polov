@@ -299,6 +299,15 @@ class BInputHorizontal extends BInput
     echo '</td>';
   }
 
+  protected function time()
+  {
+    echo $this->getLabel();
+    echo '<td>';
+    echo CHtml::activeTimeField($this->model, $this->attribute, $this->htmlOptions);
+    echo $this->getError().$this->getHint();
+    echo '</td>';
+  }
+
   protected function autocomplete()
   {
     $attribute = $this->attribute;

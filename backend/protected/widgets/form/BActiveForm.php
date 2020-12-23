@@ -126,6 +126,20 @@ class BActiveForm extends TbActiveForm
   }
 
   /**
+   * Renders a text field input row.
+   *
+   * @param CModel $model the data model
+   * @param string $attribute the attribute
+   * @param array $htmlOptions additional HTML attributes
+   *
+   * @return string the generated row
+   */
+  public function timeFieldRow($model, $attribute, $htmlOptions = array())
+  {
+    return $this->inputRow('time', $model, $attribute, null, $htmlOptions);
+  }
+
+  /**
    * Renders a CKEditor row.
    *
    * @param CModel $model the data model

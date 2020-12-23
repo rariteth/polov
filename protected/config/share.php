@@ -77,7 +77,8 @@ return [
       'class' => \argilla\modules\yandexYml\YandexYmlModule::class
     ],
     'abandonedCart' => ['class' => \argilla\modules\abandonedCart\AbandonedCartModule::class],
-    'quiz' => ['class' => \argilla\modules\quiz\QuizModule::class]
+    'quiz' => ['class' => \argilla\modules\quiz\QuizModule::class],
+    'review' => ['class' => \argilla\modules\review\ReviewModule::class]
   ],
 
   'components' => [

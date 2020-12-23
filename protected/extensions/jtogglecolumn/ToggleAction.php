@@ -16,8 +16,9 @@ class ToggleAction extends CAction
        * @var BActiveRecord $model
        */
       $model = $this->controller->loadModel($id);
-      $model->$attribute = ($model->$attribute == 0) ? 1 : 0;
-      $result = $model->asa('nestedSetBehavior') ? $model->saveNode() : $model->save();
+      $value = ($model->$attribute == 0) ? 1 : 0;
+      $result = $model->updateByPk($id, [$attribute => $value]);
+      //$result = $model->asa('nestedSetBehavior') ? $model->saveNode() : $model->save();
 
       if( !$result )
       {

@@ -27,7 +27,8 @@ class IndexController extends FController
     $this->render('index', array(
       'bannerList' => $bannerList,
       'publicationGroupList' => $this->getPublicationGroups(),
-      'bannerSolutionsList' => $bannerSolutionsList
+      'bannerSolutionsList' => $bannerSolutionsList,
+      'reviewList' => (new \argilla\modules\review\components\ReviewService())->getLastReview(3)
   //    'popularCategories' => $popularCategories,
     ));
   }

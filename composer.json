@@ -46,7 +46,7 @@
             "argilla\\sitemap\\": "protected/extensions/sitemap/",
             "argilla\\ext\\": "protected/extensions/",
             "argilla\\components\\":  "protected/components/",
-            "argilla\\share\\helpers\\": "protected/share/helpers/",
+            "argilla\\share\\": "protected/share/",
             "argilla\\controllers\\":  "protected/controllers/",
             "argilla\\elasticSearch\\": "protected/modules/elasticSearch/",
             "backend\\protected\\": "backend/",

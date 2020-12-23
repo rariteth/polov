@@ -51,6 +51,10 @@ class DateFormatBehavior extends SActiveRecordBehavior
     if( is_array($this->attribute) )
       throw new CHttpException(500, "Ошибка. Свойство attribute для поведения ".get_class($this)." не должно быть массивом");
 
+    if( !$this->owner->hasAttribute($this->attribute) && !property_exists($this->owner, $this->attribute) )
+      throw new CHttpException(500, "Ошибка. Свойство $this->attribute не найдено в классе ".get_class($this->owner));
+
+
     $column = $this->owner->tableSchema->getColumn($this->attribute);
     $this->dbType = $column->dbType;
 
@@ -59,7 +63,7 @@ class DateFormatBehavior extends SActiveRecordBehavior
       $this->sqlDateFormat = 'Y-m-d H:i:s';
       $this->inputFormat = 'd.m.Y H:i:s';
 
-      if( is_null($this->validateFormat) || $this->validateFormat != false )
+      if( is_null($this->validateFormat) || $this->validateFormat == false )
         $this->validateFormat = 'mm.dd.yyyy hh:mm:ss';
     }
     else if( $this->dbType == 'date' )
@@ -82,10 +86,7 @@ class DateFormatBehavior extends SActiveRecordBehavior
    */
   public function afterFind($event)
   {
-    if( !$this->owner->hasAttribute($this->attribute) && property_exists($this->owner, $this->attribute) )
-      throw new CHttpException(500, "Ошибка. Свойство $this->attribute не найдено в классе ".get_class($this->owner));
-
-    $this->attr = $this->formatDate($this->inputFormat, $this->attr);
+    $this->owner->{$this->attribute} = $this->formatDate($this->inputFormat, $this->owner->{$this->attribute});
   }
 
   /**
@@ -93,9 +94,9 @@ class DateFormatBehavior extends SActiveRecordBehavior
    */
   public function beforeSave($event)
   {
-    $this->attr = $this->formatDate($this->sqlDateFormat, $this->attr, $this->defaultNow);
-    if( empty($this->attr) && $this->dbType == 'timestamp' )
-      $this->attr = null;
+    $this->owner->{$this->attribute} = $this->formatDate($this->sqlDateFormat, $this->owner->{$this->attribute}, $this->defaultNow);
+    if( empty($this->owner->{$this->attribute}) && $this->dbType == 'timestamp' )
+      $this->owner->{$this->attribute} = null;
   }
 
   protected function isEmptyDate($value)
@@ -112,15 +113,6 @@ class DateFormatBehavior extends SActiveRecordBehavior
     return false;
   }
 
-  protected function getAttr()
-  {
-    return $this->owner->{$this->attribute};
-  }
-
-  protected function setAttr($value)
-  {
-    $this->owner->{$this->attribute} = $value;
-  }
   protected function formatDate($format, $value, $nowIsEmpty = false)
   {
     if( $this->isEmptyDate($value) )

@@ -12,6 +12,22 @@ Yii::import('frontend.share.helpers.Utils');
  */
 class SActiveRecord extends CActiveRecord
 {
+  /** @var string validation class implements \argilla\core\db\activeRecord\validation\ValidationInterface*/
+  public $validation;
+
+  public function rules()
+  {
+    if( $this->validation )
+    {
+      /** @var  \argilla\core\db\activeRecord\validation\ValidationInterface $validation */
+      $validation = new $this->validation($this);
+
+      return $validation->rules();
+    }
+
+    return [];
+  }
+
   public function init()
   {
     parent::init();
@@ -140,7 +156,9 @@ class SActiveRecord extends CActiveRecord
       'attribute' => 'Атрибут',
       'last_modified' => 'Изменено',
       'retailcrm_code' => 'Код в RetailCrm',
-      'hint' => 'Подсказка'
+      'hint' => 'Подсказка',
+      'fDate' => 'Дата',
+      'fTime' => 'Время',
     ];
   }
 

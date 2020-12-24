@@ -55,13 +55,15 @@ $('.js-toggle-mobile-menu').click(function(e) {
 
   $BODY.toggleClass(opened_class);
 
+  $('#mobile-menu .is-hovered').removeClass('is-hovered');
+
   if ($BODY.hasClass(opened_class)) {
     $BODY.on('click.close-menu', function(e) {
       let $target = $(e.target);
 
-      if ($target.closest('.mobile-menu').length || $target.hasClass('js-toggle-mobile-menu')) {
-        e.stopPropagation();
-        return false;
+      if ( $target.closest('.mobile-menu').length || $target.hasClass('js-toggle-mobile-menu')) {
+        // e.stopPropagation();
+        return;
       }
 
       $BODY.removeClass(opened_class).off('click.close-menu');
@@ -95,6 +97,10 @@ $('.js-toggle-header-menu').click(function(e) {
     $parent.removeClass(opened_class);
     $BODY.off('click.close-header-menu');
   }
+});
+
+$(document).on('click', '.js-menu-back', function() {
+  $(this).closest('.has-dropdown').removeClass('is-hovered');
 });
 
 $('.js-toggle-menu-item').click(function(e) {

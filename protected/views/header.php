@@ -19,7 +19,7 @@
       </div>
       <a class="header__address" href="<?php echo $this->createUrl('contact/index') ?>">Адреса салонов</a>
       <?php if( ViewHelper::contact() ) {?>
-        <div class="header__phones">
+        <div class="header__phones" id="header-phones">
           <?php foreach(ViewHelper::phones() as $phone) {?>
             <div class="item">
               <a href="tel:<?php echo $phone->getClearPhone();?>">
@@ -44,6 +44,7 @@
       </a>
       <?php $this->renderPartial('/_menu', $_data_);?>
       <div class="header__icons-group">
+        <a class="header__icon header__icon--mobile-phones js-overlay" href="#header-phones"></a>
         <a class="header__icon header__icon--search js-overlay" href="#search-popup"></a>
         <?php $this->renderPartial('//favorite/_favorite_header', $_data_);?>
         <?php $this->renderPartial('//compare/_compare_header', $_data_);?>
@@ -84,3 +85,67 @@
   </div>
 
 </header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu__header">
+    <button class="mobile-menu__close js-toggle-mobile-menu"></button>
+  </div>
+  <div class="mobile-menu__catalogue js-menu">
+    <?php $menu = ViewHelper::mergeMenu($this->getMenuBuilder()->getCatalogExtendedMenu());?>
+    <ul>
+      <?php foreach($menu as $item) {?>
+        <?php if( empty($item['items']) ) {?>
+          <li class="<?php echo !empty($item['cssclass']) ? $item['cssclass'] : '';?>"><a href="<?php echo CHtml::normalizeUrl($item['url']);?>"><?php echo $item['label'];?></a></li>
+        <?php } else {?>
+          <li class="has-dropdown">
+            <a href="<?php echo CHtml::normalizeUrl($item['url']);?>"><?php echo $item['label'];?></a>
+            <ul class="dropdown dropdown--first-level">
+              <li class="dropdown__back-link js-menu-back"></li>
+              <?php foreach($item['items'] as $level2) {?>
+                <?php if( empty($level2['items']) ) {?>
+                  <li><a href="<?php echo CHtml::normalizeUrl($level2['url']);?>"><?php echo $level2['label'];?></a></li>
+                <?php } else {?>
+                <li class="has-dropdown">
+                  <a href="<?php echo CHtml::normalizeUrl($level2['url']);?>"><?php echo $level2['label'];?></a>
+                  <ul class="dropdown dropdown--second-level">
+                    <li class="dropdown__back-link js-menu-back"></li>
+                    <?php foreach($level2['items'] as $level3) {?>
+                      <?php if( $level3['sysname'] =='column' && !empty($level3['items']) ) {?>
+                        <li class="dropdown__column">
+                          <span class="dropdown__caption"><?php echo $level3['label'];?></span>
+                          <ul>
+                            <?php foreach($level3['items'] as $level4) {?>
+                              <li><a href="<?php echo CHtml::normalizeUrl($level4['url']);?>"><?php echo $level4['label'];?></a></li>
+                            <?php }?>
+                          </ul>
+                        </li>
+                      <?php } else {?>
+                        <li><a href="<?php echo CHtml::normalizeUrl($level3['url']);?>"><?php echo $level3['label'];?></a></li>
+                      <?php }?>
+                    <?php }?>
+                  </ul>
+                </li>
+                <?php }?>
+              <?php }?>
+            </ul>
+          </li>
+          <?php }?>
+      <?php }?>
+    </ul>
+  </div>
+  <div class="mobile-menu__info js-menu">
+    <?php ViewHelper::menu($this->getMenuBuilder()->getTopMenu()) ?>
+    <a class="mobile-menu__address" href="<?php echo $this->createUrl('contact/index') ?>">Адреса салонов</a>
+  </div>
+  <?php if( ViewHelper::contact() ) {?>
+    <div class="mobile-menu__phones">
+      <?php foreach(ViewHelper::phones() as $phone) {?>
+        <div class="item">
+          <a href="tel:<?php echo $phone->getClearPhone();?>">
+            <?php echo $phone->value.' '.$phone->description;?>
+          </a>
+        </div>
+      <?php }?>
+    </div>
+  <?php }?>
+</div>

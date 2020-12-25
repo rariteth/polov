@@ -7,7 +7,7 @@
 <?php if($bannerList->isNotEmpty()) {?>
   <section class="portfolio-section">
     <div class="wrapper">
-      <div class="portfolio-section__caption caption">Готовые решения для&nbsp;дома</div>
+      <div class="portfolio-section__caption caption">Онлайн-помощник</div>
       <div class="portfolio-section__slider-container">
         <div class="portfolio-section__slider js-slideshow">
           <?php foreach($bannerList->getElements('full') as $banner) { ?>

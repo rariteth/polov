@@ -168,7 +168,7 @@ class YmlBuilder extends \CComponent
       $this->xml->writeAttribute('id', $gift->getId());
       $this->xml->writeElement('name', $gift->getName());
       if( $picture = $gift->getPicture() )
-        $this->xml->writeElement('picture', $this->shopOptions['url'].$gift->getPicture());
+        $this->xml->writeElement('picture', $this->urlManager->createUrl($gift->getPicture()));
       $this->xml->endElement();
     }
     $this->xml->endElement();
@@ -182,7 +182,7 @@ class YmlBuilder extends \CComponent
       if( $description = $promo->getDescription() )
         $this->xml->writeElement('description', $description);
       if( $url = $promo->getUrl() )
-        $this->xml->writeElement('url', $this->shopOptions['url'].$url);
+        $this->xml->writeElement('url', $this->urlManager->createUrl($url));
       $this->xml->startElement('purchase');
       foreach($promo->getPurchaseList() as $purchase)
       {

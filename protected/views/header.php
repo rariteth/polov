@@ -80,6 +80,52 @@
           <button class="btn" type="submit"></button>
         </form>
         <div class="search-popup__results" id="search-results"></div>
+        <?php /*
+        <div class="search-popup__results">
+          <div class="search-popup__results-list">
+            <div class="search-popup__results-group">
+              <div class="search-popup__results-caption">Товары</div>
+              <ul>
+                <li><a href="">SPC винил Alpine Floor Grand Sequoia ECO 11-5 Камфора</a></li>
+                <li><a href="">SPC винил Alpine Floor Grand Sequoia ECO 11-5 Камфора</a></li>
+                <li><a href="">SPC винил Alpine Floor Grand Sequoia ECO 11-5 Камфора</a></li>
+                <li><a href="">SPC винил Alpine Floor Grand Sequoia ECO 11-5 Камфора</a></li>
+                <li><a href="">SPC винил Alpine Floor Grand Sequoia ECO 11-5 Камфора</a></li>
+                <li><a href="">SPC винил Alpine Floor Grand Sequoia ECO 11-5 Камфора</a></li>
+                <li><a href="">SPC винил Alpine Floor Grand Sequoia ECO 11-5 Камфора</a></li>
+                <li><a href="">SPC винил Alpine Floor Grand Sequoia ECO 11-5 Камфора</a></li>
+                <li class="search-popup__results-more"><a href="">Показать ещё</a></li>
+              </ul>
+            </div>
+            <div class="search-popup__results-group">
+              <div class="search-popup__results-caption">Бренды</div>
+              <ul>
+                <li><a href="">Alpine Floor</a></li>
+                <li><a href="">Alpine Floor</a></li>
+                <li><a href="">Alpine Floor</a></li>
+              </ul>
+            </div>
+            <div class="search-popup__results-group">
+              <div class="search-popup__results-caption">Статьи</div>
+              <ul>
+                <li><a href="">Новинка! Замковая LVT плитка Moduleo LayRed с подложкой!</a></li>
+                <li><a href="">Новинка! Замковая LVT плитка Moduleo LayRed с подложкой!</a></li>
+                <li><a href="">Новинка! Замковая LVT плитка Moduleo LayRed с подложкой!</a></li>
+                <li><a href="">Новинка! Замковая LVT плитка Moduleo LayRed с подложкой!</a></li>
+              </ul>
+            </div>
+            <div class="search-popup__results-group">
+              <div class="search-popup__results-caption">Категории</div>
+              <ul>
+                <li><a href="">Виниловый пол</a></li>
+                <li><a href="">Виниловый пол</a></li>
+                <li><a href="">Виниловый пол</a></li>
+                <li><a href="">Виниловый пол</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        */ ?>
       </div>
     </div>
   </div>

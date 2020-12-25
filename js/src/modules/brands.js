@@ -24,10 +24,14 @@ $('.js-country-filter').each(function() {
   const $filter = $(this);
   const countriesList = $.map($('[data-country]'), (item) => {
     return $(item).data('country');
-  }).filter(onlyUnique);
+  }).filter(onlyUnique).filter(notEmpty);
 
   function onlyUnique(value, index, self) {
     return self.indexOf(value) === index;
+  }
+
+  function notEmpty(value, index, self) {
+    return value != '';
   }
 
   countriesList.forEach((country) => {

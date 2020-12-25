@@ -21,6 +21,10 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'name'); ?>
 
+  <?php if( !$model->isNewRecord ) echo $form->textFieldRow($model, 'seoHeader', ['label' => 'h1']); ?>
+
+  <?php if( !$model->isNewRecord ) echo $form->urlRow($model, 'facetAlias', ['label' => 'Алиас фильтра']); ?>
+
   <?php echo $form->urlRow($model, 'url'); ?>
 
   <?php echo $form->structureListRow($model)?>

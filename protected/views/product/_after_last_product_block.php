@@ -5,7 +5,8 @@
  */
 ?>
 <?php if( $banner = Arr::get($this->getVarProxy(), 'productListBanner') ) {?>
-  <a class="vitrine-teaser vitrine-teaser--pos-2-1" href="<?php echo $banner->url;?>" <?php echo $banner->new_window ? ' target="__blank"' : ""?>>
+
+  <a class="vitrine-teaser vitrine-teaser--pos-2-1" <?php echo $banner->url ? 'href="'.$banner->url.'"' : ''?> <?php echo $banner->new_window ? ' target="__blank"' : ""?>>
     <?php if($banner->code) {?>
       <?php echo $banner->code?>
     <?php } else if($banner->image) {?>

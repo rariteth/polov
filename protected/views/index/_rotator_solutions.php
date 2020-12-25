@@ -11,7 +11,11 @@
       <div class="portfolio-section__slider-container">
         <div class="portfolio-section__slider js-slideshow">
           <?php foreach($bannerList->getElements('full') as $banner) { ?>
-          <a class="item" <?php echo $banner->new_window ? ' target="_blank"' : ''?>  href="<?php echo $banner->url?>">
+            <?php if( $banner->url ) {?>
+              <a class="item" <?php echo $banner->new_window ? ' target="_blank"' : ''?>  href="<?php echo $banner->url?>">
+            <?php } else {?>
+                <a class="item">
+            <?php }?>
             <div class="item__bg not-small-mobile" style="<?php echo ($banner->image ? ' background-image: url(\''.$banner->image.'\');' : '')?>"></div>
             <div class="item__bg only-small-mobile" style="<?php echo ($banner->mobileImage ? ' background-image: url(\''.$banner->mobileImage.'\');' : '')?>"></div>
           </a>

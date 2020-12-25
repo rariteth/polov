@@ -14,6 +14,8 @@ $this->widget('BGridView', array(
     array('name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false),
     array('name' => 'name'),
     ['class' => 'BParentSelector'],
+    ['name' => 'facetAlias', 'class' => 'OnFlyEditField', 'header' => 'Алиас фильтра', 'htmlOptions' => ['class' => 'span2'], 'filter' => false],
+    ['name' => 'seoHeader', 'class' => 'OnFlyEditField', 'header' => 'h1', 'htmlOptions' => ['class' => 'span4'], 'filter' => false],
     [
       'name' => 'BFeature',
       'header' => 'Особенности',

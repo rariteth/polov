@@ -5,4 +5,8 @@ return [
     'pattern' => 'reviews/<page:\d+>',
     'defaultParams' => ['page' => 1]
   ],
+  'reviewSubmit' => [
+    'review/submit',
+    'pattern' => 'reviews/submit',
+  ],
 ];

@@ -10,7 +10,10 @@ class BackendValidation extends AbstractValidation
   {
     return [
       ['text', 'required'],
-      ['text, author_name, visible, date_time', 'safe']
+      ['author_name, author_email', 'length', 'max' => 255],
+      ['author_email', 'email'],
+      ['text, text_negative, text_positive, date_time', 'safe'],
+      ['visible, rating, like, dislike', 'numerical', 'integerOnly' => true],
     ];
   }
 }

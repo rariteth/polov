@@ -280,7 +280,6 @@ class BInputHorizontal extends BInput
 
   /**
    * Renders a DatePicker.
-   * @return string the rendered content
    * @throws Exception
    */
   protected function datePicker()

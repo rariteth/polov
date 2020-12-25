@@ -2,22 +2,42 @@
 
 namespace argilla\modules\review\controllers;
 
+use argilla\modules\review\components\ReviewService;
 use argilla\modules\review\models\Review;
+use Yii;
 
 class ReviewController extends \FController
 {
   public function actionIndex()
   {
-    $criteria = new \CDbCriteria();
-    $criteria->compare('visible', 1);
-    $criteria->order = 'date_time DESC';
-
-    $reviewsDataProvider = new \FActiveDataProvider(Review::class, ['criteria' => $criteria]);
+    $reviewService = new ReviewService();
 
     $data = [
-      'reviewsDataProvider' => $reviewsDataProvider
+      'reviewsDataProvider' => $reviewService->getDataProvider()
     ];
 
     $this->render('index', $data);
+  }
+
+  public function actionSubmit()
+  {
+    $reviewService = new ReviewService();
+    $form = $reviewService->createForm();
+
+    if( Yii::app()->request->getPost(\CHtml::modelName(Review::class)) )
+    {
+      $form->ajaxValidation();
+      $form->model->date_time = (new \DateTime)->format('Y-m-d H:i:s');
+      $form->model->url = strtr(Yii::app()->request->getUrlReferrer(), [Yii::app()->request->getHostInfo() => '']);
+      if( $form->save() )
+      {
+        $form->sendNotificationBackend();
+        $form->responseSuccess(
+          $this->owner->textBlockRegister('Текст успешной отправки формы отзыв', '<div class="m7">Данные успешно отправлены</div>', null)
+        );
+      }
+
+      Yii::app()->end();
+    }
   }
 }

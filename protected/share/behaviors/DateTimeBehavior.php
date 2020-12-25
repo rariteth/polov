@@ -25,16 +25,19 @@ class DateTimeBehavior extends \SActiveRecordBehavior
   /** @var \DateTime */
   public $fDataTime;
 
-  protected $fTime;
+  public $fTime;
 
-  protected $fDate;
+  public $fDate;
 
   public function init()
   {
     $validator = new CSafeValidator();
     $validator->attributes = ['fTime', 'fDate'];
     $this->owner->validatorList->add($validator);
-    $this->fDataTime = new \DateTime();
+
+    $dateRequiredValidator = new \CRequiredValidator();
+    $dateRequiredValidator->attributes = ['fDate'];
+    $this->owner->validatorList->add($dateRequiredValidator);
 
     $dateValidator = new CDateValidator();
     $dateValidator->attributes = ['fDate'];
@@ -46,6 +49,10 @@ class DateTimeBehavior extends \SActiveRecordBehavior
     $timeValidator->attributes = ['fTime'];
     $timeValidator->format = $this->timeFormat;
     $this->owner->validatorList->add($timeValidator);*/
+
+    $this->fDataTime = new \DateTime();
+    $this->fDate = $this->fDataTime->format($this->dateFormat);
+    $this->fTime = $this->fDataTime->format($this->timeFormat);
   }
 
   public function afterFind($event)
@@ -55,35 +62,24 @@ class DateTimeBehavior extends \SActiveRecordBehavior
     if( $model->{$this->dateTimeAttribute} != "0000-00-00 00:00:00" )
       $this->fDataTime = \DateTime::createFromFormat('Y-m-d H:i:s', $model->{$this->dateTimeAttribute});
 
-    $this->setFDate($this->fDataTime->format($this->dateFormat));
-    $this->setFTime($this->fDataTime->format($this->timeFormat));
+    $this->fDate = $this->fDataTime->format($this->dateFormat);
+    $this->fTime = $this->fDataTime->format($this->timeFormat);
   }
 
   public function beforeSave($event)
   {
     $model = $event->sender;
 
-    $this->fDataTime = \DateTime::createFromFormat($this->dateFormat.' '.$this->timeFormat, $this->getFDate().' '.$this->getFTime());
+    $format = $this->dateFormat;
+    $value = $this->fDate;
+
+    if( !empty($this->fTime) )
+    {
+      $format .= ' '.$this->timeFormat;
+      $value .= ' '.$this->fTime;
+    }
+
+    $this->fDataTime = \DateTime::createFromFormat($format, $value);
     $model->{$this->dateTimeAttribute} = $this->fDataTime->format('Y-m-d H:i:s');
-  }
-
-  public function setFDate($value)
-  {
-    $this->fDate = $value;
-  }
-
-  public function setFTime($value)
-  {
-    $this->fTime = $value;
-  }
-
-  public function getFDate()
-  {
-    return $this->fDate;
-  }
-
-  public function getFTime()
-  {
-    return $this->fTime;
   }
 }

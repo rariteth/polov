@@ -15,7 +15,15 @@
         'class' => BDatePickerColumn::class,
         'value' => function($data) {return  $data->fDate.' '.$data->fTime;}
         ),
-    array('class' => 'JToggleColumn', 'name' => 'visible'),
+    array(
+      'class' => CLinkColumn::class,
+      'labelExpression' =>  function($item) {
+          return $item->url ? 'Страница с отзывом' : '';
+        },
+      'urlExpression' => function($item){
+          return $item->url;
+      }),
+    array('class' => JToggleColumn::class, 'name' => 'visible'),
       array('class' => 'BButtonColumn'),
     ),
   ));

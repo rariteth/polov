@@ -56,3 +56,12 @@ export const TOSRUS_DEFAULTS = {
     onClick: 'close',
   },
 };
+
+
+// Custom vh for mobile devices
+// ----------------------------
+
+$(window).on('resize initVh', () => {
+  const vh = window.innerHeight * 0.01;
+  document.documentElement.style.setProperty('--vh', `${vh}px`);
+}).trigger('initVh');

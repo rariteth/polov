@@ -155,14 +155,11 @@
     }
   }
 
-  .header__address {
+  .header__address,
+  .mobile-menu__address {
     font-size: 1.4rem;
     padding-left: 18px;
     position: relative;
-
-    @media $handheld {
-      display: none;
-    }
 
     &:before {
       content: '';
@@ -175,7 +172,35 @@
     }
   }
 
-  .header__phones {
+  .mobile-menu__address {
+    display: block;
+    padding: .5em 40px;
+    font-size: 1.4rem;
+    margin-top: .5em;
+
+    @media $small-mobile {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    &:before {
+      display: inline-block;
+      vertical-align: middle;
+      position: relative;
+      top: auto;
+      transform: none;
+      margin-right: 5px;
+    }
+  }
+
+  .header__address {
+    @media $handheld {
+      display: none;
+    }
+  }
+
+  .header__phones,
+  .mobile-menu__phones {
     display: flex;
     align-items: center;
     font-size: 1.5rem;
@@ -199,10 +224,6 @@
     @media $small-handheld {
       display: block;
       flex-basis: auto;
-    }
-
-    @media $small-mobile {
-      display: none;
     }
 
     .item a {
@@ -259,6 +280,67 @@
     }
   }
 
+  .header__phones {
+    @media $small-mobile {
+      display: none;
+      position: absolute;
+      background: $white;
+      padding: 20px 30px 23px;
+      min-width: 100vw;
+      width: 100vw;
+      box-sizing: border-box;
+      max-height: none;
+      top: 0 !important;
+      left: 0 !important;
+
+      .item:first-child:before {
+        content: '';
+        display: block;
+        width: 66px; height: 66px;
+        position: absolute;
+        left: 20px; top: -5px;
+        background: url(/i/maskot-bg.png) no-repeat 50% / auto 66px;
+      }
+
+      .item {
+        padding-left: 100px !important;
+        position: relative;
+      }
+
+      .item + .item {
+        margin-top: 1em;
+      }
+
+      .item + .item:before {
+        width: 31px;
+        left: 100px; top: -.5em;
+        transform: none;
+      }
+    }
+  }
+
+  .mobile-menu__phones {
+    display: block;
+    flex-basis: auto;
+    padding-left: 40px;
+    padding-right: 40px;
+
+    @media $small-mobile {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .item + .item {
+      margin-top: 1em;
+    }
+
+    .item + .item:before {
+      width: 31px;
+      left: 0; top: -.5em;
+      transform: none;
+    }
+  }
+
   .header__callback {
     @extend .btn, .orange-bordered-btn;
     width: 169px;
@@ -274,7 +356,15 @@
     }
 
     @media $small-handheld {
-      display: none;
+      @media $not-small-mobile {
+        display: none;
+      }
+    }
+
+    @media $small-mobile {
+      width: 100%;
+      margin-left: 0;
+      margin-top: 2em;
     }
   }
 
@@ -630,6 +720,10 @@
     display: inline-block;
     width: 40px; height: 40px;
     position: relative;
+
+    @media $small-mobile {
+      width: 30px; height: 30px;
+    }
   }
 
   .header__icon + .header__icon {
@@ -643,6 +737,14 @@
   for $item in 'search' 'favorite' 'compare' 'basket' {
     .header__icon--{$item} {
       background: url('/i/' + $item + '-icon.svg') no-repeat 50%;
+    }
+  }
+
+  .header__icon--mobile-phones {
+    background: url(/i/phone-icon.svg) no-repeat 50%;
+
+    @media $not-small-mobile {
+      display: none;
     }
   }
 
@@ -668,6 +770,8 @@
     }
 
     .icon {
+      pointer-events: none;
+
       &, &:before, &:after {
         content: '';
         display: block;

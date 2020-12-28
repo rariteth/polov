@@ -22,13 +22,12 @@
        'beforeItemsBlock' => '<div class="grid-sizer"></div>',
       'dataProvider' => $reviewsDataProvider,
       'itemView' => '_view',
-      'template' => '{items}',
-      'htmlOptions' => array('class' => 'reviews-list js-mosaic-reviews'),
-      //'pagerCssClass' => 'pager fr',
+      'template' => '{items}{pager}',
+      'itemsCssClass' => 'reviews-list js-mosaic-reviews',
+      'pagerCssClass' => 'pager pager--bottom',
     ]); ?>
 
-    <a class="reviews-list-more" href="">Показать ещё 100 отзывов</a>
-
+    <?php /*     <a class="reviews-list-more" href="">Показать ещё 100 отзывов</a>     */ ?>
   </div>
 
 </div>

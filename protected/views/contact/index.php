@@ -44,6 +44,7 @@
                 iconImageSize: [81,101],
                 iconImageOffset: [-80, 0],
                 iconImageShape: null,
+                hideIconOnBalloonOpen: false,
                 // balloonPanelMaxMapArea: 'Infinity',
                 // balloonPanelMaxHeightRatio: $(window).width() > 480 ? .85 : .5,
                 shopId: 'shop-id-' + self.id

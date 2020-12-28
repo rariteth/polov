@@ -13,6 +13,51 @@ $DOCUMENT.on('click.overlay-open', '.js-overlay', function(e) {
   });
 });
 
+$DOCUMENT.on('click.overlay-open', '.js-ajax-overlay', function(e) {
+  e.preventDefault();
+
+  const $self = $(this);
+  const $node = $($self.attr('href'));
+
+  $.overlayLoader(true, {
+    node: $node,
+    hideSelector: '.js-close-popup',
+    fixedElements: '.js-fixed-element',
+  });
+
+  $.ajax({
+    type: $self.data('type'),
+    url: $self.data('ajax-url'),
+    data: _parseAjaxOverlayParams($self.data('ajax-params')),
+    timeout: 10000,
+    success(data) {
+      $node.find('.js-ajax-data').html(data);
+      // window.initPriceApp('#js-card-price-app-details');
+      initPriceApp();
+      setTimeout(() => {
+        $(document).trigger('ajaxPopupLoaded');
+      }, 350);
+    },
+    error(data) {},
+  });
+});
+
+function _parseAjaxOverlayParams(str) {
+
+  if( str == undefined || str == '' )
+    return {};
+
+  const obj = {};
+  const array = str.split('&');
+
+  array.forEach(function(value) {
+    const _a = value.split('=');
+    obj[_a[0]] = _a[1];
+  });
+
+  return obj;
+}
+
 // Autofocus
 $DOCUMENT.on('overlayLoaderShow', (e, $node) => {
   $node.find('.js-autofocus-inp').focus();

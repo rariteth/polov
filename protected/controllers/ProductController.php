@@ -297,7 +297,7 @@ class ProductController extends FController
 
     if( Yii::app()->request->isAjaxRequest )
     {
-      $this->renderPartial('_details', array('model' => $productModel));
+      $this->renderPartial('one/details', array('model' => $productModel));
     }
     else
     {

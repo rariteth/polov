@@ -235,8 +235,11 @@
       top: 29px; left: 50%;
       transform: translateX(-50%);
       display: flex;
-      opacity: 0;
-      transition: opacity .25s ease;
+
+      @media $not-touch-device {
+        opacity: 0;
+        transition: opacity .25s ease;
+      }
 
       .item {
         @extend .btn;
@@ -260,6 +263,10 @@
 
       .item--zoom {
         background-position: 60% 65%;
+
+        @media $small-handheld {
+          display: none;
+        }
       }
 
       .item:hover {

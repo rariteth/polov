@@ -49,7 +49,7 @@ $('.js-slideshow').each(function() {
 });
 
 $(function() {
-  $(window).on('sliders-init resize', function() {
+  $(window).on('sliders-init resize ajaxPopupLoaded', function() {
 
     $('.js-mobile-features-slider, .js-mobile-reviews-slider, .js-mobile-vitrine-slider, .js-mobile-news-slider, .js-mobile-gallery-slider')
       .each(function() {
@@ -68,6 +68,42 @@ $(function() {
           arrows: false,
         });
       }
+    });
+
+    $('.js-gallery-thumbs').each(function() {
+      const $this = $(this);
+
+      $this.slick({
+        vertical: true,
+        slidesToShow: 6,
+        slidesToScroll: 1,
+        infinite: false,
+        arrows: true,
+        dots: false,
+        asNavFor: '.js-gallery-slider',
+        focusOnSelect: true,
+      });
+    });
+
+    $('.js-gallery-slider').each(function() {
+      const $this = $(this);
+
+      $this.slick({
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        infinite: false,
+        arrows: false,
+        dots: false,
+        asNavFor: '.js-gallery-thumbs',
+        responsive: [
+          {
+            breakpoint: SMALL_MOBILE_WIDTH,
+            settings: {
+              dots: true,
+            },
+          }
+        ],
+      });
     });
 
   }).trigger('sliders-init');
@@ -92,44 +128,6 @@ $(function() {
             arrows: false,
           },
         },
-      ],
-    });
-  });
-});
-
-$(function() {
-  $('.js-gallery-thumbs').each(function() {
-    const $this = $(this);
-
-    $this.slick({
-      vertical: true,
-      slidesToShow: 6,
-      slidesToScroll: 1,
-      infinite: false,
-      arrows: true,
-      dots: false,
-      asNavFor: '.js-gallery-slider',
-      focusOnSelect: true,
-    });
-  });
-
-  $('.js-gallery-slider').each(function() {
-    const $this = $(this);
-
-    $this.slick({
-      slidesToShow: 1,
-      slidesToScroll: 1,
-      infinite: false,
-      arrows: false,
-      dots: false,
-      asNavFor: '.js-gallery-thumbs',
-      responsive: [
-        {
-          breakpoint: SMALL_MOBILE_WIDTH,
-          settings: {
-            dots: true,
-          },
-        }
       ],
     });
   });

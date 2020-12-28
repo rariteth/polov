@@ -27,6 +27,7 @@ Yii::import('frontend.share.helpers.TimeHelper');
  * @property integer $used
  * @property integer $active
  * @property integer $type
+ * @property integer $for_all_products
  *
  * @property PromoCodePeriod[] $periods
  * @mixin AssociationBehavior
@@ -77,6 +78,10 @@ class PromoCode extends \SActiveRecord
 
   public function getDiscount(Product $product)
   {
+    // Галоска для всех продуктов
+    if( $this->for_all_products)
+      return $this->discount;
+
     return $this->getDiscountByProductId($product->id);
   }
 

@@ -23,6 +23,8 @@ class BFilterGridWidget extends CWidget
 
   public $header = 'Фильтры';
 
+  public $trHtmlOptions = [];
+
   private $filterList;
 
   public function init()
@@ -48,9 +50,11 @@ class BFilterGridWidget extends CWidget
     if( !$this->isAvailable() )
       return;
 
-    echo '<tr><th><label>'.$this->header.'</label></th><td>';
+    echo CHtml::openTag('tr', $this->trHtmlOptions);
+    echo '<th><label>'.$this->header.'</label></th><td>';
     $this->renderGrid();
-    echo '</td></tr>';
+    echo '</td>';
+    echo CHtml::closeTag('tr');
   }
 
   private function renderGrid()

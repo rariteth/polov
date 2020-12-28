@@ -43,7 +43,7 @@ class BPromoCode extends BActiveRecord
       array('code, notice', 'length', 'max' => 255),
       array('active', 'default', 'value' => 1),
       array('type', 'default', 'value' => self::TYPE_NORMAL),
-      array('type', 'numerical', 'integerOnly' => true),
+      array('type, for_all_products', 'numerical', 'integerOnly' => true),
       array('discount, max_product_discount_price', 'safe'),
       array('id, code, notice, disposable, active, type', 'safe', 'on' => 'search'),
     );
@@ -69,6 +69,7 @@ class BPromoCode extends BActiveRecord
       'used' => 'Использован (раз)',
       'max_product_discount_price' => 'Макс. сумма скидки (на 1 товар)',
       'type' => 'Тип',
+      'for_all_products' => 'Для всех продуктов'
     ));
   }
 

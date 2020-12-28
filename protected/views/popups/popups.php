@@ -15,3 +15,5 @@
 <?php //$this->renderPartial('/popups/_request', $_data_)?>
 
 <?php //if( $this->id != 'order' ) $this->renderPartial('/panel/panel', $_data_)?>
+
+<?php $this->renderPartial('/product/_quick_view', $_data_)?>

@@ -23,7 +23,7 @@
         <div class="product-card__sizes">
 
           <offers-list-component :offers-list='<?=json_encode($offers)?>' inline-template>
-            <ul class="product-card__variants-list" v-cloak>
+            <ul class="product-card__variants-list">
               <li class="item js-radio"
                   v-bind:class="getClass(offer)"
                   v-bind:data-size="offer.text"

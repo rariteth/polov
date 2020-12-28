@@ -97,9 +97,13 @@
         <div class="tabs-panel mobile-spoiler js-spoiler" id="description">
           <div class="mobile-spoiler__header js-toggle-spoiler">Описание<i class="icon"></i></div>
           <div class="mobile-spoiler__body js-spoiler-body">
-            <?php /*
-            <a class="product-card__instruction-link" href="" download><i class="icon"></i>Инструкции по укладке</a>
-              */?>
+            <?php if( $model->section ) {?>
+              <?php if( $manuals = $model->section->getAssociationForMe(\argilla\modules\news\models\News::class)->getModels(new CDbCriteria(['condition' => 't.visible = 1'])) ) {?>
+                <?php foreach($manuals as $manual) {?>
+                  <a class="product-card__instruction-link" href="<?php echo $manual->getUrl();?>" download><i class="icon"></i>Инструкции по укладке</a>
+                  <?php }?>
+              <?php }?>
+            <?php }?>
             <div class="text-container">
               <?php echo $description;?>
             </div>

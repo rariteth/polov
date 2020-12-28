@@ -38,9 +38,11 @@ class OfferBehavior extends SActiveRecordBehavior
    */
   public function getOffersWithParameter($filterNotAvailable = true, $parameterKey = null)
   {
-    return array_filter($this->getOffers($filterNotAvailable), function (ProductOffer $offer) use($parameterKey) {
+    $array = array_filter($this->getOffers($filterNotAvailable), function (ProductOffer $offer) use($parameterKey) {
       return $parameterKey ? $offer->getParameterByKey($parameterKey) : $offer->getParameter();
     });
+
+    return !empty($array) ? array_combine(range(0, count($array) -1), $array) : $array;
   }
 
   public function setOffers($offers)

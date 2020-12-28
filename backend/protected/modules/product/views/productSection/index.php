@@ -24,6 +24,13 @@ $this->widget('BGridView', array(
       'parameters' => ['BProductGroup[type]' => 'product'],
       'iframeAction' => '/product/group/productGroup/index',
     ],
+    [
+      'name' => \argilla\modules\news\models\BNews::class,
+      'header' => 'Инструкции',
+      'class' => 'BPopupColumn',
+      'parameters' => ['argilla_modules_news_models_BNews[section_id]' => '2'],
+      'iframeAction' => '/news/news/index',
+    ],
     array('class' => 'JToggleColumn', 'name' => 'visible'),
     array('class' => 'BButtonColumn'),
   ),

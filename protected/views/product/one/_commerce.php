@@ -30,7 +30,7 @@
                   v-for="(offer, index) in offersList"
                   v-show="index < 3 || expanded"
                   @click="click(offer)">
-                <label class="radio js-radio">
+                <label v-bind:class="'radio js-radio ' + (isActive(offer.id) ? 'is-checked' : '')">
                   <input type="radio" name="product-color">{{offer.text}}
                 </label>
               </li>

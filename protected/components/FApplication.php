@@ -30,6 +30,7 @@
  * @property CDbConnection $dbMssql The database eurowine connection.
  * @property argilla\filter\FilterComponent $filter
  * @property FilterHttpRequest $request The request component.
+ * @method \argilla\core\module\Module getModule()
  */
 class FApplication extends CWebApplication
 {

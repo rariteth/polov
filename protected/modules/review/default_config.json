@@ -1,0 +1,11 @@
+{
+  "fields": {
+    "author_email": true,
+    "text_positive": true,
+    "text_negative": true,
+    "rating": true,
+    "like": true,
+    "dislike": true,
+    "url": true
+  }
+}

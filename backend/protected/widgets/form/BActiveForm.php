@@ -20,6 +20,21 @@ class BActiveForm extends TbActiveForm
 
   static public $fieldCounter = 0;
 
+  protected $fieldFilter;
+
+  public function setFieldFilter($fieldFilter)
+  {
+    $this->fieldFilter = $fieldFilter;
+  }
+
+  public function inputRow($type, $model, $attribute, $data = null, $htmlOptions = array())
+  {
+    if( isset($this->fieldFilter[$attribute]) && $this->fieldFilter[$attribute] == false )
+      return '';
+
+    return parent::inputRow($type, $model, $attribute, $data , $htmlOptions);
+  }
+
   public function init()
   {
     if( !isset($this->htmlOptions['enctype']) )

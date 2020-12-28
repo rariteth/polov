@@ -5,7 +5,11 @@
   */
   Yii::app()->breadcrumbs->show();
 
-  $this->widget('BGridView', array(
+  $module = Yii::app()->getModule('review');
+  $fields = $module->getConfig()->getProperty('fields', []);
+
+  $this->widget(BGridView::class, array(
+  'filterColumns' => $fields,
   'filter' => $model,
   'dataProvider' => $model->search(),
   'columns' => array(

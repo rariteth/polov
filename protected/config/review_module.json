@@ -1,0 +1,12 @@
+{
+  "fields": {
+    "author_name": true,
+    "author_email": false,
+    "text_positive": false,
+    "text_negative": false,
+    "rating": false,
+    "like": false,
+    "dislike": false,
+    "url": false
+  }
+}

@@ -67,6 +67,8 @@ class BGridView extends TbGridView
     'header' => '',
   );
 
+  public $filterColumns;
+
   public function init()
   {
     if( !isset($this->ajaxUpdateError) )
@@ -106,10 +108,10 @@ class BGridView extends TbGridView
     else
     {
       echo "<div class=\"box-header with-border {$this->filterCssClass}\"><i class=\"fa fa-filter\"></i><h3 class=\"box-title\">Фильтр</h3>";
-        echo "<div class=\"box-tools pull-right\">";
-        foreach($this->filterTools as $tool)
-          echo $tool;
-        echo "</div>";
+      echo "<div class=\"box-tools pull-right\">";
+      foreach($this->filterTools as $tool)
+        echo $tool;
+      echo "</div>";
       echo "</div>";
 
       echo '<div class="box-body filter-container">';
@@ -182,7 +184,7 @@ class BGridView extends TbGridView
     if( is_array($model) )
       return;
 
-    foreach($model->behaviors()  as $behaviorName => $array)
+    foreach($model->behaviors() as $behaviorName => $array)
     {
       /**
        * @var CBehavior $behavior
@@ -224,14 +226,41 @@ class BGridView extends TbGridView
         {
           unset($this->columns[$i]);
         }
-        else if( in_array($column['class'], array('JToggleColumn', 'BToggleColumn')) && $this->hidePopupToggleColumns ) {
+        else if( in_array($column['class'], array('JToggleColumn', 'BToggleColumn')) && $this->hidePopupToggleColumns )
+        {
           $this->columns[$i]['hideColumn'] = true;
         }
       }
     }
 
     parent::initColumns();
+    $this->filterColumns();
   }
+
+
+  protected function filterColumns()
+  {
+    if( !isset($this->filterColumns) )
+      return;
+
+    foreach($this->columns as $i => $column)
+    {
+      if( is_object($column) && property_exists($column, 'name') )
+      {
+        $field = $column->name;
+      }
+      else if( is_array($column) )
+      {
+        $field = Arr::get($column, 'name');
+      }
+
+      if( isset($field, $this->filterColumns[$field]) && $this->filterColumns[$field] == false )
+      {
+        unset($this->columns[$i]);
+      }
+    }
+  }
+
 
   /**
    * @param mixed $text

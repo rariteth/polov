@@ -9,13 +9,16 @@
 <?php Yii::app()->breadcrumbs->show(); ?>
 
 <?php
-$form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
+$form = $this->beginWidget(BActiveForm::class, array('id' => $model->getFormId()));
+$this->renderPartial('//_form_buttons', array('model' => $model));
+
+$module = Yii::app()->getModule('review');
+$fields = $module->getConfig()->getProperty('fields', []);
+$form->setFieldFilter($fields);
+
+echo $form->errorSummary($model);
+echo $form->renderRequire();
 ?>
-
-<?php $this->renderPartial('//_form_buttons', array('model' => $model)); ?>
-<?php echo $form->errorSummary($model); ?>
-<?php echo $form->renderRequire(); ?>
-
   <table class="detail-view table table-striped table-bordered">
     <tbody>
 

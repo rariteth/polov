@@ -26,8 +26,8 @@ trait PropertyTrait
     return isset($this->properties[$property]);
   }
 
-  public function getProperty($property)
+  public function getProperty($property, $default = null)
   {
-    return $this->is($property) ? $this->properties[$property] : null;
+    return $this->is($property) ? $this->properties[$property] : $default;
   }
 }

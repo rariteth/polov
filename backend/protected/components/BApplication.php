@@ -13,6 +13,7 @@
  * @property BackendMenuComponent $menu
  * @property BBreadcrumbsManager $breadcrumbs
  * @property \backend\components\alert\Alert $alert
+ * @method \argilla\core\module\Module getModule()
  */
 class BApplication extends CWebApplication
 {

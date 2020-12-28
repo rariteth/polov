@@ -9,8 +9,12 @@
 namespace argilla\core\module;
 
 use argilla\core\module\interfaces\UseConsoleCommand;
+use ReflectionClass;
 use Yii, CWebModule, FApplication;
+use Utils, GlobalConfig;
+
 Yii::import('frontend.components.FApplication');
+Yii::import('share.helpers.Utils');
 
 class Module extends CWebModule
 {
@@ -18,10 +22,14 @@ class Module extends CWebModule
 
   public $defaultController = null;
 
+  protected $config;
+
   protected function preinit()
   {
     if( Yii::app() instanceof FApplication )
       Yii::app()->controllerMap = array_merge(Yii::app()->controllerMap, $this->frontendControllerMap);
+
+    $this->createConfig();
   }
 
   /**
@@ -56,5 +64,43 @@ class Module extends CWebModule
         $app->commandRunner->commands[$commandId] = $command;
       }
     }
+  }
+
+  public function getConfig(): ModuleConfig
+  {
+    return $this->config;
+  }
+
+  protected function getClassName()
+  {
+    return static::class;
+  }
+
+  protected function createConfig()
+  {
+    $this->config = new ModuleConfig();
+    $configName = Utils::toSnakeCase(Utils::getBaseName($this->getClassName()));
+    $configPath = GlobalConfig::instance()->rootPath.'/protected/config/'.$configName.'.json';
+
+    if( file_exists($configPath) )
+      $config = file_get_contents($configPath);
+
+    if( !isset($config) )
+    {
+      $defaultConfig = $this->getDefaultConfig();
+      if( file_exists($defaultConfig) )
+        $config = file_get_contents($defaultConfig);
+    }
+
+    if( isset($config) && !empty($config) )
+      $this->config->setPropertiesFromJson($config);
+  }
+
+  protected function getDefaultConfig()
+  {
+    $reflector = new ReflectionClass($this->getClassName());
+    $fileName = $reflector->getFileName();
+
+    return dirname($fileName).'/default_config.json';
   }
 }

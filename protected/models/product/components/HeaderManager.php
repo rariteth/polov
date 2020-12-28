@@ -214,6 +214,11 @@ class HeaderManager
   {
     $template = null;
 
+    if( $model = Arr::findClass($this->models, 'ProductCollection') )
+    {
+      $template = $this->getTemplateByModel($model);
+    }
+
     if( $model = Arr::findClass($this->models, 'ProductType') )
     {
       $template = $this->getTemplateByModel($model);

@@ -125,24 +125,38 @@ class RelatedProductsBehavior extends AssociationBehavior
     else if( isset($this->owner->partition) )
       $criteria->compare('a.partition_id', $this->owner->partition->id);
 
-    /*    if( isset($this->owner->category) )
-          $criteria->compare('a.category_id', $this->owner->category->id);*/
+    if( isset($this->owner->category) )
+      $criteria->compare('a.category_id', $this->owner->category->id);
 
-    /*    $parameterName = $this->owner->getParameterByKey('related');
-        if ($parameterName && !empty($parameterName->values))
-        {
-          $criteria->join = 'JOIN '.ProductParameter::table().' AS param ON t.id = param.product_id AND param.param_id = ' . $parameterName['id'];
-          $ids = Arr::getColumn($parameterName->values, 'id');
-          $criteria->compare('param.variant_id', $ids);
-        }
-        else
-        {
-          $criteria->compare('t.id', 0);
-        }*/
+    $this->setParams($criteria);
 
     $list = new ProductList($criteria, null, false);
 
     return $list->getDataProvider();
+  }
+
+  protected function setParams($criteria)
+  {
+    $parameterNameList = $this->owner->getParametersByKeys(['related']);
+
+    foreach($parameterNameList as $index => $parameterName)
+    {
+      if( empty($parameterName->values) && empty($parameterName->value) )
+        continue;
+
+      $alias = 'param'.$index;
+      $criteria->join .= ' JOIN '.ProductParameter::table()." AS {$alias} ON t.id = {$alias}.product_id AND {$alias}.param_id = " . $parameterName['id'];
+
+      if($parameterName->type != ProductParameterName::TYPE_TEXT)
+      {
+        $ids = Arr::getColumn($parameterName->values, 'id');
+        $criteria->compare("{$alias}.variant_id", $ids);
+      }
+      else
+      {
+        $criteria->compare("{$alias}.value", $parameterName->value);
+      }
+    }
   }
 
   /**

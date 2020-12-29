@@ -58,7 +58,7 @@ Yii::import('frontend.models.product.components.RelatedProductData');
  * @mixin OfferBehavior
  * @mixin ColorBehavior
  */
-class Product extends SActiveRecord implements argilla\basket\interfaces\InterfaceBasketElement, PropertiesListInterface
+class Product extends SActiveRecord implements argilla\basket\interfaces\InterfaceBasketElement, PropertiesListInterface, \argilla\basket\interfaces\MinimalOrder
 {
   /**
    * @var RelatedProductData
@@ -229,5 +229,10 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
   public function getProduct(): self
   {
     return $this;
+  }
+
+  public function getMinimalOrder(): float
+  {
+    return $this->min_order_count;
   }
 }

@@ -11,7 +11,7 @@
  * @mixin FCollectionElementBehavior
  * @mixin ProductOfferParameterBehavior
  */
-class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\InterfaceBasketElement, JsonSerializable
+class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\InterfaceBasketElement, JsonSerializable, \argilla\basket\interfaces\MinimalOrder
 {
   use argilla\basket\traits\PriceTrait;
   use argilla\basket\traits\DiscountPromoCode;
@@ -158,5 +158,10 @@ class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\In
   public function getProduct()
   {
     return $this->product;
+  }
+
+  public function getMinimalOrder(): float
+  {
+    return $this->product->getMinimalOrder();
   }
 }

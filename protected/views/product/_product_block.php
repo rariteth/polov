@@ -52,7 +52,6 @@
       array(
         'class' => 'product__buy-button',
         'data-articul' => CHtml::encode($data->articul),
-        'data-amount' => 1,
       ),
       \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION
     );?>

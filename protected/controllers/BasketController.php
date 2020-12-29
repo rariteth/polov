@@ -165,6 +165,15 @@ class BasketController extends FController
           if( !$collection->exists($data['index']) )
             throw new CHttpException(500, 'Товар не найден. Обновите страницу.');
           $amount = intval($data['amount']);
+
+          $index = Arr::get($data, 'index');
+          $element = $collection[$index];
+          if( $element instanceof \argilla\basket\interfaces\MinimalOrder )
+          {
+            if( $amount < $element->getMinimalOrder() )
+              $amount = $element->getMinimalOrder();
+          }
+
           $collection->changeAmount($data['index'], $amount > 0 ? $amount : 1);
           break;
 

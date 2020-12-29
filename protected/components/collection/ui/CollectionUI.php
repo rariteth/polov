@@ -8,6 +8,7 @@
  */
 namespace argilla\collection\ui;
 
+use argilla\basket\interfaces\MinimalOrder;
 use argilla\collection\components\FCollection;
 
 use \FCollectionElementBehavior, \Utils, \Arr;
@@ -214,6 +215,9 @@ class CollectionUI
     if( empty($htmlOptions['data-index']) )
       $htmlOptions['data-index'] = $element->collectionIndex;
 
+    if( $element instanceof MinimalOrder )
+      $htmlOptions['data-min-value'] = $element->getMinimalOrder();
+
     return CHtml::textField('amount', $element->collectionAmount * $step, $htmlOptions);
   }
 
@@ -297,6 +301,16 @@ class CollectionUI
           $preparedData['data-'.$key] = $item;
         else
           $preparedData[$key] = $item;
+      }
+    }
+
+    if( is_object($data) && $data instanceof MinimalOrder)
+    {
+      $minOrder = $data->getMinimalOrder();
+      if( !empty($minOrder) &&  $minOrder != 1 )
+      {
+        $preparedData[$prefix.'min-value'] = $minOrder;
+        $preparedData[$prefix.'amount'] = $minOrder;
       }
     }
 

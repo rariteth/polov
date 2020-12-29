@@ -148,6 +148,7 @@
             <ul class="dropdown dropdown--first-level">
               <li class="dropdown__back-link js-menu-back"></li>
               <?php foreach($item['items'] as $level2) {?>
+                <li><a href="<?php echo CHtml::normalizeUrl($item['url']);?>">Все товары</a></li>
                 <?php if( empty($level2['items']) ) {?>
                   <li><a href="<?php echo CHtml::normalizeUrl($level2['url']);?>"><?php echo $level2['label'];?></a></li>
                 <?php } else {?>
@@ -155,6 +156,7 @@
                   <a href="<?php echo CHtml::normalizeUrl($level2['url']);?>"><?php echo $level2['label'];?></a>
                   <ul class="dropdown dropdown--second-level">
                     <li class="dropdown__back-link js-menu-back"></li>
+                    <li><a href="<?php echo CHtml::normalizeUrl($level2['url']);?>">Все товары</a></li>
                     <?php foreach($level2['items'] as $level3) {?>
                       <?php if( $level3['sysname'] =='column' && !empty($level3['items']) ) {?>
                         <li class="dropdown__column">

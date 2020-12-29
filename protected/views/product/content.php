@@ -57,7 +57,7 @@
         */?>
 
         <?php if (true !== Arr::getValue($_data_, 'noProductList', false)) {?>
-          <?php $this->widget('FListView', [
+          <?php $this->widget(FListView::class, [
             'id' => 'product_list',
             'skin' => ['showBanner' => 1],
             'pagerContainerTag' => null,
@@ -70,10 +70,12 @@
             'enableHistory' => true,
             'ajaxType' => 'POST',
             'pager' => [
-              'class' => 'IASPager',
+              'class' => IASPager::class,
               'maxButtonCount' => 10,
               'itemsContainer' => '.vitrine',
-              'showButtonNextAfter' => 0
+              'showButtonNextAfter' => 0,
+              'hideMobileCssClass' => 'not-small-mobile',
+              'mobileSeparator' => '<li class="page page--separator">...</li>',
             ]
           ]);
           ?>

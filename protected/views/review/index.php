@@ -24,7 +24,13 @@
       'itemView' => '_view',
       'template' => '{items}{pager}',
       'itemsCssClass' => 'reviews-list js-mosaic-reviews',
-      'pagerCssClass' => 'pager pager--bottom',
+      'pager' => [
+        'htmlOptions' => array('class' => 'pager pager--bottom'),
+        'class' => 'IASPager',
+        'maxButtonCount' => 10,
+        'hideMobileCssClass' => 'not-small-mobile',
+        'mobileSeparator' => '<li class="page page--separator">...</li>',
+      ]
     ]); ?>
 
     <?php /*     <a class="reviews-list-more" href="">Показать ещё 100 отзывов</a>     */ ?>

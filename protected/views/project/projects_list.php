@@ -40,7 +40,13 @@
       'itemsCssClass' => 'projects-list',
       'itemView' => '_view',
       'template' => '{items}{pager}',
-      'pagerCssClass' => 'pager pager--bottom',
+      'pager' => [
+        'htmlOptions' => array('class' => 'pager pager--bottom'),
+        'class' => 'IASPager',
+        'maxButtonCount' => 10,
+        'hideMobileCssClass' => 'not-small-mobile',
+        'mobileSeparator' => '<li class="page page--separator">...</li>',
+      ]
     )); ?>
 
     <?php /*

@@ -1,11 +1,4 @@
 <?php
-/**
- * @author Sergey Glagolev <glagolev@shogo.ru>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2014 Shogo
- * @license http://argilla.ru/LICENSE
- * @package frontend.widgets
- */
 class FLinkPager extends CLinkPager
 {
   public $cssFile = false;
@@ -27,6 +20,16 @@ class FLinkPager extends CLinkPager
    * @var bool
    */
   public $registerMetaPrevNext = true;
+
+  public $hideMobileCssClass;
+
+  public $showMobilBefore = 1;
+
+  public $showMobilAfter = 1;
+
+  public $showMobilBeforeEnd = 1;
+
+  public $mobileSeparator;
 
   public function init()
   {
@@ -57,6 +60,46 @@ class FLinkPager extends CLinkPager
       echo CHtml::tag('ul', $this->htmlOptions, implode("\n", $buttons));
 
     echo $this->footer;
+  }
+
+  protected function createPageButton($label, $page, $class, $hidden, $selected)
+  {
+    $separator = '';
+    if( $this->hideMobileCssClass && !$selected )
+    {
+      $diff = abs($page - $this->currentPage);
+      $addMobileClass = false;
+      if( $this->currentPage >= $page )
+      {
+        if( $diff > $this->showMobilBefore )
+          $addMobileClass = true;
+      }
+      else
+      {
+        if( $diff > $this->showMobilAfter )
+        {
+          $addMobileClass = true;
+
+
+          list($start, $end) = $this->getPageRange();
+          if( $page > $end - $this->showMobilBeforeEnd )
+          {
+            if($this->mobileSeparator)
+            {
+              $separator = $this->mobileSeparator;
+              $this->mobileSeparator = null;
+            }
+             $addMobileClass = false;
+          }
+        }
+
+      }
+
+      if($addMobileClass)
+        $class .= ' '.$this->hideMobileCssClass;
+    }
+
+    return $separator.parent::createPageButton($label, $page, $class, $hidden, $selected);
   }
 
   protected function registerMetaPrevNext()

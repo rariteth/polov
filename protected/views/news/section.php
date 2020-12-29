@@ -42,29 +42,14 @@ use argilla\modules\news\models\NewsSection;
           'htmlOptions' => array('class' => 'pager pager--bottom'),
           'class' => 'IASPager',
           'maxButtonCount' => 10,
-/*          'itemsContainer' => '.publications',
-          'showButtonNextAfter' => 0*/
+          'hideMobileCssClass' => 'not-small-mobile',
+          'mobileSeparator' => '<li class="page page--separator">...</li>',
         ]
       )); ?>
 
       <?php /*
       <a class="news-list-more" href="">Показать ещё 100</a>
       */?>
-      <?php /*
-      <div class="pager pager--bottom">
-        <ul>
-          <li class="previous"><a href=""></a></li>
-          <li class="page"><a href="">1</a></li>
-          <li class="page active"><a href="">2</a></li>
-          <li class="page not-small-mobile"><a href="">3</a></li>
-          <li class="page not-small-mobile"><a href="">4</a></li>
-          <li class="page not-small-mobile"><a href="">5</a></li>
-          <li class="page page--separator">...</li>
-          <li class="page"><a href="">12</a></li>
-          <li class="next"><a href=""></a></li>
-        </ul>
-      </div>
-        */?>
 
       <?php $this->renderPartial('_navigation_mobile', $_data_);?>
 

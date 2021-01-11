@@ -147,8 +147,8 @@
             <a href="<?php echo CHtml::normalizeUrl($item['url']);?>"><?php echo $item['label'];?></a>
             <ul class="dropdown dropdown--first-level">
               <li class="dropdown__back-link js-menu-back"></li>
+              <li><a href="<?php echo CHtml::normalizeUrl($item['url']);?>">Все товары</a></li>
               <?php foreach($item['items'] as $level2) {?>
-                <li><a href="<?php echo CHtml::normalizeUrl($item['url']);?>">Все товары</a></li>
                 <?php if( empty($level2['items']) ) {?>
                   <li><a href="<?php echo CHtml::normalizeUrl($level2['url']);?>"><?php echo $level2['label'];?></a></li>
                 <?php } else {?>

@@ -45,8 +45,12 @@ $config = \CMap::mergeArray($share, $config);
 
 $config['commandMap'] = [
   'migrate' => array(
-    'class' => 'frontend.commands.components.SMigrateCommand',
+    'class' => 'frontend.commands.'.SMigrateCommand::class,
     'migrationTable' => $config['components']['db']['tablePrefix'].'migration',
+  ),
+  'migratemodule' => array(
+    'class' => 'frontend.commands.'.MigrateModuleCommand::class,
+    'migrationTable' => $config['components']['db']['tablePrefix'].'migration_modules',
   ),
   'cackle' => array(
     'class' => 'frontend.extensions.cackle.commands.CackleCommand',

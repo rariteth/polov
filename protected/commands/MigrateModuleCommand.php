@@ -1,22 +1,16 @@
 <?php
-class MigrateModuleCommand extends CConsoleCommand
+class MigrateModuleCommand extends SMigrateCommand
 {
   public $defaultAction='up';
 
+  protected $moduleName;
 
-  public function actionUp($args)
+  protected function resolveRequest($args)
   {
-    if( empty($args[0]) )
-    {
-      echo 'Введите название модуля! Пример: migratemodule up [moduleName]'.PHP_EOL;
-      return;
-    }
+    $this->moduleName = Arr::cut($args, 0);
 
-    $this->migrateUp($args[0]);
-  }
+    $args[] = '--migrationPath=frontend.modules.'.$this->moduleName.'.migrations';
 
-  protected function migrateUp($moduleName)
-  {
-    $this->commandRunner->run(['bin/yiic', 'migrate', 'up', '--migrationPath=frontend.modules.'.$moduleName.'.migrations']);
+    return parent::resolveRequest($args);
   }
 }

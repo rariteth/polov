@@ -283,6 +283,9 @@ class ProductController extends FController
 
     $productModel->setFeatureForMy();
 
+    $ds = new \argilla\modules\discount\components\DiscountService();
+    $ds->setDiscountForArray([$productModel]);
+
     $data = array(
       'model' => $productModel,
       'publicationsDataProvider' => $publicationsDataProvider,

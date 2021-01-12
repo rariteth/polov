@@ -48,7 +48,8 @@ return [
   ],
 
   ProductListFactory::PRODUCT_LIST_FETCH_DATA => [
-    new \backend\modules\product\modules\feature\components\ProductListFetchDataHandler()
+    new \backend\modules\product\modules\feature\components\ProductListFetchDataHandler(),
+    new \argilla\modules\discount\components\ProductListFetchDataHandler()
   ],
   QuizService::EVENT_QUIZ_SAVE => [
     new \argilla\modules\quiz\components\events\QuizEventHandler()

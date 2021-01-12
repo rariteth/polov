@@ -27,4 +27,9 @@ trait DiscountPromoCode
 
     return $this->discountPercent;
   }
+
+  public function setDiscountPercent($percent)
+  {
+    $this->discountPercent = $percent;
+  }
 }

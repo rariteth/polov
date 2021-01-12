@@ -1,5 +1,6 @@
 <?php
 /** @var GlobalConfig $globalConfig */
+
 $globalConfig = GlobalConfig::instance();
 
 return [
@@ -78,7 +79,8 @@ return [
     ],
     'abandonedCart' => ['class' => \argilla\modules\abandonedCart\AbandonedCartModule::class],
     'quiz' => ['class' => \argilla\modules\quiz\QuizModule::class],
-    'review' => ['class' => \argilla\modules\review\ReviewModule::class]
+    'review' => ['class' => \argilla\modules\review\ReviewModule::class],
+    'discount' => ['class' => \argilla\modules\discount\DiscountModule::class]
   ],
 
   'components' => [

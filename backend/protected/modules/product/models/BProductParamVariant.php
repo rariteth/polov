@@ -36,7 +36,8 @@ class BProductParamVariant extends BActiveRecord
       array('param_id, name', 'required'),
       //array('url', 'SUriValidator'),
       array('param_id, position', 'length', 'max' => 10),
-      array('notice, hint, sync_id', 'length', 'max' => 255),
+      array('notice, sync_id', 'length', 'max' => 255),
+      array('hint', 'safe')
     );
   }
 

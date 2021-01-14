@@ -45,7 +45,7 @@ $config = \CMap::mergeArray($share, $config);
 
 $config['commandMap'] = [
   'migrate' => array(
-    'class' => 'frontend.commands.'.SMigrateCommand::class,
+    'class' => 'frontend.commands.components.'.SMigrateCommand::class,
     'migrationTable' => $config['components']['db']['tablePrefix'].'migration',
   ),
   'migratemodule' => array(

@@ -4,6 +4,7 @@
  */
 ?>
 <?php if( !empty($hint) ) {?>
+  <!--noindex-->
   <i class="text-hint hint-anchor">
     <div class="text-hint__content hint-content">
       <div class="text-container">
@@ -11,4 +12,5 @@
       </div>
     </div>
   </i>
+  <!--/noindex-->
 <?php }?>

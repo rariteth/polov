@@ -1,8 +1,5 @@
 <!DOCTYPE html>
-<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang="ru"> <![endif]-->
-<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8" lang="ru"> <![endif]-->
-<!--[if IE 8]>         <html class="no-js lt-ie9" lang="ru"> <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js error-page-html" lang="ru"> <!--<![endif]-->
+<html class="no-js" lang="ru">
 
 <?php
 /**
@@ -13,17 +10,30 @@
 
 <?php $this->renderPartial('/layouts/head');?>
 
-<body class="error-page error-404">
+<body class="error-page">
 
-<div id="structure">
+<script type="text/javascript">
+    var yaParams = {/*Здесь параметры визита*/};
+</script>
 
-  <?php echo $content; ?>
+<div class="site-container">
+
+  <?php $this->renderOverride('header_lite');?>
+
+  <div class="site-content">
+    <?php echo $content; ?>
+  </div>
 
 </div>
 
-<?php if( YII_DEBUG ) $this->renderPartial('//template/_templates_navigation'); ?>
+<?php if( env('APP_TEMPLATE_PANEL', env('APP_DEBUG', false)) ) $this->renderPartial('//template/_templates_navigation'); ?>
+
 
 <?php echo Yii::app()->css->link('st.css')?>
+
+<?php echo CHtml::script(file_get_contents(dirname(__DIR__, 3) . '/js/cssrelpreload.js')); ?>
+
+<?php echo (new argilla\modules\jsBuilder\components\JsListRender())->getJsListHtml();?>
 
 </body>
 </html>

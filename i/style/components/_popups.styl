@@ -199,7 +199,8 @@
   }
 }
 
-.search-popup__results {
+.search-popup__results,
+.error-search-results {
   .ui-autocomplete {
     display: grid !important;
     grid-template-columns: repeat(3, 1fr);
@@ -302,6 +303,17 @@
       font-size: 1.4rem;
       margin-left: 10px;
     }
+  }
+}
+
+.error-search-results {
+  .ui-autocomplete {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .more-link {
+    grid-column-end: span 2;
   }
 }
 

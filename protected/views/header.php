@@ -54,6 +54,7 @@
   </div>
 
   <div class="popup search-popup" id="search-popup">
+    <?php /*
     <div class="popup__header">
       <div class="wrapper">
         <div class="popup__logo-container">
@@ -65,6 +66,7 @@
         <button class="popup__close js-close-popup"></button>
       </div>
     </div>
+    */ ?>
     <div class="popup__content">
       <div class="wrapper">
         <form action="<?php echo $this->createUrl('search/index')?>" method="get" class="search-popup__form">

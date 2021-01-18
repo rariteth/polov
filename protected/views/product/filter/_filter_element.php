@@ -10,6 +10,7 @@
     <legend class="filter__group-caption <?php echo $element->ui()->collapseTogglerClass()?>">
       <?php echo $element->label?>
       <?php if( !empty($element->notice) ) {?>
+        <!--noindex-->
         <i class="text-hint hint-anchor">
           <div class="text-hint__content hint-content">
             <div class="text-container">
@@ -17,6 +18,7 @@
             </div>
           </div>
         </i>
+        <!--/noindex-->
       <?php }?>
       <i class="filter__group-toggler"></i>
     </legend>
@@ -31,6 +33,7 @@
               echo $item->render('{beginLabel}{labelTitle} {input}{endLabel}', ['class' => 'checkbox js-checkbox']);
             ?>
             <?php if( $hint = $item->getHint() ) {?>
+              <!--noindex-->
               <i class="text-hint hint-anchor">
                 <div class="text-hint__content hint-content">
                   <div class="text-container">
@@ -38,6 +41,7 @@
                   </div>
                 </div>
               </i>
+              <!--/noindex-->
             <?php }?>
             <span class="filter__counter">(<?php echo $item->amount; ?>)</span>
           </li>

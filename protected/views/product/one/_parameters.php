@@ -13,6 +13,7 @@
           <span>
             <?php echo $parameter->name?>
             <?php if( $parameter->notice ) {?>
+            <!--noindex-->
             <i class="text-hint hint-anchor">
               <div class="text-hint__content hint-content">
                 <div class="text-container">
@@ -20,12 +21,14 @@
                 </div>
               </div>
             </i>
+            <!--/noindex-->
             <?php }?>
           </span>
         </th>
         <td>
           <?php echo $parameter->value?>
           <?php if( $parameter->variant && $parameter->variant->hint ) {?>
+          <!--noindex-->
           <i class="text-hint hint-anchor">
             <div class="text-hint__content hint-content">
               <div class="text-container">
@@ -33,6 +36,7 @@
               </div>
             </div>
           </i>
+          <!--/noindex-->
           <?php }?>
         </td>
       </tr>

@@ -88,6 +88,7 @@ $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
                 </select>
               </span>
 
+            <!--noindex-->
             <i class="text-hint hint-anchor">
               <div class="text-hint__content text-hint__content--small hint-content">
                 <div class="text-container">
@@ -95,6 +96,7 @@ $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
                 </div>
               </div>
             </i>
+            <!--/noindex-->
           </td>
           <?php }?>
         </tr>

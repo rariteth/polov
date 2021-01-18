@@ -90,4 +90,19 @@ class ProductCategory extends SActiveRecord
 
     return $result;
   }
+
+  /**
+   * @param bool $absolute
+   *
+   * @return string
+   */
+  public function getUrl($absolute = false)
+  {
+    $route = 'product/category';
+    $params = [
+      'category' => $this->url
+    ];
+
+    return $absolute ? Yii::app()->createAbsoluteUrl($route, $params) : Yii::app()->createUrl($route, $params);
+  }
 }

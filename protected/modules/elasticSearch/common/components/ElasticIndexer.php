@@ -118,13 +118,6 @@ final class ElasticIndexer
     }
   }
 
-  protected function firstIndex($index)
-  {
-    $this->createMapping($index);
-    $this->index($index);
-    $this->setAlias($index, $this->indexAlias);
-  }
-
   protected function createMapping($index)
   {
     foreach($this->mappingAttributes as $item)
@@ -140,16 +133,6 @@ final class ElasticIndexer
     }
 
    $this->client->putMapping($index, $this->indexType, $this->mapping, $this->settings);
-  }
-
-  protected function deleteIndex($index)
-  {
-    if( $this->client->mappingExists($index) )
-    {
-      $doc = new Document();
-      $doc->setIndex($index);
-      $this->client->delete($doc);
-    }
   }
 
   protected function index($index)
@@ -181,18 +164,35 @@ final class ElasticIndexer
     $this->process->finish('Индексация завершена');
   }
 
-  protected function setAlias($index, $alias)
-  {
-    $this->client->aliases([
-      'add' => ['index' => $index, 'alias' => $alias],
-    ]);
-  }
-
   protected function checkoutAlias($indexOld, $indexNew, $alias)
   {
     $this->client->aliases([
       ['remove' => ['index' => $indexOld, 'alias' => $alias]],
       ['add' => ['index' => $indexNew, 'alias' => $alias]],
+    ]);
+  }
+
+  protected function deleteIndex($index)
+  {
+    if( $this->client->mappingExists($index) )
+    {
+      $doc = new Document();
+      $doc->setIndex($index);
+      $this->client->delete($doc);
+    }
+  }
+
+  protected function firstIndex($index)
+  {
+    $this->createMapping($index);
+    $this->index($index);
+    $this->setAlias($index, $this->indexAlias);
+  }
+
+  protected function setAlias($index, $alias)
+  {
+    $this->client->aliases([
+      'add' => ['index' => $index, 'alias' => $alias],
     ]);
   }
 }

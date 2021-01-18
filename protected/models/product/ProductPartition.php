@@ -1,11 +1,8 @@
 <?php
+Yii::import('frontend.share.components.SActiveRecord');
+Yii::import('frontend.share.components.SActiveRecord');
+
 /**
- * @author Alexey Tatarivov <tatarinov@shogo.ru>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2016 Shogo
- * @license http://argilla.ru/LICENSE
- * @package backend.modules.product.models
- *
  * @method static ProductPartition model(string $class = __CLASS__)
  *
  * @property string $id
@@ -23,7 +20,7 @@ class ProductPartition extends SActiveRecord
   public function behaviors()
   {
     return array(
-      'associationBehavior' => array('class' => 'AssociationBehavior'),
+      'associationBehavior' => array('class' => AssociationBehavior::class),
     );
   }
 
@@ -43,5 +40,20 @@ class ProductPartition extends SActiveRecord
     $sectionIdList = CHtml::listData(ProductTreeAssignment::model()->findAllByAttributes(['dst' => 'partition', 'dst_id' => $this->id, 'src' => 'section']), 'src_id', 'src_id');
 
     return ProductSection::model()->findAllByPk($sectionIdList);
+  }
+
+  /**
+   * @param bool $absolute
+   *
+   * @return string
+   */
+  public function getUrl($absolute = false)
+  {
+    $route = 'product/partition';
+    $params = [
+      'partition' => $this->url
+    ];
+
+    return $absolute ? Yii::app()->createAbsoluteUrl($route, $params) : Yii::app()->createUrl($route, $params);
   }
 }

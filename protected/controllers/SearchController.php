@@ -1,11 +1,7 @@
 <?php
-/**
- * @author Sergey Glagolev <glagolev@shogo.ru>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2014 Shogo
- * @license http://argilla.ru/LICENSE
- * @package frontend.controllers
- */
+use argilla\elasticSearch\section\SectionClient;
+use argilla\modules\news\models\News;
+
 class SearchController extends FController
 {
   public function behaviors()
@@ -73,24 +69,66 @@ class SearchController extends FController
 
     if( Yii::app()->request->isAjaxRequest && !empty($query) )
     {
-      $dataSearch = $this->getDataElastic($query, 1000);
+      $groupedTextData = $this->getGroupTextEntity($query, 30);
+      try
+      {
+        $dataSearch = $this->getDataElastic($query, 1000);
+      }
+      catch(RuntimeException $exception)
+      {
+        if( empty($groupedTextData) )
+          throw $exception;
+      }
+
       $data = [
-        'count' => $dataSearch->totalItemCount,
-        'items' => []
+        'count' => 0,
+        'items' => [],
+        'itemsText' => [],
+        'itemsLabels' => [
+          ProductPartition::class => 'Разделы',
+          ProductSection::class => 'Разделы',
+          ProductCategory::class => 'Бренды',
+          News::class => 'Публикации',
+        ],
       ];
 
-      /** @var Product $product */
-      foreach($dataSearch->getData() as $product)
+      if( isset($dataSearch) && $dataSearch->totalItemCount )
       {
-        $data['items'][] = array(
-          'label' => $this->markKeyword($product->getHeader(), $query),//$this->createTemplate($product, $query),
-          'value' => $product->name,
-          'url' => $product->getUrl(),
-          'price' => PriceHelper::price($product->getPrice()),
-          'oldPrice' => PriceHelper::isNotEmpty($product->getPriceOld()) ?  PriceHelper::price($product->getPriceOld()) : null,
-          'unit' => $product->unit ? ViewHelper::unit($product->unit) : '',
-          'img' => $product->getImage()->pre,
-        );
+        $data['count'] = $dataSearch->totalItemCount;
+        $data['items'] = [];
+
+        $limit = 15;
+        $counter = 0;
+        /** @var Product $product */
+        foreach($dataSearch->getData() as $product)
+        {
+          if($counter++ == $limit)
+            break;
+          $data['items'][] = array(
+            'label' => $this->markKeyword($product->getHeader(), $query),//$this->createTemplate($product, $query),
+            'value' => $product->name,
+            'url' => $product->getUrl(),
+            'price' => PriceHelper::price($product->getPrice()),
+            'oldPrice' => PriceHelper::isNotEmpty($product->getPriceOld()) ?  PriceHelper::price($product->getPriceOld()) : null,
+            'unit' => $product->unit ? ViewHelper::unit($product->unit) : '',
+            'img' => $product->getImage()->pre,
+          );
+        }
+      }
+
+      if( $groupedTextData )
+      {
+        foreach($groupedTextData as $model => $items)
+        {
+          foreach($items as $item)
+          {
+            $data['itemsText'][$model][] = [
+              'label' => $this->markKeyword($item['name'], $query),
+              'value' => $item['name'],
+              'url' => $item['url'],
+            ];
+          }
+        }
       }
 
       echo CJSON::encode($data);
@@ -219,5 +257,53 @@ class SearchController extends FController
     
     return $command->queryColumn();
   }
-  
+
+  protected function searchTextEntity($searchQuery, $limit)
+  {
+    $sectionClient = new SectionClient();
+    $result = $sectionClient->search($searchQuery, 0, $limit);
+    $entityData = $this->getEntityData($result);
+
+    foreach($entityData as $index => $item)
+    {
+      $entityData[$index]['url'] = $item['record']->getUrl();
+    }
+
+    return $entityData;
+  }
+
+  protected function getGroupTextEntity($searchQuery, $limit)
+  {
+    $groupedList = Arr::indexBy($this->searchTextEntity($searchQuery, $limit), 'model', Arr::ALWAYS_ARRAY_INDEX_TYPE);
+
+    foreach($groupedList as $index => $group)
+    {
+      usort($groupedList[$index], SortingHelper::sortBy(['score'], SortingHelper::DESC));
+    }
+
+    return $groupedList;
+  }
+
+  protected function getEntityData($result): array
+  {
+    $groupedData = Arr::indexBy($result, 'model');
+
+    $modelsList = [];
+    foreach($groupedData as $modelName => $data)
+    {
+      $groupedById = Arr::indexBy($result, 'id');
+      // @var \CActiveRecord $model
+      $model = $modelName::model();
+      foreach($model->findAllByPk(array_keys($groupedById)) as $item)
+        $modelsList[$modelName][$item->id] = $item;
+    }
+
+    return array_filter(array_map(function ($item) use($modelsList) {
+      if( !isset($modelsList[$item['model']][$item['id']]) )
+        return null;
+
+      $item['record'] = $modelsList[$item['model']][$item['id']];
+      return $item;
+    }, $result));
+  }
 }

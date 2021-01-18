@@ -7,8 +7,13 @@
  */
 namespace argilla\elasticSearch\common\commands;
 
+use argilla\modules\news\models\News;
 use LoggingCommand, Exception;
 use argilla\elasticSearch\common\ElasticFactory;
+use ProductCategory;
+use ProductPartition;
+use ProductSection;
+use Yii;
 
 class ElasticSearchCommand extends LoggingCommand
 {
@@ -20,7 +25,7 @@ class ElasticSearchCommand extends LoggingCommand
     $indexer = ElasticFactory::createIndexer(ElasticFactory::FACET_INDEXER);
     $this->logger->startTimer('index');
     $indexer->reindex();
-    $this->logger->log($this->logger->finishTimer('index'), 'Индексаци фачетов завершена');
+    $this->logger->log($this->logger->finishTimer('index'), 'Индексаци фасетов завершена');
   }
 
   /**
@@ -43,5 +48,35 @@ class ElasticSearchCommand extends LoggingCommand
     $this->logger->startTimer('indexSearch');
     $indexer->reindex();
     $this->logger->log($this->logger->finishTimer('indexSearch'), 'Индексаци поиска завершена');
+  }
+
+  public function actionIndexSection()
+  {
+    Yii::import('frontend.models.product.ProductPartition');
+    Yii::import('frontend.models.product.ProductSection');
+    Yii::import('frontend.models.product.ProductCategory');
+
+    $indexer = ElasticFactory::createIndexer(ElasticFactory::SECTION_INDEXER);
+    $this->logger->startTimer('indexSection');
+    $indexer->models = [
+      ProductPartition::class => 'product_partition',
+      ProductSection::class => 'product_section',
+      ProductCategory::class => 'product_category',
+      News::class => 'news',
+    ];
+    $indexer->modelFields = [
+      News::class => [
+        'id' => 'section_id',
+        'parameter' => 'section_id',
+        'field_type' => 'item',
+        'data_type' => 'integer',
+        'eval_code' => '',
+        'empty_missing' => 0,
+        'no_search' => true
+      ],
+    ];
+    $indexer->reindex();
+
+    $this->logger->log($this->logger->finishTimer('indexSection'), 'Индексаци разделов и новостей завершена');
   }
 }

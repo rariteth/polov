@@ -10,6 +10,7 @@ namespace argilla\elasticSearch\common;
 use argilla\elasticSearch\common\components\IndexerInterface;
 use argilla\elasticSearch\facet\FacetIndexer;
 use argilla\elasticSearch\search\SearchIndexer;
+use argilla\elasticSearch\section\SectionIndexer;
 use argilla\elasticSearch\similar\SimilarIndexer;
 
 class ElasticFactory
@@ -20,7 +21,11 @@ class ElasticFactory
 
   const SIMILAR_INDEXER = 'similar';
 
+  const SECTION_INDEXER = 'section';
+
   const TYPE_PRODUCT = 'product';
+
+  const TYPE_ITEM = 'item';
 
   /**
    * @param string $indexerName
@@ -37,7 +42,8 @@ class ElasticFactory
         return new SearchIndexer();
       case self::SIMILAR_INDEXER:
         return new SimilarIndexer();
-
+      case self::SECTION_INDEXER:
+        return new SectionIndexer();
     }
 
     throw new \RuntimeException($indexerName.' не известный тип нидексатора');

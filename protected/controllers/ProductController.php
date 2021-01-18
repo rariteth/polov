@@ -109,9 +109,11 @@ class ProductController extends FController
      */
     $sectionModel = ProductSection::model()->findByUrl($section);
 
-    $this->breadcrumbs = [
-      $sectionModel->name
-    ];
+    $this->breadcrumbs = [];
+    if($sectionModel->partition)
+      $this->breadcrumbs[$sectionModel->partition->name] = ['product/partition', 'partition' => $sectionModel->partition->url];
+
+    $this->breadcrumbs[] = $sectionModel->name;
 
     $this->activeUrl = array(
       array('product/section', 'section' => $sectionModel->url),
@@ -283,8 +285,8 @@ class ProductController extends FController
 
     $productModel->setFeatureForMy();
 
-    $ds = new \argilla\modules\discount\components\DiscountService();
-    $ds->setDiscountForArray([$productModel]);
+    //$ds = new \argilla\modules\discount\components\DiscountService();
+    //$ds->setDiscountForArray([$productModel]);
 
     $data = array(
       'model' => $productModel,

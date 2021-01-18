@@ -43,7 +43,6 @@ class Connection extends \YiiElasticSearch\Connection
     ];
 
     $request = $client->put($index, ["Content-type" => "application/json"])->setBody(json_encode($data));
-
     return $this->perform($request, false);
   }
 
@@ -51,6 +50,7 @@ class Connection extends \YiiElasticSearch\Connection
   {
     $query = json_encode($search->toArray());
     $this->lastSearchQuery = $query;
+
 
     $url = array();
     if( $search->index )

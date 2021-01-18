@@ -57,8 +57,12 @@ class SearchWidget extends CWidget
           appendTo: '#search-results',
           source: function(query, setData) {
              var array = [];
-             $.post('".$this->url."', {'query' : query.term}, function(resp) {
-               $('#".$this->id."').data('counter', resp.count);
+             $.post('".$this->url."', {'query' : query.term}, function(resp) {             
+                  
+               $('#".$this->id."').data('counter', resp.count);          
+               $('#".$this->id."').closest('form').data('text-items', resp.itemsText);
+               $('#".$this->id."').closest('form').data('text-items-labels', resp.itemsLabels);
+               
                for(i in resp.items)
                {
                  array.push(resp.items[i]);
@@ -72,15 +76,38 @@ class SearchWidget extends CWidget
           select: function( event, ui ) {
             if( ui.item.url !== undefined )
               location.href = ui.item.url;
-            else
-            $('#".$this->id."').val(ui.item.value).closest('form').submit();
+            else if(ui.item.value !== undefined)
+              $('#".$this->id."').val(ui.item.value).closest('form').submit();
           },
           open: function(event, ui) {
             // $(this).autocomplete('widget').css({
             //   width: $( event.target ).outerWidth()
             // });
             // new PerfectScrollbar($(this)[0]);
-          }
+          },
+          response: function( event, ui ) {          
+            $('#search-text-results').html('');      
+                  
+            var textItems = $(event.target).closest('form').data('textItems');
+            var textItemsLabels = $(event.target).closest('form').data('textItemsLabels');
+               
+            var parentBlock = $('<div class=\"search-popup__results-list\"></div>');
+            if( textItems !== undefined ) {
+              $.each(textItems, function(type, items) {
+                 var block = $('<div class=\"search-popup__results-group\"></div>');
+                 $(block).append('<div class=\"search-popup__results-caption\">' + textItemsLabels[type] + '</div>');
+                 var innerUl = $('<ul></ul>');    
+                 $.each(items, function(index, item) {
+                    var link = '<a href=\"' + item['url'] +'\">' + item['label'] + '</a>';
+                    $(innerUl).append('<li>' + link + '</li>');                 
+                 });
+                 $(block).append(innerUl);
+                 $(parentBlock).append(block);
+              });
+     
+              $('#search-text-results').append(parentBlock);
+            }
+          }          
         });
       });
       ", SClientScript::POS_LOAD);
@@ -97,13 +124,18 @@ class SearchWidget extends CWidget
           html += '<div class=\"item__price\">' + item.price + ' руб.<span class=\"item__unit\">' + item.unit + '</span></div></div>'; 
           return $('<li>').append($('<a class=\"item\">').html(html)).appendTo(ul);
         };
-        $.ui.autocomplete.prototype._renderMenu = function(ul, items) {
+        $.ui.autocomplete.prototype._renderMenu = function(ul, productItems) {
           var self = this;
           var counter = $(self.element).data('counter') || 0;
-          $.each(items, function(index, item) {
-            self._renderItemData(ul, item);
-          });
+          
+          if(Array.isArray(productItems) && productItems.length) {
+            $.each(productItems, function(index, item) {
+              self._renderItemData(ul, item);
+            });
+          }
+          
           $(ul).prepend($('<li class=\"more-link\"><a href=\"/search/?text=' + $(self.element).val() + '\">Найдено ' + counter + ' товаров</a></li>'));
+
         };
       }
     ", SClientScript::POS_HEAD);

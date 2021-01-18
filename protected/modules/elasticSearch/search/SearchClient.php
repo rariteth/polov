@@ -15,6 +15,10 @@ use argilla\elasticSearch\common\ElasticFactory;
 
 class SearchClient extends ElasticClient
 {
+  protected $index = ElasticFactory::SEARCH_INDEXER;
+
+  protected $type = ElasticFactory::TYPE_PRODUCT;
+
   public function search($query, $offset = 0, $size = 100)
   {
     if( !($productIdList = $this->simpleSearch($query, $offset, $size)) )
@@ -117,7 +121,7 @@ class SearchClient extends ElasticClient
 
   protected function doSearch($searchQuery, $offset = 0, $size = 100)
   {
-    $searchBuilder = new ElasticQueryBuilder(ESHelper::getIndexPrefix().ElasticFactory::SEARCH_INDEXER, ElasticFactory::TYPE_PRODUCT);
+    $searchBuilder = new ElasticQueryBuilder(ESHelper::getIndexPrefix().$this->index, $this->type);
     $searchBuilder->buildSize($size);
     $searchBuilder->buildOffset($offset);
     $searchBuilder->buildQuery($searchQuery);

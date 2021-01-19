@@ -14,7 +14,7 @@
       вы&nbsp;допустили небольшую опечатку при вводе адреса.
     </p>
     <p>
-      Воспользуйтесь поиском или меню.
+      Воспользуйтесь поиском или вернитесь на&nbsp;<a href="<?php echo $this->createUrl('index/index')?>">главную&nbsp;страницу</a>
     </p>
     <div class="error-page__search">
       <form action="<?php echo $this->createUrl('search/index')?>" method="get" class="search-form">

@@ -87,9 +87,16 @@ class SectionDocumentIterator extends SqlIterator implements DocumentIteratorInt
   protected function getSource($item)
   {
     $source = [
+      'name_strictly' => $item['name'],
+      'name' => $item['name'],
       'all' => '',
+      'all_extended' => '',
+      'all_ngram' => '',
+      'content' => '',
       'keywords' => []
     ];
+
+    //$item['notice'].' '.$item['content']
 
     $source['table'] = $this->table;
     $source['id'] = $item['id'];
@@ -100,6 +107,8 @@ class SectionDocumentIterator extends SqlIterator implements DocumentIteratorInt
     {
       $this->setSourceElement($source, $field, $item);
     }
+    $source['all_extended'] = $source['all'];
+    $source['all_ngram'] = $source['all'];
 
     return $source;
   }

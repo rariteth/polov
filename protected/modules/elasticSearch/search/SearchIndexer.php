@@ -15,6 +15,7 @@ use argilla\elasticSearch\common\ElasticFactory;
 use argilla\elasticSearch\common\iterator\DocumentIteratorInterface;
 use CDbCriteria;
 use argilla\elasticSearch\search\models\ElasticSearch;
+use Yii;
 
 
 class SearchIndexer implements IndexerInterface
@@ -69,12 +70,14 @@ class SearchIndexer implements IndexerInterface
       'filter_type' => 'checkbox',
       'eval_code' => '',
       'empty_missing' => 0,
+      'no_search' => true
     ];
 
     $attributes['dump'] = [
       'field_type' => 'product',
       'data_type' => 'integer',
-      'parameter' => 'dump'
+      'parameter' => 'dump',
+      'no_search' => true
     ];
 
     return $attributes;
@@ -84,9 +87,18 @@ class SearchIndexer implements IndexerInterface
   {
     $settings['analysis'] = [];
 
+    $settings['analysis']['filter'] = $this->getSettingsFilter();
+    $settings['analysis']['char_filter'] = $this->getSettingsCharFilter();
+    $settings['analysis']['tokenizer'] = $this->getTokenizer();
+    $settings['analysis']['analyzer'] = $this->getSettingAnalyzer();
 
-    $settings['analysis']['filter'] = [
-      'russian_stop' => [
+    return $settings;
+  }
+
+  protected function getSettingsFilter(): array
+  {
+    return [
+      'rus_eng_stop_words' => [
         'type' => 'stop',
         'stopwords' => 'а,без,более,бы,был,была,были,было,быть,в,вам,вас,весь,во,вот,все,всего,всех,вы,где,да,даже,для,до,его,ее,если,есть,еще,же,за,здесь,и,из,или,им,их,к,как,ко,когда,кто,ли,либо,мне,может,мы,на,надо,наш,не,него,нее,нет,ни,них,но,ну,о,об,однако,он,она,они,оно,от,очень,по,под,при,с,со,так,также,такой,там,те,тем,то,того,тоже,той,только,том,ты,у,уже,хотя,чего,чей,чем,что,чтобы,чье,чья,эта,эти,это,я,a,an,and,are,as,at,be,but,by,for,if,in,into,is,it,no,not,of,on,or,such,that,the,their,then,there,these,they,this,to,was,will,with',
       ],
@@ -94,31 +106,114 @@ class SearchIndexer implements IndexerInterface
         'type' => 'stemmer',
         'language' => 'russian'
       ],
+      'english_stemmer' => [
+        'type' => 'stemmer',
+        'language' => 'english'
+      ],
+      'synonym_list' => [
+        'type' => 'synonym',
+        'ignore_case' => true,
+        'synonyms' => $this->getSynonyms(),
+      ]
     ];
+  }
 
-    $settings['analysis']['analyzer'] = [
-      'russian_without_stemmer' => [
-        'char_filter' => ['html_strip'],
+  protected function getSettingsCharFilter(): array
+  {
+    return [
+      'rus_eng_key_replace' => [
+        'type' => 'mapping',
+        'mappings' => [
+          "a => ф",
+          "b => и",
+          "c => с",
+          "d => в",
+          "e => у",
+          "f => а",
+          "g => п",
+          "h => р",
+          "i => ш",
+          "j => о",
+          "k => л",
+          "l => д",
+          "m => ь",
+          "n => т",
+          "o => щ",
+          "p => з",
+          "r => к",
+          "s => ы",
+          "t => е",
+          "u => г",
+          "v => м",
+          "w => ц",
+          "x => ч",
+          "y => н",
+          "z => я",
+          "A => Ф",
+          "B => И",
+          "C => С",
+          "D => В",
+          "E => У",
+          "F => А",
+          "G => П",
+          "H => Р",
+          "I => Ш",
+          "J => О",
+          "K => Л",
+          "L => Д",
+          "M => Ь",
+          "N => Т",
+          "O => Щ",
+          "P => З",
+          "R => К",
+          "S => Ы",
+          "T => Е",
+          "U => Г",
+          "V => М",
+          "W => Ц",
+          "X => Ч",
+          "Y => Н",
+          "Z => Я",
+          "[ => х",
+          "] => ъ",
+          "; => ж",
+          "< => б",
+          "> => ю",
+          "' => э",
+        ]
+      ]
+    ];
+  }
+
+  protected function getSettingAnalyzer(): array
+  {
+    return [
+      'rus_eng' => [
+        'char_filter' => ['html_strip', 'rus_eng_key_replace'],
         'tokenizer' => 'standard',
         'filter' => [
           'lowercase',
+          'synonym_list',
           'russian_morphology',
           'english_morphology',
-          'russian_stop',
-        ],
-      ],
-      'russian' => [
-        'char_filter' => ['html_strip'],
-        'tokenizer' => 'standard',
-        'filter' => [
-          'lowercase',
-          'russian_morphology',
-          'english_morphology',
-          'russian_stop',
           'russian_stemmer',
+          'english_stemmer',
+          'rus_eng_stop_words',
         ],
       ],
-      'part_compare' => [
+
+      'without_stemmer' => [
+        'char_filter' => ['html_strip'],
+        'tokenizer' => 'standard',
+        'filter' => [
+          'lowercase',
+          'russian_morphology',
+          'english_morphology',
+          'synonym_list',
+        ],
+      ],
+
+      'ngram' => [
         'char_filter' => ['html_strip'],
         'tokenizer' => 'ngram_tokenizer',
         'filter' => [
@@ -126,11 +221,18 @@ class SearchIndexer implements IndexerInterface
         ],
       ],
     ];
+  }
 
-    $settings['analysis']['tokenizer'] = [
+  /**
+   * @link https://devacademy.ru/article/effektivnaya-nastrojka-elasticsearch/
+   * @return array|array[]
+   */
+  protected function getTokenizer(): array
+  {
+    return [
       'ngram_tokenizer' => [
         "type" => "ngram",
-        "min_gram" => 2,
+        "min_gram" => 3,
         "max_gram" => 15,
         "token_chars" => [
           "letter",
@@ -139,38 +241,58 @@ class SearchIndexer implements IndexerInterface
         ]
       ]
     ];
-
-
-    return $settings;
   }
 
   protected function getMapping()
   {
     $properties = [
+      'name_strictly' => [
+        'analyzer' => 'without_stemmer',
+        'type' => 'string',
+      ],
+
       'name' => [
-        'type' => 'string', 'fielddata' => true
+        'analyzer' => 'rus_eng',
+        'type' => 'string',
       ],
-      'description' => [
-        'type' => 'string', 'fielddata' => true
-      ],
-      'parameter' => [
-        'type' => 'string', 'fielddata' => true
-      ],
+
       'all' => [
         'type' => 'string',
-        'analyzer' => 'russian',
+        'analyzer' => 'rus_eng',
       ],
-      'keywords' => [
+
+      'all_extended' => [
         'type' => 'string',
-        'analyzer' => 'russian_without_stemmer',
+        'analyzer' => 'rus_eng',
       ],
-      'all_with_parts' => [
+
+      'all_ngram' => [
         'type' => 'string',
-        'analyzer' => 'part_compare',
+        'analyzer' => 'ngram',
       ],
     ];
 
     return $properties;
   }
 
+  protected function getSynonyms()
+  {
+    $data = Yii::app()->db->createCommand()
+      ->select('data')
+      ->from('{{seo_search_synonym}}')
+      ->where('id = 1')
+      ->queryScalar();
+    $rows = explode(PHP_EOL, $data);
+    $rows = array_map(function ($row) {
+      $words = explode(',', $row);
+      $words = array_map('trim', $words);
+      $row = implode(',', $words);
+      return $row;
+    }, $rows);
+
+    $data = array_filter($rows, function ($string) {
+      return !empty($string);
+    });
+    return $data;
+  }
 }

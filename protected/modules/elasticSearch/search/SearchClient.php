@@ -71,12 +71,28 @@ class SearchClient extends ElasticClient
       'simple_query_string' => [
         'query' => $query,
         'fields' => [
+          'name_strictly^5',
+          'name^4',
+          'all^3',
+          'all_extended^2',
+          'all_ngram^1',
+          //'tags^1',
+        ],
+        'default_operator' => 'and'
+      ]
+    ];
+
+    //Поиск прямого вхождения
+/*    $searchQuery = [
+      'simple_query_string' => [
+        'query' => $query,
+        'fields' => [
           'keywords',
           //'all',
         ],
         'default_operator' => 'and'
       ]
-    ];
+    ];*/
 
     //https://alexeykalina.github.io/technologies/elasticsearch-fulltextsearch.html
     /*$searchQuery = [

@@ -12,6 +12,7 @@ use argilla\core\module\interfaces\UseConsoleCommand;
 use argilla\core\module\Module;
 use argilla\elasticSearch\similar\controllers\BSimilarController;
 use argilla\elasticSearch\similar\controllers\BSimilarItemController;
+use argilla\elasticSearch\synonym\controllers\BSearchSynonymController;
 use Yii;
 use argilla\elasticSearch\search\controllers\BSearchController;
 
@@ -56,6 +57,8 @@ class ElasticSearchModule extends Module implements UseConsoleCommand
       $this->controllerMap['similar'] = BSimilarController::class;
       $this->controllerMap['similarItem'] = BSimilarItemController::class;
     }
+
+    $this->controllerMap['searchSynonym'] = BSearchSynonymController::class;
   }
 
   private function registerControllerMap()

@@ -27,19 +27,21 @@ class SearchDocumentIterator extends ProductDocumentIterator implements Document
   protected function getSource($product)
   {
     $source = [
+      'name_strictly' => $product['name'],
       'name' => $product['name'],
-      'description' => $product['notice'].' '.$product['content'],
-      'parameter' => [],
       'all' => '',
-      'keywords' => [],
-      'all_with_parts' => ''
+      'all_extended' => '',
+      'all_ngram' => '',
+      'content' => $product['notice'].' '.$product['content'],
+      'keywords' => []
     ];
 
     $this->setAssignmentData($source, $product);
     $this->setProductData($source, $product);
     $this->setParameterData($source, $product);
 
-    $source['all_with_parts'] = $source['all'];
+    $source['all_extended'] = $source['all'];
+    $source['all_ngram'] = $source['all'];
 
     return $source;
   }
@@ -81,8 +83,6 @@ class SearchDocumentIterator extends ProductDocumentIterator implements Document
         $source['assignment.visible'] = $assignment['visible'];
         //todo: доделать для множественныех привязок
       }
-
-      //$source[$fieldData['parameter']] = $value;
     }
 
     // Индексируем assignment.visible всегда, пото му что исползуктся в критерии поиска
@@ -105,6 +105,10 @@ class SearchDocumentIterator extends ProductDocumentIterator implements Document
   {
     foreach($this->productsFields as $field)
     {
+      $fieldData = $this->findField($field);
+      if( isset($fieldData['no_search']) && $fieldData['no_search'] )
+        continue;
+
       $value = Arr::get($product, $field);
 
       if( isset($this->referenceProductData[$field][$value]) )
@@ -118,10 +122,17 @@ class SearchDocumentIterator extends ProductDocumentIterator implements Document
         $source['all'] .= ' '.$value;
         $source['keywords'][] = $value;
       }
-      //$source[$fieldData['parameter']] = $value;
     }
+  }
 
-    //$source['all'] .= $product['notice'].' '.$product['content'];
+  protected function findField($field)
+  {
+    $array = array_filter($this->fields, function ($item) use($field) {
+      return $field == $item['parameter'];
+    });
+
+  return reset($array);
+
   }
 
   protected function setParameterData(&$source, $product)
@@ -141,7 +152,6 @@ class SearchDocumentIterator extends ProductDocumentIterator implements Document
 
             if( !empty($variantName) )
               $source['parameter'][] = $parameterName.' '.$variantName;
-            //$source[$fieldData['parameter']][] = $parameterName.' '.$variantName;
           }
 
           if( !empty($source['parameter']) )
@@ -174,7 +184,6 @@ class SearchDocumentIterator extends ProductDocumentIterator implements Document
             $source['keywords'][] = $parameterName;
             $source['keywords'][] = $variantName;
           }
-          //$source[$fieldData['parameter']] = $parameterName.' '.$variantName;
         }
       }
     }

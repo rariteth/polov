@@ -26,7 +26,7 @@ class SectionIndexer extends SearchIndexer implements IndexerInterface
     $indexer->setChunkSize(1000);
     $indexer->setSettings($this->getSettings());
     $indexer->setMapping($this->getMapping());
-    $indexer->setMappingAttributes($this->getAttributesForIndexation());
+    //$indexer->setMappingAttributes($this->getAttributesForIndexation());
     $indexer->setDocumentIterator($this->createDocumentIterator());
 
     $indexer->reindex();
@@ -106,25 +106,5 @@ class SectionIndexer extends SearchIndexer implements IndexerInterface
     ];
 
     return $attributes;
-  }
-
-  protected function getMapping()
-  {
-    $properties = [
-      'all' => [
-        'type' => 'string',
-        'analyzer' => 'russian',
-      ],
-      'keywords' => [
-        'type' => 'string',
-        'analyzer' => 'russian_without_stemmer',
-      ],
-      'all_with_parts' => [
-        'type' => 'string',
-        'analyzer' => 'part_compare',
-      ],
-    ];
-
-    return $properties;
   }
 }

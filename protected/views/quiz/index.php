@@ -82,33 +82,27 @@
           </div>
         </div>
       </div>
-      <div class="quiz-widget__results" v-show="isFormShow" style="display: none">
-        <div class="quiz-widget__results-form-container">
-          <div class="subcaption">Не&nbsp;нашли ничего подходящего?</div>
-          <div class="quiz-widget__results-text">
-            Заполните форму!<br>
-            Мы&nbsp;перезвоним вам и&nbsp;сделаем более индивидуальную подборку.<br>
-            Рассчитаем полный бюджет проекта с&nbsp;учетом доставки. доставки.
-          </div>
-
-          <?php echo $this->getQuizForm()->render();?>
-        </div>
-      </div>
-      <div class="quiz-widget__results" v-show="formSended" style="display: none">
+      <div class="quiz-widget__results" v-show="quizCompleted" style="display: none">
         <div class="quiz-widget__results-form-container">
           <div class="subcaption">Вы&nbsp;прошли всё до&nbsp;конца</div>
-          <div class="quiz-widget__results-text">
+          <div class="quiz-widget__results-text" v-show="!formSended" style="display: none">
+            <p>Не&nbsp;нашли ничего подходящего?</p>
             <p>
               Заполните форму!<br>
               Мы&nbsp;перезвоним вам и&nbsp;сделаем более индивидуальную подборку.<br>
               Рассчитаем полный бюджет проекта с&nbsp;учетом доставки. доставки.
             </p>
             <p>
-              Заполните форму!<br>
-              Мы&nbsp;перезвоним вам и&nbsp;сделаем более индивидуальную подборку.<br>
-              Рассчитаем полный бюджет проекта с&nbsp;учетом доставки. доставки.
+              <button class="quiz-widget__reset-button" @click="reset()">Пройти заново</button>
             </p>
-            <p>&nbsp;</p>
+          </div>
+          <div v-show="!formSended" style="display: none">
+            <?php echo $this->getQuizForm()->render();?>
+          </div>
+          <div class="quiz-widget__results-text" v-show="formSended" style="display: none">
+            <p>
+              Спасибо! Мы свяжемся с вами.
+            </p>
             <p>
               <button class="quiz-widget__reset-button" @click="reset()">Пройти заново</button>
             </p>

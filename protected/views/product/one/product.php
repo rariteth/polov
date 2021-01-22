@@ -72,7 +72,7 @@
         <?php Yii::app()->meta->registerVar('цена', $model->getPrice().' руб.');?>
         <div class="product-card__article">Артикул: <?php echo $model->getArticul(); ?></div>
         <?php $this->renderPartial('one/_commerce', $_data_);?>
-        <?php $this->renderPartial('one/_parameters', array('parameters' => $model->getParametersCard(), 'model' => $model))?>
+        <?php $this->renderPartial('one/_parameters', array('parameters' => $model->getParametersCardWithFilterLinks(), 'model' => $model))?>
       </div>
     </section>
 

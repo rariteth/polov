@@ -26,7 +26,7 @@
           </span>
         </th>
         <td>
-          <?php echo $parameter->value?>
+          <?php echo $parameter->is('valueWithUrl') ? $parameter->getProperty('valueWithUrl') : $parameter->value?>
           <?php if( $parameter->variant && $parameter->variant->hint ) {?>
           <!--noindex-->
           <i class="text-hint hint-anchor">

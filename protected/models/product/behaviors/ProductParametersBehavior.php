@@ -169,6 +169,45 @@ class ProductParametersBehavior extends CModelBehavior
     return $productParameters;
   }
 
+  public function getParametersCardWithFilterLinks()
+  {
+    $parameters = $this->getParametersCard();
+
+    if(Yii::app()->controller->route == 'product/one')
+    {
+      $filter = Yii::app()->filter->createCommon();
+      $elements = $filter->elements()->getAll();
+
+      $structure = $this->owner->section;
+      if( !$structure )
+        $structure = $this->owner->partition;
+
+      $baseUrl = $structure->getUrl();
+
+      /** @var ProductParameterName $parameterName */
+      foreach($parameters as $parameterName)
+      {
+        if(!isset($elements[$parameterName->id]))
+          continue;
+
+        if(!($variants = $parameterName->values))
+          continue;
+
+        $urlParams = [];
+        foreach($variants as $variant)
+        {
+          $url = Yii::app()->request->getFilterUrl([$parameterName->id => $variant->id], $baseUrl);
+          $urlParams[] = CHtml::link($variant->name, $url);
+        }
+
+        if( !empty($urlParams))
+          $parameterName->setPropertyValue('valueWithUrl', implode(', ',  $urlParams));
+      }
+    }
+
+    return $parameters;
+  }
+
   /**
    * @return ProductParameterName[]
    * @throws CHttpException

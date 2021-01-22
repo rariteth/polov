@@ -37,6 +37,9 @@
  */
 class ProductParameterName extends SActiveRecord
 {
+  use \argilla\core\property\PropertyTrait;
+
+
   const TYPE_TEXT = 'text';
 
   const TYPE_SLIDER = 'slider';

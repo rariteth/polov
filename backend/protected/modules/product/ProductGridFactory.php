@@ -19,11 +19,45 @@ class ProductGridFactory extends \argilla\core\grid\ImportGridFactory
   {
     $dumpList = BProductDump::listData();
 
+    $getPrice = function ($data) {
+      $price = PriceHelper::isNotEmpty($data->price) ? $data->price : "";
+
+      if( PriceHelper::isNotEmpty($data->discount_percent) )
+        $price .=  " (".$data->discount_percent."%)";
+      return $price;
+    };
+
     return [
       'dataProvider' => $dataProvider,
       'filter' => $model,
       'buttonsTemplate' => 'buttons/_form_button_create',
-      'columns' => [        [
+      'columns' => [
+        array(
+          'name' => 'price',
+          'header' => 'Цена',
+          'value' => $getPrice,
+          'htmlOptions' => array('class' => 'span3', 'style' => 'width: 120px'),
+          'class' => 'BConditionDataColumn',
+          'columns' => array(
+            array('class' => 'BDataColumn'),
+            array('class' => 'OnFlyEditField', 'gridUpdate' => true),
+          ),
+          'condition' => '$data->hasDiscount() || !empty($data->offers) ? 0 : 1;'
+        ),
+        array(
+          'name' => 'price_old',
+          'header' => 'Старая цена',
+          'value' => 'PriceHelper::isNotEmpty($data->price_old) ? $data->price_old : ""',
+          'filter' => false,
+          'htmlOptions' => array('class' => 'span3', 'style' => 'width: 120px'),
+          'class' => 'BConditionDataColumn',
+          'columns' => array(
+            array('class' => 'BDataColumn'),
+            array('class' => 'OnFlyEditField', 'gridUpdate' => true),
+          ),
+          'condition' => '$data->hasDiscount() || !empty($data->offers) ? 0 : 1;'
+        ),
+        [
           'name' => 'img',
           'class' => 'BImageColumn',
           'htmlOptions' => [

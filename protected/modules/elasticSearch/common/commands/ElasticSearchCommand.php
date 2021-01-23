@@ -15,8 +15,13 @@ use ProductPartition;
 use ProductSection;
 use Yii;
 
+Yii::import('frontend.commands.components.LoggingCommand');
+
 class ElasticSearchCommand extends LoggingCommand
 {
+
+  const EVENT_NEED_INDEX_PRODUCTS_FACET = 'products.facet.index';
+
   /**
    * @throws Exception
    */
@@ -25,7 +30,7 @@ class ElasticSearchCommand extends LoggingCommand
     $indexer = ElasticFactory::createIndexer(ElasticFactory::FACET_INDEXER);
     $this->logger->startTimer('index');
     $indexer->reindex();
-    $this->logger->log($this->logger->finishTimer('index'), 'Индексаци фасетов завершена');
+    $this->logger->log('Индексаци фасетов завершена '. $this->logger->finishTimer('index'));
   }
 
   /**
@@ -36,7 +41,7 @@ class ElasticSearchCommand extends LoggingCommand
     $indexer = ElasticFactory::createIndexer(ElasticFactory::SIMILAR_INDEXER);
     $this->logger->startTimer('indexSimilar');
     $indexer->reindex();
-    $this->logger->log($this->logger->finishTimer('indexSimilar'), 'Индексаци похожих продуктов завершена');
+    $this->logger->log('Индексаци похожих продуктов завершена '.$this->logger->finishTimer('indexSimilar'));
   }
 
   /**
@@ -47,7 +52,7 @@ class ElasticSearchCommand extends LoggingCommand
     $indexer = ElasticFactory::createIndexer(ElasticFactory::SEARCH_INDEXER);
     $this->logger->startTimer('indexSearch');
     $indexer->reindex();
-    $this->logger->log($this->logger->finishTimer('indexSearch'), 'Индексаци поиска завершена');
+    $this->logger->log('Индексаци продуктов для поиска завершена '.$this->logger->finishTimer('indexSearch'));
   }
 
   public function actionIndexSection()
@@ -77,6 +82,6 @@ class ElasticSearchCommand extends LoggingCommand
     ];
     $indexer->reindex();
 
-    $this->logger->log($this->logger->finishTimer('indexSection'), 'Индексаци разделов и новостей завершена');
+    $this->logger->log('Индексаци разделов и новостей для поиска завершена '.$this->logger->finishTimer('indexSection'));
   }
 }

@@ -54,9 +54,20 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php //echo $form->dropDownListDefaultRow($model, 'category_id', BProductCategory::listData()); ?>
 
-  <?php echo $form->textFieldRow($model, 'price', array('class' => 'span2 auto-change')); ?>
+  <?php echo $form->dropDownListRow($model, 'currency_id', BProductCurrency::listData()); ?>
 
-  <?php echo $form->textFieldRow($model, 'price_old', array('class' => 'span2 auto-change')); ?>
+  <?php if( $model->offers ) {?>
+      <?php if( $model->hasDiscount() ) {?>
+        <?php echo $form->contentRow($model, 'price', $model->price, ['label' => 'Цена со скидкой '.$model->discount_percent.'%']); ?>
+        <?php echo $form->contentRow($model, 'price_old', $model->price_old); ?>
+    <?php } else {?>
+        <?php echo $form->contentRow($model, 'price', $model->price, array('class' => 'span2 auto-change')); ?>
+        <?php echo $form->contentRow($model, 'price_old', $model->price_old, array('class' => 'span2 auto-change')); ?>
+    <?php }?>
+  <?php } else {?>
+    <?php echo $form->textFieldRow($model, 'price', array('class' => 'span2 auto-change')); ?>
+    <?php echo $form->textFieldRow($model, 'price_old', array('class' => 'span2 auto-change')); ?>
+  <?php }?>
 
   <?php $unitList = BUnit::listData()?>
 

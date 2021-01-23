@@ -54,6 +54,14 @@ class OfferWidget extends CWidget
   {
     $updateButtonClass = 'edit_offer_button';
 
+    $getPrice = function ($data) {
+      $price = PriceHelper::isNotEmpty($data->price) ? $data->price : "";
+
+      if( PriceHelper::isNotEmpty($data->discount_percent) )
+        $price .=  " (".$data->discount_percent."%)";
+      return $price;
+    };
+
     $offerColumns = array(
       array('name' => 'id', 'header' => '#'),
       array(
@@ -65,18 +73,38 @@ class OfferWidget extends CWidget
       ),
       array('name' => 'header', 'header' => 'Название'),
       array(
+        'name' => 'price_raw',
+        'class' => 'OnFlyEditField',
+        'htmlOptions' => array('class' => 'span3', 'style' => 'width: 120px'),
+        'header' => 'Цена в валюте (без скидки)',
+        'ajaxUrl' => Yii::app()->controller->createUrl('offer/offer/onflyedit'),
+        'gridUpdate' => true,
+      ),
+
+      array(
         'name' => 'price',
         'header' => 'Цена',
-        'class' => 'OnFlyEditField',
-        'ajaxUrl' => Yii::app()->controller->createUrl('offer/offer/onflyedit'),
-        'htmlOptions' => array('class' => 'span2'),
+        'value' => $getPrice,
+        'htmlOptions' => array('class' => 'span3', 'style' => 'width: 120px'),
+        'class' => 'BConditionDataColumn',
+        'columns' => array(
+          array('class' => 'BDataColumn'),
+          array('class' => 'OnFlyEditField', 'gridUpdate' => true, 'ajaxUrl' => Yii::app()->controller->createUrl('offer/offer/onflyedit')),
+        ),
+        'condition' => '$data->hasDiscount() || $data->asa("currencyBehavior") ? 0 : 1;'
       ),
       array(
         'name' => 'price_old',
         'header' => 'Старая цена',
-        'class' => 'OnFlyEditField',
-        'ajaxUrl' => Yii::app()->controller->createUrl('offer/offer/onflyedit'),
-        'htmlOptions' => array('class' => 'span2'),
+        'value' => 'PriceHelper::isNotEmpty($data->price_old) ? $data->price_old : ""',
+        'filter' => false,
+        'htmlOptions' => array('class' => 'span3', 'style' => 'width: 120px'),
+        'class' => 'BConditionDataColumn',
+        'columns' => array(
+          array('class' => 'BDataColumn'),
+          array('class' => 'OnFlyEditField', 'gridUpdate' => true, 'ajaxUrl' => Yii::app()->controller->createUrl('offer/offer/onflyedit')),
+        ),
+        'condition' => '$data->hasDiscount() ? 0 : 1;'
       ),
       array(
         'name' => 'dump',

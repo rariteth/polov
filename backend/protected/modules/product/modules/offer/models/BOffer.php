@@ -1,10 +1,6 @@
 <?php
-/**
- * @author Alexey Tatarinov <tatarinov@shogo.ru>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2014 Shogo
- * @license http://argilla.ru/LICENSE
- */
+
+Yii::import('backend.modules.product.models.behaviors.BProductCurrencyBehavior');
 
 /**
  * @method static BOffer model(string $class = __CLASS__)
@@ -20,6 +16,7 @@
  * @property BProduct $product
  * @mixin BRemaindersBehavior
  * @mixin BUpdateProductPriceBehavior
+ * @mixin BOfferCurrencyBehavior
  */
 class BOffer extends BActiveRecord
 {
@@ -42,6 +39,7 @@ class BOffer extends BActiveRecord
       'updateProductPrice' => ['class' => 'backend.modules.product.models.behaviors.BUpdateProductPriceBehavior'],
     ];
     $behaviors['remainderBehavior'] = ['class' => 'backend.modules.product.models.behaviors.BRemaindersBehavior'];
+    $behaviors['currencyBehavior'] = ['class' => BOfferCurrencyBehavior::class];
 
     return $behaviors;
   }
@@ -69,7 +67,9 @@ class BOffer extends BActiveRecord
       'productSyncId' => 'XML ID продукта',
       'sync_id' => 'XML ID',
       'product_id' => 'ID продукта',
-      'header' => 'Заголовок'
+      'header' => 'Заголовок',
+      'currencyName' => 'Валюта',
+      'price_raw' => 'Цена в валюте (без скидки)'
     ]);
   }
 
@@ -103,6 +103,22 @@ class BOffer extends BActiveRecord
       $header[] = $this->name_suffix;
 
     return implode(' ', $header);
+  }
+
+  public function setPrice($price)
+  {
+    if( !$this->hasDiscount() )
+      $this->price = $price;
+    else
+    {
+      $discountService = new \argilla\modules\discount\components\DiscountService();
+      $discountService->updateOfferPrice($this, $price);
+    }
+  }
+
+  public function hasDiscount(): bool
+  {
+    return isset($this->discount_id) && $this->discount_id;
   }
 
   /**

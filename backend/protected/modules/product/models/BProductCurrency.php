@@ -62,7 +62,10 @@ class BProductCurrency extends BActiveRecord
       $this->rate = $this->getAutoRate();
     }
 
-    return $this->save();
+    $result = $this->save();
+    $this->refresh();
+
+    return $result;
   }
 
   public function getHints()
@@ -75,15 +78,5 @@ class BProductCurrency extends BActiveRecord
   public function getRate()
   {
     return $this->rate * (PriceHelper::isNotEmpty($this->multiplier) ? $this->multiplier : 1);
-  }
-
-
-  protected function afterSave()
-  {
-    $builder = Yii::app()->db->getCommandBuilder();
-    $command = $builder->createSqlCommand("UPDATE {{product}} SET `price` = :rate * `price_raw` WHERE `currency_id` = :id;");
-    $command->execute(array(':rate' => $this->getRate(), ':id' => $this->id));
-
-    parent::afterSave();
   }
 }

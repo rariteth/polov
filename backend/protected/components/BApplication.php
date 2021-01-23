@@ -19,6 +19,10 @@ class BApplication extends CWebApplication
 {
   const CLASS_PREFIX = 'B';
 
+  protected $_runner;
+
+  protected $_commandPath;
+
   /**
    * Удаление префикса класса
    *
@@ -110,6 +114,36 @@ class BApplication extends CWebApplication
     $this->setModules($moduleManager->getBackendModules());
     $moduleManager->initializeMenu();
 
+
+    $this->setCommandRunner();
+
     parent::init();
   }
+
+  protected function setCommandRunner()
+  {
+    $this->_runner=new CConsoleCommandRunner;
+    $commands = [
+      'product' => ['class' => ProductCommand::class]
+    ];
+    $commands = array_merge($commands, Yii::app()->getModule('elasticSearch')->getConsoleCommandList());
+
+    $this->_runner->commands = $commands;
+    $this->_runner->addCommands($this->getCommandPath());
+  }
+
+  public function getCommandRunner()
+  {
+    return $this->_runner;
+  }
+
+  public function getCommandPath()
+  {
+    $applicationCommandPath = $this->getBasePath().DIRECTORY_SEPARATOR.'commands';
+    if($this->_commandPath===null && file_exists($applicationCommandPath))
+      $this->_commandPath = $applicationCommandPath;
+    return $this->_commandPath;
+  }
+
+
 }

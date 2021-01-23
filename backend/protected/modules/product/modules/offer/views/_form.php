@@ -27,9 +27,24 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'articul'); ?>
 
-    <?php echo $form->textFieldRow($model, 'price'); ?>
+    <?php if( $model->asa('currencyBehavior') ) {?>
+      <?php echo $form->textFieldRow($model, 'price_raw', ['class' => 'span4', 'label' => 'Цена в валюте "'.$model->getCurrencyName().'"<br/>(без скидки)']); ?>
+      <?php echo $form->contentRow($model, 'currencyName',  $model->getCurrencyName()); ?>
+    <?php }?>
 
-    <?php echo $form->textFieldRow($model, 'price_old'); ?>
+    <?php if( $model->hasDiscount() ) {?>
+      <?php //echo $form->textFieldRow($model, 'price_without_discount'); ?>
+      <?php echo $form->contentRow($model, 'price', $model->price, ['label' => 'Цена со скидкой '.$model->discount_percent.'%']); ?>
+      <?php echo $form->contentRow($model, 'price_old', $model->price_old); ?>
+    <?php } else {?>
+
+      <?php if( $model->asa('currencyBehavior') ) {?>
+        <?php echo $form->contentRow($model, 'price', $model->price); ?>
+      <?php } else {?>
+        <?php echo $form->textFieldRow($model, 'price'); ?>
+      <?php }?>
+      <?php echo $form->textFieldRow($model, 'price_old'); ?>
+    <?php }?>
 
     <?php //echo $form->uploadRow($model, 'img', false); ?>
 

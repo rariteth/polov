@@ -11,6 +11,7 @@
   'columns' => array(
       array('name' => 'id', 'class' => 'BPkColumn', 'htmlOptions' => array('class' => 'center span1'), 'filter' => false),
       array('name' => 'name'),
+      array('name' => 'discount_percent'),
       array('name' => 'notice', 'filter' => false),
       array('name' => 'period', 'filter' => false),
       array('name' => 'active', 'value' => '$data->active ? "Да" : "Нет"', 'filter' => array('Нет', 'Да')),

@@ -162,7 +162,7 @@ class BasketOrderFactory
   {
     $product = new Product();
     $product->setName($element->getName());
-    $product->setPrice($element->getPrice());
+    $product->setPrice($element->getPriceWithoutDiscount());
 
     // сумма скидки
     $product->setDiscount($element->getRealDiscountPrice());

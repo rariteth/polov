@@ -1,20 +1,11 @@
 <?php
 /**
- * @author Sergey Glagolev <glagolev@shogo.ru>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2014 Shogo
- * @license http://argilla.ru/LICENSE
- * @package backend.modules.product.behaviors
-*/
-
-/**
  * Class BProductCurrencyBehavior
  *
- * Поведение для рассчета цены товара, заданной в валюте
+ * Поведение для рассчета цены ТП, заданной в валюте
  *
  * Examples:
  * <pre>
- * models/BProduct.php
  *
  * public function behaviors()
  * {
@@ -23,62 +14,56 @@
  *   );
  * }
  *
- * views/product/_form.php:
- *
- * echo $form->dropDownListRow($model, 'currency_id', BProductCurrency::model()->listData());
- * echo $form->textFieldRow($model, 'price_raw', array('class' => 'span4'));
- *
- * migrations/update_product_table
- *
- * $this->execute("ALTER TABLE `{{product}}` ADD `price_raw` DECIMAL( 10, 2 ) NULL AFTER `price`");
- * </pre>
  *
  * @property BProduct $owner
  * @property string $price_raw
- * @property integer $currency_id
  *
  */
 class BProductCurrencyBehavior extends SActiveRecordBehavior
 {
+  protected $oldCurrencyId;
+
   /**
    * @throws CHttpException
    */
   public function init()
   {
-    /**
-     * @var BActiveRecord $owner
-     */
-    if( !array_key_exists('price_raw', $this->owner->attributes) )
-    {
-      throw new CHttpException(500, 'В модели отсутствует обязательный атрибут "price_raw"!');
-    }
+    if( !($this->owner instanceof BProduct))
+      throw new CHttpException(500, 'Поведение BProductCurrencyBehavior работает только с продуктами!');
+
+    if( !array_key_exists('currency_id', $this->owner->attributes) )
+      throw new CHttpException(500, 'В модели отсутствует обязательный атрибут "currency_id"!');
+
     $this->attachValidators();
   }
 
-  public function beforeSave($event)
+  public function afterSave($event)
   {
-    $this->setPrice();
+    /** @var BProduct $newRecord */
+    $newRecord = $event->sender;
+
+    if( $newRecord->currency_id != $this->oldCurrencyId)
+      $this->updateOffersCurrency();
   }
 
-  private function setPrice()
+  public function afterFind($event)
   {
-    /**
-     * @var BProductCurrency $currency
-     */
-    if( !empty($this->owner->price_raw) )
+    $this->oldCurrencyId = $this->owner->currency_id;
+  }
+
+  private function updateOffersCurrency()
+  {
+    /** @var BOffer $offer */
+    foreach($this->owner->offers as $offer)
     {
-      $currency = BProductCurrency::model()->findByPk($this->owner->currency_id);
-      $this->owner->price = $this->owner->price_raw * $currency->getRate();
+      $offer->save(false);
     }
   }
 
   private function attachValidators()
   {
     $this->owner->getValidatorList()->add(
-      CValidator::createValidator('CRequiredValidator', $this->owner, 'currency_id')
-    );
-    $this->owner->getValidatorList()->add(
-      CValidator::createValidator('CNumberValidator', $this->owner, 'price_raw')
+      CValidator::createValidator('CNumberValidator', $this->owner, 'currency_id')
     );
   }
 }

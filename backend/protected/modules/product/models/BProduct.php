@@ -47,6 +47,7 @@ Yii::import('share.components.dao.DaoParameter');
  * @mixin BFacetedSearchBehavior
  * @mixin BOfferBehavior
  * @mixin UploadBehavior
+ * @mixin BProductCurrencyBehavior
  */
 class BProduct extends BActiveRecord
 {
@@ -134,7 +135,7 @@ class BProduct extends BActiveRecord
       array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale, recommendable, free_delivery', 'numerical', 'integerOnly' => true),
       array('sync_id, url, name, articul, alt_name', 'length', 'max' => 255),
       array('notice, content, video', 'safe'),
-      array('price, price_old', 'numerical'),
+      array('price, price_old, currency_id', 'numerical'),
 
       array('price_old', 'filter', 'filter' => function ($value) {
         if( PriceHelper::isEmpty($value) )
@@ -142,7 +143,7 @@ class BProduct extends BActiveRecord
 
         return $value;
       }),
-      array('price_old', 'compare', 'allowEmpty' => true, 'compareAttribute' => 'price', 'operator' => '>'),
+      //array('price_old', 'compare', 'allowEmpty' => true, 'compareAttribute' => 'price', 'operator' => '>'),
 
       array('url', 'SUriValidator'),
       array('sync_id, name, url, articul', 'filter', 'filter' => array(Yii::app()->format, 'trim')),
@@ -176,15 +177,12 @@ class BProduct extends BActiveRecord
       'associatedFilter' => array(
         'class' => 'AssociatedFilterBehavior',
       ),
+
+      'currencyBehavior' => array('class' => 'BProductCurrencyBehavior'),
       /*  todo: не использоватьить с elasticSearch
             'facetedSearchBehavior' => array(
               'class' => 'BFacetedSearchBehavior'
             ),*/
-
-
-
-
-
 
       /*      'commonAssociationBehavior' => array(
               'class' => 'backend.modules.product.modules.commonAssociation.models.BCommonAssociationBehavior',
@@ -227,6 +225,11 @@ class BProduct extends BActiveRecord
     return false;
   }
 
+  public function hasDiscount(): bool
+  {
+    return isset($this->discount_id) && $this->discount_id;
+  }
+
   public function getImageTypes()
   {
     return array(
@@ -261,7 +264,8 @@ class BProduct extends BActiveRecord
       'unit' => 'Единица продажи',
       'min_order_count' => 'Мин. кол-во для заказа',
       'delivery_time' => 'Время доставки',
-      'xml_sales_notes' => 'XML описание'
+      'xml_sales_notes' => 'XML описание',
+      'currency_id' => 'Валюта',
     ));
   }
 

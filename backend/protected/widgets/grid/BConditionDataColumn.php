@@ -20,13 +20,14 @@
  *     array('class' => 'OnFlyEditField', 'ajaxUrl' => $this->createUrl('product/onflyedit')),
  *   ),
  *
- *   'condition' => '!empty($data["active"]) ? 1 : 0;'
+ *   'condition' => '!empty($data["active"]) ? 1 : 0;'  или замыкание
  * ),
  */
 class BConditionDataColumn extends BDataColumn
 {
   public $columns;
 
+  /** @var string|callable */
   public $condition;
 
   public function init()
@@ -54,7 +55,11 @@ class BConditionDataColumn extends BDataColumn
    */
   protected function renderDataCellContent($row, $data)
   {
-    $index = $this->evaluateExpression($this->condition, array('row' => $row, 'data' => $data));
+    if( is_callable($this->condition)  )
+      $index = $this->condition($row, $data);
+    else
+      $index = $this->evaluateExpression($this->condition, array('row' => $row, 'data' => $data));
+
     $this->columns[$index]->renderDataCellContent($row, $data);
   }
 

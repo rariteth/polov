@@ -3,7 +3,9 @@
 namespace argilla\modules\discount\models;
 
 use BDateTimePeriod;
-use CMap;
+use Yii, CMap;
+
+Yii::import('backend.modules.banner.models.BDateTimePeriod');
 
 /**
  * @method static BDiscountPeriod model(string $class = __CLASS__)

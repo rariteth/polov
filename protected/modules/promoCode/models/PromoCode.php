@@ -78,7 +78,11 @@ class PromoCode extends \SActiveRecord
 
   public function getDiscount(Product $product)
   {
-    // Галоска для всех продуктов
+    // Если на продукте применина скидка из модуля скидки, то скидка по промокоду не действует
+    if( isset($product->discount_id) && $product->discount_id > 0)
+      return null;
+
+    // Галочка для всех продуктов
     if( $this->for_all_products)
       return $this->discount;
 

@@ -27,7 +27,7 @@ interface InterfaceBasketElement
   /**
    * @return float
    */
-  public function getPriceOldWithDiscount();
+  public function getPriceWithoutDiscount();
 
   /**
    * @return float

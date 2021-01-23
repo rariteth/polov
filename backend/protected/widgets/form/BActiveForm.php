@@ -76,20 +76,21 @@ class BActiveForm extends TbActiveForm
 
   /**
    * Выводит производний контент в табличном виде
+   *
    * @param $model
    * @param $attribute
    * @param $content - html код
+   * @param array $htmlOptions
    *
    * @return string
-   *
    * пример:
    *  echo $form->contentRow($model, 'user_id', CHtml::link($model->user->info, $this->createUrl('/user/frontendUser/update', array('id' => $model->user->id))));
    */
-  public function contentRow($model, $attribute, $content)
+  public function contentRow($model, $attribute, $content, $htmlOptions = [])
   {
     $data = is_array($content) ? $content : ['content' => '<span class="table-text">'.$content.'</span>'];
 
-    return $this->inputRow('content', $model, $attribute, $data);
+    return $this->inputRow('content', $model, $attribute, $data, $htmlOptions);
   }
 
   /**

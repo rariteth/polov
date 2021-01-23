@@ -101,7 +101,7 @@ class YmlOffer extends \CComponent
   {
     $price = !empty($this->offer->price) ? $this->offer->price : $this->product->price;
     
-    return $price;
+    return round(floatval($price));
   }
   
   public function getOldprice(): ?float
@@ -110,7 +110,7 @@ class YmlOffer extends \CComponent
     $oldPrice = !empty($this->offer->price_old) ? $this->offer->price_old : $this->product->price_old;
     $oldPrice = ($oldPrice > $price) && ($price / $oldPrice < 0.955) ? $oldPrice : null;
     
-    return $oldPrice;
+    return round(floatval($oldPrice));
   }
   
   public function getCurrencyId(): string

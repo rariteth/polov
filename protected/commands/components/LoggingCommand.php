@@ -10,6 +10,8 @@ error_reporting(E_ALL & ~E_NOTICE & ~E_WARNING);
 
 Yii::import('frontend.share.helpers.Utils');
 Yii::import('frontend.share.components.LogService');
+Yii::import('frontend.commands.components.AbstractConsoleCommand');
+
 
 class LoggingCommand extends AbstractConsoleCommand
 {

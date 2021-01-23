@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  *
- * @method static BActionPeriod model($class = __CLASS__)
+ * @method static BDateTimePeriod model($class = __CLASS__)
  *
  * @property integer $id
  * @property integer $position

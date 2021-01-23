@@ -2,8 +2,10 @@
 Yii::import('frontend.share.components.product.*');
 Yii::import('frontend.share.components.*');
 
-class ProductCommand extends  LoggingCommand
+class ProductCommand extends LoggingCommand
 {
+  const EVENT_NEED_UPDATE_PRODUCTS = 'products.update';
+
   public function actionUpdateProducts()
   {
     $timerId = 'ProductDataUpdate';
@@ -17,6 +19,8 @@ class ProductCommand extends  LoggingCommand
 
     $productSqlIterator->run();
 
-    $this->logger->log($this->logger->finishTimer($timerId), true, true);
+    $this->logger->log('Обновление данных продуктов завершено '.$this->logger->finishTimer($timerId), true, true);
+
+    Yii::app()->eventManager->trigger(argilla\elasticSearch\common\commands\ElasticSearchCommand::EVENT_NEED_INDEX_PRODUCTS_FACET);
   }
 }

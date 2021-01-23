@@ -44,6 +44,11 @@ trait PriceTrait
     return $price;
   }
 
+  public function getPriceWithoutDiscount()
+  {
+    return $this->getPriceWithDiscount() + $this->getRealDiscountPrice();
+  }
+
   public function getEconomy()
   {
     $priceWithoutDiscount = $this->hasDiscount() ? $this->getPriceOld() : $this->getPrice();
@@ -52,42 +57,17 @@ trait PriceTrait
     return $priceWithDiscount < $priceWithoutDiscount ? $priceWithoutDiscount - $priceWithDiscount : 0;
   }
 
-  public function getPriceOldWithDiscount()
-  {
-    $priceOld = $this->getPrice();
-    $priceFaceOld = $this->getPriceOld();
-
-    if( $priceFaceOld <= $priceOld )
-      $priceFaceOld = 0;
-
-    if( !($discount = $this->getDiscountPercent()) )
-      return $priceFaceOld;
-
-    if( $priceFaceOld < $priceOld )
-      return $priceOld;
-
-    return $priceFaceOld;
-  }
-
   /**
    * @return string
    */
   public function getRealDiscountPrice()
   {
-    $discountPrice = PriceHelper::calcPercent($this->getPrice(), $this->getDiscountPercent());
+    // Если скидка установлена через модуль скидки
+    if( isset($this->owner['discount_id']) && $this->owner['discount_id'] )
+      $discountPrice = round(floatval($this->owner['price_without_discount'])) - $this->getPrice();
+    else
+      $discountPrice = PriceHelper::calcPercent($this->getPrice(), $this->getDiscountPercent());
 
-    //if( PriceHelper::isEmpty($this->getPriceOld()) )
-    //{
-      return $discountPrice;
-    //}
-    /*    else
-    {
-      $oldPriceDiscount = PriceHelper::calcPercent($this->getPriceOld(), $this->getDiscountPercent());
-
-      if( ($this->getPrice() - $discountPrice) < ($this->getPriceOld() - $oldPriceDiscount) )
-        return $discountPrice;
-      else
-        return $oldPriceDiscount;
-    }*/
+    return $discountPrice;
   }
 }

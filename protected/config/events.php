@@ -4,6 +4,7 @@ use argilla\modules\quiz\QuizService;
 
 Yii::import('frontend.components.event.listeners.*');
 Yii::import('frontend.models.product.ProductListFactory');
+Yii::import('frontend.commands.ProductCommand');
 
 return [
   EventManager::CONTROLLER_BEFORE_RENDER => [
@@ -49,9 +50,18 @@ return [
 
   ProductListFactory::PRODUCT_LIST_FETCH_DATA => [
     new \backend\modules\product\modules\feature\components\ProductListFetchDataHandler(),
-    new \argilla\modules\discount\components\ProductListFetchDataHandler()
   ],
   QuizService::EVENT_QUIZ_SAVE => [
     new \argilla\modules\quiz\components\events\QuizEventHandler()
+  ],
+  \argilla\elasticSearch\common\commands\ElasticSearchCommand::EVENT_NEED_INDEX_PRODUCTS_FACET => [
+    function() {
+      Yii::app()->getCommandRunner()->run(['bin/yiic' ,'es', 'indexFacet']);
+    }
+  ],
+  ProductCommand::EVENT_NEED_UPDATE_PRODUCTS => [
+    function() {
+      Yii::app()->getCommandRunner()->run(['bin/yiic', 'product', 'updateProducts']);
+    }
   ]
 ];

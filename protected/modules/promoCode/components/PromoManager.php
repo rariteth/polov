@@ -58,9 +58,6 @@ class PromoManager extends CApplicationComponent
     if( !$promo->active )
       return PromoMessages::ERROR_DISABLED_CODE;
 
-/*    if( $this->onlySpecialPrices() )
-      return PromoMessages::ERROR_BASKET_NOT_HAS_PROMO_PRODUCTS;*/
-
     if( $promoCode == $this->firstOrderCode )
     {
       if( Yii::app()->getUser()->isGuest )
@@ -70,20 +67,6 @@ class PromoManager extends CApplicationComponent
     $this->setPromoCode($promo);
 
     return PromoMessages::SUCCESS;
-  }
-
-  public function onlySpecialPrices()
-  {
-    $collection = Yii::app()->controller->basket->getCollection()->getIterator();
-    $specialPrices = [];
-    foreach($collection as $item)
-      $specialPrices[] = ($item instanceof ProductOffer ? $item->product->special_price : $item->special_price);
-
-    $onlySpecialPrices = array_reduce($specialPrices, function ($result, $item) {
-      return $result && (bool)$item;
-    }, true);
-
-    return $onlySpecialPrices;
   }
 
   public function getCode()
@@ -143,11 +126,6 @@ class PromoManager extends CApplicationComponent
       return $this->promoCode->type;
 
     return null;
-  }
-
-  public function isPromoCodeNormal()
-  {
-    return PromoCode::TYPE_NORMAL == $this->getPromoCodeType();
   }
 
   protected function setPromoCode($model)

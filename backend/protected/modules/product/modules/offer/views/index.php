@@ -23,8 +23,34 @@ $columns = array(
     'urlExpression' => '"/backend/product/product/update/".$data->product_id',
     'linkHtmlOptions' => array('target' => '__blank')
   ),
-  array('name' => 'price', 'class' => 'OnFlyEditField', 'filter' => false),
-  array('name' => 'price_old', 'class' => 'OnFlyEditField', 'filter' => false),
+
+  array(
+    'name' => 'price',
+    'header' => 'Цена',
+    'value' => 'PriceHelper::isNotEmpty($data->price) ? $data->price." (".$data->discount_percent."%)" : ""',
+    'htmlOptions' => array('class' => 'span3', 'style' => 'width: 120px'),
+    'class' => 'BConditionDataColumn',
+    'columns' => array(
+      array('class' => 'BDataColumn'),
+      array('class' => 'OnFlyEditField', 'gridUpdate' => true),
+    ),
+    'condition' => '$data->hasDiscount() ? 0 : 1;'
+  ),
+  array(
+    'name' => 'price_old',
+    'header' => 'Старая цена',
+    'value' => 'PriceHelper::isNotEmpty($data->price_old) ? $data->price_old : ""',
+    'filter' => false,
+    'htmlOptions' => array('class' => 'span3', 'style' => 'width: 120px'),
+    'class' => 'BConditionDataColumn',
+    'columns' => array(
+      array('class' => 'BDataColumn'),
+      array('class' => 'OnFlyEditField', 'gridUpdate' => true),
+    ),
+    'condition' => '$data->hasDiscount() ? 0 : 1;'
+  ),
+  //array('name' => 'price', 'class' => 'OnFlyEditField', 'filter' => false),
+  //array('name' => 'price_old', 'class' => 'OnFlyEditField', 'filter' => false),
   array(
     'name' => 'dump',
     'header' => 'Наличие',

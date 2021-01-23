@@ -14,8 +14,9 @@ Yii::import('backend.modules.filter.components.BFilterManager');
  * @method static BDiscount model(string $class = __CLASS__)
  * @property integer $id
  * @property string $notice
- * @property string $discount
+ * @property string $discount_percent
  * @property integer $active
+ * @property integer $for_all_products
  * @property BDiscountPeriod[] $periods
  */
 class BDiscount extends Discount

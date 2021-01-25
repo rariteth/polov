@@ -125,7 +125,15 @@ class MenuBuilder extends BaseMenuBuilder
 
     foreach($extendedData as $item)
     {
-      if( $parentIndex = $this->findParentIndex($item->getSysname(), $catalogMenu) )
+      if( preg_match("/partition(\d+)/", $item->getSysname(), $matches) )
+      {
+        if($findIndex = $this->findPartition($matches[1], $catalogMenu))
+        {
+          foreach($item['items'] as $subitem)
+            $catalogMenu[$findIndex]['items']['merged'.count($catalogMenu[$findIndex]['items'])] = $subitem;
+        }
+      }
+      else if( $parentIndex = $this->findParentIndex($item->getSysname(), $catalogMenu) )
       {
         if( empty($item['items']) )
           continue;
@@ -141,9 +149,22 @@ class MenuBuilder extends BaseMenuBuilder
 
     }
 
+
+    $this->sortRecursive($catalogMenu);
     $mergeLineExtendData = $this->getMenu('catalog');
     unset($mergeLineExtendData[0]);
     return ViewHelper::mergeMenu($catalogMenu, $mergeLineExtendData);
+  }
+
+
+  protected function findPartition($index, $menu)
+  {
+    foreach($menu as $level1Id => $level1)
+    {
+      if($level1Id==$index)
+        return $level1Id;
+    }
+    return null;
   }
 
   protected function findParentIndex($index, $menu)

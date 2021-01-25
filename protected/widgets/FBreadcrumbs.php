@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.widgets
  */
+
 use argilla\core\jsonLd\Breadcrumb;
 
 Yii::import('zii.widgets.CBreadcrumbs');
@@ -30,7 +31,7 @@ class FBreadcrumbs extends CBreadcrumbs
     $this->tagName = 'ul';
     $this->activeLinkTemplate = '<li><a href="{url}" title="{label}">{label}</a></li>';
     $this->inactiveLinkTemplate = '<li>{label}</li>';
-    $this->homeLink = '<li><a href=" '. Yii::app()->homeUrl . '" title="Главная">Главная</a></li>';
+    $this->homeLink = '<li><a href=" '.Yii::app()->homeUrl.'" title="Главная">Главная</a></li>';
 
     $this->homeLinkJsonLd = new Breadcrumb();
     $this->homeLinkJsonLd->setName('Главная');
@@ -38,6 +39,42 @@ class FBreadcrumbs extends CBreadcrumbs
     $this->homeLinkJsonLd->setPosition(10);
 
     $this->registerJsonLd();
+  }
+
+  public function run()
+  {
+    if( empty($this->links) )
+      return;
+
+    $definedLinks = $this->links;
+
+    echo CHtml::openTag($this->tagName, $this->htmlOptions)."\n";
+    $links = array();
+    if( $this->homeLink === null )
+      $definedLinks = array(Yii::t('zii', 'Home') => Yii::app()->homeUrl) + $definedLinks;
+    elseif( $this->homeLink !== false )
+      $links[] = $this->homeLink;
+    foreach($definedLinks as $label => $url)
+    {
+      if( is_string($label) || is_array($url) )
+        $links[] = strtr($this->activeLinkTemplate, array(
+          '{url}' => $this->fixUrl($url),
+          '{label}' => $this->encodeLabel ? CHtml::encode($label) : $label,
+        ));
+      else
+        $links[] = str_replace('{label}', $this->encodeLabel ? CHtml::encode($url) : $url, $this->inactiveLinkTemplate);
+    }
+    echo implode($this->separator, $links);
+    echo CHtml::closeTag($this->tagName);
+  }
+
+
+  protected function fixUrl($url)
+  {
+    if( is_array($url)&&count($url) ==1&&isset($url[0]) )
+      return $url[0];
+
+    return CHtml::normalizeUrl($url);
   }
 
   private function registerJsonLd()

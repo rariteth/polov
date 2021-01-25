@@ -78,7 +78,7 @@ class UrlFilterCoder
     $url = $this->concatGetParams($uri, $get);
 
     $this->sort($filterParams);
-
+    
     return [$url, $filterParams];
   }
 

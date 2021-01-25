@@ -7,23 +7,28 @@
  * @var FArrayDataProvider $filterElementCollectionsDataProvider
  * @var string $filterElementCollectionsCategoryName
  * @var HeaderManager $headerManager
- * @var $bottom_banner Banner
+ * @var $topBanner Banner
  */
 ?>
 <div class="catalogue-page">
-  <div class="wrapper">
+
+  <?php if( $topBanner ) {?>
+    <div class="catalogue-page__header" id="ajax-header">
+      <div class="catalogue-page__header-teaser"><img src="<?php echo $topBanner->image;?>" alt=""></div>
+   <?php } else {?>
+    <div class="wrapper" id="ajax-header">
+  <?php }?>
+
     <?php $this->renderPartial('/_breadcrumbs');?>
-  </div>
 
-  <?php if (isset($model->brag) && !empty($model->brag)) { ?>
-  <div class="attention-block">
-    <div class="attention-block--content">
-      <?php echo $model->brag; ?>
+    <?php if (isset($model->brag) && !empty($model->brag)) { ?>
+    <div class="attention-block">
+      <div class="attention-block--content">
+        <?php echo $model->brag; ?>
+      </div>
     </div>
-  </div>
-  <?php } ?>
+    <?php } ?>
 
-  <div class="wrapper" id="ajax-header">
     <h1 class="catalogue-page__caption caption">
       <?php echo Yii::app()->meta->setHeader($headerManager->createHeader())?>
       <?php if( $hint = trim($this->getHeaderHint()) ) {?>

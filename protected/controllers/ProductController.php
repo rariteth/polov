@@ -1,6 +1,8 @@
 <?php
 
 use argilla\core\jsonLd\Jsonld;
+use argilla\filter\components\FilterAfterApplyEvent;
+use argilla\filter\components\FilterApplyEvent;
 
 Yii::import('frontend.models.product.components.HeaderManager');
 
@@ -90,8 +92,8 @@ class ProductController extends FController
       array('product/partition', 'partition' => $partitionModel->url),
     );
 
-    $filter = Yii::app()->filter->createByGroups(['partition']);
     Yii::app()->filter->changeStorageType('session');
+    $filter = Yii::app()->filter->createByGroups(['partition']);
 
     $criteria = new CDbCriteria();
     $criteria->compare('a.partition_id', $partitionModel->id);
@@ -115,6 +117,9 @@ class ProductController extends FController
 
     $this->breadcrumbs[] = $sectionModel->name;
 
+    $filter = Yii::app()->filter->createCommon();
+    $this->breadcrumbsExtend($filter);
+
     $this->activeUrl = array(
       array('product/section', 'section' => $sectionModel->url),
     );
@@ -123,7 +128,7 @@ class ProductController extends FController
 
     $criteria = new CDbCriteria();
     $criteria->compare('a.section_id', $sectionModel->id);
-    $this->renderPage([$sectionModel], $criteria);
+    $this->renderPage([$sectionModel], $criteria, [],  $filter);
   }
 
   public function actionType($type)
@@ -450,5 +455,41 @@ class ProductController extends FController
     {
       $this->render('content', $data);
     }
+  }
+
+  protected function breadcrumbsExtend(\argilla\filter\components\Filter $filter)
+  {
+    $filter->getEmitter()->addListener(FilterAfterApplyEvent::class, function(FilterAfterApplyEvent $event) use($filter) {
+      $selectedItems = $filter->getSelectedItems(false);
+      $count = count($selectedItems);
+      if( $count && isset($this->breadcrumbs[0]) && $count <= 2 )
+      {
+        $label = Arr::cut($this->breadcrumbs, 0);
+        $this->breadcrumbs[$label] = Yii::app()->request->getUrl();
+      }
+
+      if( $count && $count <= 2 )
+      {
+        $urlParams = Yii::app()->request->getUrlParams();
+
+        // Сортируем как url
+        $sortedSelectedItems = [];
+        foreach($urlParams as $elementId => $items)
+        {
+          foreach($items as $itemId)
+          {
+            if($item = Arr::get($selectedItems, $itemId))
+              $sortedSelectedItems[] = $item;
+          }
+        }
+
+        array_walk($sortedSelectedItems, function(\argilla\filter\components\elements\items\FilterElementItem $item) use($sortedSelectedItems) {
+          if( end($sortedSelectedItems)->id == $item->id )
+            $this->breadcrumbs[] = $item->getLabel();
+          else
+            $this->breadcrumbs[$item->getLabel()] = [Yii::app()->request->getFilterUrl([$item->getParent()->id => $item->id])];
+        });
+      }
+    });
   }
 }

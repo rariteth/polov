@@ -19,6 +19,8 @@ use argilla\filter\components\elements\FilterElement;
 use argilla\filter\components\facet\FilterFacet;
 
 use argilla\filter\components\ui\FilterUi;
+use League\Event\EmitterTrait;
+use League\Event\Event;
 use Yii, SortingHelper, CDbCriteria, SqlHelper, CacheDependency, Arr, CMap, CJSON;
 use FPagination, SActiveRecord, AssignmentHelper, FilterHttpRequest, Http404Exception;
 
@@ -31,6 +33,8 @@ Yii::import('frontend.components.CacheDependency');
  */
 class Filter
 {
+  use EmitterTrait;
+
   /**
    * @var FilterUi
    */
@@ -89,7 +93,7 @@ class Filter
     if( empty($filterElement->key) )
       $filterElement->key = $filterElement->id;
     $filterElement->setParent($this);
-    $filterElement->init($this);
+    $filterElement->setDefaultState();
 
     $filterElement->setItemPositionList(FilterFacet::getInstance()->getPositionListByParameter($filterElement->id));
     $this->elementList->add($filterElement);
@@ -205,6 +209,8 @@ class Filter
       $pageOffset = $pagination->getOffset();
     }
 
+    $this->emit(new FilterApplyEvent($actionCriteria));
+
     list($criteria, $itemAmounts, $elements, $amountTotal) = $this->makeQuery($actionCriteria, $pageSize, $pageOffset);
 
     if( !is_null($pagination) )
@@ -215,6 +221,8 @@ class Filter
     $this->sendAmountResponse($amountTotal);
     $this->buildItems($itemAmounts);
     $this->amount = $amountTotal;
+
+    $this->emit(new FilterAfterApplyEvent($criteria));
 
     return $criteria;
   }
@@ -236,7 +244,6 @@ class Filter
    */
   protected function makeQuery(CDbCriteria $actionCriteria, $pageSize = null, $pageOffset = null)
   {
-
     // Проверяем допустимость параметров для фильтра по ссылкам
     $this->checkStateParameters();
 
@@ -253,7 +260,7 @@ class Filter
 
     if( $cachedData = Yii::app()->cache->get($cacheId) )
     {
-      list($criteria, $itemAmounts, $elements, $amountTotal) = $cachedData;
+      list($criteria, $itemAmounts, $elements, $amountTotal, $elasticRawData) = $cachedData;
 
       //проставляем правильные ссылки на объект фильтра, полсле десериализации из кэша
       foreach($elements as $element)
@@ -270,6 +277,7 @@ class Filter
       $criteria = $this->filterCounter->getFilteredCriteria();
       $itemAmounts = $this->filterCounter->getCountList();
       $amountTotal = $this->filterCounter->getTotalCount();
+      $elasticRawData = $this->filterCounter->getElasticRawData();
       $elements = $this->elements()->getAll();
 
       Yii::app()->cache->set(
@@ -278,11 +286,14 @@ class Filter
           $criteria,
           $itemAmounts,
           $elements,
-          $amountTotal
+          $amountTotal,
+          $elasticRawData
         ],
         500
       );
     }
+
+    $this->emit(new ElasticRawDataEvent($elasticRawData));
 
     return [$criteria, $itemAmounts, $elements, $amountTotal];
   }

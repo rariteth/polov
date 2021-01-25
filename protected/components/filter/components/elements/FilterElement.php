@@ -113,12 +113,23 @@ abstract class FilterElement extends CComponent
     return array_keys($propertyNameList);
   }
 
-  public function init(Filter $parent)
+
+  public function setDefaultState()
   {
+    $parent = $this->getParent();
     $state = $parent->getState();
 
     if( !$state->isSelected($this->id) && !is_null($this->getDefault()) )
       $state->addElementState($this->id, [$this->getDefault() => $this->getDefault()]);
+  }
+
+  public function resetDefaultState()
+  {
+    $parent = $this->getParent();
+    $state = $parent->getState();
+
+    if( $state->isSelected($this->id) && !is_null($this->getDefault()) )
+      $state->remove($this->id);
   }
 
   public function setParent($parent)

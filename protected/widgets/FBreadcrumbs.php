@@ -28,9 +28,9 @@ class FBreadcrumbs extends CBreadcrumbs
   public function init()
   {
     $this->tagName = 'ul';
-    $this->activeLinkTemplate = '<li><a href="{url}">{label}</a></li>';
+    $this->activeLinkTemplate = '<li><a href="{url}" title="{label}">{label}</a></li>';
     $this->inactiveLinkTemplate = '<li>{label}</li>';
-    $this->homeLink = '<li><a href=" '. Yii::app()->homeUrl . '">Главная</a></li>';
+    $this->homeLink = '<li><a href=" '. Yii::app()->homeUrl . '" title="Главная">Главная</a></li>';
 
     $this->homeLinkJsonLd = new Breadcrumb();
     $this->homeLinkJsonLd->setName('Главная');

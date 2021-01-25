@@ -77,6 +77,8 @@ class UrlFilterCoder
 
     $url = $this->concatGetParams($uri, $get);
 
+    $this->sort($filterParams);
+
     return [$url, $filterParams];
   }
 
@@ -87,7 +89,7 @@ class UrlFilterCoder
 
   protected function sort(array &$params)
   {
-   ksort($params);
+    ksort($params);
 
     if( $this->sortClass instanceof  ArraySortInterface )
       $this->sortClass->sort($params);

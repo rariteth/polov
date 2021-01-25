@@ -20,6 +20,8 @@ class ElasticFilterCounter extends AbstractFilterCounter
 
   private $idList;
 
+  private $elasticRawData = [];
+
   /**
    * @throws Http404Exception
    */
@@ -29,7 +31,7 @@ class ElasticFilterCounter extends AbstractFilterCounter
 
     try
     {
-      list($countList, $idList, $totalCount) = $facetClient->getAmounts($this->actionCriteria, $this->filter->getState()->toArray(), $this->offset, $this->size);
+      list($countList, $idList, $totalCount, $elasticRowData) = $facetClient->getAmounts($this->actionCriteria, $this->filter->getState()->toArray(), $this->offset, $this->size);
     }
     catch(Exception $e)
     {
@@ -47,6 +49,7 @@ class ElasticFilterCounter extends AbstractFilterCounter
     $this->countList = $countList;
     $this->idList = $idList;
     $this->totalCount = $totalCount;
+    $this->elasticRawData = $elasticRowData;
   }
 
   public function getFilteredCriteria()
@@ -66,5 +69,10 @@ class ElasticFilterCounter extends AbstractFilterCounter
   public function getTotalCount()
   {
     return $this->totalCount;
+  }
+
+  public function getElasticRawData()
+  {
+    return $this->elasticRawData;
   }
 }

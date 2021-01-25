@@ -63,7 +63,7 @@
           </div>
 
           <?php if( $model->category &&  $model->category->image ) {?>
-            <a class="product-card__producer" href="">
+            <a class="product-card__producer" href="<?php echo $model->category->getUrl();?>">
               <img src="<?php echo $model->category->image->pre;?>" alt="">
             </a>
           <?php }?>

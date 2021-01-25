@@ -31,8 +31,8 @@ class ProductController extends FController
       ),
       'paginationBehavior' => [
         'class' => 'PaginationBehavior',
-        'pageSizeRange' => [PaginationBehavior::IAS => ['label' => 'Все', 'size' => 47]],//[24, 48, 96 /*PaginationBehavior::IAS => ['label' => 'Все', 'size' => 45]*/],
-        'defaultIndex' => PaginationBehavior::IAS
+        'pageSizeRange' => [23, 47, 95, /*PaginationBehavior::IAS => ['label' => 'Все', 'size' => 47]*/], //PaginationBehavior::IAS => ['label' => 'Все', 'size' => 47]
+        'defaultIndex' => 1
       ],
       'tableListToggleBehavior' => array('class' => 'TableListToggleBehavior'),
       'productGroupBehavior' => array('class' => 'backend.modules.product.modules.group.frontend.ProductGroupBehavior'),

@@ -45,7 +45,6 @@
     <div class="catalogue-page__layout">
       <?php $this->renderPartial('filter/_filters', $_data_);?>
 
-      <div class="catalogue-page__content">
         <?php /*
         <div class="catalogue-page__tags tags-list">
           <button class="item item--active">Жилые/Коммерческие помещения <i class="icon"></i></button>
@@ -61,6 +60,7 @@
         <?php if (true !== Arr::getValue($_data_, 'noProductList', false)) {?>
           <?php $this->widget(FListView::class, [
             'id' => 'product_list',
+            'htmlOptions' => ['class' => 'catalogue-page__content'],
             'skin' => ['showBanner' => 1],
             'pagerContainerTag' => null,
             'itemsCssClass' => 'vitrine '.($this->isTable() ? ' vitrine--catalogue' : ' vitrine--lines'),
@@ -72,6 +72,7 @@
             'enableHistory' => true,
             'ajaxType' => 'POST',
             'pager' => [
+              'htmlOptions' => ['class' => 'pager pager--bottom'],
               'class' => IASPager::class,
               'maxButtonCount' => 10,
               'itemsContainer' => '.vitrine',
@@ -121,7 +122,7 @@
         </div>
 */?>
 
-      </div>
+
 
     </div>
 

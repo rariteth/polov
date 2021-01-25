@@ -80,7 +80,7 @@ class IASPager extends FLinkPager
       'text' => Yii::t('template', 'Показать еще'),
       'html' => '<div class="vitrine-more vitrine-more--wide ias-trigger ias-trigger-next text-center"><a>{text}</a></div>',
       'textPrev' => Yii::t('template', 'Показать предыдущие'),
-      'htmlPrev' => '<div class="ias-trigger ias-trigger-prev text-center"><a>{text}</a></div>',
+      'htmlPrev' => '<div class="vitrine-more vitrine-more--wide ias-trigger ias-trigger-prev text-center m25"><a>{text}</a></div>',
       'triggerContainer' => '#'.$this->listViewId
     ]);
 

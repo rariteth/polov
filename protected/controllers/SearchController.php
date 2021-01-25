@@ -104,13 +104,15 @@ class SearchController extends FController
         {
           if($counter++ == $limit)
             break;
+
+          $unit = $product->unit_in_pack ? ViewHelper::unit($product->unit_in_pack) : ViewHelper::unit($product->unit);
           $data['items'][] = array(
             'label' => $this->markKeyword($product->getHeader(), $query),//$this->createTemplate($product, $query),
             'value' => $product->name,
             'url' => $product->getUrl(),
             'price' => PriceHelper::price($product->getPrice()),
             'oldPrice' => PriceHelper::isNotEmpty($product->getPriceOld()) ?  PriceHelper::price($product->getPriceOld()) : null,
-            'unit' => $product->unit ? ViewHelper::unit($product->unit) : '',
+            'unit' =>  $unit ? ' / '.$unit : '',
             'img' => $product->getImage()->pre,
           );
         }

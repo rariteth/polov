@@ -6,7 +6,7 @@ use argilla\core\jsonLd\Jsonld;
 use League\Event\AbstractListener;
 use League\Event\EventInterface;
 
-class JsonLdOrganization  extends AbstractListener
+class JsonLdOrganization extends AbstractListener
 {
   public function handle(EventInterface $event)
   {

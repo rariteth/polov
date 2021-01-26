@@ -11,6 +11,8 @@ class Offer extends JsonLdElement implements JsonLdElementInterface, OfferInterf
 
   const NOT_AVAILABLE = 'http://schema.org/OutOfStock';
 
+  const ITEM_CONDITION = 'http://schema.org/NewCondition';
+
   protected $requiredProperties = ['availability', 'price', 'priceCurrency'];
 
   protected $url;
@@ -27,7 +29,7 @@ class Offer extends JsonLdElement implements JsonLdElementInterface, OfferInterf
 
   protected $availability;
 
-  protected $selle;
+  protected $seller;
 
   /**
    * @param string $priceCurrency
@@ -88,4 +90,21 @@ class Offer extends JsonLdElement implements JsonLdElementInterface, OfferInterf
 
     return $this;
   }
+
+
+  public function setItemCondition($itemCondition)
+  {
+    $this->itemCondition = $itemCondition;
+
+    return $this;
+  }
+
+
+  public function setSeller($seller)
+  {
+    $this->seller = $seller;
+
+    return $this;
+  }
+
 }

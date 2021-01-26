@@ -324,6 +324,8 @@ class ProductController extends FController
               ->setPrice($productModel->getPrice())
               ->setAvailability($productModel->isAvailable() ? \argilla\core\jsonLd\Offer::AVAILABLE : \argilla\core\jsonLd\Offer::NOT_AVAILABLE)
               ->setPriceValidUntil((new DateTime())->add(new DateInterval('P60D'))) // текущая дата + 60 дней
+              ->setItemCondition(\argilla\core\jsonLd\Offer::ITEM_CONDITION)
+              ->setSeller(env('JSON_LD_SELLER', 'ПоловЪ'))
           )
       );
 

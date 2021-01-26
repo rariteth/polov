@@ -9,7 +9,8 @@ Yii::import('frontend.commands.ProductCommand');
 return [
   EventManager::CONTROLLER_BEFORE_RENDER => [
     new LoadPageEventListener(),
-    new argilla\ext\retailCrm\handlers\RetailCrmDebugModeHandler()
+    new argilla\ext\retailCrm\handlers\RetailCrmDebugModeHandler(),
+    new \site\events\JsonLdOrganization()
   ],
 
   EventManager::ORDER_CREATED_ENDED_RENDER => [

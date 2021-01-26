@@ -21,6 +21,8 @@ class FBreadcrumbs extends CBreadcrumbs
 
   public $enableJsonLd = true;
 
+  public $positionStep = 1;
+
   /**
    * @var
    */
@@ -36,7 +38,7 @@ class FBreadcrumbs extends CBreadcrumbs
     $this->homeLinkJsonLd = new Breadcrumb();
     $this->homeLinkJsonLd->setName('Главная');
     $this->homeLinkJsonLd->setItem(Yii::app()->homeUrl);
-    $this->homeLinkJsonLd->setPosition(10);
+    $this->homeLinkJsonLd->setPosition(1);
 
     $this->registerJsonLd();
   }
@@ -84,12 +86,12 @@ class FBreadcrumbs extends CBreadcrumbs
       $breadcrumbList = new \argilla\core\jsonLd\BreadcrumbList();
       $breadcrumbList->addItem($this->homeLinkJsonLd);
 
-      $position = 10;
+      $position = 1;
       foreach($this->links as $name => $link)
       {
-        $position += 10;
+        $position += $this->positionStep;
 
-        if( $name === 0 )
+        if( is_numeric($name) && !is_array($link) )
         {
           $breadcrumbList->addItem(
             (new Breadcrumb())

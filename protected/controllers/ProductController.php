@@ -313,7 +313,7 @@ class ProductController extends FController
     {
       Jsonld::register(
         (new argilla\core\jsonLd\Product())
-          ->setName($productModel->getName())
+          ->setName($productModel->getHeader())
           ->addImage(Yii::app()->request->hostInfo.$productModel->getImage()->big)
           ->setDescription($productModel->content ? $productModel->content : $productModel->notice)
           ->setBrand(!empty($productModel->category) ? $productModel->category->name : null)
@@ -415,6 +415,16 @@ class ProductController extends FController
       $filter = Yii::app()->filter->createCommon();
 
     $this->setCurrentSection($models);
+
+    $filter->getEmitter()->addListener(FilterApplyEvent::class, function (FilterApplyEvent $event) {
+          $minMaxPriceCriteria = clone $event->getCriteria();
+          $minMaxPriceCriteria->select = 'MAX(t.price) AS max_price, MIN(t.price) AS min_price';
+          ProductAssignment::model()->addAssignmentCondition($minMaxPriceCriteria);
+          $daoProduct = new DaoProduct();
+          $priceData = Arr::reset($daoProduct->getProductsByCriteria($minMaxPriceCriteria));
+          Yii::app()->meta->registerVar('maxprice', PriceHelper::price($priceData['max_price']));
+          Yii::app()->meta->registerVar('minprice', PriceHelper::price($priceData['min_price']));
+    });
 
     $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, $this->getSorting(), $filter, $this->isTable());
     $dataProvider = $productList->getDataProvider();

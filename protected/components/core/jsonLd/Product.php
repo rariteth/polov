@@ -24,6 +24,8 @@ class Product extends JsonLdElement implements JsonLdElementInterface
 
   protected $sku;
 
+  protected $aggregateOffer;
+
   /**
    * @param mixed $name
    *
@@ -56,6 +58,13 @@ class Product extends JsonLdElement implements JsonLdElementInterface
   public function addOffer(OfferInterface $offer)
   {
     $this->offers[] = $offer;
+
+    return $this;
+  }
+
+  public function addAggregateOffer(AggregateOffer $aggregateOffer)
+  {
+    $this->aggregateOffer = $aggregateOffer;
 
     return $this;
   }

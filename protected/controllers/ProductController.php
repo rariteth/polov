@@ -416,19 +416,6 @@ class ProductController extends FController
 
     $this->setCurrentSection($models);
 
-    $filter->getEmitter()->addListener(FilterApplyEvent::class, function (FilterApplyEvent $event) {
-          $minMaxPriceCriteria = clone $event->getCriteria();
-          $minMaxPriceCriteria->select = 'MAX(t.price) AS max_price, MIN(t.price) AS min_price';
-          ProductAssignment::model()->addAssignmentCondition($minMaxPriceCriteria);
-          $daoProduct = new DaoProduct();
-          $priceData = Arr::reset($daoProduct->getProductsByCriteria($minMaxPriceCriteria));
-          Yii::app()->meta->registerVar('maxprice', PriceHelper::price($priceData['max_price']));
-          Yii::app()->meta->registerVar('minprice', PriceHelper::price($priceData['min_price']));
-    });
-
-    $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, $this->getSorting(), $filter, $this->isTable());
-    $dataProvider = $productList->getDataProvider();
-
     //$filter->setSelectedModels($models);
 
     //$menuAssignmentManager = new \argilla\modules\menuAssignment\components\MenuAssignmentManager();
@@ -445,6 +432,36 @@ class ProductController extends FController
 
     $model = Arr::reset($models);
 
+    $filter->getEmitter()->addListener(FilterApplyEvent::class, function (FilterApplyEvent $event) use($headerManager, $model, $filter) {
+      $minMaxPriceCriteria = clone $event->getCriteria();
+      $minMaxPriceCriteria->select = 'MAX(t.price) AS max_price, MIN(t.price) AS min_price';
+      ProductAssignment::model()->addAssignmentCondition($minMaxPriceCriteria);
+      $daoProduct = new DaoProduct();
+      $priceData = Arr::reset($daoProduct->getProductsByCriteria($minMaxPriceCriteria));
+      Yii::app()->meta->registerVar('maxprice', PriceHelper::price($priceData['max_price']));
+      Yii::app()->meta->registerVar('minprice', PriceHelper::price($priceData['min_price']));
+
+      $offerAggregate = new \argilla\core\jsonLd\AggregateOffer();
+      $offerAggregate->setHighPrice(intval($priceData['max_price']));
+      $offerAggregate->setLowPrice(intval($priceData['min_price']));
+      $offerAggregate->setOfferCount($filter->getAmount());
+
+      $content = null;
+      if(!empty($model->content))
+        $content = $model->content;
+      if(empty($content) && !empty($model->notice))
+        $content = $model->notice;
+      Jsonld::register(
+        (new argilla\core\jsonLd\Product())
+          ->setName($headerManager->createHeader())
+          ->setDescription($content)
+          ->addAggregateOffer($offerAggregate)
+      );
+    });
+
+    $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, $this->getSorting(), $filter, $this->isTable());
+    $dataProvider = $productList->getDataProvider();
+
     $data = CMap::mergeArray($renderData, [
       'headerManager' => $headerManager,
       'model' => $model,
@@ -455,6 +472,11 @@ class ProductController extends FController
       'topBanner' => Banner::model()->active()->getByCurrentUrl('catalog_top'),
       'menuAssignment' => $menuAssignment,
     ]);
+
+/*
+<meta itemprop="availability" content="http://schema.org/InStock">
+<meta itemprop="itemCondition" content="http://schema.org/NewCondition">
+<meta itemprop="seller" content="ПоловЪ">*/
 
     $this->setVarProxy($data);
     if( Yii::app()->request->isAjaxRequest )

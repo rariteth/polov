@@ -64,7 +64,7 @@ class Product extends JsonLdElement implements JsonLdElementInterface
 
   public function addAggregateOffer(AggregateOffer $aggregateOffer)
   {
-    $this->aggregateOffer = $aggregateOffer;
+    $this->offers = $aggregateOffer;
 
     return $this;
   }

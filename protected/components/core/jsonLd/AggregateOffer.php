@@ -10,6 +10,12 @@ use argilla\core\jsonLd\interfaces\OfferInterface;
  */
 class AggregateOffer extends JsonLdElement implements JsonLdElementInterface, OfferInterface
 {
+  const AVAILABLE = 'http://schema.org/InStock';
+
+  const NOT_AVAILABLE = 'http://schema.org/OutOfStock';
+
+  const ITEM_CONDITION = 'http://schema.org/NewCondition';
+
   protected $requiredProperties = [
     'lowPrice', 'priceCurrency'
   ];
@@ -21,6 +27,12 @@ class AggregateOffer extends JsonLdElement implements JsonLdElementInterface, Of
   protected $highPrice;
 
   protected $offerCount;
+
+  protected $availability;
+
+  protected $itemCondition;
+
+  protected $seller;
 
   /**
    * @param mixed $lowPrice
@@ -69,4 +81,30 @@ class AggregateOffer extends JsonLdElement implements JsonLdElementInterface, Of
 
     return $this;
   }
+
+  /**
+   * @param mixed $availability
+   */
+  public function setAvailability($availability): void
+  {
+    $this->availability = $availability;
+  }
+
+  /**
+   * @param mixed $itemCondition
+   */
+  public function setItemCondition($itemCondition): void
+  {
+    $this->itemCondition = $itemCondition;
+  }
+
+  /**
+   * @param mixed $seller
+   */
+  public function setSeller($seller): void
+  {
+    $this->seller = $seller;
+  }
+
+
 }

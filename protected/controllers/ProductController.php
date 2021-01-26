@@ -1,5 +1,6 @@
 <?php
 
+use argilla\core\jsonLd\AggregateOffer;
 use argilla\core\jsonLd\Jsonld;
 use argilla\filter\components\FilterAfterApplyEvent;
 use argilla\filter\components\FilterApplyEvent;
@@ -441,10 +442,13 @@ class ProductController extends FController
       Yii::app()->meta->registerVar('maxprice', PriceHelper::price($priceData['max_price']));
       Yii::app()->meta->registerVar('minprice', PriceHelper::price($priceData['min_price']));
 
-      $offerAggregate = new \argilla\core\jsonLd\AggregateOffer();
+      $offerAggregate = new AggregateOffer();
       $offerAggregate->setHighPrice(intval($priceData['max_price']));
       $offerAggregate->setLowPrice(intval($priceData['min_price']));
-      $offerAggregate->setOfferCount($filter->getAmount());
+      //$offerAggregate->setOfferCount($filter->getAmount()); Пока полво не известно
+      $offerAggregate->setAvailability(AggregateOffer::AVAILABLE);
+      $offerAggregate->setItemCondition(AggregateOffer::ITEM_CONDITION);
+      $offerAggregate->setSeller(env('JSON_LD_SELLER', 'ПоловЪ'));
 
       $content = null;
       if(!empty($model->content))
@@ -472,11 +476,6 @@ class ProductController extends FController
       'topBanner' => Banner::model()->active()->getByCurrentUrl('catalog_top'),
       'menuAssignment' => $menuAssignment,
     ]);
-
-/*
-<meta itemprop="availability" content="http://schema.org/InStock">
-<meta itemprop="itemCondition" content="http://schema.org/NewCondition">
-<meta itemprop="seller" content="ПоловЪ">*/
 
     $this->setVarProxy($data);
     if( Yii::app()->request->isAjaxRequest )

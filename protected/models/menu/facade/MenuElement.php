@@ -74,6 +74,8 @@ class MenuElement extends AbstractMenuElement implements IMenuElement, IProperty
     $instance->setUrl($item->getMenuUrl());
     $instance->createItemsList($item);
     $instance->setPropertyValue('sysname', $item->getSysname());
+    if( !empty($item->position) )
+      $instance->setPosition($item->position);
 
     if( method_exists($item, 'getCssClass') )
       $instance->setPropertyValue('css', $item->getCssClass());

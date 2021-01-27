@@ -20,5 +20,4 @@ class QuizModule extends BModule
   public $frontendControllerMap = [
     'quiz' => QuizController::class
   ];
-
 }

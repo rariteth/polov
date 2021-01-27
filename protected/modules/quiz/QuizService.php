@@ -22,9 +22,19 @@ class QuizService
     return \ProductListFactory::getInstance()->createOrderedProductListByIdList($productIdList)->getDataProvider();
   }
 
+  public function readConfig()
+  {
+    return file_get_contents(\GlobalConfig::instance()->rootPath.'/f/quiz/questions.json');
+  }
+
+  public function saveConfig($config)
+  {
+    file_put_contents(\GlobalConfig::instance()->rootPath.'/f/quiz/questions.json', $config);
+  }
+
   public function getQuizJsonData()
   {
-    $questions = json_decode(file_get_contents(\GlobalConfig::instance()->rootPath.'/f/quiz/questions.json'), true);
+    $questions = json_decode($this->readConfig(), true);
 
     array_walk_recursive($questions, function (&$item, $key) {
       if( $key == "image" && !empty($item))

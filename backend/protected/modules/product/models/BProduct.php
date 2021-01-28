@@ -42,6 +42,7 @@ Yii::import('share.components.dao.DaoParameter');
  * @property integer $unit_in_pack
  * @property float $value_in_pack
  * @property integer $min_order_count
+ * @property string $expense_on_unit
  * @property BProductAssignment $assignment
  * @property BAssociation[] $associations
  * @mixin BFacetedSearchBehavior
@@ -156,6 +157,7 @@ class BProduct extends BActiveRecord
       array('unit_in_pack, unit, min_order_count', 'numerical', 'integerOnly' => true),
       array('value_in_pack', 'numerical'),
       array('delivery_time, xml_sales_notes', 'safe'),
+      array('expense_on_unit', 'safe'),
     );
   }
 
@@ -266,6 +268,7 @@ class BProduct extends BActiveRecord
       'delivery_time' => 'Время доставки',
       'xml_sales_notes' => 'XML описание',
       'currency_id' => 'Валюта',
+      'expense_on_unit' => 'Расход на единицу'
     ));
   }
 

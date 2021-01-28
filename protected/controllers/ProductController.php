@@ -113,7 +113,7 @@ class ProductController extends FController
     $sectionModel = ProductSection::model()->findByUrl($section);
 
     $this->breadcrumbs = [];
-    if($sectionModel->partition)
+    if( $sectionModel->partition )
       $this->breadcrumbs[$sectionModel->partition->name] = ['product/partition', 'partition' => $sectionModel->partition->url];
 
     $this->breadcrumbs[] = $sectionModel->name;
@@ -129,7 +129,7 @@ class ProductController extends FController
 
     $criteria = new CDbCriteria();
     $criteria->compare('a.section_id', $sectionModel->id);
-    $this->renderPage([$sectionModel], $criteria, [],  $filter);
+    $this->renderPage([$sectionModel], $criteria, [], $filter);
   }
 
   public function actionType($type)
@@ -264,9 +264,9 @@ class ProductController extends FController
      */
     $productModel = Product::model()->visible()->findByUrl($url);
 
-     $this->breadcrumbs = [
-       $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url]
-     ];
+    $this->breadcrumbs = [
+      $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url]
+    ];
 
     if( !empty($productModel->section) )
     {
@@ -291,8 +291,7 @@ class ProductController extends FController
 
     $productModel->setFeatureForMy();
 
-    //$ds = new \argilla\modules\discount\components\DiscountService();
-    //$ds->setDiscountForArray([$productModel]);
+    $relatedByExpense = new \site\components\RelatedByExpense();
 
     $data = array(
       'model' => $productModel,
@@ -300,7 +299,8 @@ class ProductController extends FController
       'similarDataProvider' => $productModel->getSimilarProducts(12, 't.dump DESC'),
       'relatedDataProvider' => $productModel->getRelatedProducts(12),
       'viewedProductsDataProvider' => $viewedProductsDataProvider,
-      'giftsDataProvider' => \argilla\modules\gift\components\GiftManager::getInstance()->getGiftsDataProviderByProductId($productModel->id)
+      'giftsDataProvider' => \argilla\modules\gift\components\GiftManager::getInstance()->getGiftsDataProviderByProductId($productModel->id),
+      'showRelatedByExpose' => $relatedByExpense->hasRelated($productModel)
       // 'relatedGroupList' => $productModel->getGroupedRelatedProducts(),
     );
 
@@ -340,16 +340,24 @@ class ProductController extends FController
 
   public function actionRelatedProducts()
   {
-    $model = ProductOffer::model()->findByPk(Yii::app()->request->getParam('id'));
+    $model = Product::model()->findByPk(Yii::app()->request->getParam('id'));
+    $index = intval(Yii::app()->request->getParam('index'));
 
-    if( !Yii::app()->request->isAjaxRequest || !$model )
+    // if( !Yii::app()->request->isAjaxRequest || !$model )
+    //  throw new CHttpException(404, 'Страница не найдена');
+
+    $array = $this->basket->getCollection();
+    if( !isset($array[$index]) )
       throw new CHttpException(404, 'Страница не найдена');
 
-    $relatedDataProvider = $model->product->getFilteredRelatedHardProducts();
+    $product = $array[$index] instanceof ProductOffer ? $array[$index]->product : $array[$index];
+
+    $relatedByExpense = new site\components\RelatedByExpense();
+    $relatedDataProvider = $relatedByExpense->getRelatedProductsByModel($product);
 
     $this->renderPartial('product/_related_products_data', [
-      'offer' => $model,
-      'relatedDataProvider' => $relatedDataProvider,
+      'model' => $model,
+      'dataProvider' => $relatedDataProvider,
     ]);
   }
 
@@ -435,7 +443,7 @@ class ProductController extends FController
 
     $model = Arr::reset($models);
 
-    $filter->getEmitter()->addListener(FilterApplyEvent::class, function (FilterApplyEvent $event) use($headerManager, $model, $filter) {
+    $filter->getEmitter()->addListener(FilterApplyEvent::class, function (FilterApplyEvent $event) use ($headerManager, $model, $filter) {
       $minMaxPriceCriteria = clone $event->getCriteria();
       $minMaxPriceCriteria->select = 'MAX(t.price) AS max_price, MIN(t.price) AS min_price';
       ProductAssignment::model()->addAssignmentCondition($minMaxPriceCriteria);
@@ -453,9 +461,9 @@ class ProductController extends FController
       $offerAggregate->setSeller(env('JSON_LD_SELLER', 'ПоловЪ'));
 
       $content = null;
-      if(!empty($model->content))
+      if( !empty($model->content) )
         $content = $model->content;
-      if(empty($content) && !empty($model->notice))
+      if( empty($content) && !empty($model->notice) )
         $content = $model->notice;
       Jsonld::register(
         (new argilla\core\jsonLd\Product())
@@ -492,7 +500,7 @@ class ProductController extends FController
 
   protected function breadcrumbsExtend(\argilla\filter\components\Filter $filter)
   {
-    $filter->getEmitter()->addListener(FilterAfterApplyEvent::class, function(FilterAfterApplyEvent $event) use($filter) {
+    $filter->getEmitter()->addListener(FilterAfterApplyEvent::class, function (FilterAfterApplyEvent $event) use ($filter) {
       $selectedItems = $filter->getSelectedItems(false);
       $count = count($selectedItems);
       if( $count && isset($this->breadcrumbs[0]) && $count <= 2 )
@@ -511,12 +519,12 @@ class ProductController extends FController
         {
           foreach($items as $itemId)
           {
-            if($item = Arr::get($selectedItems, $itemId))
+            if( $item = Arr::get($selectedItems, $itemId) )
               $sortedSelectedItems[] = $item;
           }
         }
 
-        array_walk($sortedSelectedItems, function(\argilla\filter\components\elements\items\FilterElementItem $item) use($sortedSelectedItems) {
+        array_walk($sortedSelectedItems, function (\argilla\filter\components\elements\items\FilterElementItem $item) use ($sortedSelectedItems) {
           if( end($sortedSelectedItems)->id == $item->id )
             $this->breadcrumbs[] = $item->getLabel();
           else

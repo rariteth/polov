@@ -37,6 +37,7 @@ Yii::import('frontend.models.product.components.RelatedProductData');
  * @property integer $unit_in_pack
  * @property float $value_in_pack
  * @property integer $min_order_count
+ * @property string $expense_on_unit
  * @property ProductPartition $partition
  * @property ProductSection $section
  * @property ProductType $type
@@ -68,6 +69,7 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
   use argilla\basket\traits\PriceTrait;
   use argilla\basket\traits\DiscountPromoCode;
   use site\traits\ProductIcons;
+  use \argilla\core\property\PropertyTrait;
 
   public function __get($name)
   {

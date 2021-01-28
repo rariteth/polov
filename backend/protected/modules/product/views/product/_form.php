@@ -79,6 +79,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'min_order_count'); ?>
 
+  <?php echo $form->textFieldRow($model, 'expense_on_unit'); ?>
+
   <?php echo $form->textFieldRow($model, 'delivery_time'); ?>
 
   <?php echo $form->textFieldRow($model, 'xml_sales_notes'); ?>

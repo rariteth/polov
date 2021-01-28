@@ -193,7 +193,7 @@
         <?php $this->widget('FListView', [
           'pagerContainerTag' => null,
           'itemsCssClass' => 'vitrine vitrine--two-lines vitrine--handheld-scroll js-mobile-vitrine-slider',
-          'dataProvider' => $similarDataProvider,
+          'dataProvider' => $relatedDataProvider,
           'template' => '{items}',
           'itemView' => '/product/_product_block',
         ]);

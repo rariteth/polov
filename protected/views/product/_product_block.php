@@ -66,7 +66,6 @@
     <?php if( $image = $data->getImage() ) { ?>
       <a class="item item--zoom js-ajax-overlay" href="#quick-view-popup" data-ajax-url="<?php echo $data->getUrl() ?>"></a>
     <?php }?>
-
   </div>
 </div>
 

@@ -3,6 +3,8 @@
 use argilla\elasticSearch\similar\models\Similar;
 use argilla\modules\remainder\components\filters\PickpointProductFilter;
 
+Yii::import('backend.modules.product.modules.group.frontend.ProductGroup');
+
 /**
  * @author Alexey Tatarinov <tatarinov@shogo.ru>
  * @link https://github.com/shogodev/argilla/

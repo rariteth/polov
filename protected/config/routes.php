@@ -77,6 +77,7 @@ return array(
   'basketFavoritesOrder' => array('basket/favoritesOrder', 'pattern' => 'basket/favoritesorder'),
   'basketRequest' => array('basket/request', 'pattern' => 'basket/request'),
   'basketRepeatOrder' => array('basket/repeatOrder', 'pattern' => 'basket/repeat'),
+  'basketListToBasket' => array('basket/listToBasket', 'pattern' => 'basket/add_list'),
 
   // payment system
   'paymentCheck' => array('payment/check', 'pattern' => 'payment/check'),

@@ -96,7 +96,7 @@
     ])?>
   </div>
 
-  <?php //$this->renderPartial('one/_buy_with_popup', $_data_);?>
+  <?php $this->renderPartial('one/_buy_with_popup', $_data_);?>
 
   <div class="product-card__order-disclaimer">
     <div class="product-card__order-disclaimer-text">
@@ -104,3 +104,29 @@
     </div>
   </div>
 </div>
+
+
+
+<script language="JavaScript">
+  // Код вынесен из блока js-card-price-app во избежание конфликтав vue.js
+  document.addEventListener('DOMContentLoaded', function() {
+    $('body').on('click','.js-related-list-to-basket', function(e) {
+      e.preventDefault();
+      var relatedDataList = [];
+      $('.js-basket-list .product').each(function(index, element) {
+        var $this = $(element);
+        var amount = $this.find('.amount-basket').val();
+        var data = $this.find('.to-basket').data();
+        relatedDataList[index] = {
+          'id' : data.id,
+          'type' : data.type,
+          'amount' : amount
+        }
+      });
+
+      $.post('basket/add_list', {'data' : relatedDataList}, function(response) {
+        $('.js-close-popup-related-list').trigger('click');
+      });
+    });
+  });
+</script>

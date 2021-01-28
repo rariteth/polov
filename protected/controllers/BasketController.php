@@ -138,6 +138,17 @@ class BasketController extends FController
     }
   }
 
+  public function actionListToBasket()
+  {
+    $collection = $this->basket->collection;
+    $data = Yii::app()->request->getPost('data');
+
+    foreach($data as $datum)
+    {
+      $collection->add($datum);
+    }
+  }
+
   protected function processBasketAction()
   {
     $collection = $this->basket->collection;
@@ -188,6 +199,7 @@ class BasketController extends FController
 
         case 'add':
           $collection->add($data);
+          $this->checkRelatedProducts($data, $collection);
           break;
       }
     }
@@ -197,6 +209,20 @@ class BasketController extends FController
   {
     $this->renderPartial('/_basket_header');
     $this->renderPanel();
+  }
+
+  protected function checkRelatedProducts($data, $collection)
+  {
+    $index = $collection->getIndex($data);
+    $item = $collection[$index];
+    /** @var Product $product */
+    $product = $item instanceof ProductOffer ? $item->product : $item;
+
+    $relatedByExpense = new \site\components\RelatedByExpense();
+    if( !$relatedByExpense->hasRelated($product) )
+      return;
+
+    echo '<div style="display: none" class="has-related" data-index="'.$index.'"></div>';
   }
 
   private function renderPanel()

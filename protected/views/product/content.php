@@ -89,6 +89,16 @@
           ?>
         <?php } ?>
 
+      <script language="JavaScript">
+        document.addEventListener('DOMContentLoaded', function() {
+          $(document).on('argillaFilterUpdated', function() {
+            $('html, body').animate({
+              scrollTop: $($('#filter-aside')).offset().top
+            }, 400, 'linear');
+            });
+        });
+      </script>
+
 <?php /*
         <div class="pager pager--bottom">
           <ul>

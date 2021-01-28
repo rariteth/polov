@@ -343,8 +343,8 @@ class ProductController extends FController
     $model = Product::model()->findByPk(Yii::app()->request->getParam('id'));
     $index = intval(Yii::app()->request->getParam('index'));
 
-    // if( !Yii::app()->request->isAjaxRequest || !$model )
-    //  throw new CHttpException(404, 'Страница не найдена');
+    if( !Yii::app()->request->isPostRequest || !$model )
+     throw new CHttpException(404, 'Страница не найдена');
 
     $array = $this->basket->getCollection();
     if( !isset($array[$index]) )

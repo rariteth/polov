@@ -25,7 +25,7 @@ class ElasticSearchModule extends Module implements UseConsoleCommand
   public $enabledSearch = true;
 
   //Похожие
-  public $enabledSimilar = true;
+  public $enabledSimilar = false;
 
   public $showInMenu = false;
 

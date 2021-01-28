@@ -8,18 +8,29 @@
   <div class="catalogue-page__sorting-group">
     <span class="catalogue-page__sorting-label">Сортировать по:</span>
     <span class="select-container">
+      <?php
+      $sortingList = array_filter([
+        'default' => 'Порядок. Не важно',
+        'price_up' => Yii::t('app', 'Цена по возрастанию'),
+        'price_down' => Yii::t('app', 'Цена по убыванию'),
+        'action_up' => Yii::t('app', 'Сначала акционные'),
+        'novelty_up' => Yii::t('app', 'Сначала новинки'),
+      ], function ($value, $key) {
+        if( Yii::app()->request->getParam('icon') == 'novelties' && $key == 'novelty_up')
+          return false;
+        else if( Yii::app()->request->getParam('icon') == 'discounts' && $key == 'action_up' )
+          return false;
+
+        return true;
+      }, ARRAY_FILTER_USE_BOTH);
+      ?>
+
     <?php $this->widget('FListViewSorting', array(
       'containerClass' => null,
       'dropDownContainerClass' => null,
       'listOfDropDowns' => [[
         'template' => '{input}',
-        'items' => [
-          'default' => 'Порядок. Не важно',
-          'price_up' => Yii::t('app', 'Цена по возрастанию'),
-          'price_down' => Yii::t('app', 'Цена по убыванию'),
-          'action_up' => Yii::t('app', 'Сначала акционные'),
-          'novelty_up' => Yii::t('app', 'Сначала новинки'),
-        ],
+        'items' => $sortingList,
       ]]
     )); ?>
    </span>

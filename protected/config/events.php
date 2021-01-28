@@ -51,6 +51,15 @@ return [
 
   ProductListFactory::PRODUCT_LIST_FETCH_DATA => [
     new \backend\modules\product\modules\feature\components\ProductListFetchDataHandler(),
+    function(\League\Event\EventInterface $event,  $dataProvider = null, $productList) {
+      if( Yii::app()->controller->route == 'product/icon' )
+      {
+        if( Yii::app()->request->getParam('icon') == 'novelties')
+          unset($productList->sortingRange['novelty_up']);
+        else if( Yii::app()->request->getParam('icon') == 'discounts' )
+          unset($productList->sortingRange['action_up']);
+      }
+    }
   ],
   QuizService::EVENT_QUIZ_SAVE => [
     new \argilla\modules\quiz\components\events\QuizEventHandler()

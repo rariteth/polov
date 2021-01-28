@@ -14,7 +14,7 @@ class BSimilarController extends BController implements \BackendMenuInterface
 {
   public $name = 'Похожие';
 
-  public $enabled = true;
+  public $enabled = false;
 
   public $modelClass = BSimilar::class;
 

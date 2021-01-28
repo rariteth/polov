@@ -88,23 +88,18 @@ class ProductListFactory
 
     $productList->parametersCriteria->addColumnCondition($paramCondition, 'OR', 'OR');
 
-    $productList->attachEventHandler('onAfterFetchData', [$this, 'setRelatedProductData']);
+    $productList->attachEventHandler('onAfterFetchData', function($event) use($productList) {
+      /**
+       * @var ProductList $list
+       * @var FActiveDataProvider $dataProvider
+       */
+      $dataProvider = $event->sender;
+      // Здесь подгуржем связанные данные
+
+      Yii::app()->eventManager->trigger(self::PRODUCT_LIST_FETCH_DATA, $dataProvider, $productList);
+    });
   }
 
-  /**
-   * @param CEvent $event
-   */
-  public function setRelatedProductData($event)
-  {
-    /**
-     * @var ProductList $list
-     * @var FActiveDataProvider $dataProvider
-     */
-    $dataProvider = $event->sender;
-    // Здесь подгуржем связанные данные
-
-    Yii::app()->eventManager->trigger(self::PRODUCT_LIST_FETCH_DATA, $dataProvider);
-  }
 
   /**
    * @param $idList

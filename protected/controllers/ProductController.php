@@ -443,35 +443,39 @@ class ProductController extends FController
 
     $model = Arr::reset($models);
 
-    $filter->getEmitter()->addListener(FilterApplyEvent::class, function (FilterApplyEvent $event) use ($headerManager, $model, $filter) {
-      $minMaxPriceCriteria = clone $event->getCriteria();
-      $minMaxPriceCriteria->select = 'MAX(t.price) AS max_price, MIN(t.price) AS min_price';
-      ProductAssignment::model()->addAssignmentCondition($minMaxPriceCriteria);
-      $daoProduct = new DaoProduct();
-      $priceData = Arr::reset($daoProduct->getProductsByCriteria($minMaxPriceCriteria));
-      Yii::app()->meta->registerVar('maxprice', PriceHelper::price($priceData['max_price']));
-      Yii::app()->meta->registerVar('minprice', PriceHelper::price($priceData['min_price']));
+    if( Yii::app()->controller->route != 'product/icon' ) // На этих страницах падает
+    {
+      $filter->getEmitter()->addListener(FilterApplyEvent::class, function (FilterApplyEvent $event) use ($headerManager, $model, $filter) {
+        $minMaxPriceCriteria = clone $event->getCriteria();
+        $minMaxPriceCriteria->order = null;
+        $minMaxPriceCriteria->select = 'MAX(t.price) AS max_price, MIN(t.price) AS min_price';
+        ProductAssignment::model()->addAssignmentCondition($minMaxPriceCriteria);
+        $daoProduct = new DaoProduct();
+        $priceData = Arr::reset($daoProduct->getProductsByCriteria($minMaxPriceCriteria));
+        Yii::app()->meta->registerVar('maxprice', PriceHelper::price($priceData['max_price']));
+        Yii::app()->meta->registerVar('minprice', PriceHelper::price($priceData['min_price']));
 
-      $offerAggregate = new AggregateOffer();
-      $offerAggregate->setHighPrice(intval($priceData['max_price']));
-      $offerAggregate->setLowPrice(intval($priceData['min_price']));
-      //$offerAggregate->setOfferCount($filter->getAmount()); Пока полво не известно
-      $offerAggregate->setAvailability(AggregateOffer::AVAILABLE);
-      $offerAggregate->setItemCondition(AggregateOffer::ITEM_CONDITION);
-      $offerAggregate->setSeller(env('JSON_LD_SELLER', 'ПоловЪ'));
+        $offerAggregate = new AggregateOffer();
+        $offerAggregate->setHighPrice(intval($priceData['max_price']));
+        $offerAggregate->setLowPrice(intval($priceData['min_price']));
+        //$offerAggregate->setOfferCount($filter->getAmount()); Пока полво не известно
+        $offerAggregate->setAvailability(AggregateOffer::AVAILABLE);
+        $offerAggregate->setItemCondition(AggregateOffer::ITEM_CONDITION);
+        $offerAggregate->setSeller(env('JSON_LD_SELLER', 'ПоловЪ'));
 
-      $content = null;
-      if( !empty($model->content) )
-        $content = $model->content;
-      if( empty($content) && !empty($model->notice) )
-        $content = $model->notice;
-      Jsonld::register(
-        (new argilla\core\jsonLd\Product())
-          ->setName($headerManager->createHeader())
-          ->setDescription($content)
-          ->addAggregateOffer($offerAggregate)
-      );
-    });
+        $content = null;
+        if( !empty($model->content) )
+          $content = $model->content;
+        if( empty($content) && !empty($model->notice) )
+          $content = $model->notice;
+        Jsonld::register(
+          (new argilla\core\jsonLd\Product())
+            ->setName($headerManager->createHeader())
+            ->setDescription($content)
+            ->addAggregateOffer($offerAggregate)
+        );
+      });
+    }
 
     $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, $this->getSorting(), $filter, $this->isTable());
     $dataProvider = $productList->getDataProvider();

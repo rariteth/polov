@@ -204,11 +204,9 @@ class SearchIndexer implements IndexerInterface
 
       'without_stemmer' => [
         'char_filter' => ['html_strip'],
-        'tokenizer' => 'standard',
+        'tokenizer' => 'strict_tokenizer',
         'filter' => [
           'lowercase',
-          'russian_morphology',
-          'english_morphology',
           'synonym_list',
         ],
       ],
@@ -239,6 +237,10 @@ class SearchIndexer implements IndexerInterface
           "digit",
           "symbol"
         ]
+      ],
+      'strict_tokenizer' => [
+        "type" => "standard",
+        "min_token_length" => 10,
       ]
     ];
   }

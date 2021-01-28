@@ -21,13 +21,16 @@ class SearchClient extends ElasticClient
 
   public function search($query, $offset = 0, $size = 100)
   {
-    if( !($productIdList = $this->simpleSearch($query, $offset, $size)) )
+    if( !($productIdList = $this->strictSearch($query, $offset, $size)) )
     {
-      if( !($productIdList = $this->partCompareSearch($query, 0, $offset, $size)) )
+      if( !($productIdList = $this->extendedSearch($query, $offset, $size)) )
       {
-        if( !($productIdList = $this->fuzzySearch($query, 1, $offset, $size)) )
+        if( !($productIdList = $this->partCompareSearch($query, 0, $offset, $size)) )
         {
-          $productIdList = $this->fuzzySearch($query, 2, $offset, $size);
+          if( !($productIdList = $this->fuzzySearch($query, 1, $offset, $size)) )
+          {
+            $productIdList = $this->fuzzySearch($query, 2, $offset, $size);
+          }
         }
       }
     }
@@ -64,7 +67,7 @@ class SearchClient extends ElasticClient
     return $this->doSearch($searchQuery, $offset, $size);
   }
 
-  public function simpleSearch($query, $offset = 0, $size = 100)
+  public function strictSearch($query, $offset = 0, $size = 100)
   {
     //Поиск прямого вхождения
     $searchQuery = [
@@ -74,48 +77,33 @@ class SearchClient extends ElasticClient
           'name_strictly^5',
           'name^4',
           'all^3',
-          'all_extended^2',
-          'all_ngram^1',
+//          'all_extended^2',
+//          'all_ngram^1',
           //'tags^1',
         ],
         'default_operator' => 'and'
       ]
     ];
 
-    //Поиск прямого вхождения
-/*    $searchQuery = [
+    return $this->doSearch($searchQuery, $offset, $size);
+  }
+
+  public function extendedSearch($query, $offset = 0, $size = 100)
+  {
+    $searchQuery = [
       'simple_query_string' => [
         'query' => $query,
         'fields' => [
-          'keywords',
-          //'all',
+          'name_strictly^5',
+          'name^4',
+          'all^3',
+          'all_extended^2',
+          'all_ngram^1',
+          'tags^1',
         ],
         'default_operator' => 'and'
       ]
-    ];*/
-
-    //https://alexeykalina.github.io/technologies/elasticsearch-fulltextsearch.html
-    /*$searchQuery = [
-      "bool" => [
-        "should" => [
-          [
-            "match_phrase" => [
-              "all_with_parts" => [
-                "query" => $query,
-                "boost" => 2
-              ]
-            ]
-          ],
-          [
-            "match" => [
-              "all_with_parts" => [
-                "query" => $query
-              ]
-            ]
-          ],
-        ]
-      ]
-    ];*/
+    ];
 
     return $this->doSearch($searchQuery, $offset, $size);
   }

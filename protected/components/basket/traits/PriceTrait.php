@@ -26,8 +26,17 @@ trait PriceTrait
 
   public function getPriceOld()
   {
+    $realPriceOld = floatval($this->getAttribute('price_old'));
+    $realPrice = floatval($this->getAttribute('price'));
+    $diff = $realPriceOld - $realPrice;
+    if( $diff < 0 )
+      return 0;
+
+    if( $realPrice*0.03 >= $diff )
+      return 0;
+
     $unitAmount = is_null($this->owner->collectionIndex) || $this->owner->getUnitAmount() == 0 ? 1 : $this->owner->getUnitAmount();
-    return round(floatval($this->getAttribute('price_old')) * $unitAmount);
+    return round($realPriceOld * $unitAmount);
   }
 
   /**

@@ -13,10 +13,10 @@ return array(
       'type' => 'text',
       'placeholder' => 'Ваше имя',
     ),
-    // 'content' => array(
-    //   'type' => 'textarea',
-    //   'placeholder' => 'Комментарий',
-    // ),
+    'content' => array(
+      'type' => 'textarea',
+      'placeholder' => 'Комментарий',
+    ),
     '<div class="form-hint">
       <span class="required">*</span> Нажимая на кнопку "Заказать звонок", я подтверждаю, что ознакомлен и&nbsp;согласен с <a href="/politika_konfidencialnosti/" target="_blank">Политикой конфиденциальности</a> и <a href="/publichnaya_oferta/" target="_blank">Публичной офертой</a> и даю письменное согласие на&nbsp;обработку своих персональных данных.
     </div>',

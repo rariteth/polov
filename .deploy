@@ -36,3 +36,10 @@ STAGE_LOCAL_COMMANDS="git-push"
 STAGE_REMOTE_COMMANDS="git-pull;
 docker exec -w $PWD -u laradock -it laradock_workspace_1 bash -c -l  'protected/yiic migrate up --interactive=0;protected/yiic cache clear';
 git log -n 1"
+
+PROD_SSH_HOST="polov"
+PROD_PROJECT_PATH="/var/www/polov/data/www/polov.ru"
+PROD_LOCAL_COMMANDS="git-push"
+PROD_REMOTE_COMMANDS="git-pull;
+docker exec -w $PWD -u laradock -it laradock_workspace_1 bash -c -l  'protected/yiic migrate up --interactive=0;protected/yiic cache clear';
+git log -n 1"

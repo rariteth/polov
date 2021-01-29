@@ -15,6 +15,7 @@
   <?php if( $topBanner ) {?>
     <div class="catalogue-page__header" id="ajax-header">
       <div class="catalogue-page__header-teaser"><img src="<?php echo $topBanner->image;?>" alt=""></div>
+      <div class="wrapper">
    <?php } else {?>
     <div class="wrapper" id="ajax-header">
   <?php }?>
@@ -44,6 +45,9 @@
       <?php }?>
     </h1>
   </div>
+  <?php if( $topBanner ) {?>
+    </div>
+  <?php } ?>
 
   <div class="wrapper">
 

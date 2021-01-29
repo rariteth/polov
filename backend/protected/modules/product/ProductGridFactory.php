@@ -36,7 +36,7 @@ class ProductGridFactory extends \argilla\core\grid\ImportGridFactory
           'name' => 'price',
           'header' => 'Цена',
           'value' => $getPrice,
-          'htmlOptions' => array('class' => 'span3', 'style' => 'width: 120px'),
+          'htmlOptions' => array('class' => 'span3'),
           'class' => 'BConditionDataColumn',
           'columns' => array(
             array('class' => 'BDataColumn'),
@@ -49,7 +49,7 @@ class ProductGridFactory extends \argilla\core\grid\ImportGridFactory
           'header' => 'Старая цена',
           'value' => 'PriceHelper::isNotEmpty($data->price_old) ? $data->price_old : ""',
           'filter' => false,
-          'htmlOptions' => array('class' => 'span3', 'style' => 'width: 120px'),
+          'htmlOptions' => array('class' => 'span3'),
           'class' => 'BConditionDataColumn',
           'columns' => array(
             array('class' => 'BDataColumn'),

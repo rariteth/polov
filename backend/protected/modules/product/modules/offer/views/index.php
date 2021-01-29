@@ -26,7 +26,7 @@ $columns = array(
 
   array(
     'name' => 'price',
-    'header' => 'Цена',
+    'header' => 'Цена (руб)',
     'value' => 'PriceHelper::isNotEmpty($data->price) ? $data->price." (".$data->discount_percent."%)" : ""',
     'htmlOptions' => array('class' => 'span3'),
     'class' => 'BConditionDataColumn',
@@ -38,7 +38,7 @@ $columns = array(
   ),
   array(
     'name' => 'price_old',
-    'header' => 'Старая цена',
+    'header' => 'Старая цена (руб)',
     'value' => 'PriceHelper::isNotEmpty($data->price_old) ? $data->price_old : ""',
     'filter' => false,
     'htmlOptions' => array('class' => 'span3'),

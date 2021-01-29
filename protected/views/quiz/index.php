@@ -90,10 +90,7 @@
             <p>
               Заполните форму!<br>
               Мы&nbsp;перезвоним вам и&nbsp;сделаем более индивидуальную подборку.<br>
-              Рассчитаем полный бюджет проекта с&nbsp;учетом доставки. доставки.
-            </p>
-            <p>
-              <button class="quiz-widget__reset-button" @click="reset()">Пройти заново</button>
+              Рассчитаем полный бюджет проекта с&nbsp;учетом доставки.
             </p>
           </div>
           <div v-show="!formSended" style="display: none">

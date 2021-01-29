@@ -44,6 +44,18 @@ class SumManager implements InterfaceSumManager
     return $sum;
   }
 
+  public function getItemSumWithoutDiscount(FCollection $collection)
+  {
+    $sum = 0;
+
+    foreach($collection->getIterator() as $item)
+    {
+      $sum += $item->collectionAmount * $item->getPriceWithoutDiscount();;
+    }
+
+    return $sum;
+  }
+
   public function getEconomy(FCollection $collection)
   {
     $sum = 0;

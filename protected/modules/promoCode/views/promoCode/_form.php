@@ -23,7 +23,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'discount', array('class' => 'span1')); ?>
 
-    <?php echo $form->textFieldRow($model, 'max_product_discount_price', array('class' => 'span1')); ?>
+    <?php //echo $form->textFieldRow($model, 'max_product_discount_price', array('class' => 'span1')); ?>
 
     <?php echo $form->textFieldRow($model, 'notice'); ?>
 

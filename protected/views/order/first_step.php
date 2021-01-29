@@ -6,7 +6,7 @@
  */
 ?>
 
-<?php $this->basket->ui->ajaxUpdate(['ajax-basket-amount', 'ajax-total-price', 'ajax-gift'])?>
+<?php $this->basket->ui->ajaxUpdate(['ajax-basket-amount', 'ajax-total-price', 'ajax-gift', 'ajax-basket-discount-block'])?>
 
 <div class="order-page">
   <div class="order-page__wrapper wrapper">
@@ -53,12 +53,14 @@
               <th>Количество товара</th>
               <td id="ajax-basket-amount"><?php echo $this->basket->countAmount();?></td>
             </tr>
-            <?php if( $discount = $this->basket->getSumTotal() - $this->basket->getSum() ) {?>
-              <tr>
+            <tr id="ajax-basket-discount-block">
+              <?php if( $discount = $this->basket->getSumWithoutDiscount() - $this->basket->getSum()  ) {?>
                 <th>Ваша скидка</th>
-                <td><?php echo PriceHelper::price($discount, ' руб.');?></td>
-              </tr>
-            <?php }?>
+                <td id="ajax-basket-discount"><?php echo PriceHelper::price($discount, ' руб.');?></td>
+              <?php } else {?>
+                <th colspan="2"></th>
+              <?php }?>
+            </tr>
             <?php if( Yii::app()->hasModule('promoCode') ) {?>
             <tr class="order-page__summary-promocode">
               <th>Применить промокод</th>

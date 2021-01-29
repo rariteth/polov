@@ -70,6 +70,11 @@ abstract class CollectionManager
     return $this->sumManager->getSum($this->collection);
   }
 
+  public function getSumWithoutDiscount()
+  {
+    return $this->sumManager->getItemSumWithoutDiscount($this->collection);
+  }
+
   public function getSumTotal()
   {
     return $this->sumManager->getSumTotal($this->collection);

@@ -156,11 +156,34 @@
 
     .price {
       font-size: 1.8rem;
+
+      @media $desktop {
+        +media-lt(1350px) {
+          font-size: 1.6rem;
+        }
+
+        +media-lt(1220px) {
+          font-size: 1.4rem;
+        }
+      }
     }
 
     .product__unit {
       font-size: 1.8rem;
       color: $dark-gray;
+      white-space: nowrap;
+
+      +media-lt(1560px) {
+        font-size: 1.2rem;
+      }
+
+      +media-lt(1350px) {
+        font-size: 1rem;
+      }
+
+      @media $handheld {
+        font-size: 1.4rem;
+      }
 
       @media $small-mobile {
         margin-left: 1em;
@@ -212,6 +235,12 @@
       margin-left: 10px;
       font-size: 1.5rem;
       font-weight: $semi-bold;
+
+      @media $desktop {
+        +media-lt(1350px) {
+          font-size: 1.2rem;
+        }
+      }
 
       @media $small-mobile {
         flex-basis: 100%;

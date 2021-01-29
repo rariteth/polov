@@ -20,12 +20,14 @@ trait PriceTrait
 
   public function getPrice()
   {
-    return round(floatval($this->getAttribute('price')));
+    $unitAmount = is_null($this->owner->collectionIndex) || $this->owner->getUnitAmount() == 0 ? 1 : $this->owner->getUnitAmount();
+    return round(floatval($this->getAttribute('price')) * $unitAmount);
   }
 
   public function getPriceOld()
   {
-    return round(floatval($this->getAttribute('price_old')));
+    $unitAmount = is_null($this->owner->collectionIndex) || $this->owner->getUnitAmount() == 0 ? 1 : $this->owner->getUnitAmount();
+    return round(floatval($this->getAttribute('price_old')) * $unitAmount);
   }
 
   /**

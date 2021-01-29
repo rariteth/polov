@@ -164,4 +164,9 @@ class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\In
   {
     return $this->product->getMinimalOrder();
   }
+
+  public function getUnitAmount()
+  {
+    return floatval($this->product->value_in_pack);
+  }
 }

@@ -237,4 +237,9 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
   {
     return $this->min_order_count;
   }
+
+  public function getUnitAmount()
+  {
+    return floatval($this->value_in_pack);
+  }
 }

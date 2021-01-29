@@ -16,10 +16,10 @@
         'action_up' => Yii::t('app', 'Сначала акционные'),
         'novelty_up' => Yii::t('app', 'Сначала новинки'),
       ], function ($value, $key) {
-        if( Yii::app()->request->getParam('icon') == 'novelties' && $key == 'novelty_up')
-          return false;
-        else if( Yii::app()->request->getParam('icon') == 'discounts' && $key == 'action_up' )
-          return false;
+
+        if( in_array(Yii::app()->request->getParam('icon'), ['novelties', 'discounts'])
+            && in_array($key, ['action_up', 'novelty_up']) )
+              return false;
 
         return true;
       }, ARRAY_FILTER_USE_BOTH);

@@ -54,10 +54,11 @@ return [
     function(\League\Event\EventInterface $event,  $dataProvider = null, $productList) {
       if( Yii::app()->controller->route == 'product/icon' )
       {
-        if( Yii::app()->request->getParam('icon') == 'novelties')
+        if( in_array(Yii::app()->request->getParam('icon'), ['novelties', 'discounts']) )
+        {
           unset($productList->sortingRange['novelty_up']);
-        else if( Yii::app()->request->getParam('icon') == 'discounts' )
           unset($productList->sortingRange['action_up']);
+        }
       }
     }
   ],

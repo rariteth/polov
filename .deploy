@@ -41,5 +41,10 @@ PROD_SSH_HOST="polov"
 PROD_PROJECT_PATH="/var/www/polov/data/www/polov.ru"
 PROD_LOCAL_COMMANDS="git-push"
 PROD_REMOTE_COMMANDS="git-pull;
-protected/yiic migrate up --interactive=0;protected/yiic cache clear;
+protected/yiic migrate up --interactive=0;
+protected/yiic cache clear;
+protected/yiic cache clearAssets;
+protected/yiic es indexFacet;
+protected/yiic es indexSearch;
+protected/yiic es indexSection;
 git log -n 1"

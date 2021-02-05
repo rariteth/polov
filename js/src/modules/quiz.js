@@ -155,7 +155,9 @@
       $(this.$el).find('.js-scrollbar').each(function() {
         $(this).find('.ps__rail-x, .ps__rail-y').remove();
 
-        const ps = new PerfectScrollbar($(this)[0]);
+        const ps = new PerfectScrollbar($(this)[0], {
+          suppressScrollX: true
+        });
 
         $(this).data('ps', ps);
 

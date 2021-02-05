@@ -8,7 +8,7 @@
  */
 ?>
 
-<div id="js-card-price-app" class="product-card__controls-column" data-default-offer='<?=$model->getBasketObjectJson()?>' data-target-button=".js-cart-basket-button">
+<div id="js-card-price-app-<?php echo $model->id?>" class="product-card__controls-column js-card-price-app" data-default-offer='<?=$model->getBasketObjectJson()?>' data-target-button=".js-cart-basket-button">
 
   <?php if( $offers = $model->getOffersWithParameter(false) ) {?>
 

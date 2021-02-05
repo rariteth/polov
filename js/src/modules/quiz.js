@@ -134,7 +134,9 @@
         });
       },
       updateVitrineScrollbar() {
-        $(this.$el).find('.js-scrollbar').data('ps').update();
+        if ($(window).width() > 812) {
+          $(this.$el).find('.js-scrollbar').data('ps').update();
+        }
       },
     },
     mounted() {
@@ -148,22 +150,22 @@
           if(data.result === "quizSentSuccess") {
             vm.formSended = true;
           }
-          console.log(data);
         })
       });
 
       $(this.$el).find('.js-scrollbar').each(function() {
         $(this).find('.ps__rail-x, .ps__rail-y').remove();
+        if ($(window).width() > 812) {
+          const ps = new PerfectScrollbar($(this)[0], {
+            suppressScrollX: true
+          });
 
-        const ps = new PerfectScrollbar($(this)[0], {
-          suppressScrollX: true
-        });
+          $(this).data('ps', ps);
 
-        $(this).data('ps', ps);
-
-        $(window).resize(function() {
-          ps.update();
-        });
+          $(window).resize(function() {
+            ps.update();
+          });
+        }
       });
     },
   });

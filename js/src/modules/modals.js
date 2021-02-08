@@ -33,7 +33,7 @@ $DOCUMENT.on('click.overlay-open', '.js-ajax-overlay', function(e) {
     success(data) {
       $node.find('.js-ajax-data').html(data);
       // window.initPriceApp('#js-card-price-app-details');
-      initPriceApp();
+      initPriceApp('#' + $node.find('.js-card-price-app').attr('id'));
       setTimeout(() => {
         $(document).trigger('ajaxPopupLoaded');
       }, 350);

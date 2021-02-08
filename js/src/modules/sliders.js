@@ -72,6 +72,9 @@ $(function() {
 
     $('.js-gallery-thumbs').each(function() {
       const $this = $(this);
+      const $connected = $this.closest('section').find('.js-gallery-slider');
+
+      if ($this.hasClass('slick-initialized')) return;
 
       $this.slick({
         vertical: true,
@@ -80,13 +83,16 @@ $(function() {
         infinite: false,
         arrows: true,
         dots: false,
-        asNavFor: '.js-gallery-slider',
+        asNavFor: $connected,
         focusOnSelect: true,
       });
     });
 
     $('.js-gallery-slider').each(function() {
       const $this = $(this);
+      const $connected = $this.closest('section').find('.js-gallery-thumbs');
+
+      if ($this.hasClass('slick-initialized')) return;
 
       $this.slick({
         slidesToShow: 1,
@@ -94,7 +100,7 @@ $(function() {
         infinite: false,
         arrows: false,
         dots: false,
-        asNavFor: '.js-gallery-thumbs',
+        asNavFor: $connected,
         responsive: [
           {
             breakpoint: SMALL_MOBILE_WIDTH,

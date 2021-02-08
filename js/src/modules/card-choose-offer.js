@@ -28,12 +28,12 @@
 import PriceComponent from './vue-components/PriceComponent.js';
 import OffersListComponent from './vue-components/OffersListComponent.js';
 
-window.initPriceApp = function() {
-  if( !$('#js-card-price-app').length )
+window.initPriceApp = function(selector = '#js-card-price-app') {
+  if( !$(selector).length )
     return;
 
   let cardPriceApp = new Vue({
-    el: '#js-card-price-app',
+    el: selector,
     components: {
       'price-component': PriceComponent,
       'offers-list-component': OffersListComponent,
@@ -63,4 +63,4 @@ window.initPriceApp = function() {
   });
 }
 
-window.initPriceApp();
+window.initPriceApp('#' + $('.js-card-price-app').attr('id'));

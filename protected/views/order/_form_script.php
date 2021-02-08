@@ -65,6 +65,8 @@
       $(this).change();
     });
 
+    var lastSelectedDelivery;
+
     var checkDelivery = function(deliveryTypeId, element) {
 
       function init() {
@@ -109,16 +111,20 @@
             $('#OrderDelivery_address_em_').text('Необходимо заполнить поле «Город доставки».');
             $('.js-delivery-city-block').show();
             showPaymentElements([pay.bankCard, pay.bankTransfer]);
+            lastSelectedDelivery = delivery.region;
             break;
 
           case delivery.moscowRegion.toString():
             //showPaymentElements([pay.bankCard, pay.bankTransfer, pay.paymentForward, pay.eMany, pay.credit]);
             // $('#OrderDelivery_address').val(cityAddress).trigger('change');
-            $('#OrderDelivery_address').val('Московская область, ').attr('placeholder', 'Адрес доставки').trigger('change');
+            if (lastSelectedDelivery != delivery.moscowRegion) {
+              $('#OrderDelivery_address').val('Московская область, ').attr('placeholder', 'Адрес доставки').trigger('change');
+            }
             $('#OrderDelivery_address_em_').text('Необходимо заполнить поле «Адрес доставки».');
             //$('.js-delivery-calc-link').show();
             $('.js-delivery-city-block').show();
             showPaymentElements([pay.cash, pay.bankCard, pay.bankTransfer]);
+            lastSelectedDelivery = delivery.moscowRegion;
             break;
 
           case delivery.moscow.toString():
@@ -127,10 +133,12 @@
             $('#OrderDelivery_address_em_').text('Необходимо заполнить поле «Адрес доставки».');
             $('.js-delivery-city-block').hide();
             showPaymentElements([pay.cash, pay.bankCard, pay.bankTransfer]);
+            lastSelectedDelivery = delivery.moscow;
             break;
 
           case delivery.self.toString():
             showPaymentElements([pay.cash, pay.bankCard, pay.bankTransfer]);
+            lastSelectedDelivery = delivery.self;
             break;
 
           case delivery.fast.toString():

@@ -11,7 +11,7 @@
 
 namespace argilla\modules\quiz\components;
 
-use argilla\modules\quiz\models\Quiz;
+use argilla\modules\quiz\models\QuizForm;
 use argilla\modules\quiz\QuizService;
 use CActiveRecord;
 use FForm;
@@ -38,7 +38,7 @@ class QuizFormBehavior extends SBehavior
   {
     if( is_null($this->form) )
     {
-      $this->form = new FForm($template, new Quiz(), $this->owner);
+      $this->form = new FForm($template, new QuizForm(), $this->owner);
     }
 
     return $this->form;
@@ -46,7 +46,7 @@ class QuizFormBehavior extends SBehavior
 
   public function setQuizForm()
   {
-    if( Yii::app()->request->getPost(\CHtml::modelName(Quiz::class)) )
+    if( Yii::app()->request->getPost(\CHtml::modelName(QuizForm::class)) )
     {
       $form = $this->getQuizForm();
       $form->ajaxValidation();

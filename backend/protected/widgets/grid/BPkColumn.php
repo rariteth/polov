@@ -70,8 +70,10 @@ class BPkColumn extends BDataColumn
     if( $this->isChangeIdForPopup() )
       $this->renderPkCheckboxContent($data);
     else
-      echo $data->getPrimaryKey();
-
+    {
+      if( method_exists($data, 'getPrimaryKey') )
+        echo $data->getPrimaryKey();
+    }
   }
 
   protected function renderPkCheckboxContent(CActiveRecord $data)

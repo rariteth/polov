@@ -4,14 +4,14 @@ namespace argilla\modules\quiz\components\events;
 
 use argilla\ext\retailCrm\components\api\RetailCrmApi;
 use argilla\ext\retailCrm\components\api\RetailCrmDataManager;
-use argilla\modules\quiz\models\Quiz;
+use argilla\modules\quiz\models\QuizForm;
 use argilla\order\entity\Order;
 use argilla\order\entity\Product;
 use League\Event\EventInterface;
 
 class QuizEventHandler extends \League\Event\AbstractListener
 {
-  public function handle(EventInterface $event, Quiz $quiz = null)
+  public function handle(EventInterface $event, QuizForm $quiz = null)
   {
     $productsData = !empty($quiz->products) ? json_decode($quiz->products, true) : [];
 

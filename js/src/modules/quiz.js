@@ -57,8 +57,8 @@
           products[key] = self.products[key];
         });
 
-        $('#argilla_modules_quiz_models_Quiz_result').val(textResult.join('\n'));
-        $('#argilla_modules_quiz_models_Quiz_products').val(JSON.stringify(products));
+        $('#argilla_modules_quiz_models_QuizForm_result').val(textResult.join('\n'));
+        $('#argilla_modules_quiz_models_QuizForm_products').val(JSON.stringify(products));
 
         return JSON.stringify(findCondition);
       },

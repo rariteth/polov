@@ -54,4 +54,14 @@ class JsonField extends CModel implements JsonSerializable
   {
     return $this->attributes;
   }
+
+  public function getPrimaryKey()
+  {
+    return $this->primaryKey;
+  }
+
+  public function getImage($field = 'image')
+  {
+    return !empty($this->{$field}) ? '/'.ltrim($this->{$field}, '/') : '';
+  }
 }

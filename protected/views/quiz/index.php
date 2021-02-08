@@ -1,10 +1,11 @@
 <?php
 /**
- * @var QuizController $this
+ * @var \argilla\modules\quiz\controllers\QuizController $this
+ * @var string $quizJsonData
  */
 ?>
 <script language="JavaScript">
-  window.quizData = <?php echo (new \argilla\modules\quiz\QuizService())->getQuizJsonData() ?>;
+  window.quizData = <?php echo $quizJsonData?>;
 </script>
 
 <div class="quiz-page">

@@ -2,7 +2,7 @@
 namespace argilla\modules\quiz\controllers;
 
 use argilla\modules\quiz\components\QuizFormBehavior;
-use argilla\modules\quiz\models\Quiz;
+use argilla\modules\quiz\models\QuizForm;
 use CMap;
 use FController;
 use ResponseData;
@@ -25,7 +25,11 @@ class QuizController extends FController
 
   public function actionIndex()
   {
-    $this->render('index');
+    $quizJsonData = (new \argilla\modules\quiz\QuizService())->getQuizJsonData();
+
+    $this->render('index', [
+      'quizJsonData' => $quizJsonData
+    ]);
   }
 
   public function actionFindProducts()
@@ -40,8 +44,8 @@ class QuizController extends FController
 
   protected function getProductDataProvider(): \CDataProvider
   {
-    $condition = Yii::app()->request->getPost(\CHtml::modelName(Quiz::class))['condition'];
-    $condition = !empty($condition) ? json_decode($condition) : [];
+    $condition = Yii::app()->request->getPost('conditions');
+    $condition = !empty($condition) ? json_decode($condition, true) : [];
 
     $quizService = new \argilla\modules\quiz\QuizService();
     $dataProvider = $quizService->getProductDataProvider($condition, 8);

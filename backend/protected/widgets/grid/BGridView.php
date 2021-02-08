@@ -156,7 +156,8 @@ class BGridView extends TbGridView
   {
     if( $this->dataProvider instanceof BActiveDataProvider )
     {
-      echo $this->dataProvider->pagination->getPageSizeForm();
+      if( !empty($this->dataProvider->pagination) )
+        echo $this->dataProvider->pagination->getPageSizeForm();
     }
   }
 

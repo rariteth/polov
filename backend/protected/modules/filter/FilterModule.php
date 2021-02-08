@@ -5,7 +5,7 @@ class FilterModule extends BModule
 
   public $defaultController = 'BFilter';
 
-  public $name = 'Фильтры';
+  public $name = 'Фильтры (backned)';
 
   protected function getExtraDirectoriesToImport()
   {

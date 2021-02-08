@@ -120,9 +120,11 @@ class OnFlyEditField extends BDataColumn
       $this->elementOptions
     );
 
+    $ajaxUrl = is_callable($this->ajaxUrl) ? $this->ajaxUrl($row, $data) : $this->ajaxUrl;
+
     Yii::app()->controller->widget('OnFlyWidget', array(
       'type' => empty($this->dropDown) ? OnFlyWidget::TYPE_INPUT : OnFlyWidget::TYPE_DROPDOWN,
-      'ajaxUrl' => $this->ajaxUrl,
+      'ajaxUrl' => $ajaxUrl,
       'attribute' => $this->name,
       'primaryKey' => $this->getPrimaryKey($data),
       'value' => $data[$this->name],
@@ -138,7 +140,7 @@ class OnFlyEditField extends BDataColumn
    */
   protected function getPrimaryKey($data)
   {
-    if( $this->grid->dataProvider instanceof CActiveDataProvider )
+    if( $this->grid->dataProvider instanceof CActiveDataProvider ||  $this->grid->dataProvider instanceof CArrayDataProvider )
     {
       return $data->getPrimaryKey();
     }

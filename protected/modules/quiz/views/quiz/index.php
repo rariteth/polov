@@ -1,28 +1,19 @@
 <?php
-/**
- * @var \argilla\modules\quiz\controllers\BQuizController $this
- * @var \argilla\modules\quiz\models\BQuizConfig $model
- * @var BActiveForm $form
- */
-?>
+  /**
+  * @var \argilla\modules\quiz\controllers\BQuizController $this
+  * @var \argilla\modules\quiz\models\BQuiz $model
+  */
 
-<?php Yii::app()->breadcrumbs->show(); ?>
+Yii::app()->breadcrumbs->show();
 
-<?php
-$form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
-?>
-
-<?php $this->renderPartial('//_form_buttons', array('model' => $model)); ?>
-<?php echo $form->errorSummary($model); ?>
-<?php echo $form->renderRequire(); ?>
-
-  <table class="detail-view table table-striped table-bordered">
-    <tbody>
-
-    <?php echo $form->textAreaRow($model, 'config', ['rows' => 80]); ?>
-
-    </tbody>
-  </table>
-
-<?php $this->renderPartial('//_form_buttons', array('model' => $model)); ?>
-<?php $this->endWidget(); ?>
+  $this->widget('BGridView', array(
+  'filter' => $model,
+  'dataProvider' => $model->search(),
+  'columns' => array(
+      array('name' => 'id', 'class' => 'BPkColumn', 'htmlOptions' => array('class' => 'center span1'), 'filter' => false),
+      array('name' => 'name', 'htmlOptions' => array('class' => 'span6'), 'class' => 'OnFlyEditField'),
+      array('name' => 'description', 'filter' => false),
+      array('class' => JToggleColumn::class, 'name' => 'active'),
+      array('class' => 'BButtonColumn'),
+    ),
+  ));

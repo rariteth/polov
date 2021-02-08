@@ -1,0 +1,8 @@
+.span-bold span{
+  font-weight: bold;
+}
+
+.answer{
+  font-weight: normal !important;
+  margin-left: 15px;
+}

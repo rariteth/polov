@@ -162,10 +162,17 @@ class RelatedItemsWidget extends CWidget
           case 'image':
             echo CHtml::openTag('span', array('style' => 'display: inline-block; white-space: nowrap; margin-top: 3px'));
             echo CHtml::openTag('span', array('style' => 'display: inline-block; width: 24px; margin-right: 7px; vertical-align: middle'));
+            if(!empty($element->getImage($attribute)))
+            {
+              echo CHtml::tag('span', ['class' => 'btn btn-info btn-flat fa fa-remove', 'onClick' => new CJavaScriptExpression("
+            $(this).next('input').val('delete');
+            ")], '', true); // если не пустро, то удаляем файл
+              echo CHtml::hiddenField("{$this->encodedClassName}[{$id}][{$attribute}_delete]", ''); // если не пустро, то удаляем файл
+            }
             echo CHtml::image($element->getImage($attribute), '', Arr::get($attributeOptions, 'imageOptions', array('style' => 'max-width: 24px; max-height: 24px;')));
             echo CHtml::closeTag('span');
             echo CHtml::openTag('span', array('style' => 'display: inline-block; vertical-align: middle'));
-            echo CHtml::fileField($options['name'], $options['value']);
+            echo CHtml::fileField($options['name'], $options['value'], ['class' => '']);
             echo CHtml::closeTag('span');
             echo CHtml::closeTag('span');
             break;

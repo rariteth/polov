@@ -2,6 +2,7 @@
 
 namespace argilla\modules\quiz\controllers;
 
+use argilla\modules\quiz\models\BQuiz;
 use argilla\modules\quiz\models\BQuizConfig;
 use BController;
 use Yii;
@@ -14,7 +15,9 @@ class BQuizController extends BController
 
   public $name = 'Редактор';
 
-  public function actionIndex()
+  public $modelClass = BQuiz::class;
+
+/*  public function actionIndex()
   {
     $model = new BQuizConfig();
 
@@ -30,5 +33,5 @@ class BQuizController extends BController
     $this->render('index', [
       'model' => $model
     ]);
-  }
+  }*/
 }

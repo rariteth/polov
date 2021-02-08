@@ -30,7 +30,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
     <?php echo $form->textFieldRow($model, 'css_style'); ?>
 
     <?php echo $form->dropDownListDefaultRow($model, 'filter_element', (new QuizBackendService)->getFilterElementsIdList([])); ?>
-    <?php $filterVariantsList = (new QuizBackendService())->getFilterVariantsIdList($model->filter_element)?>
+    <?php $filterVariantsList = $model->filter_element ? (new QuizBackendService())->getFilterVariantsIdList($model->filter_element) : []?>
     <?php echo $this->widget(RelatedItemsWidget::class, [
       'model' => $model,
       'relation' => 'answers',

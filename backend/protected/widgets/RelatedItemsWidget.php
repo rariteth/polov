@@ -161,18 +161,28 @@ class RelatedItemsWidget extends CWidget
         {
           case 'image':
             echo CHtml::openTag('span', array('style' => 'display: inline-block; white-space: nowrap; margin-top: 3px'));
-            echo CHtml::openTag('span', array('style' => 'display: inline-block; width: 24px; margin-right: 7px; vertical-align: middle'));
-            if(!empty($element->getImage($attribute)))
+            echo CHtml::openTag('span', array('style' => 'display: inline-block; width: 68px; margin-right: 7px; vertical-align: middle'));
+            echo CHtml::image($element->getImage($attribute), '', Arr::get($attributeOptions, 'imageOptions', array('style' => 'max-width: 24px; max-height: 24px;')));
+            if( !empty($element->getImage($attribute)) )
             {
-              echo CHtml::tag('span', ['class' => 'btn btn-info btn-flat fa fa-remove', 'onClick' => new CJavaScriptExpression("
-            $(this).next('input').val('delete');
-            ")], '', true); // если не пустро, то удаляем файл
+              echo CHtml::tag('span', ['style' => 'display: inline;', 'class' => 'btn btn-info btn-flat fa fa-remove', 'onClick' => new CJavaScriptExpression("
+                $(this).next('input').val('delete'); $(this).hide(); ")], '', true); // если не пустро, то удаляем файл
               echo CHtml::hiddenField("{$this->encodedClassName}[{$id}][{$attribute}_delete]", ''); // если не пустро, то удаляем файл
             }
-            echo CHtml::image($element->getImage($attribute), '', Arr::get($attributeOptions, 'imageOptions', array('style' => 'max-width: 24px; max-height: 24px;')));
             echo CHtml::closeTag('span');
-            echo CHtml::openTag('span', array('style' => 'display: inline-block; vertical-align: middle'));
-            echo CHtml::fileField($options['name'], $options['value'], ['class' => '']);
+            echo CHtml::openTag('span', array('style' => 'display: inline-block;'));
+            echo '<span style="display: inline-block; width: 50px"><label style=\'display: block\' class="btn btn-info btn-flat fa fa-upload" for="file-selector-'.$id.'">';
+            echo CHtml::fileField(
+              $options['name'],
+              $options['value'],
+              [
+                'style' => 'display:none',
+                'id' => 'file-selector-'.$id,
+                'onchange' => '$(this).parent(\'label\').parent(\'span\').find(\'.upload-file-info\').text(this.files[0].name)'
+              ]);
+            echo "</label>";
+
+            echo "<span class='label label-info upload-file-info'></span></span>";
             echo CHtml::closeTag('span');
             echo CHtml::closeTag('span');
             break;
@@ -305,7 +315,6 @@ class RelatedItemsWidget extends CWidget
         )
       );
     }
-
   }
 
   protected function renderCloneScript()
@@ -331,6 +340,9 @@ class RelatedItemsWidget extends CWidget
           $(this).attr('name', name);
           $(this).removeAttr('disabled');
         });
+
+        $(li).find('#file-selector-template').parent('label').attr('for', 'file-selector-'+'new' + String(count));
+        $(li).find('#file-selector-template').attr('id', 'file-selector-'+'new' + String(count));
 
         li.show().removeAttr('id').find('.delete').remove();
         li.append('<a class=\"btn btn-alone delete\" rel=\"tooltip\" href=\"#\" data-original-title=\"Удалить вариант\">');

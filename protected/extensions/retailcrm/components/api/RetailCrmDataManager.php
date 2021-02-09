@@ -112,6 +112,8 @@ class RetailCrmDataManager
           $payment['status'] = $this->getPaymentStatus($order->getPayment());
 
         $data['payments'] = [$payment];
+
+        $this->createContragent($data, $order->getPayment());
       }
     }
 
@@ -121,6 +123,83 @@ class RetailCrmDataManager
     $data['items'] = $this->getProductsData($order->getProducts());
 
     return $data;
+  }
+
+  protected function createContragent(&$data, Payment $payment)
+  {
+    if( $payment->getTypeId() != Payment::NON_CASH )
+      return;
+
+    $contragent = [];
+
+    $formData = $payment->getDetails();
+    //$contragent['contragentType'] = 'legal-entity';
+
+    if(!empty($formData['name']))
+      $contragent['legalName'] = $formData['name'];
+
+    if(!empty($formData['legalAddress']))
+      $contragent['legalAddress'] = $formData['legalAddress'];
+
+    if(!empty($formData['inn']))
+      $contragent['INN'] = $formData['inn'];
+
+/*    if(!empty($formData['name']))
+      $contragent['OKPO'] = $formData['name'];*/
+
+    if(!empty($formData['kpp']))
+      $contragent['KPP'] = $formData['kpp'];
+
+/*    if(!empty($formData['name']))
+      $contragent['OGRN'] = $formData['name'];
+
+    if(!empty($formData['name']))
+      $contragent['OGRNIP'] = $formData['name'];*/
+
+    if(!empty($formData['bik']))
+      $contragent['BIK'] = $formData['bik'];
+
+/*    if(!empty($formData['name']))
+      $contragent['legalName'] = $formData['name'];*/
+
+    if(!empty($formData['bank']))
+      $contragent['bank'] = $formData['bank'];
+
+/*    if(!empty($formData['name']))
+      $contragent['bankAddress'] = $formData['name'];*/
+
+    if(!empty($formData['corAccount']))
+      $contragent['corrAccount'] = $formData['corAccount'];
+
+    if(!empty($formData['account']))
+      $contragent['bankAccount'] = $formData['account'];
+
+    if( count($contragent) < 5 )
+      return;
+
+    //unset($data['contragentType']);
+    $data['contragentType'] = 'legal-entity';
+    //$data['contragent'] = $contragent;
+
+    if( $formData['withNds'] ) // Фикс для галочки c НДС
+    {
+      //$data['payments'][0]['type'] = 'non-cash-payment';
+    }
+
+    Yii::import('frontend.models.order.activeRecord.BillDetails');
+    $billDetails = new \BillDetails();
+    $attributeLabels = $billDetails->attributeLabels();
+    $list = array_filter(array_map(function ($value, $key) use ($attributeLabels) {
+      if(!isset($attributeLabels[$key]))
+        return null;
+
+      if($key == 'withNds')
+        $value = $value ? 'Да' : 'Нет';
+
+      return $attributeLabels[$key].': '.$value;
+    }, $formData, array_keys($formData)));
+
+    $data['payments'][0]['comment'] = implode("\n", $list);
   }
 
   public function getPaymentStatus(Payment $payment)

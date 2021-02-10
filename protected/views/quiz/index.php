@@ -29,6 +29,24 @@
               <fieldset v-for="(item, index) in quiz.questions" class="quiz-widget__page" v-bind:data-index="item.id" v-show="currentQuestion == item.id">
                 <div class="quiz-widget__question" v-html="item.question"></div>
                 <div v-bind:class="answerClass('quiz-widget__variants', item)">
+                  <div v-for="answerItem in item.answers" class="checkbox-item">
+
+                    <label class="checkbox js-checkbox" v-show="answerItem.image == ''">
+                      {{answerItem.text}}
+                      <input type="checkbox" v-bind:name="item.id" v-bind:value="answerItem.id">
+                    </label>
+
+                    <label class="item checkbox js-checkbox" v-show="answerItem.image != ''">
+                      <div class="item__image" v-html="decodeBase64(answerItem.image)"></div>
+                      <div class="item__label">
+                        {{answerItem.text}}
+                      </div>
+                      <input type="checkbox" v-bind:name="item.id" v-bind:value="answerItem.id">
+                    </label>
+
+                  </div>
+
+                  <?php /*
                   <div v-for="answerItem in item.answers" class="radio-item">
 
                     <label class="radio js-radio" v-show="answerItem.image == ''">
@@ -45,6 +63,7 @@
                     </label>
 
                   </div>
+                  */ ?>
                 </div>
               </fieldset>
 

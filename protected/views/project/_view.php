@@ -8,7 +8,7 @@
 <a class="item" href="<?php echo $data->getUrl();?>">
   <div class="item__image">
     <?php if( $image = $data->getImage('main') ) {?>
-      <img src="<?php echo $image->big;?>" alt="">
+      <img src="<?php echo $image->pre;?>" alt="">
     <?php }?>
   </div>
   <div class="item__caption">

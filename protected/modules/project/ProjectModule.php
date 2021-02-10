@@ -27,8 +27,8 @@ class ProjectModule extends BModule
     return [
       'project' => [
         'origin' => [4500, 4500],
-        'big' => [600, 600],
-        'pre' => [378, 378],
+        'big' => [600, 600, 'crop' => true, 'jpegQuality' => 95],
+        'pre' => [400, 400, 'crop' => true, 'jpegQuality' => 95],
       ],
     ];
   }

@@ -13,6 +13,7 @@
  * @property string $img
  * @property string $notice
  * @property integer $visible
+ * @property string $delivery
  *
  * @property ProductPartition $partition
  *

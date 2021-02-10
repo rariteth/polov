@@ -16,6 +16,7 @@
  * @property string $notice
  * @property string $minimal_price
  * @property integer $visible
+ * @property string $delivery
  *
  * @property BProductAssignment[] $productAssignments
  *
@@ -37,7 +38,7 @@ class BProductSection extends BProductStructure
       array('url', 'unique'),
       array('position, visible', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
-      array('name, notice, minimal_price', 'safe'),
+      array('name, notice, minimal_price, delivery', 'safe'),
     );
   }
 
@@ -52,7 +53,8 @@ class BProductSection extends BProductStructure
   public function attributeLabels()
   {
     return array_merge(parent::attributeLabels(), [
-      'minimal_price' => 'Мин. цена'
+      'minimal_price' => 'Мин. цена',
+      'delivery' => 'Доставка'
     ]);
   }
 }

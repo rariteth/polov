@@ -57,6 +57,13 @@ class QuizBackendService
 
   public function getFilterVariantsIdList($filterElementId)
   {
+    if( empty($filterElementId) )
+      return [];
+
+    $filterElement = \BFacetParameter::model()->findByAttributes(['parameter' => $filterElementId]);
+    if( $filterElement->use_custom_items )
+      return CHtml::listData($filterElement->data, 'id', 'name');
+
     $criteria = new \CDbCriteria();
     $criteria->order = 'name';
     if( $filterElementId )

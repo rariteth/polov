@@ -48,3 +48,16 @@ protected/yiic es indexFacet;
 protected/yiic es indexSearch;
 protected/yiic es indexSection;
 git log -n 1"
+
+
+################################
+# RDUMP
+################################
+RDUMP_SSH_HOST="polov"
+RDUMP_PROJECT_PATH="/var/www/polov/data/www/polov.ru"
+RDUMP_REMOTE_COMMANDS="protected/yiic db dump --file=.sql/remote_dump.sql;
+ls -lah .sql/remote_dump.sql;
+tar -czvf .sql/remote_dump.sql.tar.gz .sql/remote_dump.sql;"
+RDUMP_LOCAL_AFTER_COMMANDS="scp $RDUMP_SSH_HOST:$RDUMP_PROJECT_PATH/.sql/remote_dump.sql.tar.gz .sql/remote_dump.sql.tar.gz;
+tar -xzvf .sql/remote_dump.sql.tar.gz;
+docker exec -w $PWD -u laradock -it laradock_workspace_1 bash -c -l  'protected/yiic db restore --file=.sql/remote_dump.sql;protected/yiic rbac reset'"

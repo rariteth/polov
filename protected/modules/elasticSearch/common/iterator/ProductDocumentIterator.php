@@ -222,6 +222,12 @@ class ProductDocumentIterator extends ProductSqlIterator implements DocumentIter
           $source[$fieldData['parameter']] = $this->formatValue(Arr::reset($parameter), $fieldData['data_type'], $fieldData, $product);
         }
       }
+      else
+      {
+        if( !empty($fieldData['eval_code']) )
+          $source[$fieldData['parameter']] = $this->formatValue("", $fieldData['data_type'], $fieldData, $product);
+      }
+
     }
     else if( $fieldData['field_type'] === "assignment" )
     {

@@ -1,0 +1,10 @@
+{
+  "fields_exclude": {
+    "product_assignment": [
+      "id",
+      "visible",
+      "type_id",
+      "product_id"
+    ]
+  }
+}

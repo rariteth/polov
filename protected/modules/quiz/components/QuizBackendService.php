@@ -3,6 +3,7 @@
 namespace argilla\modules\quiz\components;
 
 use argilla\modules\quiz\models\BQuizQuestion;
+use Arr;
 use CHtml;
 
 class QuizBackendService
@@ -17,15 +18,24 @@ class QuizBackendService
     return $this->createArrayDataProvider($dataProvider);
   }
 
-  protected function createArrayDataProvider($dataProvier)
+  protected function createArrayDataProvider($dataProvider)
   {
     $data = [];
-    foreach($dataProvier->getData() as $item)
+    $variants = $this->getQuizFilterVariants($dataProvider);
+    foreach($dataProvider->getData() as $item)
     {
       $data[] = $item;
 
       foreach($item->getAnswers() as $answer)
       {
+        if($item->filter_element)
+        {
+          if($variantList = Arr::get($variants, $item->id))
+          {
+            $answer->filter_value = Arr::get($variantList, $answer->filter_value, $answer->filter_value);
+          }
+        }
+
         $data[] = $answer;
       };
     }
@@ -70,5 +80,31 @@ class QuizBackendService
       $criteria->compare('param_id', $filterElementId);
 
     return CHtml::listData(\BProductParamVariant::model()->findAll($criteria), 'id', 'name');
+  }
+
+  public function getQuizFilterVariants($dataProvider)
+  {
+    $list = CHtml::listData($dataProvider->getData(), 'id', 'filter_element');
+    $filterElement = Arr::indexBy(\BFacetParameter::model()->findAllByAttributes(['parameter' => $list]), 'parameter');
+
+    $criteria = new \CDbCriteria();
+    $criteria->addInCondition('param_id', $list);
+
+    $parameterVariants = array_map(function ($variantList) {
+      return CHtml::listData($variantList, 'id', 'name');
+    }, Arr::indexBy(\BProductParamVariant::model()->findAll($criteria), 'param_id', Arr::ALWAYS_ARRAY_INDEX_TYPE));
+
+    $resultList = [];
+    foreach($list as $questionId => $filterElementParamId)
+    {
+      if( isset($filterElement[$filterElementParamId]) && $filterElement[$filterElementParamId]->use_custom_items )
+        $resultList[$questionId] = CHtml::listData($filterElement[$filterElementParamId]->data, 'id', 'name');
+      else
+      {
+        $resultList[$questionId] = Arr::get($parameterVariants, $filterElementParamId);
+      }
+    }
+
+    return $resultList;
   }
 }

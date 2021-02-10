@@ -17,7 +17,7 @@ $isQuestion = function ($row, $data) {
 };
 
 $filterElements = (new QuizBackendService)->getFilterElementsIdList();
-$filterVariants = (new QuizBackendService)->getFilterVariantsIdList(null);
+$dataProvider = (new QuizBackendService)->getQuestionsWithAnswersDataProvider($model->id);
 ?>
 
 <tr class="">
@@ -26,7 +26,7 @@ $filterVariants = (new QuizBackendService)->getFilterVariantsIdList(null);
     <?php
     $grid = $this->widget(BGridView::class, [
       'skin' => ['model' => $model],
-      'dataProvider' => (new \argilla\modules\quiz\components\QuizBackendService())->getQuestionsWithAnswersDataProvider($model->id),
+      'dataProvider' => $dataProvider,
       'buttonsTemplate' => 'frontend.modules.quiz.views.quiz.buttons_create',
       'columns' => array(
         //array('name' => 'id', 'class' => 'BPkColumn', 'htmlOptions' => array('class' => 'center span1'), 'filter' => false),
@@ -89,8 +89,8 @@ $filterVariants = (new QuizBackendService)->getFilterVariantsIdList(null);
                             }],*/
             [
               'class' => BDataColumn::class,
-              'value' => function ($data) use ($filterVariants) {
-                return Arr::get($filterVariants, $data['filter_value']);
+              'value' => function ($data) {
+                return  $data['filter_value'];
               }
             ],
           ),

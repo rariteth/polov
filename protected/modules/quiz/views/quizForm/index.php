@@ -19,6 +19,14 @@ Yii::app()->breadcrumbs->show();
       array('name' => 'email'),
       array('name' => 'date', 'class' => 'BDatePickerColumn'),
       array('name' => 'comment'),
+      array(
+        'class' => CLinkColumn::class,
+        'header' => 'Url',
+        'labelExpression' => '$data->url ? $data->url : ""',
+        'linkHtmlOptions' => ['target' => '_blank'],
+        'urlExpression' => '$data->url',
+      ),
+
       array('class' => 'BButtonColumn'),
     ),
   ));

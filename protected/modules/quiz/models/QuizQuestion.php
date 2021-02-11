@@ -18,7 +18,8 @@ use SActiveRecord;
 class QuizQuestion extends SActiveRecord
 {
   public static $types = [
-    0 => 'Чекбокс'
+    0 => 'Чекбокс',
+    1 => 'Радио'
   ];
 
   public function behaviors()

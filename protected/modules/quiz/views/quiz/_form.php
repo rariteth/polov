@@ -26,6 +26,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'name'); ?>
 
+    <?php echo $form->urlRow($model, 'url'); ?>
+
     <?php echo $form->textAreaRow($model, 'description'); ?>
 
     <?php echo $form->checkBoxRow($model, 'active'); ?>

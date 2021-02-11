@@ -2,6 +2,7 @@
 namespace argilla\modules\quiz\controllers;
 
 use argilla\modules\quiz\components\QuizFormBehavior;
+use argilla\modules\quiz\models\Quiz;
 use argilla\modules\quiz\models\QuizForm;
 use CMap;
 use FController;
@@ -23,11 +24,14 @@ class QuizController extends FController
    ]);
  }
 
-  public function actionIndex()
+  public function actionIndex($url)
   {
-    $quizJsonData = (new \argilla\modules\quiz\QuizService())->getQuizJsonData();
+    $quiz = Quiz::model()->findByUrl($url, true, ['condition' => 'active = 1']);
+
+    $quizJsonData = (new \argilla\modules\quiz\QuizService())->getQuizJsonData($quiz);
 
     $this->render('index', [
+      'model' => $quiz,
       'quizJsonData' => $quizJsonData
     ]);
   }

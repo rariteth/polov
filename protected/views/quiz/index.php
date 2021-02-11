@@ -1,6 +1,7 @@
 <?php
 /**
  * @var \argilla\modules\quiz\controllers\QuizController $this
+ * @var \argilla\modules\quiz\models\Quiz $model
  * @var string $quizJsonData
  */
 ?>
@@ -16,10 +17,7 @@
       {{isFormShow}}  -  isFormShow  |  {{showProducts}} -  showProducts |  {{quizCompleted}} -  quizCompleted
       */?>
       <div class="quiz-widget__questions-container" v-show="!quizCompleted" v-bind:class="{ wide: showSpecialLabel }">
-        <h1 class="quiz-page__caption subcaption" v-show="!showSpecialLabel">
-          Поможем подобрать напольное покрытие.<br>
-          Вы потратите не&nbsp;более <span class="orange">1&nbsp;минуты</span> на&nbsp;тест!
-        </h1>
+        <h1 class="quiz-page__caption subcaption" v-show="!showSpecialLabel"><?php echo $model->name;?></h1>
         <div class="quiz-page__caption subcaption" v-show="showSpecialLabel">
           {{showSpecialLabel}}<br><br>
         </div>
@@ -29,8 +27,8 @@
               <fieldset v-for="(item, index) in quiz.questions" class="quiz-widget__page" v-bind:data-index="item.id" v-show="currentQuestion == item.id">
                 <div class="quiz-widget__question" v-html="item.question"></div>
                 <div v-bind:class="answerClass('quiz-widget__variants', item)">
-                  <div v-for="answerItem in item.answers" class="checkbox-item">
 
+                  <div v-if="item.type==0" v-for="answerItem in item.answers" class="checkbox-item">
                     <label class="checkbox js-checkbox" v-show="answerItem.image == ''">
                       {{answerItem.text}}
                       <input type="checkbox" v-bind:name="item.id" v-bind:value="answerItem.id">
@@ -43,12 +41,9 @@
                       </div>
                       <input type="checkbox" v-bind:name="item.id" v-bind:value="answerItem.id">
                     </label>
-
                   </div>
 
-                  <?php /*
-                  <div v-for="answerItem in item.answers" class="radio-item">
-
+                  <div v-if="item.type==1"  v-for="answerItem in item.answers" class="radio-item">
                     <label class="radio js-radio" v-show="answerItem.image == ''">
                       {{answerItem.text}}
                       <input type="radio" v-bind:name="item.id" v-bind:value="answerItem.id">
@@ -61,9 +56,8 @@
                       </div>
                       <input type="radio" v-bind:name="item.id" v-bind:value="answerItem.id">
                     </label>
-
                   </div>
-                  */ ?>
+
                 </div>
               </fieldset>
 

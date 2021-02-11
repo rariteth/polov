@@ -165,13 +165,14 @@ class SActiveRecord extends CActiveRecord
   /**
    * @param $url
    * @param bool $throwException
+   * @param string $condition
    *
    * @return SActiveRecord
    * @throws CHttpException
    */
-  public function findByUrl($url, $throwException = true)
+  public function findByUrl($url, $throwException = true, $condition = '')
   {
-    $result = $this->findByAttributes(array('url' => $url));
+    $result = $this->findByAttributes(array('url' => $url), $condition);
     if( !$result && $throwException )
       throw new CHttpException(404, 'Страница не найдена');
 

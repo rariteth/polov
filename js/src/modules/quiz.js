@@ -40,15 +40,35 @@
         let textResult=[];
         let findCondition={};
         let self = this;
+
         $.each($.deparam($('.quiz-widget__form').serialize()),function(key, value) {
           if( key != "products" ) {
             let question = self.findField(self.quiz.questions, 'id', key);
-            let answer = self.findField(question.answers, 'id', value);
-            textResult.push(question.question + ': ' + (value == "" ? 'ответ не выбран' : answer.text));
-            if (value != "") {
-              if (question.parameter !== undefined && answer.variant !== undefined)
-                findCondition[question.parameter] = answer.variant;
+
+            let valueList = Array.isArray(value) ? value : [value];
+
+            let textAnswer=[];
+
+            console.log(valueList);
+
+            for(let value of valueList) {
+              console.log(value);
+
+              let answer = self.findField(question.answers, 'id', value);
+
+              if( value != "" ) {
+                textAnswer.push(answer.text);
+                if (question.parameter !== undefined && answer.variant !== undefined) {
+
+                  if( findCondition[question.parameter] === undefined )
+                    findCondition[question.parameter] = {};
+
+                  findCondition[question.parameter][answer.variant] = answer.variant;
+                }
+              }
             }
+
+            textResult.push(question.question + ': ' + (textAnswer.length == 0 ? 'ответ не выбран' : textAnswer.join(', ')));
           }
         });
 

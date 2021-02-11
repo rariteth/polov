@@ -35,9 +35,9 @@ class QuizService
     file_put_contents(\GlobalConfig::instance()->rootPath.'/f/quiz/questions.json', $config);
   }
 
-  public function getQuizJsonData()
+  public function getQuizJsonData($quiz)
   {
-    $questions = $this->getQuizQuestions();
+    $questions = $this->getQuizQuestions($quiz);
 
 
     //$questions = json_decode($this->readConfig(), true);
@@ -52,10 +52,8 @@ class QuizService
     ]);
   }
 
-  protected function getQuizQuestions()
+  protected function getQuizQuestions($quiz)
   {
-    $quiz = Quiz::model()->findByAttributes(['active' => 1]);
-
     $criteria = new \CDbCriteria();
     $criteria->compare('quiz_id', $quiz->id);
     $criteria->order = 'IF(position = 0, 1, 0), position';
@@ -69,7 +67,7 @@ class QuizService
 
       $item = [
         "id" => $idCounter++,
-        "type" => "radio",
+        "type" => $question->type,
         "question" => $question->text,
         "images" => false
       ];
@@ -119,7 +117,7 @@ class QuizService
     $elasticQuery = new MustCondition();
     foreach($condition as $param => $variant)
     {
-      $elasticQuery->addByEqualSing($param, $variant, '=');
+      $elasticQuery->addTerms($param, array_keys($variant));
     }
     $searchBuilder->buildQuery($elasticQuery);
 

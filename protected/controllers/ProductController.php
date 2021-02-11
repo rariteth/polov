@@ -529,10 +529,11 @@ class ProductController extends FController
         }
 
         array_walk($sortedSelectedItems, function (\argilla\filter\components\elements\items\FilterElementItem $item) use ($sortedSelectedItems) {
+          $label = $item->getParent()->label.': '.$item->getLabel();
           if( end($sortedSelectedItems)->id == $item->id )
-            $this->breadcrumbs[] = $item->getLabel();
+            $this->breadcrumbs[] = $label;
           else
-            $this->breadcrumbs[$item->getLabel()] = [Yii::app()->request->getFilterUrl([$item->getParent()->id => $item->id])];
+            $this->breadcrumbs[$label] = [Yii::app()->request->getFilterUrl([$item->getParent()->id => $item->id])];
         });
       }
     });

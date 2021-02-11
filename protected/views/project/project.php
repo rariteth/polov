@@ -20,7 +20,7 @@
 
   <div class="wrapper">
     <?php if( $gallery = [$project->getImage()] + $project->getImages('gallery') ) {?>
-    <div class="content-gallery js-mobile-gallery-slider js-scrollbar">
+    <div class="content-gallery js-mobile-gallery-slider">
       <?php foreach($gallery as $image) {?>
         <a class="item" href="<?php echo $image;?>" data-fancybox="project-gallery">
           <img src="<?php echo $image->big;?>" alt="">

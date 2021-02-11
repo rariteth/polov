@@ -60,7 +60,7 @@ $(window).scroll(_.throttle(() => {
 
 $('.js-scrollbar').each(function() {
   const ps = new PerfectScrollbar($(this)[0], {
-    suppressScrollX: true
+    // suppressScrollX: true
   });
 
   $(this).data('ps', ps);

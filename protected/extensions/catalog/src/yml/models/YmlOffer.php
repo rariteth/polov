@@ -169,6 +169,12 @@ class YmlOffer extends \CComponent
   
   public function getPicture(): ?string
   {
+    if( $this->product->imageXml )
+    {
+      return $this->urlManager->createUrl('f/product/'.$this->product->imageXml->name);
+    }
+
+
     if( $this->product->image )
     {
       return $this->urlManager->createUrl('f/product/'.$this->product->image->name);

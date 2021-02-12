@@ -86,6 +86,12 @@ class Product extends \CActiveRecord
         'parent',
         'on' => "type = 'main'",
       ],
+      'imageXml' => [
+        self::HAS_ONE,
+        Image::class,
+        'parent',
+        'on' => "xml = 1",
+      ],
       'params' => [
         self::HAS_MANY,
         ProductParam::class,

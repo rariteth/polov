@@ -109,6 +109,25 @@ class BProductController extends BController implements ImportGridControllerInte
     $this->render('_tags', array('model' => $model, 'form' => $form));
   }
 
+  public function actionImageXmlToggle($id, $attribute)
+  {
+    if( $attribute != "xml")
+      throw new RuntimeException();
+
+    if( !($record = BProductImg::model()->findByPk($id)) )
+      throw new RuntimeException();
+
+    $newValue = !$record->xml;
+
+    $criteria = new CDbCriteria();
+    $criteria->compare('parent', $record->parent);
+    $record->updateAll(['xml' => 0], $criteria);
+    $record->updateByPk($record->id, ['xml' => $newValue]);
+
+    return $newValue;
+  }
+
+
   /**
    * @param BProduct|CActiveForm $model
    *

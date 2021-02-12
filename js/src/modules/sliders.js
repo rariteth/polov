@@ -7,27 +7,52 @@ import {
 
 $('.js-homepage-slider').each(function() {
   const $this = $(this);
-
-  $this.on('beforeChange', function(event, slick, currentSlide, nextSlide) {
-    $('.homepage-slider__progress div').css('width', '0').removeClass('is-active');
-  });
-
-  $this.on('init afterChange', function(event, slick, currentSlide, nextSlide) {
-    $('.homepage-slider__progress div').css('width', '100%').addClass('is-active');
-  });
+  const speed = 5000;
+  const step = 5;
+  let progressInterval;
 
   $this.slick({
     slidesToShow: 1,
     slidesToScroll: 1,
     infinite: true,
     autoplay: true,
-    autoplaySpeed: 5000,
+    autoplaySpeed: speed,
     dots: true,
     arrows: true,
     appendArrows: '.homepage-slider__controls',
     appendDots: '.homepage-slider__controls',
-    pauseOnHover: false,
+    pauseOnHover: true,
   });
+
+  $this.on('beforeChange', function(event, slick, currentSlide, nextSlide) {
+    clearInterval(progressInterval);
+    $this.data('progress', 0);
+    $('.homepage-slider__progress div').css('width', '0').removeClass('is-active');
+  });
+
+  $this.on('init afterChange', function(event, slick, currentSlide, nextSlide) {
+    resumeProgress();
+    $this.slick('slickSetOption', 'autoplaySpeed', speed);
+  }).trigger('init');
+
+  $this.hover(function() {
+    clearInterval(progressInterval);
+  }, function() {
+    $this.slick('slickSetOption', 'autoplaySpeed', speed - speed * $this.data('progress') / 100, true);
+    resumeProgress(parseInt($this.data('progress')));
+  });
+
+  function resumeProgress(percent = step) {
+    progressInterval = setInterval(() => {
+      percent += step;
+      if (percent > 100) {
+        percent = 100;
+        clearInterval(progressInterval);
+      }
+      $('.homepage-slider__progress div').css('width', percent + '%').addClass('is-active');
+      $this.data('progress', percent);
+    }, speed / (100 / step));
+  }
 });
 
 $('.js-slideshow').each(function() {

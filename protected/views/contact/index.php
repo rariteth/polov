@@ -14,7 +14,17 @@
   </div>
 
   <div class="contact-page__map">
-    <div class="map" id="moscow-map"></div>
+    <div class="map" id="moscow-map">
+      <div class="loader">
+        <div class="part part--1"></div>
+        <div class="part part--2"></div>
+        <div class="part part--3"></div>
+        <div class="part part--4"></div>
+        <div class="part part--5"></div>
+        <div class="part part--6"></div>
+        <div class="part part--7"></div>
+      </div>
+    </div>
     <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
     <script>
       var IS_MOBILE = navigator.userAgent.match(/(iPad)|(iPhone)|(iPod)|(android)|(webOS)/i) !== null;

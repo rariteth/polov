@@ -514,6 +514,10 @@ hr {
     font-size: 1.2rem;
   }
 
+  +media-lt(320px) {
+    font-size: 1.1rem;
+  }
+
   th {
     @extend .h3;
     text-align: left;
@@ -532,6 +536,10 @@ hr {
 
   * + td {
     padding-left: 30px;
+
+    @media $small-mobile {
+      padding-left: 10px;
+    }
   }
 }
 

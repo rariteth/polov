@@ -36,7 +36,7 @@
   <?php if( $relatedProductsDataProvider->itemCount > 0 ) {?>
     <div class="wrapper">
       <section class="vitrine-section">
-        <div class="vitrine-section__caption subcaption">Товары из проекта</div>
+        <div class="vitrine-section__caption subcaption">Для этого проекта использованы</div>
           <?php
           /**
            * @var FListView $listView

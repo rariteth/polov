@@ -21,5 +21,15 @@ class ProductImageGrid extends MultiImageGrid
     $model = $this->model;
     if( $model && $model->asa('imageRelation') )
       $model->configureImageGrid($this);
+
+    $this->columns[] = array(
+      'name' => 'xml',
+      'header' => 'Xml',
+      'class' => BToggleColumn::class,
+      //'gridId' => $this->id,
+      //'action' => 'imageXmlToggle',
+      'ajaxUrl' => 'Yii::app()->controller->createUrl("imageXmlToggle", array("id" => $data["id"], "attribute" => "xml"))',
+      'htmlOptions' => array('class' => 'span2')
+    );
   }
 }

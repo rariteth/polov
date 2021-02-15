@@ -15,7 +15,7 @@ class TagModule extends BModule
 
   public $defaultController = 'BTag';
 
-  public $name = 'Тэги';
+  public $name = 'Теги';
 
   public function getExtraDirectoriesToImport()
   {

@@ -32,6 +32,8 @@ class BaseMenuBuilder
 
   private $imagePath = '/f/product/';
 
+  protected $currentUrlMenu;
+
   public function __construct()
   {
     $this->daoAassignment = new DaoAssignment();
@@ -61,28 +63,50 @@ class BaseMenuBuilder
    */
   public function getMenuFromCurrentUrl()
   {
-    if( Yii::app()->request instanceof FilterHttpRequest )
-      $url = Yii::app()->request->getCurrentFilterUrl();
-    else
-      $url = Yii::app()->controller->getCurrentUrl();
 
-    $menu = [];
-
-    $criteria = new CDbCriteria();
-    $criteria->compare('visible', 1);
-    $criteria->order = 'regular_expression ASC';
-
-    $urlMenuList = UrlMenu::model()->findAll($criteria);
-    foreach($urlMenuList as $urlMenu)
+    if( is_null($this->currentUrlMenu) )
     {
-      if( Utils::urlCompare($url, $urlMenu->pattern, $urlMenu->regular_expression) )
+      if( Yii::app()->request instanceof FilterHttpRequest )
+        $url = Yii::app()->request->getCurrentFilterUrl();
+      else
+        $url = Yii::app()->controller->getCurrentUrl();
+
+      $menu = [];
+
+      $criteria = new CDbCriteria();
+      $criteria->compare('visible', 1);
+      $criteria->order = 'regular_expression ASC';
+
+      $urlMenuList = UrlMenu::model()->findAll($criteria);
+      foreach($urlMenuList as $urlMenu)
       {
-        $menu = $urlMenu->createMenu();
-        break;
+        if( Utils::urlCompare($url, $urlMenu->pattern, $urlMenu->regular_expression) )
+        {
+          $menu = array_merge($menu, $urlMenu->createMenu());
+          //break;
+        }
       }
+
+      uasort($menu, SortingHelper::sortByPosition());
+
+      $this->currentUrlMenu = $menu;
     }
 
-    return $menu;
+    return $this->currentUrlMenu;
+  }
+
+  public function getTopMenuFromCurrentUrl()
+  {
+    return array_filter($this->getMenuFromCurrentUrl(), function ($item) {
+      return in_array($item->getProperty('location'), [UrlMenu::LOCATION_TOP, UrlMenu::LOCATION_TOP_BOTTOM]);
+    });
+  }
+
+  public function getBottomMenuFromCurrentUrl()
+  {
+    return array_filter($this->getMenuFromCurrentUrl(), function ($item) {
+      return in_array($item->getProperty('location'), [UrlMenu::LOCATION_BOTTOM, UrlMenu::LOCATION_TOP_BOTTOM]);
+    });
   }
 
   protected function buildImage($image, $default = '/i/sp.gif')

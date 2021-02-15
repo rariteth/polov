@@ -54,18 +54,6 @@
     <div class="catalogue-page__layout">
       <?php $this->renderPartial('filter/_filters', $_data_);?>
 
-        <?php /*
-        <div class="catalogue-page__tags tags-list">
-          <button class="item item--active">Жилые/Коммерческие помещения <i class="icon"></i></button>
-          <button class="item">Толщина 5.5 (11)</button>
-          <button class="item">Тёплый пол</button>
-          <button class="item">Влагостойкость</button>
-          <button class="item">Жилые/Коммерческие помещения</button>
-          <button class="item">Тёплый пол</button>
-          <button class="item">Влагостойкость</button>
-        </div>
-        */?>
-
         <?php if (true !== Arr::getValue($_data_, 'noProductList', false)) {?>
           <?php $this->widget(FListView::class, [
             'id' => 'product_list',

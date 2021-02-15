@@ -15,8 +15,8 @@ class BUrlMenu extends UrlMenu
   {
     return [
       ['pattern', 'required'],
-      ['pattern', 'unique'],
-      ['name', 'length', 'max' => 255],
+      //['pattern', 'unique'],
+      ['name, location', 'length', 'max' => 255],
       ['regular_expression, visible', 'numerical', 'integerOnly' => true]
     ];
   }
@@ -28,7 +28,8 @@ class BUrlMenu extends UrlMenu
       'pattern' => 'url/регулярка',
       'name' => 'Название',
       'regular_expression' => 'Регулягное выражение',
-      'visible' => 'Видимость'
+      'visible' => 'Видимость',
+      'location' => 'Расположение'
     ];
   }
 }

@@ -8,7 +8,7 @@ class MenuAssignmentModule extends Module
 {
   public $name = 'Меню разделов';
 
-  public $enabled = true;
+  public $enabled = false;
 
   public $controllerMap = [
     'menuAssignment' => MenuAssignmentController::class

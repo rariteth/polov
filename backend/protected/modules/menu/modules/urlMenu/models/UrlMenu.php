@@ -19,10 +19,24 @@ Yii::import('frontend.models.menu.facade.MenuElement');
  * @property string $name
  * @property integer $regular_expression
  * @property integer $position
+ * @property string $location
  * @property UrlMenuItem[] $items
  */
 class UrlMenu extends SActiveRecord
 {
+
+  const LOCATION_TOP = 'top';
+
+  const LOCATION_BOTTOM = 'bottom';
+
+  const LOCATION_TOP_BOTTOM = 'top/bottom';
+
+  public static $location = [
+    self::LOCATION_TOP => 'Вверху',
+    self::LOCATION_BOTTOM => 'Внизу',
+    self::LOCATION_TOP_BOTTOM => 'Вверху и внизу'
+  ];
+
   public function relations()
   {
     return [
@@ -30,13 +44,18 @@ class UrlMenu extends SActiveRecord
     ];
   }
 
+  /**
+   * @return MenuElement[]
+   */
   public function createMenu()
   {
     $menu = [];
 
     foreach($this->items as $item)
     {
-      $menu[] = MenuElement::createByMenuItem($item);
+      $menuElement = MenuElement::createByMenuItem($item);
+      $menuElement->setPropertyValue('location', $this->location);
+      $menu[] = $menuElement;
     }
 
     return $menu;

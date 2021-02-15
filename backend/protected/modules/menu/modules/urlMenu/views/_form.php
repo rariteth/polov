@@ -31,6 +31,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
     ]) ?>
   <?php } ?>
 
+  <?php echo $form->dropDownListRow($model, 'location', BUrlMenu::$location); ?>
+
   <?php echo $form->checkBoxRow($model, 'visible'); ?>
 
 </tbody>

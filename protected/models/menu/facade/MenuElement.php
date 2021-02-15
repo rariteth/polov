@@ -209,8 +209,8 @@ class MenuElement extends AbstractMenuElement implements IMenuElement, IProperty
   {
     foreach(Yii::app()->controller->activeUrl as $activeUrl)
     {
-      if( $activeUrl == $this->getUrl() )
-        return $activeUrl == $this->getUrl();
+      if( trim($activeUrl, '/') == trim($this->getUrl(), '/') )
+        return true;
     }
 
     return false;

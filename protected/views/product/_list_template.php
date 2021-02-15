@@ -8,6 +8,8 @@
  */
 ?>
 
+<?php $this->renderPartial('_tag_list', array_merge($_data_, ['menu' => $this->getMenuBuilder()->getTopMenuFromCurrentUrl()]));?>
+
   <?php if (!empty($vitrineTextTop)) {?>
     <div class="catalogue-page--text catalogue-page--text-top text-container">
       <?php echo $vitrineTextTop ?>
@@ -24,6 +26,8 @@
   <div class="catalogue-page--pager">
     {pager}
   </div>
+
+<?php $this->renderPartial('_tag_list', array_merge($_data_, ['menu' => $this->getMenuBuilder()->getBottomMenuFromCurrentUrl(), 'cssClass' => 'bottom-block']));?>
 
   <?php if (!empty($vitrineTextBottom)) {?>
     <div class="catalogue-page--text catalogue-page--text-bottom text-container">

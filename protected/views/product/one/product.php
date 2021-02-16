@@ -89,6 +89,7 @@
         <li><a href="#payment">Оплата</a></li>
         <li><a href="#laying">Укладка</a></li>
         <li><a href="#warranty">Гарантии</a></li>
+        <li><a href="#reviews">Отзывы <span>(12)</span></a></li>
       </ul>
 
       <div class="tabs-content">
@@ -170,6 +171,129 @@
           </div>
         </div>
 
+        <div class="tabs-panel mobile-spoiler js-spoiler" id="reviews">
+          <div class="mobile-spoiler__header js-toggle-spoiler">Отзывы <span>12</span><i class="icon"></i></div>
+          <div class="mobile-spoiler__body js-spoiler-body">
+            <div class="product-reviews">
+              <div class="product-reviews-form">
+                <button class="h3 big product-reviews-form-toggler js-toggle-reviews-form">
+                  Оставить отзыв <i class="icon"></i>
+                </button>
+                <script>
+                  document.addEventListener('DOMContentLoaded', function() {
+                    $('.js-toggle-reviews-form').click(function() {
+                      $(this).closest('.product-reviews-form').toggleClass('is-expanded');
+                    });
+                  });
+                </script>
+                <form class="form one-column-form" action="/" method="post">
+                  <div class="form-row">
+                    <div class="form-label">
+                      <label>Имя*</label>
+                    </div>
+                    <div class="form-field">
+                      <input class="inp" type="text">
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-label">
+                      <label>Плюсы</label>
+                    </div>
+                    <div class="form-field">
+                      <input class="inp" type="text">
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-label">
+                      <label>Минусы</label>
+                    </div>
+                    <div class="form-field">
+                      <input class="inp" type="text">
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-label">
+                      <label>Ваш комментарий</label>
+                    </div>
+                    <div class="form-field">
+                      <textarea class="textarea" rows="4"></textarea>
+                    </div>
+                  </div>
+                  <div class="form-submit">
+                    <input class="submit-button" type="submit" value="Отправить отзыв">
+                  </div>
+                </form>
+              </div>
+              <div class="product-reviews-content">
+                <div class="product-reviews-caption h3 big">Все отзывы</div>
+                <div class="product-reviews-list">
+                  <div class="item">
+                    <div class="item__header">
+                      <div class="item__name">Полов Пол Полыч</div>
+                      <div class="item__date">12.12.2021</div>
+                    </div>
+                    <div class="item__section">
+                      <div class="item__section-caption">Плюсы</div>
+                      <div class="item__section-text">
+                        <p>
+                          SPC пол Alpine Floor Гранд Секвойя ECO 11-1 Эвкалипт&nbsp;&mdash; полностью водонепроницаемое напольное покрытие с&nbsp;замковой системой соединения, а&nbsp;также с&nbsp;отличными акустическими и&nbsp;тепловыми свойствами. Замковая каменно-полимерная плитка плитка прочная и&nbsp;жесткая, что позволяет укладывать материал на&nbsp;неровное основание пола.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="item__section">
+                      <div class="item__section-caption">Минусы</div>
+                      <div class="item__section-text">
+                        <p>
+                          SPC пол Alpine Floor Гранд Секвойя ECO 11-1 Эвкалипт&nbsp;&mdash; полностью водонепроницаемое напольное покрытие с&nbsp;замковой системой соединения, а&nbsp;также с&nbsp;отличными акустическими и&nbsp;тепловыми свойствами. Замковая каменно-полимерная плитка плитка прочная и&nbsp;жесткая, что позволяет укладывать материал на&nbsp;неровное основание пола.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="item__section">
+                      <div class="item__section-caption">Комментарий</div>
+                      <div class="item__section-text">
+                        <p>
+                          SPC пол Alpine Floor Гранд Секвойя ECO 11-1 Эвкалипт&nbsp;&mdash; полностью водонепроницаемое напольное покрытие с&nbsp;замковой системой соединения, а&nbsp;также с&nbsp;отличными акустическими и&nbsp;тепловыми свойствами. Замковая каменно-полимерная плитка плитка прочная и&nbsp;жесткая, что позволяет укладывать материал на&nbsp;неровное основание пола.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="item__header">
+                      <div class="item__name">Полов Пол Полыч</div>
+                      <div class="item__date">12.12.2021</div>
+                    </div>
+                    <div class="item__section">
+                      <div class="item__section-caption">Плюсы</div>
+                      <div class="item__section-text">
+                        <p>
+                          SPC пол Alpine Floor Гранд Секвойя ECO 11-1 Эвкалипт&nbsp;&mdash; полностью водонепроницаемое напольное покрытие с&nbsp;замковой системой соединения, а&nbsp;также с&nbsp;отличными акустическими и&nbsp;тепловыми свойствами. Замковая каменно-полимерная плитка плитка прочная и&nbsp;жесткая, что позволяет укладывать материал на&nbsp;неровное основание пола.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="item__section">
+                      <div class="item__section-caption">Минусы</div>
+                      <div class="item__section-text">
+                        <p>
+                          SPC пол Alpine Floor Гранд Секвойя ECO 11-1 Эвкалипт&nbsp;&mdash; полностью водонепроницаемое напольное покрытие с&nbsp;замковой системой соединения, а&nbsp;также с&nbsp;отличными акустическими и&nbsp;тепловыми свойствами. Замковая каменно-полимерная плитка плитка прочная и&nbsp;жесткая, что позволяет укладывать материал на&nbsp;неровное основание пола.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="item__section">
+                      <div class="item__section-caption">Комментарий</div>
+                      <div class="item__section-text">
+                        <p>
+                          SPC пол Alpine Floor Гранд Секвойя ECO 11-1 Эвкалипт&nbsp;&mdash; полностью водонепроницаемое напольное покрытие с&nbsp;замковой системой соединения, а&nbsp;также с&nbsp;отличными акустическими и&nbsp;тепловыми свойствами. Замковая каменно-полимерная плитка плитка прочная и&nbsp;жесткая, что позволяет укладывать материал на&nbsp;неровное основание пола.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <button class="product-reviews-more-link">Показать ещё 10 отзывов</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
 
     </section>
@@ -216,6 +340,7 @@
         ?>
       </section>
     <?php }?>
+
   </div>
 </div>
 

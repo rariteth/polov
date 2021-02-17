@@ -27,7 +27,7 @@
     {pager}
   </div>
 
-<?php $this->renderPartial('_tag_list', array_merge($_data_, ['menu' => $this->getMenuBuilder()->getBottomMenuFromCurrentUrl(), 'cssClass' => 'bottom-block']));?>
+<?php $this->renderPartial('_tag_list', array_merge($_data_, ['menu' => $this->getMenuBuilder()->getBottomMenuFromCurrentUrl(), 'cssClass' => 'catalogue-page__tags--bottom']));?>
 
   <?php if (!empty($vitrineTextBottom)) {?>
     <div class="catalogue-page--text catalogue-page--text-bottom text-container">

@@ -76,6 +76,40 @@ $(function() {
   //   },
   // });
 
+  tippy.delegate('body', {
+    target: '.text-hint, .hint-anchor',
+    appendTo: () => document.body,
+    trigger: 'click',
+    content: (reference) => $(reference).find('.text-hint__content').clone().html(),
+    allowHTML: true,
+    interactive: true,
+    touch: false,
+    onTrigger(instance, event) {
+      event.stopPropagation();
+    },
+    onUntrigger(instance, event) {
+      event.stopPropagation();
+    },
+    popperOptions: {
+      strategy: 'fixed',
+      modifiers: [
+        {
+          name: 'flip',
+          options: {
+            fallbackPlacements: ['bottom', 'right'],
+          },
+        },
+        {
+          name: 'preventOverflow',
+          options: {
+            altAxis: true,
+            tether: false,
+          },
+        },
+      ],
+    },
+  });
+
   // $(document).tooltip({
   //   items: '.hint-anchor',
   //   position: { my: 'left top', at: 'right top', collision: 'flipfit' },
@@ -89,28 +123,15 @@ $(function() {
   //   },
   // });
 
-  $(document).tooltip({
-    items: '.hint-anchor',
-    position: { my: 'left top', at: 'right top', collision: 'flipfit' },
-    classes: {
-      'ui-tooltip': 'hint-content'
-    },
-    content: function() {
-      const $element = $(this);
-      const $content = $element.find('.hint-content').clone().html();
-      return $content;
-    },
-  });
+  // if (IS_TOUCH_DEVICE) {
+  //   $(document).tooltip('disable');
+  // }
 
-  if (IS_TOUCH_DEVICE) {
-    $(document).tooltip('disable');
-  }
-
-  $(window).resize(function() {
-    if (window.matchMedia('(pointer: coarse)').matches) {
-      $(document).tooltip('disable');
-    } else {
-      $(document).tooltip('enable');
-    }
-  });
+  // $(window).resize(function() {
+  //   if (window.matchMedia('(pointer: coarse)').matches) {
+  //     $(document).tooltip('disable');
+  //   } else {
+  //     $(document).tooltip('enable');
+  //   }
+  // });
 });

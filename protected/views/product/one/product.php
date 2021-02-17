@@ -8,6 +8,8 @@
  * @var FArrayDataProvider $viewedProductsDataProvider
  * @var FArrayDataProvider $giftsDataProvider
  * @var array $_data_
+ * @var FForm $reviewsForm
+ * @var CDataProvider $reviewsDataProvider
  */
 ?>
 
@@ -89,6 +91,11 @@
         <li><a href="#payment">Оплата</a></li>
         <li><a href="#laying">Укладка</a></li>
         <li><a href="#warranty">Гарантии</a></li>
+        <?php if( $reviewsDataProvider->totalItemCount) {?>
+          <li><a href="#reviews">Отзывы <span>(<?php echo $reviewsDataProvider->totalItemCount;?>)</span></a></li>
+        <?php } else {?>
+          <li><a href="#reviews">Отзывы</a></li>
+        <?php }?>
       </ul>
 
       <div class="tabs-content">
@@ -170,6 +177,52 @@
           </div>
         </div>
 
+        <div class="tabs-panel mobile-spoiler js-spoiler" id="reviews">
+          <?php if( $reviewsDataProvider->totalItemCount) {?>
+            <div class="mobile-spoiler__header js-toggle-spoiler">Отзывы <span><?php echo $reviewsDataProvider->totalItemCount;?></span><i class="icon"></i></div>
+          <?php } else {?>
+            <div class="mobile-spoiler__header js-toggle-spoiler">Отзывы<i class="icon"></i></div>
+          <?php }?>
+          <div class="mobile-spoiler__body js-spoiler-body">
+            <div class="product-reviews">
+              <div class="product-reviews-form">
+                <button class="h3 big product-reviews-form-toggler js-toggle-reviews-form">
+                  Оставить отзыв <i class="icon"></i>
+                </button>
+                <script>
+                  document.addEventListener('DOMContentLoaded', function() {
+                    $('.js-toggle-reviews-form').click(function() {
+                      $(this).closest('.product-reviews-form').toggleClass('is-expanded');
+                    });
+                  });
+                </script>
+                <?php echo $reviewsForm->render();?>
+
+              </div>
+
+              <?php if(  $reviewsDataProvider->totalItemCount ) {?>
+              <div class="product-reviews-content">
+                <div class="product-reviews-caption h3 big">Все отзывы</div>
+                <?php $listView = $this->widget(FListView::class, [
+                    'id' => 'review_list',
+                    'dataProvider' => $reviewsDataProvider,
+                    'itemView' => '/review/_product_review',
+                    //'template' => '{items}{pager}',
+                    'template' => '{items}',
+                    'htmlOptions' => array('class' => 'product-reviews-list'),
+                    'itemsCssClass' => 'list-view',
+                    'pagerCssClass' => 'pager',
+                    'enableHistory' => false,
+                  //  'ajaxType' => 'POST',
+                  //  'ajaxUpdate' => 'review_list',
+                    ]); ?>
+<?php /*                <button class="product-reviews-more-link">Показать ещё 10 отзывов</button>*/ ?>
+              </div>
+              <?php }?>
+            </div>
+          </div>
+        </div>
+
       </div>
 
     </section>
@@ -216,6 +269,7 @@
         ?>
       </section>
     <?php }?>
+
   </div>
 </div>
 

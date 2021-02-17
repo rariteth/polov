@@ -4,6 +4,7 @@ use argilla\core\jsonLd\AggregateOffer;
 use argilla\core\jsonLd\Jsonld;
 use argilla\filter\components\FilterAfterApplyEvent;
 use argilla\filter\components\FilterApplyEvent;
+use argilla\modules\review\components\ReviewService;
 
 Yii::import('frontend.models.product.components.HeaderManager');
 
@@ -294,7 +295,7 @@ class ProductController extends FController
     $productModel->setFeatureForMy();
 
     $relatedByExpense = new \site\components\RelatedByExpense();
-
+    $reviewService = new ReviewService();
     $data = array(
       'model' => $productModel,
       'publicationsDataProvider' => $publicationsDataProvider,
@@ -302,7 +303,9 @@ class ProductController extends FController
       'relatedDataProvider' => $productModel->getRelatedProducts(12),
       'viewedProductsDataProvider' => $viewedProductsDataProvider,
       'giftsDataProvider' => \argilla\modules\gift\components\GiftManager::getInstance()->getGiftsDataProviderByProductId($productModel->id),
-      'showRelatedByExpose' => $relatedByExpense->hasRelated($productModel)
+      'showRelatedByExpose' => $relatedByExpense->hasRelated($productModel),
+      'reviewsForm' => $reviewService->createForm($productModel),
+      'reviewsDataProvider' => $reviewService->getDataProvider($productModel)
       // 'relatedGroupList' => $productModel->getGroupedRelatedProducts(),
     );
 

@@ -187,6 +187,13 @@
     }
   }
 
+  @media $not-touch-device {
+    .text-hint.is-hovered .text-hint__content,
+    .hint-anchor.is-hovered .hint-content {
+      display: block;
+    }
+  }
+
   .tags-list {
     display: flex;
     flex-wrap: wrap;

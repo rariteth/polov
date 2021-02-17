@@ -1,11 +1,11 @@
 <?php
 return [
-  'class' => 'form one-column-form responses-section__form',
+  'class' => 'form one-column-form',
 
-  'elementsLayout' => '<div class="form-row"><div class="form-field">{input}{error}{hint}</div></div>',
+  'elementsLayout' => '<div class="form-row"><div class="form-label">{label}</div><div class="form-field">{input}{error}{hint}</div></div>',
 
   'elements' => [
-    'rating' => [
+/*    'rating' => [
       'layout' => '<div class="form-row form-row--rating">
           <div class="form-label">
             <label>Ваша оценка</label>
@@ -23,30 +23,37 @@ return [
         </div>',
       'type' => 'text',
       'style' => 'display: none'
+    ],*/
+
+    'author_name' => [
+      'type' => 'text',
+      'label' => 'Имя'
+      //'placeholder' => 'Имя',
     ],
+
     'text_positive' => [
       'type' => 'textarea',
-      'placeholder' => '+ Плюсы',
-      'rows' => 4
+      'label' => 'Плюсы'
+      //'placeholder' => '+ Плюсы',
+      //'rows' => 4
     ],
     'text_negative' => [
       'type' => 'textarea',
-      'placeholder' => '- Минусы',
-      'rows' => 4
+      'label' => 'Минусы'
+      //'placeholder' => '- Минусы',
+      //'rows' => 4
     ],
     'text' => [
       'type' => 'textarea',
-      'placeholder' => 'Комментарий',
-      'rows' => 6
+      'label' => 'Ваш комментарий',
+      //'placeholder' => 'Комментарий',
+      'rows' => 4
     ],
-    'author_name' => [
-      'type' => 'text',
-      'placeholder' => 'Имя',
-    ],
-    'author_email' => [
+
+/*    'author_email' => [
       'type' => 'text',
       'placeholder' => 'Email',
-    ],
+    ],*/
     'model'=> ['type' => 'hidden'],
     'model_id'=> ['type' => 'hidden'],
     //'url' => ['type' => 'hidden']
@@ -56,7 +63,7 @@ return [
     'submit' => [
       'type' => 'htmlButton',
       'class' => 'submit-button',
-      'label' => 'Отправить'
+      'label' => 'Отправить отзыв'
     ]
   ],
 ];

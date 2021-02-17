@@ -71,12 +71,13 @@ class Product extends JsonLdElement implements JsonLdElementInterface
 
   /**
    * @param mixed $description
+   * @param bool $stripTags
    *
    * @return Product
    */
-  public function setDescription($description)
+  public function setDescription($description, $stripTags = true)
   {
-    $this->description = $description;
+    $this->description = $stripTags ? strip_tags($description) : $description;
 
     return $this;
   }

@@ -77,7 +77,7 @@ class SeoBehavior extends CBehavior
       $this->ogTags['og:image'] = $image;
 
     if( $description )
-      $this->ogTags['og:description'] = Utils::stripText($description, $descriptionMaxLength);
+      $this->ogTags['og:description'] = Utils::stripText(strip_tags($description), $descriptionMaxLength);
   }
 
   protected function setTwitterShare($title, $image = null, $description = null, $descriptionMaxLength = 200)
@@ -91,7 +91,7 @@ class SeoBehavior extends CBehavior
       $this->ogTags['twitter:image:src'] = $image;
 
     if( $description )
-      $this->ogTags['twitter:description'] = Utils::stripText($description, $descriptionMaxLength);
+      $this->ogTags['twitter:description'] = Utils::stripText(strip_tags($description), $descriptionMaxLength);
 
     //<meta name="twitter:creator" content="@...">
   }

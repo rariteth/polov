@@ -1346,17 +1346,21 @@
 
 .product-reviews {
   background: url(/i/reviews-bg.png) no-repeat 100% 0;
+  min-height: 480px;
 
   @media $notebook {
     background-size: 30% auto;
+    min-height: 26vw;
   }
 
   @media $small-notebook {
     background-size: 20% auto;
+    min-height: 18vw;
   }
 
   +media-lt(1100px) {
     background: none;
+    min-height: 0;
   }
 }
 

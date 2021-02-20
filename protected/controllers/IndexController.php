@@ -16,11 +16,6 @@ class IndexController extends FController
 {
   public function actionIndex()
   {
-/*    $s = new \argilla\modules\productExportImport\ProductExportImportService();
-    //$header = $s->export();
-    $s->import();
-    die();*/
-
     $bannerList = new BannerList(Banner::model()->active()->getByLocationAll('main_banner'));
     $bannerSolutionsList = new BannerList(Banner::model()->active()->getByLocationAll('main_solutions'));
 

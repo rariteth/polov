@@ -6,9 +6,25 @@ class CsvBuilder
 {
   private $config;
 
+  protected $filePointer;
+
+  protected $filePermission = 0664;
+
   public function __construct(CsvConfig $config)
   {
     $this->config = $config;
+  }
+
+  /**
+   * @param int $filePermission
+   *
+   * @return CsvBuilder
+   */
+  public function setFilePermission(int $filePermission): CsvBuilder
+  {
+    $this->filePermission = $filePermission;
+
+    return $this;
   }
 
   public function create($replaceIfExists = true)
@@ -23,15 +39,22 @@ class CsvBuilder
       unlink($this->config->getFilePath());
     }
 
-    file_put_contents($this->config->getFilePath(), '', FILE_APPEND | LOCK_EX);
+    $this->filePointer = fopen($this->config->getFilePath(), 'w', true);
   }
 
   public function writePartData($data)
   {
-    $csv = array_map(function($item) {
-      return implode( $this->config->getDelimiter(), $item)."\n";
-    }, $data);
+    array_walk($data, function ($item) {
+      fputcsv($this->filePointer, $item, $this->config->getDelimiter(), $this->config->getEnclosure(), $this->config->getEscape());
+    });
+  }
 
-    file_put_contents($this->config->getFilePath(), $csv, FILE_APPEND | LOCK_EX);
+  public function __destruct()
+  {
+    if( $this->filePointer )
+    {
+      fclose($this->filePointer);
+      chmod($this->config->getFilePath(), $this->filePermission);
+    }
   }
 }

@@ -17,12 +17,12 @@ class CsvStreamIterator implements Iterator, Countable
 
   protected $rowCount;
 
-  private $endOfFile;
+  protected $endOfFile;
 
   /**
    * @var CsvConfig
    */
-  private $config;
+  protected $config;
 
   /**
    * CsvStreamIterator constructor.
@@ -108,6 +108,11 @@ class CsvStreamIterator implements Iterator, Countable
       $this->closeFile();
     }
 
+    return $this->createRow($row);
+  }
+
+  protected function createRow($row)
+  {
     return $row;
   }
 

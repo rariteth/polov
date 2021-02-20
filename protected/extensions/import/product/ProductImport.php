@@ -41,7 +41,7 @@ class ProductImport
   protected function readFile($filePath)
   {
     $csvConfig = new CsvConfig();
-    $csvConfig->setDelimiter(',');
+    $csvConfig->setDelimiter(';');
     $csvConfig->setFilePath($filePath);
     $csvConfig->setEnclosure('"');
 

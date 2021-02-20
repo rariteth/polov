@@ -103,7 +103,6 @@ class ProductRepository implements IRepository
     $insertor = $this->dao->createInsertor();
     $productData = $this->extractProductsData($products);
     $insertor->setAttributesList($productData);
-    
     $insertor->save(true);
   }
   

@@ -1,109 +1,114 @@
 <?php
-/**
- * @author Alexey Tatarinov <tatarinov@shogo.ru>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2018 Shogo
- * @license http://argilla.ru/LICENSE
- */
 
 namespace argilla\modules\productExportImport\components;
 
-use argilla\core\command\ICommand;
-use argilla\core\reader\Bundle;
-use argilla\import\component\data\DataValidator;
-use argilla\import\component\IHandler;
-use argilla\import\component\IFilter;
+use argilla\modules\productExportImport\components\data\Row;
+use argilla\modules\productExportImport\components\data\RowsList;
 
 class DataManager
 {
-  /**
-   * @var DataValidator
-   */
-  private $validator;
+  protected $handlers = [];
 
-  /**
-   * @var IFilter[]
-   */
-  private $filers = [];
+  protected $flushSize = 100;
 
-  /**
-   * @var IHandler[]
-   */
-  private $handlers = [];
+  protected $counter;
 
-  public function __construct()
+  /** @var RowsList */
+  protected $rowsList;
+
+  protected $columnConfig;
+
+  public function __construct(ColumnConfig $columnConfig)
   {
-    $this->validator = new DataValidator();
+    $this->columnConfig = $columnConfig;
   }
 
-  public function addFilter(IFilter $filter)
+  /**
+   * @param int $flushSize
+   *
+   * @return DataManager
+   */
+  public function setFlushSize(int $flushSize): DataManager
   {
-    $this->filers[] = $filter;
+    $this->flushSize = $flushSize;
+
+    return $this;
   }
 
-  public function addHandler(IHandler $handler)
+  public function addHandler($handler)
   {
     $this->handlers[] = $handler;
   }
 
-
   public function process($iterator)
   {
-    foreach($iterator as $item)
+    $this->setStart();
+
+    foreach($iterator as $index => $row)
     {
-      $e = 4;
-    }
+      if( !is_array($row) )
+        break;
 
-/*    $preparedBundle = new Bundle();
-
-    foreach($bundle->getItems() as $item)
-    {
-      $item = $this->defaultClear($item);
-
-      if( $filteredItem = $this->applyFilters($item) )
+      if( $index == 0 )
       {
-        $preparedBundle->addItem($filteredItem);
+        $this->rowsList->setHeaderConfig(new HeaderConfig($this->columnConfig, $row));
+        continue;
       }
+
+      $this->setDataRow($row, $index);
+      $this->setFlush();
     }
 
-    return $this->applyHandlers($preparedBundle);*/
+    $this->setEnd();
   }
 
-  protected function applyFilters($item)
+  protected function setStart()
   {
-    foreach($this->filers as $filer)
-    {
-      if( !is_null($item) )
-        $item = $filer->filterItem($item);
-    }
-
-    return $item;
-  }
-
-  /**
-   * @param Bundle $bundle
-   *
-   * @return ICommand[]
-   */
-  protected function applyHandlers(Bundle $bundle)
-  {
-    $commandList = [];
+    $this->rowsList = new RowsList();
 
     foreach($this->handlers as $handler)
     {
-      $commandList = array_merge($commandList, $handler->createCommandList($bundle));
+      $handler->start();
     }
-
-    return $commandList;
   }
 
-  protected function defaultClear($items)
+  protected function setDataRow($rowData, $index)
   {
-    if( !is_array($items) )
-      return $items;
+    $row = new Row($index);
 
-    return array_map(function ($item) {
-      return is_array($item) ? $item : $this->validator->clear($item);
-    }, $items);
+    foreach($rowData as $columnIndex => $cellValue)
+    {
+      $row->createCell($cellValue, $columnIndex);
+    }
+
+    foreach($this->handlers as $handler)
+    {
+      $handler->handle($row);
+    }
+    $this->rowsList->add($row);
+  }
+
+  protected function setEnd()
+  {
+    $this->setFlush(true);
+    foreach($this->handlers as $handler)
+    {
+      $handler->end();
+    }
+    $this->rowsList->clear();
+  }
+
+  protected function setFlush($end = false)
+  {
+    if( $this->counter == $this->flushSize || $end)
+    {
+      foreach($this->handlers as $handler)
+      {
+        $handler->flush($this->rowsList);
+      }
+      $this->rowsList->clear();
+      return;
+    }
+    $this->counter++;
   }
 }

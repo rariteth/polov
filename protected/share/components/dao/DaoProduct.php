@@ -26,6 +26,11 @@ class DaoProduct extends AbstractDao
     return new ManyRecordInserter(self::PRODUCT_TABLE, $chunk, $mode);
   }
 
+  public function createProductIterator($criteria = null, $chunkSize = 1000): SqlIterator
+  {
+    return parent::createTemplateIterator(self::PRODUCT_TABLE, $criteria, $chunkSize);
+  }
+
   public function getProductByAttributes($attributes)
   {
     $criteria = $this->createCriteriaByAttributes($attributes);

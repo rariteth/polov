@@ -30,7 +30,7 @@ class HeaderConfig
 
   protected function configure($csvHeader)
   {
-    $columns = $this->columnConfig->getFullConfig();
+    $columns = $this->columnConfig->getFullHeaderItems();
     foreach($csvHeader as $columnIndex => $item)
     {
       $index = array_search($item, $columns);

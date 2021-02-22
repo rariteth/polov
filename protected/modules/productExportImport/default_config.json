@@ -7,7 +7,11 @@
           "table" : "product_currency",
           "allow_add_new" : false
           },
-        "product_unit": {
+        "unit": {
+          "table" : "product_unit",
+          "allow_add_new" : true
+        },
+        "unit_in_pack": {
           "table" : "product_unit",
           "allow_add_new" : true
         }
@@ -26,8 +30,14 @@
         "product_id"
       ]
     },
-    "product_param": {
+    "product_param_name": {
       "enabled": true,
+      "default_variants_delimiter": ",",
+      "fields_options": {
+        "unit": {
+          "variants_delimiter": ","
+        }
+      },
       "exclude_parameters": [
 
       ]

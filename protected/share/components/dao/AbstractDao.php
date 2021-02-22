@@ -30,6 +30,22 @@ class AbstractDao
   }
 
   /**
+   * @param $table
+   * @param CDbCriteria $criteria
+   * @param int $chunkSize
+   *
+   * @return SqlIterator
+   */
+  protected function createTemplateIterator($table, $criteria = null, $chunkSize = 1000): SqlIterator
+  {
+    $criteria = is_null($criteria) ? new CDbCriteria() : $criteria;
+
+    $iterator = new SqlIterator($criteria, $table, $chunkSize, $this->dbConnection);
+
+    return $iterator;
+  }
+
+  /**
    * @param array $array
    * @param string $index
    *

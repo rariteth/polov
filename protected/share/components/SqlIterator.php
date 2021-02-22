@@ -11,6 +11,8 @@ class SqlIterator extends CDataProviderIterator
 {
   public $primaryKey = 'id';
 
+  public $customData = [];
+
   private $keys = array();
 
   public function __construct(CDbCriteria $criteria, $table, $chunkSize, CDbConnection $dbConnection = null)

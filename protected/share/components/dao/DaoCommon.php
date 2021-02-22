@@ -70,11 +70,7 @@ class DaoCommon extends AbstractDao
    */
   public function createIterator($criteria = null, $chunkSize = 1000)
   {
-    $criteria = is_null($criteria) ? new CDbCriteria() : $criteria;
-
-    $iterator = new SqlIterator($criteria, $this->table, $chunkSize, $this->dbConnection);
-
-    return $iterator;
+    return parent::createTemplateIterator($this->table, $criteria, $chunkSize);
   }
 
   /**

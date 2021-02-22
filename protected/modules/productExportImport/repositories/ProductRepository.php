@@ -48,6 +48,14 @@ class ProductRepository implements ImportRepository
     $this->update($dataList);
   }
 
+  public function createIterator(CDbCriteria $criteria = null, $chunkSize = 1000): \SqlIterator
+  {
+    if(is_null($criteria))
+      $criteria = new CDbCriteria();
+
+    return $this->dao->createProductIterator($criteria, $chunkSize);
+  }
+
   protected function createRecordsWithOnlyIds($dataList)
   {
     $insertor = $this->dao->createInsertor();

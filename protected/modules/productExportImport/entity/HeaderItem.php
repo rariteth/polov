@@ -19,6 +19,8 @@ class HeaderItem
 
   protected $relatedFields;
 
+  protected $delimiter;
+
   public function __construct($fieldName, $table, $label)
   {
     $this->fieldName = $fieldName;
@@ -79,6 +81,11 @@ class HeaderItem
     return $this->relatedFields;
   }
 
+  public function getRelatedField($fieldName)
+  {
+    return isset($this->relatedFields[$fieldName]) ? $this->relatedFields[$fieldName] : null;
+  }
+
   /**
    * @param RelatedField $relatedField
    *
@@ -86,7 +93,27 @@ class HeaderItem
    */
   public function addRelatedField(RelatedField $relatedField)
   {
-    $this->relatedFields[$relatedField->getFieldName()] = $relatedField;
+    $this->relatedFields[$relatedField->getRelatedFieldName()] = $relatedField;
+
+    return $this;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getDelimiter()
+  {
+    return $this->delimiter;
+  }
+
+  /**
+   * @param mixed $delimiter
+   *
+   * @return HeaderItem
+   */
+  public function setDelimiter($delimiter)
+  {
+    $this->delimiter = $delimiter;
 
     return $this;
   }

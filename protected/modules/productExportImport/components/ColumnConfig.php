@@ -4,6 +4,7 @@ namespace argilla\modules\productExportImport\components;
 
 use argilla\modules\productExportImport\components\data\RelatedField;
 use argilla\modules\productExportImport\entity\HeaderItem;
+use argilla\modules\productExportImport\repositories\ParameterRepository;
 use Arr;
 use CDbCriteria;
 use DaoParameter;
@@ -15,14 +16,17 @@ class ColumnConfig
 
   protected $sectionsConfig;
 
+  protected $parameterRepository;
+
   public function __construct()
   {
     $this->schema = Yii::app()->db->schema;
     $moduleConfig = Yii::app()->getModule('productExportImport')->getConfig();
     $this->sectionsConfig = $moduleConfig->getProperty("sections");
+    $this->parameterRepository = new ParameterRepository();
   }
 
-  public function getFullConfig()
+  public function getFullHeaderItems()
   {
     static $mergedFields;
 
@@ -57,12 +61,12 @@ class ColumnConfig
 
   public function getParametersHeaderItems()
   {
-    return $this->filterHeaderItemsByTable('product_params');
+    return $this->filterHeaderItemsByTable('product_param_name');
   }
 
   protected function filterHeaderItemsByTable($table)
   {
-    return array_filter($this->getFullConfig(), function (HeaderItem $headerItem) use($table) {
+    return array_filter($this->getFullHeaderItems(), function (HeaderItem $headerItem) use($table) {
       return $headerItem->getTable() == $table;
     });
   }
@@ -91,12 +95,12 @@ class ColumnConfig
 
   protected function getParametersFields()
   {
-    $table = 'product_param';
+    $table = 'product_param_name';
 
     if( !$this->sectionsConfig[$table]['enabled'] )
       return [];
 
-    return $this->getParameterFields($this->sectionsConfig[$table]['exclude_parameters']);
+    return $this->getParameterFields($table, $this->sectionsConfig[$table]);
   }
 
   protected function getTableFields($tableName, $config)
@@ -117,23 +121,24 @@ class ColumnConfig
     }, $filteredFields);
   }
 
-  protected function getParameterFields($excludeParametersIdList = [])
+  protected function getParameterFields($tableName, $config)
   {
-    $daoParameter = new DaoParameter();
-    $criteria = new CDbCriteria();
-    $criteria->addCondition('parent > 1');
-    $criteria->addCondition('visible = 1');
-    $criteria->order = 'IF(position=0, 1, 0), position ASC';
-    $parameterNames = $daoParameter->getParametersNameByCriteria($criteria);
+    $parameterNamesList = $this->parameterRepository->getParametersNameList();
 
-    $tableName = 'product_param_name';
+    $excludeParametersIdList = Arr::get($config, 'exclude_parameters', []);
+    $fieldsOptions = Arr::get($config, 'fields_options', []);
+    $defaultVariantsDelimiter = Arr::get($config, 'default_valiant_delimiter', ",");
 
-    $filteredFields = array_filter($parameterNames, function ($item) use ($excludeParametersIdList) {
+    $filteredFields = array_filter($parameterNamesList, function ($item) use ($excludeParametersIdList) {
       return !in_array($item, $excludeParametersIdList);
     });
 
-    return array_map(function ($item) use($tableName) {
-      return new HeaderItem($item['id'], $tableName, $item['name']);
+    return array_map(function ($item) use($tableName, $defaultVariantsDelimiter, $fieldsOptions) {
+      $headerItem = new HeaderItem($item['id'], $tableName, $item['name']);
+      $options = Arr::get($fieldsOptions, $item, []);
+      $delimiter = Arr::get($options, "variants_delimiter", $defaultVariantsDelimiter);
+      $headerItem->setDelimiter($delimiter);
+      return $headerItem;
     }, $filteredFields);
   }
 }

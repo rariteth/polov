@@ -39,7 +39,7 @@ class DataHelper
 
   public function getRelatedData($table): array
   {
-    $daoCommon = new \DaoCommon("{{'.$table.'}}");
+    $daoCommon = new \DaoCommon("{{".$table."}}");
     return Arr::indexBy($daoCommon->getAll(), 'id');
   }
 }

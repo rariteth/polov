@@ -2,26 +2,32 @@
 
 namespace argilla\modules\productExportImport\components\data;
 
+use argilla\modules\productExportImport\components\data\DataHelper;
+use Arr;
+
 class RelatedField
 {
-  protected $fieldName;
+  protected $relatedFieldName;
 
   protected $table;
 
   protected $allowAddNew = false;
 
+  protected $dataHelper;
+
   /**
    * RelatedField constructor.
    *
-   * @param $fieldName
+   * @param $relatedFieldName
    * @param $table
    * @param bool $allowAddNew
    */
-  public function __construct($fieldName, $table, bool $allowAddNew)
+  public function __construct($relatedFieldName, $table, bool $allowAddNew)
   {
-    $this->fieldName = $fieldName;
+    $this->relatedFieldName = $relatedFieldName;
     $this->table = $table;
     $this->allowAddNew = $allowAddNew;
+    $this->dataHelper = new DataHelper();
   }
 
   /**
@@ -43,9 +49,24 @@ class RelatedField
   /**
    * @return mixed
    */
-  public function getFieldName()
+  public function getRelatedFieldName()
   {
-    return $this->fieldName;
+    return $this->relatedFieldName;
+  }
+
+  public function getValue($fieldPrimaryKeyValue, $primaryKey = 'id', $fieldName = 'name')
+  {
+    return Arr::get($this->getRelatedData($primaryKey), $fieldPrimaryKeyValue, [$fieldName => ''])[$fieldName];
+  }
+
+  protected function getRelatedData($primaryKey): array
+  {
+    static $data;
+
+    if( !isset($data[$this->table]) )
+      $data[$this->table] = Arr::indexBy($this->dataHelper->getRelatedData($this->getTable()), $primaryKey);
+
+    return $data[$this->table];
   }
 
 }

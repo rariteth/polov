@@ -9,7 +9,14 @@
     <div class="footer__content">
       <div class="footer__column footer__column--address">
         <div class="footer__address">
-          <?php echo ViewHelper::contact()->address;?>
+          <div class="footer__address-caption">Магазин-салон и пункт самовывоза:</div>
+          <p>
+            Москва, Дорогобужская&nbsp;14, корпус&nbsp;1, подъезд&nbsp;7, проходная Мосточлегмаш.
+          </p>
+          <p>
+            МО, Одинцово, Маковского&nbsp;20
+          </p>
+          <?php // echo ViewHelper::contact()->address;?>
         </div>
         <div class="footer__phones">
           <?php $phones = ViewHelper::phones(); ?>
@@ -56,6 +63,14 @@
     <div class="footer__copyright">
       <div class="footer__copyright-item footer__copyright-item--company">
         <?php echo $this->getCopyright('copyright');?>
+      </div>
+      <div class="footer__copyright-item footer__copyright-item--requisites">
+        ООО &laquo;АйТи Олимп&raquo;<br>
+        Юридический адрес: 143006, МО, Одинцово, Маковского&nbsp;20
+      </div>
+      <div class="footer__copyright-item footer__copyright-item--requisites nowrap">
+        ОГРН 1125032007847<br>
+        ИНН/КПП 5032256149/503201001
       </div>
       <div class="footer__copyright-item footer__copyright-item--dev">
         <?php echo $this->getCopyright('shogo');?>

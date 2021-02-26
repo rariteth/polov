@@ -87,7 +87,7 @@ $('.js-toggle-header-menu').click(function(e) {
 
       if ($target.closest($parent).length || $target.hasClass('js-toggle-header-menu')) {
         e.stopPropagation();
-        return false;
+        return;
       }
 
       $parent.removeClass(opened_class);

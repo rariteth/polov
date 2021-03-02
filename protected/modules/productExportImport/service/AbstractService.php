@@ -12,6 +12,8 @@ abstract class AbstractService
 
   protected $columnConfig;
 
+  protected $path = 'f/csv';
+
   public function __construct()
   {
     $this->columnConfig = new ColumnConfig();
@@ -20,6 +22,14 @@ abstract class AbstractService
   public function setFile($file)
   {
     $this->file = $file;
+  }
+
+  /**
+   * @param string $path
+   */
+  public function setPath(string $path)
+  {
+    $this->path = $path;
   }
 
   protected function getCsvConfig()
@@ -31,6 +41,6 @@ abstract class AbstractService
 
   public function getImportFilePath()
   {
-    return GlobalConfig::instance()->rootPath.'/f/csv/'.$this->file.'.csv';
+    return GlobalConfig::instance()->rootPath.'/'.trim($this->path, '/').'/'.$this->file.'.csv';
   }
 }

@@ -114,7 +114,7 @@ class BFilterManager
     $this->associationManager->deleteAssociation($filter->source, $filter->source_id, $filter->destination);
   }
 
-  public function getProductIdListBySourceModel(CActiveRecord $sourceModel)
+  public function getProductIdListBySourceModel(CModel $sourceModel)
   {
     $sourceModelName = get_class($sourceModel);
     $sourceId = $sourceModel->primaryKey;

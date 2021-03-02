@@ -25,6 +25,8 @@ class BFilterGridWidget extends CWidget
 
   public $trHtmlOptions = [];
 
+  public $grid;
+
   private $filterList;
 
   public function init()
@@ -86,7 +88,7 @@ class BFilterGridWidget extends CWidget
 
     $state = Yii::app()->controller->popup;
     Yii::app()->controller->popup = false;
-    $grid = $this->controller->widget('BGridView', [
+    $this->grid = $this->controller->widget('BGridView', [
       'dataProvider' => new CArrayDataProvider($this->filterList, ['pagination' => false]),
       'template' => "<div class='navbar'>{buttons}</div>\n{items}\n{pager}\n{scripts}",
       'filter' => $this->model,

@@ -18,17 +18,32 @@ class ExportService extends AbstractService
 
   protected $productRepository;
 
+  protected $exportCriteria;
+
   public function __construct()
   {
     parent::__construct();
 
     $this->parameterRepository = new ParameterRepository();
     $this->productRepository = new ProductRepository();
+    $this->exportCriteria = new CDbCriteria();
   }
+
+  /**
+   * @param mixed $exportCriteria
+   *
+   * @return ExportService
+   */
+  public function setExportCriteria(CDbCriteria $exportCriteria)
+  {
+    $this->exportCriteria = $exportCriteria;
+
+    return $this;
+  }
+
 
   public function export()
   {
-    $this->file = 'exp';
     $iterator = $this->createIterator();
     $this->createCsv($iterator);
   }
@@ -56,7 +71,7 @@ class ExportService extends AbstractService
 
   protected function createIterator()
   {
-    $criteria = new CDbCriteria();
+    $criteria = $this->exportCriteria;
     $headerItems = $this->columnConfig->getProductsHeaderItems();
     $criteria->select = array_map(function (HeaderItem $headerItem) {
       return $headerItem->getFieldName();
@@ -213,7 +228,6 @@ class ExportService extends AbstractService
         //проеверить есть ли символ разделителя в значениях исли есть, выдать ошибку или предупрежление в лог
         if($valueList = Arr::get($productParams, $headerItem->getFieldName()))
           $row[$headerItem->getColumnIndex()] = implode($headerItem->getDelimiter(), $valueList);
-
 
       });
     });

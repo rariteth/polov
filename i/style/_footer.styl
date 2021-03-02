@@ -30,14 +30,23 @@
 
 .footer__address {
   font-size: 1.6rem;
+  max-width: 430px;
 
-  @media $small-mobile {
+  @media $handheld {
     font-size: 1.4rem;
+    max-width: 300px;
   }
 
   p + p {
     margin-top: 1.25em;
   }
+}
+
+.footer__address-caption {
+  font-size: 1.3rem;
+  font-weight: $bold;
+  color: #ffe9d4;
+  margin-bottom: 1em;
 }
 
 .footer__phones {
@@ -74,7 +83,7 @@
 .footer__socials {
   display: flex;
   align-items: center;
-  margin-top: 4em;
+  margin-top: 2em;
 
   @media $small-mobile {
     justify-content: space-between;
@@ -172,7 +181,7 @@
 .footer__copyright {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-self: flex-start;
   padding-top: 30px;
   padding-bottom: 37px;
   font-size: 1.2rem;
@@ -205,6 +214,14 @@
 
 .footer__copyright-item--company {
   font-size: 1.1rem;
+
+  @media $handheld {
+    font-size: .9rem;
+  }
+
+  @media $small-mobile {
+    font-size: 1.1rem;
+  }
 }
 
 .footer__copyright-item--dev {
@@ -223,10 +240,36 @@
   }
 }
 
+.footer__copyright-item--requisites {
+  font-size: 1rem;
+  padding: 0 2vw;
+
+  @media $handheld {
+    font-size: .9rem;
+  }
+
+  @media $small-mobile {
+    font-size: 1rem;
+  }
+
+  @media $small-handheld {
+    padding: 20px 0;
+  }
+}
+
+.footer__copyright-item--requisites + .footer__copyright-item--requisites {
+  padding-left: 0;
+
+  @media $small-handheld {
+    padding: 0;
+  }
+}
+
 .footer__copyright-item--dev .icon {
   width: width('i/shogo-logo.svg'); height: height('i/shogo-logo.svg');
   background: url(/i/shogo-logo.svg) no-repeat 50% / contain;
   vertical-align: middle;
+  margin-top: -10px;
 
   @media $small-mobile {
     max-width: calc(100vw - 30px);

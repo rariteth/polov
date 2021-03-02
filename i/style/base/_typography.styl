@@ -344,8 +344,15 @@ for $i in (10..40) {
     border-radius: 4px;
     padding: 25px 22px;
 
-    a:not([class]) {
+    a {
       padding-bottom: 0;
+      color: $orange;
+      text-decoration: none;
+      border-bottom: 1px dashed $gray;
+
+      &:hover {
+        color: $black;
+      }
     }
 
     @media $small-mobile {

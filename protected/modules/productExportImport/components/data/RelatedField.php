@@ -59,14 +59,21 @@ class RelatedField
     return Arr::get($this->getRelatedData($primaryKey), $fieldPrimaryKeyValue, [$fieldName => ''])[$fieldName];
   }
 
+  public function getPrimaryKey($value, $primaryKey = 'id', $fieldName = 'name')
+  {
+    return Arr::get($this->getRelatedData($fieldName), $value, [$primaryKey => ''])[$primaryKey];
+  }
+
+
   protected function getRelatedData($primaryKey): array
   {
     static $data;
 
-    if( !isset($data[$this->table]) )
-      $data[$this->table] = Arr::indexBy($this->dataHelper->getRelatedData($this->getTable()), $primaryKey);
+    $index = $this->table.$primaryKey;
+    if( !isset($data[$index]) )
+      $data[$index] = Arr::indexBy($this->dataHelper->getRelatedData($this->getTable()), $primaryKey);
 
-    return $data[$this->table];
+    return $data[$index];
   }
 
 }

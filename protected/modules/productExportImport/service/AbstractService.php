@@ -8,7 +8,7 @@ use GlobalConfig;
 
 abstract class AbstractService
 {
-  protected $file = 'catalog';
+  protected $file = 'exp';
 
   protected $columnConfig;
 

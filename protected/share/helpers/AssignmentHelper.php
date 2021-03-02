@@ -79,4 +79,45 @@ class AssignmentHelper
   {
     return static::modelToField(static::typeToModel($type));
   }
+
+  public static function createChainsListFromStructureDeclaration($structureDeclaration)
+  {
+    $chains = [];
+    foreach($structureDeclaration as $lastChild => $parent)
+    {
+      $chain = [];
+      self::createChain($parent, $chain, $structureDeclaration);
+      if( !self::isInChains($chains, $parent) )
+        $chains[$parent] = $chain;
+    }
+
+    return $chains;
+  }
+
+  protected static function createChain($parent, &$chain, $structureDeclaration)
+  {
+    foreach($structureDeclaration as $child => $itemParent )
+    {
+      if($parent == $itemParent)
+      {
+        $chain[$parent] = $parent;
+        self::createChain($child, $chain, $structureDeclaration);
+        if(isset($chain[$itemParent]))
+          $chain[$child] = $child;
+      }
+    }
+  }
+
+  protected static function isInChains($chains, $parent)
+  {
+    foreach($chains as $elements)
+    {
+      if(isset($elements[$parent]))
+        return true;
+    }
+
+    return false;
+  }
+
+
 }

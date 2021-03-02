@@ -4,6 +4,9 @@ namespace argilla\modules\productExportImport\entity;
 
 
 use argilla\modules\productExportImport\components\data\RelatedField;
+use argilla\modules\productExportImport\formatters\CellFormatterInterface;
+use argilla\modules\productExportImport\formatters\FormatterCellInterface;
+use argilla\modules\productExportImport\formatters\RowFormatterInterface;
 
 class HeaderItem
 {
@@ -20,6 +23,10 @@ class HeaderItem
   protected $relatedFields;
 
   protected $delimiter;
+
+  protected $formattersList = [];
+
+  protected $type;
 
   public function __construct($fieldName, $table, $label)
   {
@@ -63,9 +70,24 @@ class HeaderItem
     return $this->table;
   }
 
-  public function getFormattersList()
+  /**
+   * @return CellFormatterInterface[]
+   */
+  public function getCellFormattersList()
   {
-    return [];
+    return array_filter($this->formattersList, function ($formatter) {
+      return $formatter instanceof CellFormatterInterface;
+    });
+  }
+
+  /**
+   * @return RowFormatterInterface[]
+   */
+  public function getRowFormattersList()
+  {
+    return array_filter($this->formattersList, function ($formatter) {
+      return $formatter instanceof RowFormatterInterface;
+    });
   }
 
   public function getValidatorsList()
@@ -81,7 +103,7 @@ class HeaderItem
     return $this->relatedFields;
   }
 
-  public function getRelatedField($fieldName)
+  public function getRelatedField($fieldName): ?RelatedField
   {
     return isset($this->relatedFields[$fieldName]) ? $this->relatedFields[$fieldName] : null;
   }
@@ -116,5 +138,58 @@ class HeaderItem
     $this->delimiter = $delimiter;
 
     return $this;
+  }
+
+  /**
+   * @param CellFormatterInterface|RowFormatterInterface $formatter
+   */
+  public function addFormatter($formatter)
+  {
+    $this->formattersList[] = $formatter;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getLabel()
+  {
+    return $this->label;
+  }
+
+  /**
+   * @param mixed $fieldName
+   *
+   * @return HeaderItem
+   */
+  public function setFieldName($fieldName)
+  {
+    $this->fieldName = $fieldName;
+
+    return $this;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getType()
+  {
+    return $this->type;
+  }
+
+  /**
+   * @param mixed $type
+   *
+   * @return HeaderItem
+   */
+  public function setType($type)
+  {
+    $this->type = $type;
+
+    return $this;
+  }
+
+  public function isProductId()
+  {
+    return $this->getFieldName() == 'id';
   }
 }

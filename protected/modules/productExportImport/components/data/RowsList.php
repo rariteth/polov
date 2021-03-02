@@ -19,6 +19,11 @@ class RowsList extends Emitter
     $this->headerConfig = $headerConfig;
   }
 
+  public function getHeaderConfig(): ?HeaderConfig
+  {
+    return  $this->headerConfig;
+  }
+
   public function add(Row $data)
   {
     $this->rows[] = $data;
@@ -35,29 +40,35 @@ class RowsList extends Emitter
     return $this->rows;
   }
 
-  public function getFilteredByTable($table)
-  {
-    return $this->getFilteredRowsList($table);
-  }
-
-  protected function getFilteredRowsList($table)
+  public function getFilteredRowsList($table, $mergeWithColumnIndexList = [])
   {
     $list = $this->getRows();
-    return array_map(function (Row $row) use($table) {
-      return $this->getFilteredRow($row, $table);
+    return array_map(function (Row $row) use($table, $mergeWithColumnIndexList) {
+      return $this->getFilteredRow($row, $table, $mergeWithColumnIndexList);
     }, $list);
   }
 
-  protected function getFilteredRow(Row $row, $table)
+  /**
+   * @param Row $row
+   * @param $table
+   * @param array $mergeWithColumnIndexList
+   *
+   * @return Cell[]
+   */
+  public function getFilteredRow(Row $row, $table, $mergeWithColumnIndexList = [])
   {
-    $columnIndexList = $this->headerConfig->getColumnIndexListByTable($table);
+    $columnIndexList = array_merge($mergeWithColumnIndexList, $this->headerConfig->getColumnIndexListByTable($table));
     $filteredRows = [];
 
-    array_walk($columnIndexList, function ($columnIndex) use(&$filteredRows, $row) {
-      $fieldName =  $this->headerConfig->getHeaderItem($columnIndex)->getFieldName();
-      $value = $row->getCellByColumnIndex($columnIndex);
+    $newCounter = 1;
+    array_walk($columnIndexList, function ($columnIndex) use(&$filteredRows, $row, &$newCounter) {
+      $fieldName = $this->headerConfig->getHeaderItem($columnIndex)->getFieldName();
+      if( is_null($fieldName) )
+        $fieldName = 'new'.$newCounter++;
 
-      $filteredRows[$fieldName] = $value;
+      $value = $row->getCellByColumnIndex($columnIndex);
+      if( !is_null($value) )
+        $filteredRows[$fieldName] = $value;
     });
 
     return $filteredRows;

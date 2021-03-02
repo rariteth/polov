@@ -4,7 +4,7 @@ namespace argilla\modules\productExportImport\repositories;
 
 use argilla\modules\productExportImport\components\data\RowsList;
 
-interface ImportRepository
+interface RepositoryInterface
 {
   public function saveList(RowsList $rowsList);
 }

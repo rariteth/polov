@@ -2,23 +2,38 @@
 
 namespace argilla\modules\productExportImport\components\data;
 
+use argilla\modules\productExportImport\entity\HeaderItem;
+
 class Cell
 {
-  public $valueRaw;
+  protected $valueRaw;
 
-  public $formattedValue;
+  protected $formattedValue;
 
-  public $headerConfig;
+  protected $headerItem;
+
+  protected $validate = null;
+
+  protected $fatalError = false;
 
   /**
    * Cell constructor.
    *
    * @param $valueRaw
-   * @param $headerConfig
+   * @param HeaderItem $headerItem
    */
-  public function __construct($valueRaw)
+  public function __construct($valueRaw, HeaderItem $headerItem)
   {
     $this->valueRaw = $valueRaw;
+    $this->headerItem = $headerItem;
+  }
+
+  /**
+   * @return HeaderItem
+   */
+  public function getHeaderItem(): HeaderItem
+  {
+    return $this->headerItem;
   }
 
   /**
@@ -49,16 +64,14 @@ class Cell
     return $this;
   }
 
-  /**
-   * @return mixed
-   */
-  public function getHeaderConfig()
-  {
-    return $this->headerConfig;
-  }
-
   public function __toString()
   {
     return $this->getFormattedValue();
+  }
+
+  public function invalid($message, $fatal = false)
+  {
+    $this->validate = $message;
+    $this->fatalError = $fatal;
   }
 }

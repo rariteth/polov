@@ -97,7 +97,7 @@ class SortingHelper
     if( $element instanceof \argilla\core\property\IProperty && $element->is($attribute) )
       return $element->getProperty($attribute);
 
-    if( is_array($element) )
+    if( is_array($element) || $element instanceof ArrayObject )
       return $element[$attribute];
 
     $method = 'get'.lcfirst($attribute);

@@ -74,7 +74,7 @@ class DataManager
 
   protected function setDataRow($rowData, $index)
   {
-    $row = new Row($index);
+    $row = new Row($index, $this->rowsList);
 
     foreach($rowData as $columnIndex => $cellValue)
     {
@@ -100,6 +100,7 @@ class DataManager
 
   protected function setFlush($end = false)
   {
+    $this->counter++;
     if( $this->counter == $this->flushSize || $end)
     {
       foreach($this->handlers as $handler)
@@ -107,8 +108,8 @@ class DataManager
         $handler->flush($this->rowsList);
       }
       $this->rowsList->clear();
+      $this->counter = 0;
       return;
     }
-    $this->counter++;
   }
 }

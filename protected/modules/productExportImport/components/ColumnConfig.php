@@ -6,8 +6,6 @@ use argilla\modules\productExportImport\components\data\RelatedField;
 use argilla\modules\productExportImport\entity\HeaderItem;
 use argilla\modules\productExportImport\repositories\ParameterRepository;
 use Arr;
-use CDbCriteria;
-use DaoParameter;
 use Yii;
 
 class ColumnConfig
@@ -17,6 +15,8 @@ class ColumnConfig
   protected $sectionsConfig;
 
   protected $parameterRepository;
+
+  protected $newParameterHeaderItems = [];
 
   public function __construct()
   {
@@ -46,7 +46,7 @@ class ColumnConfig
       }
     }
 
-    return $mergedFields;
+    return array_merge($mergedFields, $this->newParameterHeaderItems);
   }
 
   public function getProductsHeaderItems()
@@ -107,15 +107,21 @@ class ColumnConfig
   {
     $excludeList = Arr::get($config, 'exclude_fields', []);
     $relatedFields = Arr::get($config, 'related_fields', []);
+    $formattersList = Arr::get($config, 'formatters', []);
 
     $filteredFields = array_filter($this->schema->getTable('{{'.$tableName.'}}')->getColumnNames(), function ($item) use ($excludeList) {
       return !in_array($item, $excludeList);
     });
 
-    return array_map(function ($item) use($tableName, $relatedFields) {
+    return array_map(function ($item) use($tableName, $relatedFields, $formattersList) {
       $headerItem = new HeaderItem($item, $tableName, '');
+
       array_walk($relatedFields, function ($relatedFieldData, $fieldName) use($headerItem) {
         $headerItem->addRelatedField(new RelatedField($fieldName, $relatedFieldData['table'], Arr::get($relatedFieldData, 'allow_add_new')));
+      });
+
+      array_walk($formattersList, function (string $formatterClass) use($headerItem) {
+        $headerItem->addFormatter($this->createClass($formatterClass));
       });
       return $headerItem;
     }, $filteredFields);
@@ -127,18 +133,51 @@ class ColumnConfig
 
     $excludeParametersIdList = Arr::get($config, 'exclude_parameters', []);
     $fieldsOptions = Arr::get($config, 'fields_options', []);
-    $defaultVariantsDelimiter = Arr::get($config, 'default_valiant_delimiter', ",");
+    $defaultVariantsDelimiter = Arr::get($config, 'default_variants_delimiter', ";");
 
     $filteredFields = array_filter($parameterNamesList, function ($item) use ($excludeParametersIdList) {
       return !in_array($item, $excludeParametersIdList);
     });
 
-    return array_map(function ($item) use($tableName, $defaultVariantsDelimiter, $fieldsOptions) {
-      $headerItem = new HeaderItem($item['id'], $tableName, $item['name']);
+    $nameUniqueControl = [];
+
+    return array_map(function ($item) use($tableName, $defaultVariantsDelimiter, $fieldsOptions, &$nameUniqueControl) {
       $options = Arr::get($fieldsOptions, $item, []);
       $delimiter = Arr::get($options, "variants_delimiter", $defaultVariantsDelimiter);
-      $headerItem->setDelimiter($delimiter);
-      return $headerItem;
+      $name = $item['name'];
+      if(isset($nameUniqueControl[$name]))
+        $name .= $item['id'];
+      $nameUniqueControl[$name] = $name;
+
+      return $this->createParameterHeaderItem($item['id'], $tableName, $name, $delimiter, $item['type']);
     }, $filteredFields);
+  }
+
+  public function addNewParameterHeaderItem($label)
+  {
+    $table = 'product_param_name';
+    $defaultVariantsDelimiter = Arr::get($this->sectionsConfig[$table], 'default_valiant_delimiter', ",");
+    $this->newParameterHeaderItems[] = $this->createParameterHeaderItem(null, $table, $label, $defaultVariantsDelimiter);
+  }
+
+  protected function createParameterHeaderItem($fieldName, $tableName, $label, $delimiter, $type = 'text')
+  {
+    $headerItem = new HeaderItem($fieldName, $tableName, $label);
+    $headerItem->setDelimiter($delimiter);
+    $headerItem->setType($type);
+
+    return $headerItem;
+  }
+
+  protected function createClass($className)
+  {
+    static $classList;
+
+    if( !isset($classList[$className]) )
+    {
+      $classList[$className] = new $className;
+    }
+
+    return $classList[$className];
   }
 }

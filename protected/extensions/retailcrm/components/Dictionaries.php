@@ -54,6 +54,9 @@ class Dictionaries
 
   public function getUnitListByTemplate($template = '{code} - {name}')
   {
+    if( !env('RETAILCRM_ENABLED', false) )
+      return [];
+
     return $this->getTemplateList($template, $this->getUnitList());
   }
 

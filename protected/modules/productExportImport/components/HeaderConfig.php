@@ -18,6 +18,14 @@ class HeaderConfig
     $this->configure($csvHeader);
   }
 
+  /**
+   * @return ColumnConfig
+   */
+  public function getColumnConfig(): ColumnConfig
+  {
+    return $this->columnConfig;
+  }
+
   public function getColumnIndexListByTable($table)
   {
     return $this->gropedByTable[$table];
@@ -31,12 +39,19 @@ class HeaderConfig
   protected function configure($csvHeader)
   {
     $columns = $this->columnConfig->getFullHeaderItems();
+
+    array_walk($csvHeader, function ($headerLabel, $columnIndex) use($columns) {
+      if(array_search($headerLabel, $columns)!==false)
+        return;
+
+      $this->columnConfig->addNewParameterHeaderItem($headerLabel);
+    });
+
+    $columns = $this->columnConfig->getFullHeaderItems();
+
     foreach($csvHeader as $columnIndex => $item)
     {
       $index = array_search($item, $columns);
-
-      if( $index===false )
-        $index = $this->processNewHeaderItem($item);
 
       if( $index!==false )
       {
@@ -46,11 +61,5 @@ class HeaderConfig
 
       $this->gropedByTable[$this->headerItems[$columnIndex]->getTable()][$columnIndex] = $columnIndex;
     }
-  }
-
-  protected function processNewHeaderItem($item)
-  {
-    return false;
-    //return new HeaderItem($item, 'parameter', $item);
   }
 }

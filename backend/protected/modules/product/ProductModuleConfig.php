@@ -2,6 +2,12 @@
 /**
  * @method static ProductModuleConfig getInstance()
  */
+Yii::import('share.helpers.AssignmentHelper');
+
+/**
+ * Class ProductModuleConfig
+ * @method static self getInstance()
+ */
 class ProductModuleConfig
 {
   use \argilla\core\traits\Singleton;
@@ -62,15 +68,19 @@ class ProductModuleConfig
    */
   public function getStructureChain()
   {
-    $chain = [];
+    return Arr::reset($this->getStructureDeclaration());
+  }
 
-    foreach($this->structureDeclaration as $child => $parent)
-    {
-      $chain[$parent] = $parent;
-      $chain[$child] = $child;
-    }
-
-    return $chain;
+  /**
+   * Возвращает структуру каталога в виде цепей
+   * Пример: [
+   *  partition => [partition, section, type]
+   *  category => [category, collection]
+   * @return array
+   */
+  public function getStructureChains()
+  {
+    return AssignmentHelper::createChainsListFromStructureDeclaration($this->structureDeclaration);
   }
 
   /**

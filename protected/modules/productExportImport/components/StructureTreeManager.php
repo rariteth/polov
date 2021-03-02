@@ -1,0 +1,167 @@
+<?php
+
+namespace argilla\modules\productExportImport\components;
+
+use argilla\core\traits\Singleton;
+use argilla\modules\productExportImport\components\data\Cell;
+use Arr;
+use StructureTree, ProductModuleConfig;
+use Yii;
+
+Yii::import('backend.modules.product.ProductModuleConfig');
+Yii::import('backend.components.StructureTree');
+
+/**
+ * Class StructureTreeManager
+ *  @method static self getInstance()
+ */
+class StructureTreeManager
+{
+  use Singleton;
+
+  public function formatCellArray(array $cellArray)
+  {
+    $structureChains = $this->getStructureChains();
+    $structureTreeDataList = $this->getStructureTreeData();
+
+    foreach($structureChains as $chainName => $structureList)
+    {
+      $structureTreeData = $structureTreeDataList[$chainName];
+
+      $arrayForIndex = [];
+      foreach($structureList as $structureElement)
+      {
+        $fieldName = \AssignmentHelper::typeToField($structureElement);
+        $arrayForIndex[] = mb_strtolower($cellArray[$fieldName]->getFormattedValue());
+
+        if( !($element = Arr::get($structureTreeData, $this->createIndex($arrayForIndex))) )
+          break;
+
+        $cellArray[$fieldName]->setFormattedValue($element['id']);
+      }
+    }
+  }
+
+  public function getStructureChains(): array
+  {
+    static $chins;
+
+    if(!isset($chins))
+    {
+      $chins = ProductModuleConfig::getInstance()->getStructureChains();
+    }
+    return $chins;
+  }
+
+  public function groupCellArrayByChains(array $cellArray): array
+  {
+    $groupedDataByChains = [];
+    foreach($this->getStructureChains() as $chainName => $chain)
+    {
+      foreach($chain as $element)
+      {
+        $fieldName = \AssignmentHelper::typeToField($element);
+        if( !($cell = \Arr::get($cellArray, $fieldName)) )
+          continue;
+
+        $groupedDataByChains[$chainName][$element] = $cell;
+      }
+    }
+
+    return $groupedDataByChains;
+  }
+
+  public function resetTree()
+  {
+    $this->getStructureTreeData(true);
+  }
+
+  /**
+   * @param Cell[] $cellsArray
+   */
+  public function extractTreeAssignmentDataList($cellsArray)
+  {
+    $structureTreeDataList = [];
+
+    foreach(ProductModuleConfig::getInstance()->getStructureDeclaration() as $child => $parent)
+    {
+      $src = Arr::get($cellsArray, $child);
+      $dst = Arr::get($cellsArray, $parent);
+
+      if( !$src || !$dst )
+        continue;
+
+      $structureTreeDataList[] = [
+        'src' => $child,
+        'src_id' => $src->getFormattedValue(),
+        'dst' => $parent,
+        'dst_id' => $dst->getFormattedValue()
+      ];
+    }
+
+    return $structureTreeDataList;
+  }
+
+  /**
+   * @param Cell[] $data
+   * @param bool $refresh
+   *
+   * @return array|mixed
+   */
+  protected function getStructureTreeData($refresh = false)
+  {
+    static $structureTreeData;
+
+    if(!isset($structureTreeData)||$refresh)
+    {
+      $treeList = $this->getStructureTreeList();
+
+      $indexedByNameList = [];
+      foreach($treeList as $treeName => $tree)
+      {
+        $indexedByName = [];
+        foreach($tree as $item)
+        {
+          $index = mb_strtolower($item['text']);
+          $indexedByName[$index] = $item;
+          $this->setChildren($indexedByName, $index, $item['children']);
+        }
+        $indexedByNameList[$treeName] = $indexedByName;
+      }
+
+      $structureTreeData = $indexedByNameList;
+    }
+
+    return $structureTreeData;
+  }
+
+  protected function setChildren(&$dataList, $baseIndex, $itemList)
+  {
+    foreach($itemList as $item)
+    {
+      $index = $baseIndex.'|->|'.mb_strtolower($item['text']);
+      $dataList[$index] = $item;
+      $this->setChildren($indexedByName, $index, $item['children']);
+    }
+  }
+
+  protected function getStructureTreeList()
+  {
+    $structureChains = $this->getStructureChains();
+
+    $structureTreeList = [];
+    foreach($structureChains as $chainName => $chain)
+    {
+      $assignmentTree = new StructureTree($chain);
+      $structureTreeList[$chainName] = $assignmentTree->getTree();
+    }
+
+    return $structureTreeList;
+  }
+
+
+  protected function createIndex($list)
+  {
+    return implode('|->|', $list);
+  }
+}

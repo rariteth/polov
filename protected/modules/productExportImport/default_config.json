@@ -23,6 +23,12 @@
     },
     "product_assignment": {
       "enabled": true,
+      "formatters": [
+        "argilla\\modules\\productExportImport\\formatters\\AssignmentRowFormatter"
+      ],
+      "repositories": [
+
+      ],
       "exclude_fields": [
         "id",
         "visible",
@@ -32,10 +38,10 @@
     },
     "product_param_name": {
       "enabled": true,
-      "default_variants_delimiter": ",",
+      "default_variants_delimiter": ";",
       "fields_options": {
         "unit": {
-          "variants_delimiter": ","
+          "variants_delimiter": ";"
         }
       },
       "exclude_parameters": [

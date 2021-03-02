@@ -8,14 +8,18 @@ class Row
 
   protected $rowIndex;
 
-  public function __construct($rowIndex = null)
+  /** @var RowsList */
+  protected $rowListLink;
+
+  public function __construct($rowIndex = null, $rowListLink)
   {
     $this->rowIndex = $rowIndex;
+    $this->rowListLink = $rowListLink;
   }
 
   public function createCell($value, $columnIndex)
   {
-    $cell = new Cell($value);
+    $cell = new Cell($value, $this->rowListLink->getHeaderConfig()->getHeaderItem($columnIndex));
     $this->cells[$columnIndex] = $cell;
   }
 
@@ -27,13 +31,25 @@ class Row
     return $this->rowIndex;
   }
 
-  public function getCells()
+  /**
+   * @return Cell[]
+   */
+  public function getCells(): array
   {
     return $this->cells;
   }
 
-  public function getCellByColumnIndex($columnIndex): Cell
+  public function getCellByColumnIndex($columnIndex): ?Cell
   {
-    return $this->cells[$columnIndex];
+    return isset($this->cells[$columnIndex]) ? $this->cells[$columnIndex] : null;
   }
+
+  /**
+   * @return RowsList
+   */
+  public function getRowList(): RowsList
+  {
+    return $this->rowListLink;
+  }
+
 }

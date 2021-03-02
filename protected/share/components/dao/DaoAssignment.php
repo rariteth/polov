@@ -227,6 +227,17 @@ class DaoAssignment extends AbstractDao
     return $this->insertData(self::PRODUCT_ASSIGNMENT_TABLE, $data);
   }
 
+  /**
+   * @param int $chunk
+   * @param string $mode
+   *
+   * @return ManyRecordInserter
+   */
+  public function createAssignmentInsertor($chunk = 1000, $mode = ManyRecordInserter::INSET_INTO_MODE)
+  {
+    return new ManyRecordInserter(self::PRODUCT_ASSIGNMENT_TABLE, $chunk, $mode);
+  }
+
   public function getVisibleAssignments(CDbCriteria $defaultCriteria = null)
   {
     $defaultCriteria = is_null($defaultCriteria) ? new CDbCriteria() : $defaultCriteria;

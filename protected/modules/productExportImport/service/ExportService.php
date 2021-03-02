@@ -28,6 +28,7 @@ class ExportService extends AbstractService
 
   public function export()
   {
+    $this->file = 'exp';
     $iterator = $this->createIterator();
     $this->createCsv($iterator);
   }
@@ -68,7 +69,6 @@ class ExportService extends AbstractService
       $sqlIterator = $event->sender;
       $productsData = $sqlIterator->getDataProvider()->getData();
       $rowsList = [];
-
       $this->createRows($rowsList, $headerItems, $productsData);
       $productIdList = array_keys(Arr::indexBy($productsData, 'id'));
       $this->setAssignmentsData($productIdList, $rowsList);
@@ -209,9 +209,12 @@ class ExportService extends AbstractService
         return;
 
       array_walk($headerItems, function (HeaderItem $headerItem) use(&$row, $productParams) {
-        $valueList = Arr::get($productParams, $headerItem->getFieldName());
+
         //проеверить есть ли символ разделителя в значениях исли есть, выдать ошибку или предупрежление в лог
-        $row[$headerItem->getColumnIndex()] = implode($headerItem->getDelimiter(), $valueList);
+        if($valueList = Arr::get($productParams, $headerItem->getFieldName()))
+          $row[$headerItem->getColumnIndex()] = implode($headerItem->getDelimiter(), $valueList);
+
+
       });
     });
   }

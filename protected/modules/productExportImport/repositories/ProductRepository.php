@@ -14,7 +14,7 @@ Yii::import('frontend.share.components.ManyRecordInserter');
 Yii::import('frontend.share.components.dao.DaoCommon');
 Yii::import('frontend.share.helpers.Arr');
 
-class ProductRepository implements ImportRepository
+class ProductRepository implements RepositoryInterface
 {
   /**
    * @var \DaoProduct
@@ -35,7 +35,7 @@ class ProductRepository implements ImportRepository
 
   public function saveList(RowsList $rowsList)
   {
-    $dataList = $rowsList->getFilteredByTable($this->table);
+    $dataList = $rowsList->getFilteredRowsList($this->table);
 
     if($insertData = $this->filterInsertOnly($dataList))
     {
@@ -118,9 +118,12 @@ class ProductRepository implements ImportRepository
 
   protected function update(array $dataList)
   {
+    // ManyRecordInserter::REPLACE_INTO_MODE удалит все связанные по внешним ключам записи, поэтому оталючаем проверку
+    $this->dao->getCommandBuilder()->createSqlCommand('SET FOREIGN_KEY_CHECKS=0')->execute();
     $updator = $this->dao->createInsertor(1000, ManyRecordInserter::REPLACE_INTO_MODE);
     $updator->setAttributesList( $this->dataHelper->extractAllValues($dataList));
     $updator->save(true);
+    $this->dao->getCommandBuilder()->createSqlCommand('SET FOREIGN_KEY_CHECKS=1')->execute();
   }
 
   private function setDictionaryValues(&$data)

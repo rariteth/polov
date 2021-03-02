@@ -29,6 +29,11 @@ class AbstractDao
     $this->builder = new CDbCommandBuilder($dbConnection->getSchema());
   }
 
+  public function getCommandBuilder(): CDbCommandBuilder
+  {
+    return $this->builder;
+  }
+
   /**
    * @param $table
    * @param CDbCriteria $criteria

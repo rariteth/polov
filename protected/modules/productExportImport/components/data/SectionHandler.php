@@ -2,13 +2,15 @@
 
 namespace argilla\modules\productExportImport\components\data;
 
-use argilla\modules\productExportImport\repositories\ImportRepository;
+use argilla\modules\productExportImport\formatters\CellFormatterInterface;
+use argilla\modules\productExportImport\formatters\FormatterCellInterface;
+use argilla\modules\productExportImport\repositories\RepositoryInterface;
 
 class SectionHandler
 {
   protected $repository;
 
-  public function __construct(ImportRepository $repository)
+  public function __construct(RepositoryInterface $repository)
   {
     $this->repository = $repository;
   }
@@ -22,11 +24,11 @@ class SectionHandler
   {
     foreach($row->getCells() as $columnIndex => $cell)
     {
-      $cell->setFormattedValue($cell->getValueRaw());
-/*      $config = $this->getHeaderConfig($columnIndex);
-      $this->format($cell, $config);
-      $this->validate($cell, $config);*/
+      $this->formatCell($cell);
+      /*$this->validate($cell, $config);*/
     }
+
+     //$this->
   }
 
 /*  protected function validate(Cell $cell, HeaderItem $config)
@@ -35,16 +37,27 @@ class SectionHandler
     {
       $item->validate($cell);
     }
-  }
-
-  protected function format(Cell $cell, HeaderItem $config)
-  {
-    $cell->setFormattedValue($cell->getValueRaw());
-    foreach($config->getValidatorsList() as $item)
-    {
-      $item->fromate($cell);
-    }
   }*/
+
+  protected function formatCell(Cell $cell)
+  {
+    if(!($formatterList = $cell->getHeaderItem()->getCellFormattersList()))
+    {
+      $value = trim($cell->getValueRaw());
+      if( $relatedField = $cell->getHeaderItem()->getRelatedField($cell->getHeaderItem()->getFieldName()))
+      {
+        $cell->setFormattedValue($relatedField->getPrimaryKey($value));
+      }
+      else
+      {
+        $cell->setFormattedValue($value);
+      }
+    }
+
+    array_walk($formatterList, function (CellFormatterInterface  $formatter) use($cell) {
+      $formatter->formatCell($cell);
+    });
+  }
 
   public function flush(RowsList $dataList)
   {

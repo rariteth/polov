@@ -2,10 +2,16 @@
 
 namespace argilla\modules\productExportImport\controllers;
 
+use argilla\core\process\Process;
+use argilla\core\process\ProgressProcess;
 use argilla\modules\productExportImport\entity\BExport;
 use argilla\modules\productExportImport\entity\BImport;
 use argilla\modules\productExportImport\service\ExportService;
+use argilla\modules\productExportImport\service\ImportService;
 use BController;
+use CUploadedFile;
+use Utils;
+use Yii;
 
 class BProductExportImport extends BController implements \BackendMenuInterface
 {
@@ -20,7 +26,6 @@ class BProductExportImport extends BController implements \BackendMenuInterface
     //$this->actionExport();
     $this->redirect('/backend/productExportImport/productExportImport/export');
   }
-
 
   public function actionExport()
   {
@@ -43,8 +48,8 @@ class BProductExportImport extends BController implements \BackendMenuInterface
     $exportModel = new BExport();
     $productIdList = $exportModel->getRelatedProductIdList();
 
-    if( file_exists(\GlobalConfig::instance()->rootPath.'/'.$this->exportPath))
-      \CFileHelper::createDirectory($this->exportPath, 0776, true);
+    $path = \GlobalConfig::instance()->rootPath.'/'.$this->exportPath;
+    $this->createDirIfNotExists($path);
 
     $export = new ExportService();
     $export->setFile($this->exportFile);
@@ -62,14 +67,73 @@ class BProductExportImport extends BController implements \BackendMenuInterface
     $this->redirect('/backend/productExportImport/productExportImport/export');
   }
 
-
   public function actionImport()
   {
+    $importModel = new BImport();
     $data = [
-      'model' => new BImport(),
+      'model' => $importModel,
+      'fileUploaded' => file_exists($this->getImportFilePath().'/import.csv')
     ];
 
     $this->render('import/index', $data);
+  }
+
+  public function actionUpload()
+  {
+    $importModel = new BImport();
+
+    if(Yii::app()->request->isPostRequest)
+    {
+      if( $file = CUploadedFile::getInstance($importModel, "file") )
+      {
+        $fullPath = $this->getImportFilePath();
+        $this->createDirIfNotExists($fullPath);
+        $file->saveAs($fullPath.'/import.csv');
+      }
+    }
+
+    $this->redirect('/backend/productExportImport/productExportImport/import');
+  }
+
+  public function actionImportRun()
+  {
+    $processName = 'import_product_form_csv';
+
+    if(file_exists($this->getImportFilePath().'/import.csv'))
+    {
+      //$process = new ProgressProcess($processName);
+      $process = new Process($processName);
+      if(!$process->isRunning())
+      {
+        Yii::app()->eventManager->makeAfterEnd(function () use ($process) {
+          Yii::import('frontend.share.currency.CurrencyManager');
+          Utils::longLife(30);
+          Utils::finishRequest();
+          $path = '/f/csv/backup/'.date('YmdHis');
+          $process->start('Импорт запущен, может занять несколько минт');
+          $this->createDirIfNotExists(\GlobalConfig::instance()->rootPath.$path);
+          $exportService = new ExportService();
+          $exportService->setFile('export_backup');
+          $exportService->setPath($path);
+          $exportService->export();
+
+          $importService = new ImportService();
+          $importService->setPath('f/csv/import');
+          $importService->setFile('import');
+          $importService->import();
+
+          rename($this->getImportFilePath().'/import.csv', \GlobalConfig::instance()->rootPath.$path.'/import.csv');
+
+          $process->finish('Импорт завершен');
+        });
+      }
+    }
+    else
+    {
+      $this->redirect('/backend/productExportImport/productExportImport/import');
+    }
+
+    $this->render('import/progress', ['processName' => $processName]);
   }
 
   public function actionDownload()
@@ -112,11 +176,21 @@ class BProductExportImport extends BController implements \BackendMenuInterface
       'id' => 'productExportImport',
       'label' => $this->name,
       'url' => '/backend/productExportImport/productExportImport/export',
-      'active' => false,
+      'active' => true,
       'position' => 1000,
       //'icon' => ' fa-credit-card'
     ]);
   }
 
+  protected function getImportFilePath()
+  {
+    $path = 'f/csv/import';
+    return \GlobalConfig::instance()->rootPath.'/'.$path;
+  }
 
+  protected function createDirIfNotExists($dir)
+  {
+    if(!file_exists($dir))
+      \CFileHelper::createDirectory($dir, 0776, true);
+  }
 }

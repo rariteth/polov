@@ -6,6 +6,7 @@ use argilla\catalog\dto\Collection;
 use argilla\core\traits\Singleton;
 use argilla\modules\productExportImport\components\data\Cell;
 use argilla\modules\productExportImport\components\data\DataHelper;
+use argilla\modules\productExportImport\components\data\ErrorsFactory;
 use argilla\modules\productExportImport\components\data\Row;
 use argilla\modules\productExportImport\components\data\RowsList;
 use argilla\modules\productExportImport\components\HeaderConfig;
@@ -78,7 +79,12 @@ class StructureRepository implements RepositoryInterface
 
       array_walk($chain, function (Cell $cell) {
           if($this->isNeedWrite($cell))
-            $this->saveStructureElement($cell);
+          {
+            if( $cell->getHeaderItem()->options()->isAllowAddNew() )
+              $this->saveStructureElement($cell);
+            else
+              $cell->error(ErrorsFactory::getInstance()->disallowCreatNew());
+          }
       });
 
       $this->saveTreeAssignment($chain);

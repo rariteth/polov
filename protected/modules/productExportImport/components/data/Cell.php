@@ -12,20 +12,20 @@ class Cell
 
   protected $headerItem;
 
-  protected $validate = null;
-
-  protected $fatalError = false;
+  protected $rowLink;
 
   /**
    * Cell constructor.
    *
    * @param $valueRaw
    * @param HeaderItem $headerItem
+   * @param Row $rowLlink
    */
-  public function __construct($valueRaw, HeaderItem $headerItem)
+  public function __construct($valueRaw, HeaderItem $headerItem, Row $rowLlink)
   {
     $this->valueRaw = $valueRaw;
     $this->headerItem = $headerItem;
+    $this->rowLink = $rowLlink;
   }
 
   /**
@@ -69,9 +69,9 @@ class Cell
     return $this->getFormattedValue();
   }
 
-  public function invalid($message, $fatal = false)
+  public function error(Error $error)
   {
-    $this->validate = $message;
-    $this->fatalError = $fatal;
+    $error->setHeaderItem($this->headerItem);
+    $this->rowLink->error($error);
   }
 }

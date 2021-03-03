@@ -3,7 +3,6 @@
 namespace argilla\modules\productExportImport\components\data;
 
 use argilla\modules\productExportImport\formatters\CellFormatterInterface;
-use argilla\modules\productExportImport\formatters\FormatterCellInterface;
 use argilla\modules\productExportImport\repositories\RepositoryInterface;
 
 class SectionHandler

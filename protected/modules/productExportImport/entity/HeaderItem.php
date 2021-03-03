@@ -3,6 +3,7 @@
 namespace argilla\modules\productExportImport\entity;
 
 
+use argilla\modules\productExportImport\components\data\Options;
 use argilla\modules\productExportImport\components\data\RelatedField;
 use argilla\modules\productExportImport\formatters\CellFormatterInterface;
 use argilla\modules\productExportImport\formatters\FormatterCellInterface;
@@ -27,6 +28,8 @@ class HeaderItem
   protected $formattersList = [];
 
   protected $type;
+
+  protected $options;
 
   public function __construct($fieldName, $table, $label)
   {
@@ -191,5 +194,15 @@ class HeaderItem
   public function isProductId()
   {
     return $this->getFieldName() == 'id';
+  }
+
+  public function setOptions(array $options)
+  {
+    $this->options = new Options($options);
+  }
+
+  public function options(): Options
+  {
+    return $this->options;
   }
 }

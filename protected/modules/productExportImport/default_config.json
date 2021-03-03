@@ -34,7 +34,15 @@
         "visible",
         "type_id",
         "product_id"
-      ]
+      ],
+      "fields_options": {
+        "partition_id" : {
+          "allow_add_new" : false
+        },
+        "section_id" : {
+          "allow_add_new" : false
+        }
+      }
     },
     "product_param_name": {
       "enabled": true,

@@ -11,6 +11,8 @@ class Row
   /** @var RowsList */
   protected $rowListLink;
 
+  protected $errors = [];
+
   public function __construct($rowIndex = null, $rowListLink)
   {
     $this->rowIndex = $rowIndex;
@@ -19,7 +21,7 @@ class Row
 
   public function createCell($value, $columnIndex)
   {
-    $cell = new Cell($value, $this->rowListLink->getHeaderConfig()->getHeaderItem($columnIndex));
+    $cell = new Cell($value, $this->rowListLink->getHeaderConfig()->getHeaderItem($columnIndex), $this);
     $this->cells[$columnIndex] = $cell;
   }
 
@@ -52,4 +54,15 @@ class Row
     return $this->rowListLink;
   }
 
+  public function error(Error $error)
+  {
+    $error->setRowIndex($this->getRowIndex());
+    $this->rowListLink->getStats()->errors($error);
+    $this->errors[] = $error;
+  }
+
+  public function hasErrors()
+  {
+    return !empty($this->errors);
+  }
 }

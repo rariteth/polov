@@ -108,13 +108,15 @@ class ColumnConfig
     $excludeList = Arr::get($config, 'exclude_fields', []);
     $relatedFields = Arr::get($config, 'related_fields', []);
     $formattersList = Arr::get($config, 'formatters', []);
+    $fieldsOptions = Arr::get($config, 'fields_options', []);
 
     $filteredFields = array_filter($this->schema->getTable('{{'.$tableName.'}}')->getColumnNames(), function ($item) use ($excludeList) {
       return !in_array($item, $excludeList);
     });
 
-    return array_map(function ($item) use($tableName, $relatedFields, $formattersList) {
+    return array_map(function ($item) use($tableName, $relatedFields, $formattersList, $fieldsOptions) {
       $headerItem = new HeaderItem($item, $tableName, '');
+      $headerItem->setOptions(Arr::get($fieldsOptions, $item, []));
 
       array_walk($relatedFields, function ($relatedFieldData, $fieldName) use($headerItem) {
         $headerItem->addRelatedField(new RelatedField($fieldName, $relatedFieldData['table'], Arr::get($relatedFieldData, 'allow_add_new')));

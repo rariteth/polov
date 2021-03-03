@@ -14,6 +14,14 @@ class RowsList extends Emitter
   /** @var HeaderConfig */
   protected $headerConfig;
 
+  /** @var Stats */
+  protected $stats;
+
+  public function __construct()
+  {
+    $this->stats = new Stats();
+  }
+
   public function setHeaderConfig($headerConfig)
   {
     $this->headerConfig = $headerConfig;
@@ -37,7 +45,9 @@ class RowsList extends Emitter
 
   public function getRows()
   {
-    return $this->rows;
+    return array_filter($this->rows, function (Row $row) {
+      return !$row->hasErrors();
+    });
   }
 
   public function getFilteredRowsList($table, $mergeWithColumnIndexList = [])
@@ -72,5 +82,13 @@ class RowsList extends Emitter
     });
 
     return $filteredRows;
+  }
+
+  /**
+   * @return Stats
+   */
+  public function getStats()
+  {
+    return $this->stats;
   }
 }

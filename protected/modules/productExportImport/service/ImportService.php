@@ -10,11 +10,24 @@ use argilla\modules\productExportImport\repositories\AssignmentRepository;
 use argilla\modules\productExportImport\repositories\ParameterRepository;
 use argilla\modules\productExportImport\repositories\ProductRepository;
 use argilla\modules\productExportImport\repositories\StructureRepository;
+use Yii;
 
 
 class ImportService extends AbstractService
 {
   public function import()
+  {
+    $this->runImport();
+  }
+
+  public function importWithDependency()
+  {
+    $this->runImport();
+    Yii::app()->getCommandRunner()->run(['bin/yiic', 'generateOffers', 'generateForAllProducts']);
+    Yii::app()->getCommandRunner()->run(['bin/yiic', 'product', 'updateProducts']);
+  }
+
+  protected function runImport()
   {
     $iterator = new CsvStreamIterator($this->getCsvConfig());
     $dataManager = new DataManager($this->columnConfig);

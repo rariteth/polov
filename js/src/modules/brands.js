@@ -15,6 +15,7 @@ $('.js-alphabet-filter').each(function() {
         } else {
           $group.add($group.siblings()).stop(true, true).fadeIn();
         }
+        $(window).scrollTo('.brands-list', { offset: -$('.header__bottom').height() - 20, duration: 200 });
       })
     );
   });

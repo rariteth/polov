@@ -85,6 +85,8 @@ $(function() {
 
         $this.slick('unslick');
       } else {
+        $this.find('.ps__rail-x').remove();
+        $this.find('.ps__rail-y').remove();
         $this.slick({
           slidesToShow: 1,
           slidesToScroll: 1,

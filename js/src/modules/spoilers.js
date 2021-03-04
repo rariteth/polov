@@ -8,7 +8,7 @@ $(function() {
       const isExpanded = $this.hasClass('is-expanded');
       const isInsideHiddenTab = $this.closest('.tabs-panel:not(.is-active)').length;
       const isInsideCollapsedSpoiler = $this.closest('.js-spoiler:not(.is-expanded)').length;
-      const isInsideFilter = $this.closest('.filter').length;
+      const isInsideFilter = $this.closest('#filter-aside').length;
       const $el = $this.find('.js-spoiler-body').first();
       const el = $el[0];
       $('.js-spoiler-body').each(function() {
@@ -35,7 +35,7 @@ $(function() {
     $(window).trigger('spoilersInit');
   }, 0);
 
-  $('.js-toggle-spoiler').click(function() {
+  $(document).on('click', '.js-toggle-spoiler', function() {
     $(this).closest('.js-spoiler').toggleClass('is-expanded');
     setTimeout(() => { $(window).trigger('spoilerToggled'); }, 250);
   });

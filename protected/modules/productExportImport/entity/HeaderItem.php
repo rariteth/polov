@@ -3,8 +3,8 @@
 namespace argilla\modules\productExportImport\entity;
 
 
-use argilla\modules\productExportImport\components\data\Options;
-use argilla\modules\productExportImport\components\data\RelatedField;
+use argilla\modules\productExportImport\entity\Options;
+use argilla\modules\productExportImport\entity\RelatedField;
 use argilla\modules\productExportImport\formatters\CellFormatterInterface;
 use argilla\modules\productExportImport\formatters\FormatterCellInterface;
 use argilla\modules\productExportImport\formatters\RowFormatterInterface;
@@ -158,6 +158,19 @@ class HeaderItem
   {
     return $this->label;
   }
+
+  /**
+   * @param mixed $label
+   *
+   * @return HeaderItem
+   */
+  public function setLabel($label)
+  {
+    $this->label = $label;
+
+    return $this;
+  }
+
 
   /**
    * @param mixed $fieldName

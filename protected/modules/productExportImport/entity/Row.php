@@ -1,6 +1,6 @@
 <?php
 
-namespace argilla\modules\productExportImport\components\data;
+namespace argilla\modules\productExportImport\entity;
 
 class Row
 {

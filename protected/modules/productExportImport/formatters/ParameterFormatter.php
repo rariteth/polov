@@ -2,8 +2,8 @@
 
 namespace argilla\modules\productExportImport\formatters;
 
-use argilla\modules\productExportImport\components\data\Cell;
-use argilla\modules\productExportImport\components\data\Variant;
+use argilla\modules\productExportImport\entity\Cell;
+use argilla\modules\productExportImport\entity\Variant;
 
 class ParameterFormatter
 {

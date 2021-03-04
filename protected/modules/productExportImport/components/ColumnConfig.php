@@ -2,15 +2,19 @@
 
 namespace argilla\modules\productExportImport\components;
 
-use argilla\modules\productExportImport\components\data\RelatedField;
+use argilla\modules\productExportImport\entity\RelatedField;
 use argilla\modules\productExportImport\entity\HeaderItem;
 use argilla\modules\productExportImport\repositories\ParameterRepository;
 use Arr;
+use ReflectionClass;
+use RuntimeException;
 use Yii;
 
 class ColumnConfig
 {
   protected $schema;
+
+  protected $moduleConfig;
 
   protected $sectionsConfig;
 
@@ -18,12 +22,15 @@ class ColumnConfig
 
   protected $newParameterHeaderItems = [];
 
+  protected $events = [];
+
   public function __construct()
   {
     $this->schema = Yii::app()->db->schema;
-    $moduleConfig = Yii::app()->getModule('productExportImport')->getConfig();
-    $this->sectionsConfig = $moduleConfig->getProperty("sections");
+    $this->moduleConfig = Yii::app()->getModule('productExportImport')->getConfig();
+    $this->sectionsConfig = $this->moduleConfig->getProperty("sections");
     $this->parameterRepository = new ParameterRepository();
+    $this->setEventsHandlers();
   }
 
   public function getFullHeaderItems()
@@ -64,6 +71,22 @@ class ColumnConfig
     return $this->filterHeaderItemsByTable('product_param_name');
   }
 
+  public function validateUniqueFields()
+  {
+    $usedFields = [];
+
+    array_walk($this->getFullHeaderItems(), function (HeaderItem $headerItem) use (&$usedFields) {
+      $usedFields[$headerItem->getLabel()] = !isset($usedFields[$headerItem->getLabel()]) ? 1 : $usedFields[$headerItem->getLabel()] + 1;
+    });
+
+    $notUnique = array_filter($usedFields, function ($value){
+      return $value > 1;
+    });
+
+    if( $notUnique )
+      throw new RuntimeException('Ошибка работы экспорта/импорта, в системе найдены не уникальные поля: '.implode(', ', array_keys($notUnique)));
+  }
+
   protected function filterHeaderItemsByTable($table)
   {
     return array_filter($this->getFullHeaderItems(), function (HeaderItem $headerItem) use($table) {
@@ -76,6 +99,9 @@ class ColumnConfig
     $table = 'product';
 
     $columns = $this->getTableFields($table, $this->sectionsConfig[$table]);
+
+    Yii::import('backend.modules.product.models.BProduct');
+    $this->setLabelByActiveRecordModel(\BProduct::class, $columns);
 
     if($this->sectionsConfig[$table]['enabled'])
       return $columns;
@@ -90,7 +116,15 @@ class ColumnConfig
     if( !$this->sectionsConfig[$table]['enabled'] )
       return [];
 
-    return $this->getTableFields($table, $this->sectionsConfig[$table]);
+    $headerItems = $this->getTableFields($table, $this->sectionsConfig[$table]);
+
+    $labelList = \ProductModuleConfig::getInstance()->getStructureLabels();
+    array_walk($headerItems, function (HeaderItem $headerItem) use($labelList) {
+      if($labelList = Arr::get($labelList, \AssignmentHelper::fieldToType($headerItem->getFieldName()), []))
+        $headerItem->setLabel($labelList[0]);
+    });
+
+    return $headerItems;
   }
 
   protected function getParametersFields()
@@ -141,15 +175,11 @@ class ColumnConfig
       return !in_array($item, $excludeParametersIdList);
     });
 
-    $nameUniqueControl = [];
 
-    return array_map(function ($item) use($tableName, $defaultVariantsDelimiter, $fieldsOptions, &$nameUniqueControl) {
+    return array_map(function ($item) use($tableName, $defaultVariantsDelimiter, $fieldsOptions) {
       $options = Arr::get($fieldsOptions, $item, []);
       $delimiter = Arr::get($options, "variants_delimiter", $defaultVariantsDelimiter);
       $name = $item['name'];
-      if(isset($nameUniqueControl[$name]))
-        $name .= $item['id'];
-      $nameUniqueControl[$name] = $name;
 
       return $this->createParameterHeaderItem($item['id'], $tableName, $name, $delimiter, $item['type']);
     }, $filteredFields);
@@ -181,5 +211,30 @@ class ColumnConfig
     }
 
     return $classList[$className];
+  }
+
+  protected function setLabelByActiveRecordModel($className, $headerItems)
+  {
+    $reflectionClass = new ReflectionClass($className);
+    /** @var \CActiveRecord $instance */
+    $instance = $reflectionClass->newInstanceWithoutConstructor();
+
+    array_walk($headerItems, function (HeaderItem $headerItem) use($instance) {
+      $headerItem->setLabel($instance->getAttributeLabel($headerItem->getFieldName()));
+    });
+
+  }
+
+  protected function setEventsHandlers()
+  {
+    $this->events = $this->moduleConfig->getProperty("events", []);
+  }
+
+  /**
+   * @return array
+   */
+  public function getEvens(): array
+  {
+    return $this->events;
   }
 }

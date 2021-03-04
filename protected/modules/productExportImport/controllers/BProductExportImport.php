@@ -120,7 +120,7 @@ class BProductExportImport extends BController implements \BackendMenuInterface
           $importService = new ImportService();
           $importService->setPath('f/csv/import');
           $importService->setFile('import');
-          $importService->importWithDependency();
+          $importService->importWithDependency($process);
 
           rename($this->getImportFilePath().'/import.csv', \GlobalConfig::instance()->rootPath.$path.'/import.csv');
 
@@ -176,7 +176,7 @@ class BProductExportImport extends BController implements \BackendMenuInterface
       'id' => 'productExportImport',
       'label' => $this->name,
       'url' => '/backend/productExportImport/productExportImport/export',
-      'active' => true,
+      'active' => false,
       'position' => 1000,
       //'icon' => ' fa-credit-card'
     ]);

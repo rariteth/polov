@@ -2,8 +2,8 @@
 
 namespace argilla\modules\productExportImport\components;
 
-use argilla\modules\productExportImport\components\data\Row;
-use argilla\modules\productExportImport\components\data\RowsList;
+use argilla\modules\productExportImport\entity\Row;
+use argilla\modules\productExportImport\entity\RowsList;
 
 class DataManager
 {

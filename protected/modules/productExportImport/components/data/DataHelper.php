@@ -2,10 +2,18 @@
 
 namespace argilla\modules\productExportImport\components\data;
 
+use argilla\core\traits\Singleton;
+use argilla\modules\productExportImport\entity\Cell;
 use Arr;
 
+/**
+ * Class DataHelper
+ * @method static self getInstance()
+ */
 class DataHelper
 {
+  use Singleton;
+
   public function extractAllValues(array $dataList)
   {
     return array_map(function (array $cellsArray) {
@@ -41,5 +49,20 @@ class DataHelper
   {
     $daoCommon = new \DaoCommon("{{".$table."}}");
     return Arr::indexBy($daoCommon->getAll(), 'id');
+  }
+
+  public function mergeOnlyNewData($newData, $oldDataList, $indexField = 'id')
+  {
+    $mergedData = array_filter(array_map(function ($newItem) use($oldDataList, $indexField) {
+      $id = $newItem[$indexField];
+      $oldData = Arr::get($oldDataList, $id);
+      $oldDataItem = Arr::extract($oldData, array_keys($newItem));
+      $diff = array_diff($newItem, $oldDataItem);
+      if(empty($diff))
+        return null;
+      return array_merge($oldData, $newItem);
+    }, $newData));
+
+    return $mergedData;
   }
 }

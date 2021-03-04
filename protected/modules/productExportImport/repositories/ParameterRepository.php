@@ -2,18 +2,16 @@
 
 namespace argilla\modules\productExportImport\repositories;
 
-use argilla\modules\productExportImport\components\data\Cell;
-use argilla\modules\productExportImport\components\data\OldParameterList;
-use argilla\modules\productExportImport\components\data\RowsList;
-use argilla\modules\productExportImport\components\data\Variant;
-use argilla\modules\productExportImport\components\ParameterManager;
+use argilla\modules\productExportImport\entity\Cell;
+use argilla\modules\productExportImport\entity\OldParameterList;
+use argilla\modules\productExportImport\entity\RowsList;
+use argilla\modules\productExportImport\entity\Variant;
 use argilla\modules\productExportImport\entity\HeaderItem;
 use argilla\modules\productExportImport\formatters\ParameterFormatter;
 use Arr;
 use CDbCriteria;
 use DaoParameter;
 use ManyRecordInserter;
-use function foo\func;
 
 class ParameterRepository implements RepositoryInterface
 {
@@ -21,15 +19,11 @@ class ParameterRepository implements RepositoryInterface
 
   protected $table = 'product_param_name';
 
-  /** @var ParameterManager */
-  protected $parameterManager;
-
   protected $formatter;
 
   public function __construct()
   {
     $this->dao = new DaoParameter();
-    $this->parameterManager = ParameterManager::getInstance();
     $this->formatter = new ParameterFormatter();
   }
 
@@ -232,7 +226,9 @@ class ParameterRepository implements RepositoryInterface
       $data['variant_id'] = $value;
     }
     if( $oldParameter )
-      $data['id'] = $oldParameter['id'];
+    {
+      $data = array_merge($oldParameter, $data);
+    }
 
     if( $textType && empty($data['id']) && empty($value) )
       return;
@@ -288,7 +284,7 @@ class ParameterRepository implements RepositoryInterface
     $groupedData = [];
     foreach($data as $datum)
     {
-      if( isset($datum['variant_id']) )
+      if( !empty($datum['variant_id']) )
       {
         $variantIdList[$datum['variant_id']] = $datum['variant_id'];
         $groupedData[$datum['product_id']][$datum['param_id']][$datum['variant_id']] = $datum['variant_id'];

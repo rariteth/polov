@@ -16,6 +16,8 @@ class OfferDto
 
   public $price = 0;
 
+  public $priceRaw = 0;
+
   public $priceOld = 0;
 
   public $visible;
@@ -25,6 +27,7 @@ class OfferDto
   public function toArray(): array
   {
     $array = get_object_vars($this);
+    $array['price_raw'] = floatval($array['priceRaw']);
     $array['price'] = floatval($array['price']);
     $array['price_old'] = floatval($array['priceOld']);
     $array['visible'] = intval($array['visible']);
@@ -33,7 +36,8 @@ class OfferDto
     $array['name_suffix'] = $array['nameSuffix'];
     $array['update_at'] = (new \DateTime())->format('Y-m-d H:i:s');
 
-    unset($array['parameters'], $array['priceOld'], $array['syncId'], $array['productId'], $array['nameSuffix']);
+    unset($array['parameters'], $array['syncId'], $array['productId'], $array['nameSuffix']);
+    //unset($array['parameters'], $array['priceOld'], $array['syncId'], $array['productId'], $array['nameSuffix']);
 
     return $array;
   }
@@ -52,6 +56,7 @@ class OfferDto
   {
     $offer = new static();
     $offer->syncId = $array['sync_id'];
+    $offer->priceRaw = $array['price_raw'];
     $offer->price = $array['price'];
     $offer->priceOld = $array['price_old'];
     $offer->name = $array['name'];

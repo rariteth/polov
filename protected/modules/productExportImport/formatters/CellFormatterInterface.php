@@ -2,7 +2,7 @@
 
 namespace argilla\modules\productExportImport\formatters;
 
-use argilla\modules\productExportImport\components\data\Cell;
+use argilla\modules\productExportImport\entity\Cell;
 
 interface CellFormatterInterface
 {

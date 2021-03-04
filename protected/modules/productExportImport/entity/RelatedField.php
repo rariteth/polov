@@ -1,6 +1,6 @@
 <?php
 
-namespace argilla\modules\productExportImport\components\data;
+namespace argilla\modules\productExportImport\entity;
 
 use argilla\modules\productExportImport\components\data\DataHelper;
 use Arr;
@@ -27,7 +27,7 @@ class RelatedField
     $this->relatedFieldName = $relatedFieldName;
     $this->table = $table;
     $this->allowAddNew = $allowAddNew;
-    $this->dataHelper = new DataHelper();
+    $this->dataHelper = DataHelper::getInstance();
   }
 
   /**

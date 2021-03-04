@@ -226,9 +226,7 @@ class ParameterRepository implements RepositoryInterface
       $data['variant_id'] = $value;
     }
     if( $oldParameter )
-    {
-      $data = array_merge($oldParameter, $data);
-    }
+      $data['id'] = $oldParameter['id'];
 
     if( $textType && empty($data['id']) && empty($value) )
       return;

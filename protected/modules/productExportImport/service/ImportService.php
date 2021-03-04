@@ -4,6 +4,7 @@ namespace argilla\modules\productExportImport\service;
 
 use argilla\core\csv\CsvStreamIterator;
 use argilla\core\db\Transaction;
+use argilla\core\process\Process;
 use argilla\modules\productExportImport\components\data\SectionHandler;
 use argilla\modules\productExportImport\components\DataManager;
 use argilla\modules\productExportImport\repositories\AssignmentRepository;
@@ -20,15 +21,22 @@ class ImportService extends AbstractService
     $this->runImport();
   }
 
-  public function importWithDependency()
+  public function importWithDependency(Process $process = null)
   {
     $this->runImport();
+    $process->setTextStatus('Гененация торговых предложений');
     Yii::app()->getCommandRunner()->run(['bin/yiic', 'generateOffers', 'generateForAllProducts']);
-    Yii::app()->getCommandRunner()->run(['bin/yiic', 'product', 'updateProducts']);
+    $process->setTextStatus('Обновление скидок');
+    Yii::app()->getCommandRunner()->run(['bin/yiic', 'discount']);
+    $process->setTextStatus('Обновление цен');
+    Yii::app()->getCommandRunner()->run(['bin/yiic', 'updatecurrency']);
+
+    //Yii::app()->getCommandRunner()->run(['bin/yiic', 'product', 'updateProducts']); уже вызывается по событию в updatecurrency
   }
 
   protected function runImport()
   {
+    $this->columnConfig->validateUniqueFields();
     $iterator = new CsvStreamIterator($this->getCsvConfig());
     $dataManager = new DataManager($this->columnConfig);
     $dataManager->setFlushSize(100);

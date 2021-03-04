@@ -3,6 +3,7 @@
 namespace argilla\modules\productExportImport\components;
 
 use argilla\modules\productExportImport\entity\HeaderItem;
+use RuntimeException;
 
 class HeaderConfig
 {
@@ -38,6 +39,8 @@ class HeaderConfig
 
   protected function configure($csvHeader)
   {
+    $this->validate($csvHeader);
+
     $columns = $this->columnConfig->getFullHeaderItems();
 
     array_walk($csvHeader, function ($headerLabel, $columnIndex) use($columns) {
@@ -61,5 +64,22 @@ class HeaderConfig
 
       $this->gropedByTable[$this->headerItems[$columnIndex]->getTable()][$columnIndex] = $columnIndex;
     }
+  }
+
+  protected function validate($csvHeader)
+  {
+    $usedFields = [];
+
+    array_walk($csvHeader, function ($label) use (&$usedFields) {
+      $label = trim($label);
+      $usedFields[$label] = !isset($usedFields[$label]) ? 1 : $usedFields[$label] + 1;
+    });
+
+    $notUnique = array_filter($usedFields, function ($value){
+      return $value > 1;
+    });
+
+    if( $notUnique )
+      throw new RuntimeException('Ошибка работы импорта, файл содержет не уникальные поля: '.implode(', ', array_keys($notUnique)));
   }
 }

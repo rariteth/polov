@@ -8,6 +8,7 @@ use argilla\modules\productExportImport\entity\BExport;
 use argilla\modules\productExportImport\entity\BImport;
 use argilla\modules\productExportImport\service\ExportService;
 use argilla\modules\productExportImport\service\ImportService;
+use Arr;
 use BController;
 use CUploadedFile;
 use Utils;
@@ -69,6 +70,8 @@ class BProductExportImport extends BController implements \BackendMenuInterface
 
   public function actionImport()
   {
+    $this->activeMenu();
+
     $importModel = new BImport();
     $data = [
       'model' => $importModel,
@@ -97,6 +100,8 @@ class BProductExportImport extends BController implements \BackendMenuInterface
 
   public function actionImportRun()
   {
+    $this->activeMenu();
+
     $processName = 'import_product_form_csv';
 
     if(file_exists($this->getImportFilePath().'/import.csv'))
@@ -120,7 +125,7 @@ class BProductExportImport extends BController implements \BackendMenuInterface
           $importService = new ImportService();
           $importService->setPath('f/csv/import');
           $importService->setFile('import');
-          $importService->importWithDependency();
+          $importService->importWithDependency($process);
 
           rename($this->getImportFilePath().'/import.csv', \GlobalConfig::instance()->rootPath.$path.'/import.csv');
 
@@ -176,10 +181,19 @@ class BProductExportImport extends BController implements \BackendMenuInterface
       'id' => 'productExportImport',
       'label' => $this->name,
       'url' => '/backend/productExportImport/productExportImport/export',
-      'active' => true,
+      'active' => false,
       'position' => 1000,
       //'icon' => ' fa-credit-card'
     ]);
+  }
+
+  protected function activeMenu()
+  {
+    if($menuElement = Arr::get(Yii::app()->menu->getMenuBuilder()->getThirdLevel('product'), 'productExportImport'))
+    {
+      Yii::app()->menu->getMenuBuilder()->menu->tree['content']['items']['product']['active'] = true;
+      Yii::app()->menu->getMenuBuilder()->menu->tree['content']['items']['product']['items']['productExportImport']['active'] = true;
+    }
   }
 
   protected function getImportFilePath()

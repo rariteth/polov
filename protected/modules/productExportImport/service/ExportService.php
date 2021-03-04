@@ -41,9 +41,9 @@ class ExportService extends AbstractService
     return $this;
   }
 
-
   public function export()
   {
+    $this->columnConfig->validateUniqueFields();
     $iterator = $this->createIterator();
     $this->createCsv($iterator);
   }
@@ -77,7 +77,7 @@ class ExportService extends AbstractService
       return $headerItem->getFieldName();
     }, $headerItems);
 
-    $iterator = $this->productRepository->createIterator($criteria, 1000);
+    $iterator = $this->productRepository->createIterator($criteria, 500);
 
     $iterator->attachEventHandler('onFetchData', function (\CEvent $event) use($headerItems) {
       /** @var \SqlIterator $sqlIterator */
@@ -91,7 +91,7 @@ class ExportService extends AbstractService
 
      foreach($rowsList as $key => $row)
       {
-        $this->normalizeRew($rowsList[$key]);
+        $this->normalizeRow($rowsList[$key]);
         $this->setRelatedValue($rowsList[$key]);
       }
 
@@ -121,7 +121,7 @@ class ExportService extends AbstractService
     return $iterator;*/
   }
 
-  protected function normalizeRew(&$row)
+  protected function normalizeRow(&$row)
   {
     $maxColumnIndex = max(array_keys($row));
     for($i = 0; $i < $maxColumnIndex; $i++)

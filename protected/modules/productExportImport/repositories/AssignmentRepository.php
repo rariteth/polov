@@ -2,9 +2,8 @@
 
 namespace argilla\modules\productExportImport\repositories;
 
-use argilla\modules\productExportImport\components\data\Cell;
 use argilla\modules\productExportImport\components\data\DataHelper;
-use argilla\modules\productExportImport\components\data\RowsList;
+use argilla\modules\productExportImport\entity\RowsList;
 use Arr;
 use DaoAssignment;
 use ManyRecordInserter;
@@ -27,7 +26,7 @@ class AssignmentRepository implements RepositoryInterface
   public function __construct()
   {
     $this->dao = new DaoAssignment();
-    $this->dataHelper = new DataHelper();
+    $this->dataHelper = DataHelper::getInstance();
   }
 
   public function saveList(RowsList $rowsList)
@@ -59,13 +58,14 @@ class AssignmentRepository implements RepositoryInterface
     {
       // id - новых дынных это id продукта
       $productId = Arr::cut($itemArray, 'id');
+      $itemArray['product_id'] = $productId;
 
       if( $oldDataItem = Arr::get($oldDataGropedByProductIdDataList, $productId) )
       {
         //id в $oldDataItem - это id product_assignment
-        $itemArray['id'] = $oldDataItem['id'];
+        $itemArray = array_merge($oldDataItem, $itemArray);
       }
-      $itemArray['product_id'] = $productId;
+
       //to-do: пропускать записи в которых небыло изменений
       $mergedData[] = $itemArray;
     }

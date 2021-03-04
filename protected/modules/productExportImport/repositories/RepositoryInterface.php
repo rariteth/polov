@@ -2,7 +2,7 @@
 
 namespace argilla\modules\productExportImport\repositories;
 
-use argilla\modules\productExportImport\components\data\RowsList;
+use argilla\modules\productExportImport\entity\RowsList;
 
 interface RepositoryInterface
 {

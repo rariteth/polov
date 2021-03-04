@@ -1,8 +1,9 @@
 <?php
 
-namespace argilla\modules\productExportImport\components\data;
+namespace argilla\modules\productExportImport\entity;
 
 use argilla\modules\productExportImport\components\HeaderConfig;
+use League\Event\AbstractListener;
 use League\Event\Emitter;
 
 class RowsList extends Emitter
@@ -25,6 +26,17 @@ class RowsList extends Emitter
   public function setHeaderConfig($headerConfig)
   {
     $this->headerConfig = $headerConfig;
+    $events = $this->headerConfig->getColumnConfig()->getEvens();
+    array_walk($events, function ($listenersClassList, $eventName) {
+      $this->addListener($eventName, function ($sender) use($listenersClassList) {
+        $args = func_get_args();
+        array_walk($listenersClassList, function ($listenerClass) use($args) {
+            /** @var AbstractListener $instance */
+          $instance = new $listenerClass;
+          call_user_func_array([$instance, "handle"], $args);
+        });
+      });
+    });
   }
 
   public function getHeaderConfig(): ?HeaderConfig

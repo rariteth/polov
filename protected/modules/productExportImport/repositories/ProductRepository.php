@@ -4,10 +4,11 @@ namespace argilla\modules\productExportImport\repositories;
 
 use argilla\catalog\dto\Currency;
 use argilla\catalog\dto\Dictionary;
-use argilla\modules\productExportImport\components\data\Cell;
+use argilla\modules\productExportImport\entity\Cell;
 use argilla\modules\productExportImport\components\data\DataHelper;
-use argilla\modules\productExportImport\components\data\RowsList;
+use argilla\modules\productExportImport\entity\RowsList;
 use CDbCriteria;
+use League\Event\Event;
 use Yii, ManyRecordInserter,  Arr;
 
 Yii::import('frontend.share.components.ManyRecordInserter');
@@ -16,6 +17,8 @@ Yii::import('frontend.share.helpers.Arr');
 
 class ProductRepository implements RepositoryInterface
 {
+  const EVENT_PRODUCTS_PART_SAVED = 'product.saved';
+
   /**
    * @var \DaoProduct
    */
@@ -29,8 +32,8 @@ class ProductRepository implements RepositoryInterface
 
   public function __construct()
   {
-    $this->dao = new \DaoProduct();
-    $this->dataHelper = new DataHelper();
+    $this->dao = new \DaoProduct();//
+    $this->dataHelper = DataHelper::getInstance();
   }
 
   public function saveList(RowsList $rowsList)
@@ -46,6 +49,8 @@ class ProductRepository implements RepositoryInterface
     }
 
     $this->update($dataList);
+
+    $rowsList->emit(self::EVENT_PRODUCTS_PART_SAVED, $dataList, $rowsList);
   }
 
   public function createIterator(CDbCriteria $criteria = null, $chunkSize = 1000): \SqlIterator
@@ -118,22 +123,29 @@ class ProductRepository implements RepositoryInterface
 
   protected function update(array $dataList)
   {
+    $newData = $this->dataHelper->extractAllValues($dataList);
+    $this->mergeData($newData);
+
     // ManyRecordInserter::REPLACE_INTO_MODE удалит все связанные по внешним ключам записи, поэтому оталючаем проверку
     $this->dao->getCommandBuilder()->createSqlCommand('SET FOREIGN_KEY_CHECKS=0')->execute();
     $updator = $this->dao->createInsertor(1000, ManyRecordInserter::REPLACE_INTO_MODE);
-    $updator->setAttributesList( $this->dataHelper->extractAllValues($dataList));
+    $updator->setAttributesList($newData);
     $updator->save(true);
     $this->dao->getCommandBuilder()->createSqlCommand('SET FOREIGN_KEY_CHECKS=1')->execute();
   }
 
-  private function setDictionaryValues(&$data)
+  private function mergeData(&$newData)
   {
-    foreach($data as $attribute => &$datum)
-    {
-      if( $datum instanceof Dictionary || $datum instanceof Currency )
-      {
-        $datum = $datum->id;
-      }
-    }
+    $productIdList = array_map(function ($array) {
+      return $array['id'];
+    }, $newData);
+
+    $oldData = $this->getOldData($productIdList);
+    $newData = $this->dataHelper->mergeOnlyNewData($newData, $oldData);
+  }
+
+  private function getOldData($productIdList)
+  {
+    return Arr::indexBy($this->dao->getProductsByAttributes(['id' => $productIdList]), 'id');
   }
 }

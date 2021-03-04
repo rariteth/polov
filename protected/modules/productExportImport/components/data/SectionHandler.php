@@ -2,6 +2,9 @@
 
 namespace argilla\modules\productExportImport\components\data;
 
+use argilla\modules\productExportImport\entity\Cell;
+use argilla\modules\productExportImport\entity\Row;
+use argilla\modules\productExportImport\entity\RowsList;
 use argilla\modules\productExportImport\formatters\CellFormatterInterface;
 use argilla\modules\productExportImport\repositories\RepositoryInterface;
 

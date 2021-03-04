@@ -17,8 +17,22 @@
         }
       },
       "exclude_fields": [
+        "alt_name",
+        "model",
+        "parent",
         "last_modified",
-        "date_create"
+        "date_create",
+        "archive",
+        "free_delivery",
+        "has_gift",
+        "price",
+        "price_without_discount",
+        "price_old_without_discount",
+        "discount_id",
+        "discount_percent"
+      ],
+      "reset_fields" : [
+
       ]
     },
     "product_assignment": {
@@ -56,5 +70,10 @@
 
       ]
     }
+  },
+  "events": {
+    "product.saved": [
+      "site\\events\\UpdateOffersPricesAfterImport"
+    ]
   }
 }

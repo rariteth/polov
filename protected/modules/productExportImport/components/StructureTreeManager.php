@@ -3,7 +3,7 @@
 namespace argilla\modules\productExportImport\components;
 
 use argilla\core\traits\Singleton;
-use argilla\modules\productExportImport\components\data\Cell;
+use argilla\modules\productExportImport\entity\Cell;
 use Arr;
 use StructureTree, ProductModuleConfig;
 use Yii;

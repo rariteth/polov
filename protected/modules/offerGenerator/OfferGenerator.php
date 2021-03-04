@@ -195,6 +195,7 @@ class OfferGenerator
         $offer->name = $product['name'];
         $offer->nameSuffix = $this->createOfferName($product['name'], $offer->parameters);
         $offer->articul = $product['articul'];
+        $offer->priceRaw = $product['price_raw'];
         $offer->price = $product['price'];
         $offer->priceOld = $product['price_old'];
         $offer->visible = 1;

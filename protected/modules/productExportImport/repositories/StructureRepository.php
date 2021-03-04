@@ -4,11 +4,11 @@ namespace argilla\modules\productExportImport\repositories;
 
 use argilla\catalog\dto\Collection;
 use argilla\core\traits\Singleton;
-use argilla\modules\productExportImport\components\data\Cell;
+use argilla\modules\productExportImport\entity\Cell;
 use argilla\modules\productExportImport\components\data\DataHelper;
-use argilla\modules\productExportImport\components\data\ErrorsFactory;
-use argilla\modules\productExportImport\components\data\Row;
-use argilla\modules\productExportImport\components\data\RowsList;
+use argilla\modules\productExportImport\entity\ErrorsFactory;
+use argilla\modules\productExportImport\entity\Row;
+use argilla\modules\productExportImport\entity\RowsList;
 use argilla\modules\productExportImport\components\HeaderConfig;
 use argilla\modules\productExportImport\components\StructureTreeManager;
 use argilla\modules\productExportImport\entity\HeaderItem;
@@ -41,7 +41,7 @@ class StructureRepository implements RepositoryInterface
   protected function init()
   {
     $this->dao = new DaoAssignment();
-    $this->dataHelper = new DataHelper();
+    $this->dataHelper = DataHelper::getInstance();
   }
 
   public function saveList(RowsList $rowsList)

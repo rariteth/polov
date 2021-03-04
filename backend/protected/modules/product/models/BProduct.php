@@ -9,6 +9,7 @@
 
 Yii::import('backend.modules.product.models.behaviors.*');
 Yii::import('share.components.dao.DaoParameter');
+Yii::import('backend.components.db.BActiveRecord');
 
 /**
  * @method static BProduct model(string $class = __CLASS__)
@@ -268,7 +269,9 @@ class BProduct extends BActiveRecord
       'delivery_time' => 'Время доставки',
       'xml_sales_notes' => 'XML описание',
       'currency_id' => 'Валюта',
-      'expense_on_unit' => 'Расход на единицу'
+      'expense_on_unit' => 'Расход на единицу',
+      'price_raw' => 'Цена в валюте (без скидки)',
+      'visible' => 'Видимость'
     ));
   }
 

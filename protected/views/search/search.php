@@ -43,10 +43,13 @@
               'enableHistory' => true,
               'ajaxType' => 'POST',
               'pager' => [
-                'class' => 'IASPager',
+                'htmlOptions' => ['class' => 'pager pager--bottom'],
+                'class' => IASPager::class,
                 'maxButtonCount' => 10,
                 'itemsContainer' => '.vitrine',
-                'showButtonNextAfter' => 0
+                'showButtonNextAfter' => 0,
+                'hideMobileCssClass' => 'not-small-mobile',
+                'mobileSeparator' => '<li class="page page--separator">...</li>',
               ]
             ]);
             ?>

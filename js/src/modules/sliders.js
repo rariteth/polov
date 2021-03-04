@@ -85,8 +85,17 @@ $(function() {
 
         $this.slick('unslick');
       } else {
-        $this.find('.ps__rail-x').remove();
-        $this.find('.ps__rail-y').remove();
+        if ($this.data('ps')) {
+          $this.data('ps').destroy();
+          $this.data('ps', null);
+        }
+        // $this.find('.ps__rail-x').remove();
+        // $this.find('.ps__rail-y').remove();
+
+        if ($this.hasClass('slick-initialized')) {
+          $this.slick('unslick');
+        }
+
         $this.slick({
           slidesToShow: 1,
           slidesToScroll: 1,

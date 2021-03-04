@@ -68,6 +68,7 @@
             'ajaxUpdate' => 'filter-aside,ajax-header',
             'enableHistory' => true,
             'ajaxType' => 'POST',
+            'beforeAjaxUpdate' => 'function() { if ($("#filter-aside").closest("#uniloader-overlay")) { $.mouseLoader(false); $.overlayLoader(false); } }',
             'pager' => [
               'htmlOptions' => ['class' => 'pager pager--bottom'],
               'class' => IASPager::class,
@@ -84,10 +85,6 @@
       <script language="JavaScript">
         document.addEventListener('DOMContentLoaded', function() {
           $(document).on('argillaFilterUpdated', function() {
-            if ($('#filter-aside').closest('#uniloader-overlay')) {
-              $.overlayLoader(false);
-            }
-
             $('html, body').animate({
               scrollTop: $($('#filter-aside')).offset().top - 200
             }, 400, 'linear');

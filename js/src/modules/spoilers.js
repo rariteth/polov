@@ -8,7 +8,7 @@ $(function() {
       const isExpanded = $this.hasClass('is-expanded');
       const isInsideHiddenTab = $this.closest('.tabs-panel:not(.is-active)').length;
       const isInsideCollapsedSpoiler = $this.closest('.js-spoiler:not(.is-expanded)').length;
-      const isInsideFilter = $this.closest('.filter').length;
+      const isInsideFilter = $this.closest('#filter-aside').length;
       const $el = $this.find('.js-spoiler-body').first();
       const el = $el[0];
       $('.js-spoiler-body').each(function() {

@@ -84,10 +84,14 @@
       <script language="JavaScript">
         document.addEventListener('DOMContentLoaded', function() {
           $(document).on('argillaFilterUpdated', function() {
+            if ($('#filter-aside').closest('#uniloader-overlay')) {
+              $.overlayLoader(false);
+            }
+
             $('html, body').animate({
               scrollTop: $($('#filter-aside')).offset().top - 200
             }, 400, 'linear');
-            });
+          });
         });
       </script>
 

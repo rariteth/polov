@@ -35,7 +35,7 @@ $(function() {
     $(window).trigger('spoilersInit');
   }, 0);
 
-  $('.js-toggle-spoiler').click(function() {
+  $(document).on('click', '.js-toggle-spoiler', function() {
     $(this).closest('.js-spoiler').toggleClass('is-expanded');
     setTimeout(() => { $(window).trigger('spoilerToggled'); }, 250);
   });

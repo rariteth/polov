@@ -9,11 +9,15 @@
           },
         "unit": {
           "table" : "product_unit",
-          "allow_add_new" : true
+          "allow_add_new" : false
         },
         "unit_in_pack": {
           "table" : "product_unit",
-          "allow_add_new" : true
+          "allow_add_new" : false
+        },
+        "dump": {
+          "table" : "product_dump",
+          "allow_add_new" : false
         }
       },
       "exclude_fields": [
@@ -25,6 +29,10 @@
         "archive",
         "free_delivery",
         "has_gift",
+        "discount",
+        "sale",
+        "hit",
+        "action",
         "price",
         "price_without_discount",
         "price_old_without_discount",

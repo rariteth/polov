@@ -10,7 +10,7 @@ class BackendMenuBuilder
   /**
    * @var BMenu
    */
-  private $menu;
+  public $menu;
 
   private $built;
 

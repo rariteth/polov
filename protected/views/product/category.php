@@ -21,14 +21,14 @@
     <div class="brands-page__text-block">
       <div class="text-container text-spoiler text-spoiler--mobile js-spoiler">
         <p class="text-spoiler__announce">
-          <?php echo $category->content;?>
+          <?php echo $category->notice;?>
         </p>
-        <div class="text-spoiler__body js-spoiler-body">
-          <p>
-            <?php echo $category->content;?>
-          </p>
-        </div>
-        <button class="text-spoiler__trigger js-toggle-spoiler"><span class="collapsed-text">Показать ещё</span><span class="expanded-text">Свернуть</span></button>
+        <?php if( !empty($category->content) ) {?>
+          <div class="text-spoiler__body js-spoiler-body">
+              <?php echo $category->content;?>
+          </div>
+          <button class="text-spoiler__trigger js-toggle-spoiler"><span class="collapsed-text">Показать ещё</span><span class="expanded-text">Свернуть</span></button>
+        <?php }?>
       </div>
       <?php if( $category->image ) {?>
         <div class="brands-page__logo">

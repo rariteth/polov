@@ -162,9 +162,12 @@ class Info extends SActiveRecord implements IMenuItem
     return $this->name;
   }
 
+  /**
+   * @return array|Info[]
+   */
   public function getChildren()
   {
-    return array();
+    return $this->getDescendants(1);
   }
 
   public function getMenuUrl()

@@ -5,14 +5,7 @@ return array(
     'categoryId' => [
       'class' => 'js-services-list js-change-form-category',
       'type' => 'dropdownlist',
-      'items' => [
-          "1" => 'Укладка напольных покрытий',
-          "2" => 'Монтаж террасной доски, ступеней, ограждений из&nbsp;ДПК',
-          "3" => 'Просчет материалов для обустройства террасы',
-          "4" => 'Выезд менеджера с&nbsp;образцами',
-          "5" => 'Услуги дизайнера',
-          "6" => 'Доставка напольных покрытий',        
-      ],
+      'items' => CHtml::listData(Info::model()->findByAttributes(['template' => 'services'])->getChildren(), 'id', 'name'),
       'encode' => false,
       'visible' => true,
       'layout' => '<div class="form-row form-row--huge-margin">

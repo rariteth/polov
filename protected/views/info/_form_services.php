@@ -1,7 +1,6 @@
 <?php
 $form = $this->getQuestionForm('frontend.forms.info.ServicesForm');
 $form->model->categoryId = $model->id;
-//;
 ?>
 
 <section class="feedback-section feedback-section--with-bg" id="service-order">

@@ -103,10 +103,10 @@ class BProductExportImport extends BController implements \BackendMenuInterface
     $this->activeMenu();
 
     $processName = 'import_product_form_csv';
+    $processProgressName = 'import_from_csv_progress';
 
     if(file_exists($this->getImportFilePath().'/import.csv'))
     {
-      //$process = new ProgressProcess($processName);
       $process = new Process($processName);
       if(!$process->isRunning())
       {
@@ -138,7 +138,10 @@ class BProductExportImport extends BController implements \BackendMenuInterface
       $this->redirect('/backend/productExportImport/productExportImport/import');
     }
 
-    $this->render('import/progress', ['processName' => $processName]);
+    $this->render('import/progress', [
+      'processName' => $processName,
+      'processProgressName' => $processProgressName
+    ]);
   }
 
   public function actionDownload()

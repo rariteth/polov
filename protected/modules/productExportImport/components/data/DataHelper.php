@@ -56,13 +56,18 @@ class DataHelper
     $mergedData = array_filter(array_map(function ($newItem) use($oldDataList, $indexField) {
       $id = $newItem[$indexField];
       $oldData = Arr::get($oldDataList, $id);
-      $oldDataItem = Arr::extract($oldData, array_keys($newItem));
-      $diff = array_diff($newItem, $oldDataItem);
-      if(empty($diff))
-        return null;
-      return array_merge($oldData, $newItem);
+      return $this->mergeColumn($newItem, $oldData);
     }, $newData));
 
     return $mergedData;
+  }
+
+  public function mergeColumn($newItem, $oldData)
+  {
+    $oldDataItem = Arr::extract($oldData, array_keys($newItem));
+    $diff = array_diff($newItem, $oldDataItem);
+    if(empty($diff))
+      return null;
+    return array_merge($oldData, $newItem);
   }
 }

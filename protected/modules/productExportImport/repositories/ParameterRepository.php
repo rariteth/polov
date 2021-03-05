@@ -2,6 +2,7 @@
 
 namespace argilla\modules\productExportImport\repositories;
 
+use argilla\modules\productExportImport\components\data\DataHelper;
 use argilla\modules\productExportImport\entity\Cell;
 use argilla\modules\productExportImport\entity\OldParameterList;
 use argilla\modules\productExportImport\entity\RowsList;
@@ -176,6 +177,9 @@ class ParameterRepository implements RepositoryInterface
 
   protected function update($dataList)
   {
+    if( empty($dataList) )
+      return;
+
     $this->dao->getCommandBuilder()->createSqlCommand('SET FOREIGN_KEY_CHECKS=0')->execute();
     $updator = $this->dao->createParameterInsertor(1000, ManyRecordInserter::REPLACE_INTO_MODE);
     $updator->setAttributesList(array_values($dataList));
@@ -203,9 +207,11 @@ class ParameterRepository implements RepositoryInterface
     }
     else
     {
+      //$oldVariantList = $oldParametersList->cutVariantsList($productId, $parameterId);
       array_walk($cell->getFormattedValue(), function (Variant $variant) use(&$writeData, $productId, $oldParametersList) {
+        //$oldData = Arr::get($oldVariantList, $variant->getVariantId());
         $oldData = $oldParametersList->cutVariant($productId, $variant);
-        $this->createParameterData($writeData, $variant->getParameterId(), $productId, $variant->getVariantName(), $oldData);
+        $this->createParameterData($writeData, $variant->getParameterId(), $productId, $variant->getVariantId(), $oldData);
       });
     }
   }
@@ -225,9 +231,16 @@ class ParameterRepository implements RepositoryInterface
     {
       $data['variant_id'] = $value;
     }
-    if( $oldParameter )
-      $data['id'] = $oldParameter['id'];
 
+
+    if( $oldParameter )
+    {
+      $data = DataHelper::getInstance()->mergeColumn($data, $oldParameter);
+      if(!$data)
+        return;
+    }
+
+    // Фильтруем пустые текстрвые параметры
     if( $textType && empty($data['id']) && empty($value) )
       return;
 

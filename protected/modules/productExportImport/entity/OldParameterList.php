@@ -53,14 +53,33 @@ class OldParameterList
     return null;
   }
 
+  public function cutVariantsList($productId, $parameterId): array
+  {
+    if( isset($this->dataList[$productId][$parameterId]) )
+    {
+      $oldVariantListData = $this->dataList[$productId][$parameterId];
+
+      unset($this->dataList[$productId][$parameterId]);
+
+      if( empty($this->dataList[$productId]) )
+        unset($this->dataList[$productId]);
+
+      return $oldVariantListData;
+    }
+
+    return [];
+  }
+
   public function getVariantIdListForDelete()
   {
     $parameterIdList = [];
-
-    array_walk($this->dataList, function ($list) {
-
+    array_walk($this->dataList, function ($parametersList) use(&$parameterIdList){
+      array_walk($parametersList, function ($list) use(&$parameterIdList) {
+        array_walk($list, function ($parameter) use(&$parameterIdList) {
+          $parameterIdList[$parameter['id']] = $parameter['id'];
+        });
+      });
     });
-
     return $parameterIdList;
   }
 

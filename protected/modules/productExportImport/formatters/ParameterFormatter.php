@@ -39,8 +39,6 @@ class ParameterFormatter
     }
 
     $values = explode($cell->getHeaderItem()->getDelimiter(), $cell->getFormattedValue());
-    if( !is_array($values) )
-      $values = [$values];
 
     $variants = array_map(function ($value) use($cell){
       return new Variant(trim($value), $cell->getHeaderItem()->getFieldName());

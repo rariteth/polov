@@ -117,6 +117,22 @@ class CsvConfig
     return $amountLines;
   }
 
+  public function countLineNotEmpty()
+  {
+    $lines = 0;
+    $iterator = new CsvStreamIterator($this);
+    foreach($iterator as $row)
+    {
+      $notEmptyCells = array_filter($row, function ($cell){
+        return empty(trim($cell)) ? null : 1;
+      });
+      if( $notEmptyCells )
+        $lines++;
+    }
+
+    return $lines;
+  }
+
   private function tryCountLines($file)
   {
     $file = realpath($file);

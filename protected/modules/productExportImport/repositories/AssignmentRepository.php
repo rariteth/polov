@@ -52,29 +52,29 @@ class AssignmentRepository implements RepositoryInterface
   protected function mergeData($oldData, $dataList)
   {
     $oldDataGropedByProductIdDataList = Arr::indexBy($oldData, 'product_id');
-    $mergedData = [];
 
-    foreach($this->dataHelper->extractAllValues($dataList) as $itemArray)
+    $dataList = $this->dataHelper->extractAllValues($dataList);
+    foreach($dataList as $index => $itemArray)
     {
-      // id - новых дынных это id продукта
-      $productId = Arr::cut($itemArray, 'id');
-      $itemArray['product_id'] = $productId;
+      $productId = Arr::cut($dataList[$index], 'id');
+      $dataList[$index]['product_id'] = $productId;
 
-      if( $oldDataItem = Arr::get($oldDataGropedByProductIdDataList, $productId) )
-      {
-        //id в $oldDataItem - это id product_assignment
-        $itemArray = array_merge($oldDataItem, $itemArray);
-      }
-
-      //to-do: пропускать записи в которых небыло изменений
-      $mergedData[] = $itemArray;
+      array_walk($dataList[$index], function (&$item) {
+        if( empty($item) )
+          $item = "0";
+      });
     }
+
+    $mergedData = DataHelper::getInstance()->mergeOnlyNewData($dataList, $oldDataGropedByProductIdDataList, 'product_id');
 
     return $mergedData;
   }
 
   protected function update(array $dataList)
   {
+    if(empty($dataList))
+      return;
+
     // ManyRecordInserter::REPLACE_INTO_MODE удалит все связанные по внешним ключам записи, поэтому оталючаем проверку
     $this->dao->getCommandBuilder()->createSqlCommand('SET FOREIGN_KEY_CHECKS=0')->execute();
     $updator = $this->dao->createAssignmentInsertor(1000, ManyRecordInserter::REPLACE_INTO_MODE);

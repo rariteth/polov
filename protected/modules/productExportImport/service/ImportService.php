@@ -5,6 +5,7 @@ namespace argilla\modules\productExportImport\service;
 use argilla\core\csv\CsvStreamIterator;
 use argilla\core\db\Transaction;
 use argilla\core\process\Process;
+use argilla\modules\productExportImport\components\data\ProgressHandler;
 use argilla\modules\productExportImport\components\data\SectionHandler;
 use argilla\modules\productExportImport\components\DataManager;
 use argilla\modules\productExportImport\repositories\AssignmentRepository;
@@ -39,7 +40,8 @@ class ImportService extends AbstractService
     $this->columnConfig->validateUniqueFields();
     $iterator = new CsvStreamIterator($this->getCsvConfig());
     $dataManager = new DataManager($this->columnConfig);
-    $dataManager->setFlushSize(100);
+    $dataManager->setFlushSize(300);
+    $dataManager->addHandler(new ProgressHandler($this->getCsvConfig()->countLineNotEmpty()));
     $dataManager->addHandler(new SectionHandler(StructureRepository::getInstance()));
     $dataManager->addHandler(new SectionHandler(new ProductRepository()));
     $dataManager->addHandler(new SectionHandler(new AssignmentRepository));

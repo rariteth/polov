@@ -2,6 +2,7 @@
 /**
  * @var \argilla\modules\project\controllers\ProjectController $this
  * @var \argilla\modules\project\models\Project $data
+ * @var CWidget $widget
  */
 ?>
 
@@ -14,4 +15,9 @@
   <div class="item__caption">
     <?php echo $data->name;?>
   </div>
+  <?php if( !empty($widget->skin['showDescription']) ) {?>
+    <div>
+      <?php echo $data->description;?>
+    </div>
+  <?php }?>
 </a>

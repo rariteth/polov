@@ -19,6 +19,14 @@
   </div>
 
   <div class="wrapper">
+    <?php
+    $gallery = [];
+    if( $project->getImage() && !empty($project->getImage()->name) )
+    {
+      $gallery = [$project->getImage()];
+    }
+    $gallery = $gallery + $project->getImages('gallery')
+    ?>
     <?php if( $gallery = [$project->getImage()] + $project->getImages('gallery') ) {?>
     <div class="content-gallery js-mobile-gallery-slider js-scrollbar">
       <?php foreach($gallery as $image) {?>
@@ -68,6 +76,7 @@
         'itemsCssClass' => 'projects-list',
         'itemView' => '_view',
         'template' => '{items}',
+        'skin' => ['showDescription' => true]
       )); ?>
 
     </div>

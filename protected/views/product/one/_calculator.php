@@ -77,7 +77,9 @@ $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
           </td>
         </tr>
         <tr class="product-card__price-amount mobile-column">
-          <th>В 1 <?php echo $unit;?> = <span> <?php echo $inPack?> <?php echo $mainUnit?></span></th>
+          <?php if(  $unit != $mainUnit ) {?>
+            <th>В 1 <?php echo $unit;?> = <span> <?php echo $inPack?> <?php echo $mainUnit?></span></th>
+          <?php }?>
           <?php if( $reserve ) {?>
           <td>
               <span class="select-container text-select">

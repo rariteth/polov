@@ -10,12 +10,12 @@
 
 <?php $this->renderPartial('_tag_list', array_merge($_data_, ['menu' => $this->getMenuBuilder()->getTopMenuFromCurrentUrl()]));?>
 
-  <?php if (!empty($vitrineTextTop)) {?>
-    <div class="catalogue-page--text catalogue-page--text-top text-container">
-      <?php echo $vitrineTextTop ?>
-    </div>
-    <div class="catalogue-page--text-toggle only-small-mobile js-toggle-mobile-description">
-      Подробнее
+  <?php $text = $model instanceof SActiveRecord ? $this->getModelText($model) : $this->getText();  ?>
+  <?php if($this->isFirstPage() && $text ) { ?>
+    <div class="catalogue-page__text catalogue-page__text--bottom text-container m25">
+      <div class="text-spoiler__announce">
+        <?php echo $text?>
+      </div>
     </div>
   <?php } ?>
 
@@ -29,14 +29,15 @@
 
 <?php $this->renderPartial('_tag_list', array_merge($_data_, ['menu' => $this->getMenuBuilder()->getBottomMenuFromCurrentUrl(), 'cssClass' => 'catalogue-page__tags--bottom']));?>
 
-  <?php if (!empty($vitrineTextBottom)) {?>
-    <div class="catalogue-page--text catalogue-page--text-bottom text-container">
-      <?php echo $vitrineTextBottom ?>
-    </div>
-    <div class="catalogue-page--text-toggle only-small-mobile js-toggle-mobile-description">
-      Подробнее
+
+  <?php if( ($text = $this->getBottomText()) && $this->isFirstPage() ) { ?>
+    <div class="catalogue-page__text catalogue-page__text--bottom text-container">
+      <div class="text-spoiler__announce">
+        <?php echo $text?>
+      </div>
     </div>
   <?php } ?>
+
 
 <?php /*
   <div class="catalogue-page--group">

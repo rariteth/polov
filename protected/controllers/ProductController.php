@@ -303,7 +303,7 @@ class ProductController extends FController
       'relatedDataProvider' => $productModel->getRelatedProducts(12),
       'viewedProductsDataProvider' => $viewedProductsDataProvider,
       'giftsDataProvider' => \argilla\modules\gift\components\GiftManager::getInstance()->getGiftsDataProviderByProductId($productModel->id),
-      'showRelatedByExpose' => $relatedByExpense->hasRelated($productModel),
+      'showRelatedByExpose' => $relatedByExpense->hasRelatedInBasket($productModel),
       'reviewsForm' => $reviewService->createForm($productModel),
       'reviewsDataProvider' => $reviewService->getDataProvider($productModel)
       // 'relatedGroupList' => $productModel->getGroupedRelatedProducts(),
@@ -348,7 +348,7 @@ class ProductController extends FController
     $model = Product::model()->findByPk(Yii::app()->request->getParam('id'));
     $index = intval(Yii::app()->request->getParam('index'));
 
-    if( !Yii::app()->request->isPostRequest || !$model )
+    if( !Yii::app()->request->isAjaxRequest || !$model )
      throw new CHttpException(404, 'Страница не найдена');
 
     $array = $this->basket->getCollection();

@@ -16,7 +16,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 <?php echo $form->errorSummary($model); ?>
 <?php echo $form->renderRequire(); ?>
 
-  <table class="detail-view table table-striped table-bordered">
+  <table class="detail-view table table-striped table-bordered" id="vue-form">
     <tbody>
 
     <?php echo $form->textFieldRow($model, 'name'); ?>
@@ -27,7 +27,9 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'min_order_sum', array('class' => 'span1')); ?>
 
-    <?php $this->widget('backend.modules.filter.components.BFilterGridWidget', ['model' => $model, 'destination' => 'BProduct'])?>
+    <?php echo $form->checkBoxRow($model, 'for_all_products', ['v-model' =>'forAllProducts']); ?>
+
+    <?php $this->widget('backend.modules.filter.components.BFilterGridWidget', ['model' => $model, 'destination' => 'BProduct', 'trHtmlOptions' => ['v-show' => "!forAllProducts"]])?>
 
     <?php echo $form->checkBoxRow($model, 'market_xml'); ?>
 
@@ -35,6 +37,17 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     </tbody>
   </table>
+
+  <script language="JavaScript">
+    document.addEventListener('DOMContentLoaded', function() {
+      new Vue({
+        el: '#vue-form',
+        data: {
+          forAllProducts: $('#argilla_modules_gift_models_BGiftGroup_for_all_products').prop('checked'),
+        }
+      })
+    });
+  </script>
 
 <?php $this->renderPartial('//_form_buttons', array('model' => $model)); ?>
 <?php $this->endWidget(); ?>

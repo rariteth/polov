@@ -12,6 +12,7 @@
 
 <body<?php $this->renderOverride('body_attributes');?>>
 
+
 <script type="text/javascript">
     var yaParams = {/*Здесь параметры визита*/};
 </script>
@@ -36,6 +37,7 @@
 
 <?php if( env('APP_TEMPLATE_PANEL', env('APP_DEBUG', false)) ) $this->renderPartial('//template/_templates_navigation'); ?>
 
+<?php //Yii::app()->clientScript->registerScriptFile('/js/events.handlers.js')?>
 
 <?php echo Yii::app()->css->link('st.css')?>
 

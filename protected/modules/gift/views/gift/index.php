@@ -12,6 +12,7 @@
       array('name' => 'id', 'class' => 'BPkColumn', 'htmlOptions' => array('class' => 'center span1'), 'filter' => false),
       array('name' => 'name'),
       array('name' => 'description', 'filter' => false),
+      array('name' => 'for_all_products', 'value' => '$data->for_all_products ? "Да" : "Нет"', 'filter' => array('Нет', 'Да')),
       array(
         'name' => 'BProduct',
         'header' => 'Товары',

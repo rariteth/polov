@@ -150,8 +150,9 @@ class GiftManager
       return $giftGroup->id;
     }, $giftGroupList);
 
-    return $this->getGiftIdListByGiftGroupIdList($giftGroupIdList);;
+    return $this->getGiftIdListByGiftGroupIdList($giftGroupIdList);
   }
+
 
   /**
    * @param $productIdList
@@ -164,13 +165,15 @@ class GiftManager
     $giftGroupIdList = $this->getGroupIdListWithAssociation($productIdList);
 
     $allGroups = $this->getGiftGroupList([], $currentSum);
-    $allIdList = array_map(function (GiftGroup $giftGroup){
+    $allIdList = array_map(function (GiftGroup $giftGroup) {
       return $giftGroup->id;
     }, $allGroups);
 
     $giftGroupIdList = array_merge($giftGroupIdList, $this->getGroupIdListWithOutAssociation($allIdList));
 
     return array_filter($allGroups, function (GiftGroup $giftGroup) use ($giftGroupIdList) {
+      if($giftGroup->for_all_products)
+        return true;
       return array_search($giftGroup->id, $giftGroupIdList) !== false;
     });
   }
@@ -185,6 +188,7 @@ class GiftManager
     ]);
 
     $criteria->addInCondition('dst_id', $productIdList);
+
     $data = $this->dao->getAssociationsByCriteria($criteria);
     $giftGroupIdList = array_map(function ($item) {
       return $item['src_id'];

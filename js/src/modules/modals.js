@@ -76,6 +76,10 @@ $(function() {
   //   },
   // });
 
+  $(document).on('click', '.text-hint, .hint-anchor', function(e) {
+    e.stopPropagation();
+  });
+
   tippy.delegate('body', {
     target: '.text-hint, .hint-anchor',
     appendTo: () => document.body,

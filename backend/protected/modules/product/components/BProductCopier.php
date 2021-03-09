@@ -33,10 +33,11 @@ class BProductCopier extends BAbstractModelCopier
   /**
    * @param bool $withImages - копировать с изображениями
    * @param bool $copyAsModification - копировать как модификации (c установленным parent)
+   * @param bool $createOffer
    *
    * @return int copied product id
    */
-  public function copy($withImages = false, $copyAsModification = false)
+  public function copy($withImages = false, $copyAsModification = false, $createOffer = true)
   {
     $attributes = $copyAsModification ? array('parent' => $this->origin->id) : array();
 
@@ -50,6 +51,12 @@ class BProductCopier extends BAbstractModelCopier
     if( $withImages )
     {
       $this->copyImages($this->copy, $this->origin);
+    }
+
+    if($createOffer)
+    {
+      $offerGenerator = new \argilla\modules\offerGenerator\OfferGenerator;
+      $offerGenerator->generateForProducts([$this->copy->id]);
     }
 
     return $this->copy->id;

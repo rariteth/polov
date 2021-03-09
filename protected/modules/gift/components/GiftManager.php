@@ -169,7 +169,7 @@ class GiftManager
       return $giftGroup->id;
     }, $allGroups);
 
-    $giftGroupIdList = array_merge($giftGroupIdList, $this->getGroupIdListWithOutAssociation($allIdList));
+    //$giftGroupIdList = array_merge($giftGroupIdList, $this->getGroupIdListWithOutAssociation($allIdList));
 
     return array_filter($allGroups, function (GiftGroup $giftGroup) use ($giftGroupIdList) {
       if($giftGroup->for_all_products)

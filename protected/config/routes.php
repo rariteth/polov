@@ -34,9 +34,8 @@ return array(
   // compare
   'compare' => array('compare/index', 'pattern' => 'compare'),
   'compareAdd' => array('compare/add', 'pattern' => 'compare/add'),
-
+  'compareClear' => array('compare/clear', 'pattern' => 'compare/clear'),
   //'compareRemove' => array('compare/remove', 'pattern' => '<url:compare\/remove>/<id:\d+>'),
-  //'compareClear' => array('compare/clear', 'pattern' => 'compare/clear'),
   //'compareClearGroup' => array('compare/clearGroup', 'pattern' => '<url:compare\/clear_group>/<id:\d+>'),
 
   // user
@@ -90,7 +89,7 @@ return array(
   'favorite' => array('favorite/index', 'pattern' => 'favorite'),
   'favoriteMergeWithBasket' => array('favorite/mergeWithBasket', 'pattern' => 'basket/favorite_to_basket'),
   'favoriteMergeWithCompare' => array('favorite/mergeWithCompare', 'pattern' => 'favorite/favorite_to_compare'),
-
+  'favoriteClear' => array('favorite/clear', 'pattern' => 'favorite/clear'),
   // visited
   //'visited' => array('visited/index', 'pattern' => 'visited'),
 

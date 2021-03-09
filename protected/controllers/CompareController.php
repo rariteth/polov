@@ -69,6 +69,13 @@ class CompareController extends FController
     Yii::app()->end();
   }
 
+  public function actionClear()
+  {
+    $this->compare->collection->clear();
+
+    $this->redirect(Yii::app()->user->returnUrl);
+  }
+
   protected function processCompareAction()
   {
     $request = Yii::app()->request;

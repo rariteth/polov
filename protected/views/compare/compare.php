@@ -55,12 +55,27 @@
             </label>
             Различающиеся
           </div>
-<?php /*
+
           <button class="compare-page__clear-button">
-            <i class="icon"><?php echo file_get_contents(dirname(__DIR__, 3) . '/i/remove-icon.svg'); ?></i>
-            Очистить раздел
+            <a href="<?php echo $this->createUrl('compare/clear'); ?>" class="clear-button">
+              <i class="icon"><?php echo file_get_contents(dirname(__DIR__, 3) . '/i/remove-icon.svg'); ?></i>
+              Очистить
+            </a>
           </button>
-*/?>
+
+          <script language="JavaScript">
+            document.addEventListener('DOMContentLoaded', function() {
+              $('.clear-button').on('click', function(e) {
+                e.preventDefault();
+                var self = this;
+                alertify.confirm('Вы действительно хотите очистить "сравнение"?', function(answer) {
+                  if (answer) {
+                    window.location.href = $(self).attr('href');
+                  }
+                });
+              });
+            });
+          </script>
         </div>
 
 

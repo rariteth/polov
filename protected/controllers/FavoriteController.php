@@ -56,6 +56,12 @@ class FavoriteController extends FController
     $this->forward('basket/ajax');
   }
 
+  public function actionClear()
+  {
+    $this->favorite->collection->clear();
+    $this->redirect(Yii::app()->user->returnUrl);
+  }
+
   protected function processFavoriteAction()
   {
     $request = Yii::app()->request;

@@ -114,6 +114,7 @@ class Filter
       return;
     }
 
+    $filterElement->setParentFilterElementId($dependentId);
     $this->addElement($filterElement);
   }
 

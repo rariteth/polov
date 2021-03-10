@@ -105,9 +105,26 @@ class ItemUrlUi implements ItemUiInterface
 
   protected function removeCurrentParam(&$paramList)
   {
+    $this->removeDependedParameters($paramList);
+
     unset($paramList[$this->item->getParent()->id][$this->item->id]);
 
     if( empty($paramList[$this->item->getParent()->id]) )
       unset($paramList[$this->item->getParent()->id]);
+  }
+
+  protected function removeDependedParameters(&$paramList)
+  {
+    array_walk($paramList, function ($itemIdList, $elementId) use(&$paramList) {
+      if(!($element = $this->item->getParent()->parent->elements()->getByKey($elementId)))
+        return;
+      if(!($parentElementId = $element->getParentFilterElementId()))
+       return;
+
+      if($parentElementId == $this->item->getParent()->id)
+      {
+        unset($paramList[$elementId]);
+      }
+    });
   }
 }

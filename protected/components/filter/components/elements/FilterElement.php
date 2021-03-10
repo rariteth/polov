@@ -102,6 +102,9 @@ abstract class FilterElement extends CComponent
 
   protected $ui;
 
+  protected $parentFilterElementId;
+
+
   /** Обработка при сохранение кэша */
   public function __sleep()
   {
@@ -414,6 +417,27 @@ abstract class FilterElement extends CComponent
 
     return $this;
   }
+
+  /**
+   * @return mixed
+   */
+  public function getParentFilterElementId()
+  {
+    return $this->parentFilterElementId;
+  }
+
+  /**
+   * @param mixed $parentFilterElementId
+   *
+   * @return FilterElement
+   */
+  public function setParentFilterElementId($parentFilterElementId)
+  {
+    $this->parentFilterElementId = $parentFilterElementId;
+
+    return $this;
+  }
+
 
   /**
    * @param $itemId

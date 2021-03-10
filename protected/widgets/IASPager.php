@@ -38,7 +38,12 @@ class IASPager extends FLinkPager
    *  Показывать кнопку загрузить еще если текушая страуица меньше showButtonNextAfter
    *  можно указать self::NEXT_BUTTON_DONT_SHOW или self::NEXT_BUTTON_SHOW_ALWAYS
    */
-  public $showButtonNextAfter = 0;
+  public $showButtonNextAfter = 10;
+
+  /**
+   * @var bool Показывать совместно с обысным пейджером
+   */
+  public $showWithPager = false;
 
   public function init()
   {
@@ -47,7 +52,13 @@ class IASPager extends FLinkPager
 
     parent::init();
 
-    if( $this->isEnabledIas() )
+    if( $this->showWithPager )
+    {
+      $this->showButtonNextAfter = 0;
+    }
+
+
+    if( $this->isEnabledIas() &&  !$this->showWithPager )
       $this->htmlOptions = Arr::mergeElement($this->htmlOptions, ['class' => 'hidden-pager-block']);
   }
 
@@ -64,10 +75,10 @@ class IASPager extends FLinkPager
 
   protected function registerScript()
   {
-/*    Yii::app()->clientScript->registerCss(__CLASS__.'#css', '
+    Yii::app()->clientScript->registerCss(__CLASS__.'#css', '
     .hidden-pager-block {
       display: none;
-    }');*/
+    }');
 
     $options = CJavaScript::encode(CMap::mergeArray($this->options, [
       'container' => '#'.$this->listViewId.' '.$this->itemsContainer,
@@ -75,7 +86,7 @@ class IASPager extends FLinkPager
       'pagination' => '#'.$this->listViewId.' '.$this->pagerSelector,
       'next' => '#'.$this->listViewId.' '.$this->nextSelector,
       'delay' => 300,
-      'hidePagination' => 0,
+      'hidePagination' => intval(!$this->showWithPager),
     ]));
 
     $triggerOptions = CJavaScript::encode([
@@ -88,9 +99,10 @@ class IASPager extends FLinkPager
     ]);
 
     $pagingOptions = CJavaScript::encode([]);
-    $historyOptions = CJavaScript::encode([
-/*      'prev' => $this->prevSelector*/
-    ]);
+
+    $prevSelector = $this->showButtonNextAfter ? [] : ['prev' => $this->prevSelector];
+    $historyOptions = CJavaScript::encode($prevSelector);
+
     Yii::app()->clientScript->registerScript(__CLASS__.'#'.$this->listViewId, "
       $('body')['argillaIasCreator']({
         iasOptions: {$options},
@@ -102,7 +114,7 @@ class IASPager extends FLinkPager
         bottomLoadingClass : 'list-view_loading list-view_loading-bottom',
         listViewClass: 'list-view',
         iasIndex: '".PaginationBehavior::IAS."',
-        debug: true,
+        debug: false,
       });
     ", CClientScript::POS_LOAD);
 

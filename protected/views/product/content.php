@@ -74,8 +74,8 @@
               'class' => IASPager::class,
               'maxButtonCount' => 10,
               'itemsContainer' => '.vitrine',
-              'showButtonNextAfter' => 0,
               'triggerContainer' => '#next-page',
+              'showWithPager' => true,
               'hideMobileCssClass' => 'not-small-mobile',
               'mobileSeparator' => '<li class="page page--separator">...</li>',
             ]

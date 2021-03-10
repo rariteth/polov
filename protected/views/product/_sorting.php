@@ -35,6 +35,8 @@
     )); ?>
    </span>
   </div>
+
+  <?php /*
   <div class="catalogue-page__sorting-group not-small-handheld">
     <span class="catalogue-page__sorting-label">Смотреть по:</span>
     <span class="select-container">
@@ -43,6 +45,7 @@
       )); ?>
     </span>
   </div>
+ */?>
 
   <div class="catalogue-page__sorting-group catalogue-page__sorting-group--last only-desktop">
     <span class="catalogue-page__sorting-label">Вид:</span>

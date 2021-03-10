@@ -22,6 +22,7 @@
     this.itemSelector = options.item;
     this.nextSelector = options.next;
     this.paginationSelector = options.pagination;
+    this.isHidePagination = options.hidePagination;
     this.$scrollContainer = $element;
     this.$container = (window === $element.get(0) ? $(document) : $element);
     this.defaultDelay = options.delay;
@@ -260,7 +261,7 @@
      * Hides the pagination
      */
     this.hidePagination = function() {
-      if (this.paginationSelector) {
+      if (this.paginationSelector && this.isHidePagination) {
         $(this.paginationSelector, this.$container).hide();
       }
     };

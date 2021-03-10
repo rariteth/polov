@@ -82,8 +82,9 @@
         $(this.itemsContainerSelector).parents('.' + plugin.config.listViewClass).addClass(plugin.config.loadingClass);
       });
 
-      this.ias.on('loaded', function() {
+      this.ias.on('loaded', function(data, items) {
         $(this.itemsContainerSelector).parents('.' + plugin.config.listViewClass).removeClass(plugin.config.bottomLoadingClass).removeClass(plugin.config.loadingClass);
+        $(this.paginationSelector).html($(data).find(this.paginationSelector).first());
       });
 
       this.ias.on('rendered', function() {

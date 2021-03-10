@@ -23,6 +23,8 @@
 
   {items}
 
+  <div id="next-page"></div>
+
   <div class="catalogue-page--pager">
     {pager}
   </div>

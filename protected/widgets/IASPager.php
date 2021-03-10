@@ -31,12 +31,14 @@ class IASPager extends FLinkPager
 
   public $options = array();
 
+  public $triggerContainer = null;
+
   /**
    * @var int
    *  Показывать кнопку загрузить еще если текушая страуица меньше showButtonNextAfter
    *  можно указать self::NEXT_BUTTON_DONT_SHOW или self::NEXT_BUTTON_SHOW_ALWAYS
    */
-  public $showButtonNextAfter = 10;
+  public $showButtonNextAfter = 0;
 
   public function init()
   {
@@ -62,10 +64,10 @@ class IASPager extends FLinkPager
 
   protected function registerScript()
   {
-    Yii::app()->clientScript->registerCss(__CLASS__.'#css', '
+/*    Yii::app()->clientScript->registerCss(__CLASS__.'#css', '
     .hidden-pager-block {
       display: none;
-    }');
+    }');*/
 
     $options = CJavaScript::encode(CMap::mergeArray($this->options, [
       'container' => '#'.$this->listViewId.' '.$this->itemsContainer,
@@ -73,6 +75,7 @@ class IASPager extends FLinkPager
       'pagination' => '#'.$this->listViewId.' '.$this->pagerSelector,
       'next' => '#'.$this->listViewId.' '.$this->nextSelector,
       'delay' => 300,
+      'hidePagination' => 0,
     ]));
 
     $triggerOptions = CJavaScript::encode([
@@ -81,12 +84,12 @@ class IASPager extends FLinkPager
       'html' => '<div class="vitrine-more vitrine-more--wide ias-trigger ias-trigger-next text-center"><a>{text}</a></div>',
       'textPrev' => Yii::t('template', 'Показать предыдущие'),
       'htmlPrev' => '<div class="vitrine-more vitrine-more--wide ias-trigger ias-trigger-prev text-center m25"><a>{text}</a></div>',
-      'triggerContainer' => '#'.$this->listViewId
+      'triggerContainer' => $this->triggerContainer ? $this->triggerContainer : '#'.$this->listViewId
     ]);
 
     $pagingOptions = CJavaScript::encode([]);
     $historyOptions = CJavaScript::encode([
-      'prev' => $this->prevSelector
+/*      'prev' => $this->prevSelector*/
     ]);
     Yii::app()->clientScript->registerScript(__CLASS__.'#'.$this->listViewId, "
       $('body')['argillaIasCreator']({
@@ -99,7 +102,7 @@ class IASPager extends FLinkPager
         bottomLoadingClass : 'list-view_loading list-view_loading-bottom',
         listViewClass: 'list-view',
         iasIndex: '".PaginationBehavior::IAS."',
-        debug: false
+        debug: true,
       });
     ", CClientScript::POS_LOAD);
 

@@ -8,7 +8,7 @@ use GlobalConfig;
 
 abstract class AbstractService
 {
-  protected $file = 'exp';
+  protected $file = 'exp.csv';
 
   protected $columnConfig;
 
@@ -41,6 +41,16 @@ abstract class AbstractService
 
   public function getImportFilePath()
   {
-    return GlobalConfig::instance()->rootPath.'/'.trim($this->path, '/').'/'.$this->file.'.csv';
+    return $this->getImportPath().'/'.$this->file;
+  }
+
+  public function getImportPath()
+  {
+    return $this->getFullPath($this->path);
+  }
+
+  public function getFullPath($path)
+  {
+    return GlobalConfig::instance()->rootPath.'/'.trim($path, '/');
   }
 }

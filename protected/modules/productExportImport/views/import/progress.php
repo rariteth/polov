@@ -1,6 +1,6 @@
 <?php
 /**
- * @var \argilla\modules\productExportImport\controllers\BProductExportImport $this
+ * @var \argilla\modules\productExportImport\controllers\BProductImportController $this
  * @var string $processName
  * @var string $processProgressName
  */
@@ -31,7 +31,7 @@
         </div>
       <div>
         <div class="box-footer" style="display: none">
-          <div style="display: inline-block; width: 150px;"><a href="<?php echo $this->createUrl('/productExportImport/productExportImport/import');?>"><button type="button" class="btn btn-block btn-primary" >Назад</button></a><div>
+          <div style="display: inline-block; width: 150px;"><a href="<?php echo $this->createUrl('/productExportImport/productImport/import');?>"><button type="button" class="btn btn-block btn-primary" >Назад</button></a><div>
         </div>
 
     </div>

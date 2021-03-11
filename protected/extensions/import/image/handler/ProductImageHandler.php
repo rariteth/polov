@@ -117,11 +117,14 @@ class ProductImageHandler implements IHandler
 
   private function fillProductIdList($syncIdList)
   {
+    $uniqueFieldName = 'id';
+    //$uniqueFieldName = 'syncId';
+
     $this->productIdList = [];
-    $products = $this->productRepository->getProducts('syncId', $syncIdList);
+    $products = $this->productRepository->getProducts($uniqueFieldName, $syncIdList);
     foreach($products as $product)
     {
-      $this->productIdList[$product->syncId] = $product->id;
+      $this->productIdList[$product->{$uniqueFieldName}] = $product->id;
     }
   }
 

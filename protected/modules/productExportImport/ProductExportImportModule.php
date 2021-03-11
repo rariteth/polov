@@ -4,14 +4,14 @@ namespace argilla\modules\productExportImport;
 
 use argilla\core\module\interfaces\UseConsoleCommand;
 use argilla\modules\productExportImport\commands\ImportExportCommand;
-use argilla\modules\productExportImport\controllers\BProductExportImport;
+use argilla\modules\productExportImport\controllers\BProductExportController;
 use Yii, BModule;
 
 Yii::import('backend.components.BModule');
 
 class ProductExportImportModule extends BModule implements UseConsoleCommand
 {
-  public $defaultController = BProductExportImport::class;
+  public $defaultController = BProductExportController::class;
 
   public $name = 'Экспорт/импорт продуктов';
 

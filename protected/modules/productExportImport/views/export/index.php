@@ -1,6 +1,6 @@
 <?php
 /**
- * @var \argilla\modules\productExportImport\controllers\BProductExportImport $this
+ * @var \argilla\modules\productExportImport\controllers\BProductExportController $this
  * @var \argilla\modules\productExportImport\entity\BExport $model
  * @var string|null $urlDownload
  * @var string|null $fileLabel
@@ -15,10 +15,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 <h3 class="box-title">Экспорт</h3>
 
 <?php echo $form->errorSummary($model); ?>
-  <ul class="nav nav-tabs">
-    <li class="active"><a href="<?php echo $this->createUrl('export');?>"  aria-expanded="true">Экспорт</a></li>
-    <li class=""><a href="<?php echo $this->createUrl('import');?>"  aria-expanded="false">Импорт</a></li>
-  </ul>
+<?php $this->renderPartial('common/_tabs', ['active' => 'export']);?>
 <table class="detail-view table table-striped table-bordered">
   <tbody>
 

@@ -24,10 +24,20 @@ class Import
    */
   protected $config;
 
+  /**
+   * Import constructor.
+   *
+   * @param ImportConfig $config
+   */
+  public function __construct(ImportConfig $config = null)
+  {
+    if(!$config)
+      $config = new ImportConfig();
+    $this->config = $config;
+  }
+
   public function run()
   {
-    $this->config = new ImportConfig();
-
     $iterator = $this->createDataIterator();
 
     $reader = new ReaderWithBuffer(100);

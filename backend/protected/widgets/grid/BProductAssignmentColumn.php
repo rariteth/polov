@@ -8,6 +8,8 @@
  */
 class BProductAssignmentColumn extends BDataColumn
 {
+  const EVENT_DROPDOWN_FILTER_FILLED = 'dropdown.assignment.filter.wasFilled';
+
   protected function renderDataCellContent($row, $data)
   {
     $value = CHtml::value($data, $this->name);
@@ -67,11 +69,12 @@ class BProductAssignmentColumn extends BDataColumn
       $criteria->order = $this->grid->filter->getTableAlias(false, false).'.name';
 
     $data = $dao->getStructureElementsByCriteria(AssignmentHelper::modelToTableName(Yii::app()->cutClassPrefix($relation)), $criteria);
-    $list = [];
+    $list = new ArrayObject();
     array_map(function ($element) use (&$list) {
       $list[$element['id']] = $element['name'];
     }, $data);
 
+    Yii::app()->eventManager->trigger(self::EVENT_DROPDOWN_FILTER_FILLED, $relation, $list);
 
     return $list;
   }

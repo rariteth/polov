@@ -44,8 +44,11 @@ class EventManager extends CApplicationComponent
   public function init()
   {
     $this->emitter = new Emitter();
-    $this->frontendEvent = new FrontendEvent();
-    $this->loadEvents();
+    $this->loadEvents(Yii::getPathOfAlias('frontend.config') . '/events.php');
+    if(Yii::app()->params['mode'] == 'frontend')
+      $this->frontendEvent = new FrontendEvent();
+    if(Yii::app()->params['mode'] == 'backend')
+      $this->loadEvents(Yii::getPathOfAlias('backend.config') . '/events.php');
   }
 
   /**
@@ -105,10 +108,12 @@ class EventManager extends CApplicationComponent
 
   /**
    * Прикрепляет слушателей к событию из файла конфигурации /protected/config/events.php
+   *
+   * @param $eventsFile
    */
-  private function loadEvents()
+  private function loadEvents($eventsFile)
   {
-    $events = require(Yii::getPathOfAlias('frontend.config') . '/events.php');
+    $events = require_once($eventsFile);
 
     foreach($events as $event => $listeners)
       foreach($listeners as $listener)

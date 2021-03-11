@@ -10,8 +10,7 @@
 
 <div id="js-card-price-app-<?php echo $model->id?>" class="product-card__controls-column js-card-price-app" data-default-offer='<?=$model->getBasketObjectJson()?>' data-target-button=".js-cart-basket-button">
 
-  <?php if( $offers = $model->getOffersWithParameter(false) ) {?>
-
+  <?php if( $offers = $model->getSortedOffersWithParameter(false) ) {?>
     <?php if($defaultOffer = $model->getSomeOffer()) {?>
       <?php $label = implode(' / ', array_map(function (ParameterDto $parameter) {
                 return $parameter->name;
@@ -46,27 +45,22 @@
   <?php } ?>
 
   <?php /*if( $offers = $model->getOffersWithParameter(false) ) {?>
-
+    <?php $grouped = $model->getOffersGroupedByPrams()?>
     <?php if($defaultOffer = $model->getSomeOffer()) {?>
       <?php $parameters = $defaultOffer->getParameters()?>
           <?php foreach($parameters as $parameter) {?>
               <div class="product-card__variants">
                 <div class="product-card__variants-label"><?php echo $parameter->name?>:</div>
                 <div class="product-card__sizes">
-
-                  <offers-list-component :offers-list='<?=json_encode($offers)?>' inline-template>
                     <ul class="product-card__variants-list">
-                      <li class="item js-radio"
-                          v-bind:class="getClass(offer)"
-                          v-bind:data-size="offer.text"
-                          v-for="offer in offersList"
-                          @click="click(offer)">
-                        <label class="radio js-radio">
-                          <input type="radio" name="product-color">{{offer.text}}
-                        </label>
-                      </li>
+                      <?php foreach($grouped[$parameter->name] as $variantName => $offers) {?>
+                        <li class="item js-radio">
+                          <label class="radio js-radio">
+                            <input type="radio" name="product-parameter-<?php echo $parameter->parameterNameId;?>" data-offers="<?php echo json_encode(array_keys($offers));?>"><?php echo $variantName;?>
+                          </label>
+                        </li>
+                      <?php }?>
                     </ul>
-                  </offers-list-component>
                 </div>
               </div>
         <?php }?>

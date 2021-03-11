@@ -42,6 +42,41 @@ class OfferBehavior extends SActiveRecordBehavior
       return $parameterKey ? $offer->getParameterByKey($parameterKey) : $offer->getParameter();
     });
 
+    return $this->strictArrayKeys($array);
+  }
+
+  public function getOffersGroupedByPrams($filterNotAvailable = true)
+  {
+    $offers = $this->getOffersWithParameter($filterNotAvailable);
+    $grouped = [];
+
+    array_walk($offers, function (ProductOffer $offer) use(&$grouped) {
+      $parameters = $offer->getParameters();
+      array_walk($parameters, function (ParameterDto $parameter) use(&$grouped, $offer) {
+        $grouped[$parameter->name][$parameter->value][$offer->id] = $offer;
+      });
+    });
+
+    array_walk($grouped, function (&$list) {
+      ksort($list);
+    });
+
+    return $grouped;
+  }
+
+  public function getSortedOffersWithParameter($filterNotAvailable = true)
+  {
+    $grouped = $this->getOffersGroupedByPrams($filterNotAvailable);
+    $sorted = [];
+    array_walk_recursive($grouped,function ($item) use(&$sorted){
+      $sorted[$item->id] = $item;
+    });
+
+    return $this->strictArrayKeys($sorted);
+  }
+
+  protected function strictArrayKeys($array)
+  {
     return !empty($array) ? array_combine(range(0, count($array) -1), $array) : $array;
   }
 

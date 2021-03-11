@@ -319,6 +319,21 @@ class ImportHelper
     unlink($filePath);
   }
 
+  public static function removeDir($dir)
+  {
+    self::clearDir($dir);
+    rmdir($dir);
+  }
+
+  public static function clearDir($dir)
+  {
+    $di = new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS);
+    $ri = new RecursiveIteratorIterator($di, RecursiveIteratorIterator::CHILD_FIRST);
+    foreach ( $ri as $file ) {
+      $file->isDir() ?  rmdir($file) : unlink($file);
+    }
+  }
+
   public static function copy($file, $newFile)
   {
     copy($file, $newFile);

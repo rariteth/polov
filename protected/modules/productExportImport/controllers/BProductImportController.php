@@ -7,6 +7,7 @@ use argilla\modules\productExportImport\entity\BImport;
 use argilla\modules\productExportImport\service\ExportService;
 use argilla\modules\productExportImport\service\ImportService;
 use CUploadedFile;
+use ImportHelper;
 use Utils;
 use Yii;
 
@@ -59,8 +60,9 @@ class BProductImportController extends AbstractProductExportImportController
           Utils::longLife(30);
           Utils::finishRequest();
           $path = '/f/csv/backup/'.date('YmdHis');
+          $fullPath = \GlobalConfig::instance()->rootPath.$path;
           $process->start('Импорт запущен, может занять несколько минт');
-          $this->createDirIfNotExists(\GlobalConfig::instance()->rootPath.$path);
+          $this->createDirIfNotExists($fullPath);
           $exportService = new ExportService();
           $exportService->setFile('export_backup.csv');
           $exportService->setPath($path);
@@ -71,7 +73,11 @@ class BProductImportController extends AbstractProductExportImportController
           $importService->setFile('import.csv');
           $importService->importWithDependency($process);
 
-          rename($this->getImportFilePath().'/import.csv', \GlobalConfig::instance()->rootPath.$path.'/import.csv');
+          rename($this->getImportFilePath().'/import.csv', $fullPath.'/import.csv');
+
+          $success = ImportHelper::zip($fullPath.'.zip', $fullPath.'/*');
+          if($success)
+            ImportHelper::removeDir($fullPath);
 
           $process->finish('Импорт завершен');
         });

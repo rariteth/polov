@@ -2,21 +2,15 @@
 
 namespace argilla\modules\productExportImport\repositories;
 
-use argilla\catalog\dto\Collection;
 use argilla\core\traits\Singleton;
 use argilla\modules\productExportImport\entity\Cell;
 use argilla\modules\productExportImport\components\data\DataHelper;
 use argilla\modules\productExportImport\entity\ErrorsFactory;
 use argilla\modules\productExportImport\entity\Row;
 use argilla\modules\productExportImport\entity\RowsList;
-use argilla\modules\productExportImport\components\HeaderConfig;
 use argilla\modules\productExportImport\components\StructureTreeManager;
-use argilla\modules\productExportImport\entity\HeaderItem;
 use argilla\modules\productExportImport\formatters\AssignmentRowFormatter;
-use CDbCriteria;
 use DaoAssignment;
-use samdark\hydrator\Hydrator;
-use Iterator;
 use Yii;
 
 Yii::import('frontend.share.helpers.AssignmentHelper');

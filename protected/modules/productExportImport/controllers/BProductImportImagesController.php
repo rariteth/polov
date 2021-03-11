@@ -54,7 +54,7 @@ class BProductImportImagesController extends AbstractProductExportImportControll
     if( file_exists($this->getImportFilePath().'/'.$this->fileName) )
     {
       $process = new Process($processName);
-      //if( !$process->isRunning() )
+      if( !$process->isRunning() )
       {
         Yii::app()->eventManager->makeAfterEnd(function () use ($process) {
           Utils::longLife(30);

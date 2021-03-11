@@ -55,7 +55,10 @@ class DataHelper
   {
     $mergedData = array_filter(array_map(function ($newItem) use($oldDataList, $indexField) {
       $id = $newItem[$indexField];
-      $oldData = Arr::get($oldDataList, $id);
+
+      if(!($oldData = Arr::get($oldDataList, $id)))
+       return $newItem;
+
       return $this->mergeColumn($newItem, $oldData);
     }, $newData));
 

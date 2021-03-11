@@ -54,7 +54,7 @@ class IASPager extends FLinkPager
 
     if( $this->showWithPager )
     {
-      $this->showButtonNextAfter = 0;
+      $this->showButtonNextAfter = self::NEXT_BUTTON_SHOW_ALWAYS;
     }
 
 
@@ -95,12 +95,12 @@ class IASPager extends FLinkPager
       'html' => '<div class="vitrine-more vitrine-more--wide ias-trigger ias-trigger-next text-center"><a>{text}</a></div>',
       'textPrev' => Yii::t('template', 'Показать предыдущие'),
       'htmlPrev' => '<div class="vitrine-more vitrine-more--wide ias-trigger ias-trigger-prev text-center m25"><a>{text}</a></div>',
-      'triggerContainer' => $this->triggerContainer ? $this->triggerContainer : '#'.$this->listViewId
+      'triggerContainer' => $this->triggerContainer ? $this->triggerContainer : '#'.$this->listViewId,
     ]);
 
     $pagingOptions = CJavaScript::encode([]);
 
-    $prevSelector = $this->showButtonNextAfter ? [] : ['prev' => $this->prevSelector];
+    $prevSelector = $this->showWithPager ? [] : ['prev' => $this->prevSelector];
     $historyOptions = CJavaScript::encode($prevSelector);
 
     Yii::app()->clientScript->registerScript(__CLASS__.'#'.$this->listViewId, "

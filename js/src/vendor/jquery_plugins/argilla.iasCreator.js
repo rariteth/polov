@@ -49,7 +49,6 @@
       if(this.isEnabled()) {
         this.ias.off('next', function() {});
         this.ias.off('prev', function() {});
-        this.ias.off('prev', function() {});
         this.ias.off('loaded', function() {});
         //this.ias.restorePagination();
         this.ias.destroy();
@@ -72,10 +71,6 @@
 
       this.ias.on('next', function() {
         $(this.itemsContainerSelector).parents('.' + plugin.config.listViewClass).addClass(plugin.config.bottomLoadingClass);
-      });
-
-      this.ias.on('prev', function() {
-        $(this.itemsContainerSelector).parents('.' + plugin.config.listViewClass).addClass(plugin.config.loadingClass);
       });
 
       this.ias.on('prev', function() {

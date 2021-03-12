@@ -24,6 +24,8 @@ class OfferDto
 
   public $parameters = [];
 
+  public $dump = 0;
+
   public function toArray(): array
   {
     $array = get_object_vars($this);
@@ -64,6 +66,7 @@ class OfferDto
     $offer->visible = $array['visible'];
     $offer->articul = $array['articul'];
     $offer->productId = $array['product_id'];
+    $offer->dump = $array['dump'];
 
     return $offer;
   }

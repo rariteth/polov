@@ -206,6 +206,7 @@ class OfferGenerator
         $offer->priceRaw = $product['price_raw'];
         $offer->price = $product['price'];
         $offer->priceOld = $product['price_old'];
+        $offer->dump = $product['dump'];
         $offer->visible = 1;
 
         $offerInsertor->addAttributes($offer->toArray());

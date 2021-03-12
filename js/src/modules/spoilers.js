@@ -36,7 +36,12 @@ $(function() {
   }, 0);
 
   $(document).on('click', '.js-toggle-spoiler', function() {
-    $(this).closest('.js-spoiler').toggleClass('is-expanded');
+    const $spoiler = $(this).closest('.js-spoiler');
+    const scrollAfter = $(this).hasClass('js-scroll-to-closed-spoiler');
+    $spoiler.toggleClass('is-expanded');
+    if (scrollAfter && !$spoiler.hasClass('is-expanded')) {
+      $(window).scrollTo($spoiler, { duration: 200, offset: -180 });
+    }
     setTimeout(() => { $(window).trigger('spoilerToggled'); }, 250);
   });
 

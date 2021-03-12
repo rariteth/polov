@@ -32,7 +32,7 @@ class ProductRepository implements RepositoryInterface
 
   public function __construct()
   {
-    $this->dao = new \DaoProduct();//
+    $this->dao = new \DaoProduct();
     $this->dataHelper = DataHelper::getInstance();
   }
 
@@ -46,6 +46,7 @@ class ProductRepository implements RepositoryInterface
       $this->createRecordsWithOnlyIds($insertData);
       $this->setIdList($insertData);
       $this->restoreBackupSyncId($insertData);
+      $this->generateSimpleUrl($insertData);
     }
 
     $this->update($dataList);
@@ -59,6 +60,20 @@ class ProductRepository implements RepositoryInterface
       $criteria = new CDbCriteria();
 
     return $this->dao->createProductIterator($criteria, $chunkSize);
+  }
+
+  protected function generateSimpleUrl(array $rowsArray)
+  {
+    array_walk($rowsArray, function($cellsArray) {
+      /** @var Cell[] $cellsArray */
+      if( !isset($cellsArray['url']) || !isset($cellsArray['name']) )
+        return;
+
+      if( !empty($cellsArray['url']->getFormattedValue()) )
+        return;
+
+      $cellsArray['url']->setFormattedValue(\Utils::translite($cellsArray['name']->getFormattedValue()));
+    });
   }
 
   protected function createRecordsWithOnlyIds($dataList)

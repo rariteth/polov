@@ -142,6 +142,7 @@ $(function() {
             breakpoint: SMALL_MOBILE_WIDTH,
             settings: {
               dots: true,
+              adaptiveHeight: true,
             },
           }
         ],

@@ -91,7 +91,7 @@ class OfferGenerator
     $criteria->join = 'LEFT OUTER JOIN '.DaoOffer::OFFER_TABLE.' AS o ON  o.product_id = t.id';
     $criteria->condition = 'o.id IS NOT NULL';
     if( $productIdList )
-      $criteria->addInCondition('t.id', $productIdList);
+      $criteria->addNotInCondition('t.id', $productIdList);
 
     // Праямая схема не работает, потому что добавленные новые данные влияют на итератор, поэтому реалезаця с исключением id
     $productIdWithOffers = [];

@@ -20,16 +20,20 @@ class ImportService extends AbstractService
   public function import()
   {
     $this->runImport();
+    //$this->importWithDependency();
   }
 
   public function importWithDependency(Process $process = null)
   {
     $this->runImport();
-    $process->setTextStatus('Гененация торговых предложений');
+    if($process)
+      $process->setTextStatus('Гененация торговых предложений');
     Yii::app()->getCommandRunner()->run(['bin/yiic', 'generateOffers', 'generateForAllProducts']);
-    $process->setTextStatus('Обновление скидок');
+    if($process)
+        $process->setTextStatus('Обновление скидок');
     Yii::app()->getCommandRunner()->run(['bin/yiic', 'discount']);
-    $process->setTextStatus('Обновление цен');
+    if($process)
+        $process->setTextStatus('Обновление цен');
     Yii::app()->getCommandRunner()->run(['bin/yiic', 'updatecurrency']);
 
     //Yii::app()->getCommandRunner()->run(['bin/yiic', 'product', 'updateProducts']); уже вызывается по событию в updatecurrency

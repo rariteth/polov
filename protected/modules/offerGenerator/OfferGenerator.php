@@ -77,7 +77,7 @@ class OfferGenerator
 
   public function generateForAllProducts()
   {
-   $this->getProductByIdList(null);
+   $this->generateForProducts(null);
   }
 
 

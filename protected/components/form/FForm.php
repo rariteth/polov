@@ -389,7 +389,20 @@ class FForm extends CForm
     {
       $responseData = $data;
     }
-    $responseData->addEvent('response.success', ['form' => $this->formName]);
+
+    $eventData = [
+      'form' => $this->formName,
+      'route' => 'undefined',
+      'url' => 'undefined'
+    ];
+
+    if( $this->parent instanceof CController)
+    {
+      $eventData['route'] = $this->parent->route;
+      $eventData['url'] = trim(Utils::clearGetParams(Yii::app()->request->getRequestUri()), '/');
+    }
+
+    $responseData->addEvent('response.success', $eventData);
 
     if( $scrollToMessage )
       $responseData->scrollToMessage();

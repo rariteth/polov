@@ -35,7 +35,7 @@
           <?php if( count($emails) > 0 ) { ?>
             <?php foreach ($emails as $key => $phone) {?>
               <p class="item">
-                <a href="mailto:<?php echo $phone->getClearPhone();?>">
+                <a href="mailto:<?php echo $phone->getClearPhone();?>" data-event="click" data-event-name="clockemail" >
                   <?php echo $phone->value;?>
                 </a>
               </p>

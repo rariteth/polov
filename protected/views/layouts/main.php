@@ -37,8 +37,6 @@
 
 <?php if( env('APP_TEMPLATE_PANEL', env('APP_DEBUG', false)) ) $this->renderPartial('//template/_templates_navigation'); ?>
 
-<?php //Yii::app()->clientScript->registerScriptFile('/js/events.handlers.js')?>
-
 <?php echo Yii::app()->css->link('st.css')?>
 
 <?php echo CHtml::script(file_get_contents(dirname(__DIR__, 3) . '/js/cssrelpreload.js')); ?>

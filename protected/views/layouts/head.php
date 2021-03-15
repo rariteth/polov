@@ -12,4 +12,6 @@
 
   <?php Yii::app()->css->head('critical.css', 1)?>
   <?php Yii::app()->css->render()?>
+  <?php Yii::app()->clientScript->registerScriptFile('/js/events.handlers.js')?>
+
 </head>

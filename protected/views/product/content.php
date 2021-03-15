@@ -68,7 +68,7 @@
             'ajaxUpdate' => 'filter-aside,ajax-header',
             'enableHistory' => true,
             'ajaxType' => 'POST',
-            'beforeAjaxUpdate' => 'function() { if ($("#filter-aside").closest("#uniloader-overlay")) { $.mouseLoader(false); $.overlayLoader(false); } }',
+            // 'beforeAjaxUpdate' => 'function() { if ($("#filter-aside").closest("#uniloader-overlay")) { $.mouseLoader(false); $.overlayLoader(false); } }',
             'pager' => [
               'htmlOptions' => ['class' => 'pager pager--bottom'],
               'class' => IASPager::class,

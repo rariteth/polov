@@ -9,7 +9,7 @@
 <?php if( isset($filter) ) { ?>
 
   <div class="catalogue-page__aside" id="filter-aside">
-    <button class="filter-close-button js-toggle-mobile-filters"></button>
+    <button class="filter-close-button js-toggle-mobile-filters">Закрыть</button>
     <div class="catalogue-page__filter">
 
       <?php if( !empty($_data_['filterMenu']) ) $this->renderPartial('_filter_menu', ['menu' => $_data_['filterMenu']]);?>
@@ -42,7 +42,13 @@
         <?php } ?>
         <?php $counter++; ?>
       <?php } ?>
+
+      <button class="filter__mobile-show-btn js-toggle-mobile-filters"><?php echo $dataProvider->getTotalItemCount(); ?>
+        предложений
+      </button>
+
       <?php echo $form->end()?>
+
     </div>
   </div>
 

@@ -10,8 +10,11 @@ namespace argilla\modules\news\models;
 use DateTime;
 use SingleImageBehavior;
 use Yii, SActiveRecord;
+use AssociationBehavior;
 
 Yii::import('share.components.SActiveRecord');
+Yii::import('frontend.models.behaviors.AssociationBehavior');
+
 /**
  * Class News
  * @method static News model(string $class = __CLASS__)
@@ -35,7 +38,7 @@ Yii::import('share.components.SActiveRecord');
  * @property NewsSection $section
  *
  * @mixin SingleImageBehavior
- * @mixin \AssociationBehavior
+ * @mixin AssociationBehavior
  */
 class News extends SActiveRecord
 {
@@ -49,7 +52,7 @@ class News extends SActiveRecord
         'defaultImage' => '/i/news-zaglushka.jpg',
         'useDefaultImage' => true
       ],
-      'associationBehavior' => ['class' => 'AssociationBehavior'],
+      'associationBehavior' => ['class' => AssociationBehavior::class],
     ];
   }
 

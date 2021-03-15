@@ -18,6 +18,8 @@ class UploadModel extends CModel
 
   public $filter;
 
+  public $xml;
+
   protected $id;
 
   protected $parent;
@@ -37,13 +39,13 @@ class UploadModel extends CModel
   public function rules()
   {
     return array(
-      array('position, type, notice, filter', 'save'),
+      array('position, type, notice, filter, xml', 'save'),
     );
   }
 
   public function attributeNames()
   {
-    return array('size', 'type', 'notice', 'position', 'filter');
+    return array('size', 'type', 'notice', 'position', 'filter', 'xml');
   }
 
   public function findByPk($id)

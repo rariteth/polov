@@ -26,39 +26,11 @@ argilla.event.attachEventHandler('click', function(eventName) {
     return;
 
   switch (eventName) {
-
-    /*
-        case "clickService12": // Укладка напольных покрытий
-          yaReachGoal('clickukladka');
-          break;
-
-        case "clickService13": // Монтаж террасной доски, ступеней, ограждений из ДПК
-          yaReachGoal('montaz');
-          break;
-
-        case "clickService14": // Просчет материалов для обустройства террасы
-          yaReachGoal('proschetter');
-          break;
-
-        case "clickService15": // Выезд менеджера с образцами
-          yaReachGoal('mngobraz');
-          break;
-
-        case "clickService16": // Услуги дизайнера
-          yaReachGoal('usldiz');
-          break;
-
-        case "clickService17": // Доставка напольных покрытий
-          yaReachGoal('dostnapp');
-          break;*/
-
     default:
       yaReachGoal(eventName);
-
 /*      if (eventName.match(/clickService\d+/)) {
         yaReachGoal(eventName);
       }*/
-
   }
 });
 

@@ -1,6 +1,32 @@
 @critical filter-critical.css {
+  @media $small-handheld {
+    .filter-is-opened .site-content:before {
+      content: '';
+      display: block;
+      width: 100%; height: 100%;
+      position: fixed;
+      left: 0; top: 0;
+      z-index: 1000;
+      background: rgba($black, .5);
+    }
+  }
+
+  @media $small-handheld {
+    .filter {
+      padding-bottom: 50px;
+    }
+  }
+
   .filter-close-button {
-    display: none;
+    @media $not-small-handheld {
+      display: none !important;
+    }
+
+    @extend .btn;
+    width: 100%; height: $mobile-header-height;
+    box-shadow: 0 4px 5px rgba(#000, .05);
+    color: $black;
+    font-size: 1.4rem;
   }
 
   .filter__group {
@@ -299,6 +325,20 @@
 
   ul:not(.is-expanded) + .filter__group-list-toggler {
     .expanded-text {
+      display: none;
+    }
+  }
+
+  .filter__mobile-show-btn {
+    @extend .btn, .orange-btn;
+    line-height: 40px;
+    width: calc(100% - 10px);
+    position: fixed;
+    bottom: 5px;
+    left: 5px;
+    z-index: 100;
+
+    @media $not-small-handheld {
       display: none;
     }
   }

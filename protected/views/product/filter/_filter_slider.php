@@ -17,7 +17,7 @@
     </div>
     <div id="filter-<?php echo $element->key?>-slider" class="filter__slider-widget js-price-slider"></div>
     <?php echo $element->render()?>
-    <div id="filter-<?php echo $element->key?>-tooltip" class="filter__slider-tooltip" style="display: none">Найдено <span id="filter-<?php echo $element->key?>-tooltip-counter">0</span> товаров <a href="#" id="filter-<?php echo $element->key?>-tooltip-button">Показать</a></div>
+    <div id="filter-<?php echo $element->key?>-tooltip" class="filter__slider-tooltip" style="display: none">Найдено <span id="filter-<?php echo $element->key?>-tooltip-counter">0</span> товаров <a class="js-toggle-mobile-filters" href="#" id="filter-<?php echo $element->key?>-tooltip-button">Показать</a></div>
     <script>
       var initFilter_<?php echo $element->key?> = function(){
 

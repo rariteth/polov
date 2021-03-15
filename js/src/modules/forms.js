@@ -73,14 +73,20 @@ $('.js-select-service').click(function() {
 });
 
 
-$(document).on('click', '.js-toggle-mobile-filters', function() {
-  if ($('html').hasClass('uniloader-overlay-html')) {
-    $.overlayLoader(false);
-  } else {
-    $.overlayLoader(true, {
-      node: '#filter-aside',
-      hideSelector: '.js-close-popup',
-      fixedElements: '.js-fixed-element',
-    });
-  }
+$(document).on('click', '.js-toggle-mobile-filters', function(e) {
+  e.preventDefault();
+
+  let opened_class = 'filter-is-opened';
+
+  $BODY.toggleClass(opened_class);
+
+  // if ($('html').hasClass('uniloader-overlay-html')) {
+  //   $.overlayLoader(false);
+  // } else {
+  //   $.overlayLoader(true, {
+  //     node: '#filter-aside',
+  //     hideSelector: '.js-close-popup',
+  //     fixedElements: '.js-fixed-element',
+  //   });
+  // }
 });

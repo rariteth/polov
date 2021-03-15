@@ -4,6 +4,7 @@ namespace argilla\modules\productExportImport\service;
 
 use argilla\core\csv\CsvStreamIterator;
 use argilla\core\db\Transaction;
+use argilla\core\logger\Logger;
 use argilla\core\process\Process;
 use argilla\modules\productExportImport\components\data\ProgressHandler;
 use argilla\modules\productExportImport\components\data\SectionHandler;
@@ -19,22 +20,38 @@ class ImportService extends AbstractService
 {
   public function import()
   {
-    $this->runImport();
-    //$this->importWithDependency();
+    //$this->runImport();
+    $this->importWithDependency();
   }
 
   public function importWithDependency(Process $process = null)
   {
+    $logger = new Logger('import_from_csv.log');
+
+    $logger->log('Старт');
+    $logger->flush();
+
     $this->runImport();
+    $logger->log('Импорт завершен');
+    $logger->flush();
+
     if($process)
       $process->setTextStatus('Гененация торговых предложений');
+    $logger->log('Гененация торговых предложений');
+    $logger->flush();
     Yii::app()->getCommandRunner()->run(['bin/yiic', 'generateOffers', 'generateForAllProducts']);
     if($process)
         $process->setTextStatus('Обновление скидок');
+    $logger->log('Обновление скидок');
+    $logger->flush();
     Yii::app()->getCommandRunner()->run(['bin/yiic', 'discount']);
     if($process)
         $process->setTextStatus('Обновление цен');
+    $logger->log('Обновление цен');
+    $logger->flush();
     Yii::app()->getCommandRunner()->run(['bin/yiic', 'updatecurrency']);
+    $logger->log('Импорт завершен цен');
+    $logger->flush();
 
     //Yii::app()->getCommandRunner()->run(['bin/yiic', 'product', 'updateProducts']); уже вызывается по событию в updatecurrency
   }

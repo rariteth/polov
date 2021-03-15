@@ -68,14 +68,15 @@ class BLogViewController extends BController
     ],
     [
       'name' => 'Импорт продуктов',
-      'path' => 'protected/runtime/import',
-      'file' => 'import_product.log',
+      'path' => 'protected/runtime/',
+      //'file' => 'import_product.log',
+      'file' => 'import_from_csv.log',
     ],
-    [
+/*    [
       'name' => 'Импорт колекций',
       'path' => 'protected/runtime/import',
       'file' => 'import_collection.log',
-    ]
+    ]*/
     /*    [
           'name' => 'Авторегистрация',
           'path' => 'protected/runtime',

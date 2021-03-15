@@ -101,9 +101,9 @@
       <div class="tabs-content">
 
         <?php if( $description ) {?>
-        <div class="tabs-panel mobile-spoiler js-spoiler" id="description">
+        <div class="tabs-panel mobile-spoiler text-spoiler js-spoiler" id="description">
           <div class="mobile-spoiler__header js-toggle-spoiler">Описание<i class="icon"></i></div>
-          <div class="mobile-spoiler__body js-spoiler-body">
+          <div class="mobile-spoiler__body text-spoiler__body text-container js-spoiler-body">
             <?php if( $model->section ) {?>
               <?php if( $manuals = $model->section->getAssociationForMe(\argilla\modules\news\models\News::class)->getModels(new CDbCriteria(['condition' => 't.visible = 1'])) ) {?>
                 <?php foreach($manuals as $manual) {?>
@@ -111,10 +111,9 @@
                   <?php }?>
               <?php }?>
             <?php }?>
-            <div class="text-container">
-              <?php echo $description;?>
-            </div>
+            <?php echo $description;?>
           </div>
+          <button class="text-spoiler__trigger js-toggle-spoiler js-scroll-to-closed-spoiler not-small-mobile"><span class="collapsed-text">Показать ещё</span><span class="expanded-text">Свернуть</span></button>
         </div>
         <?php }?>
 

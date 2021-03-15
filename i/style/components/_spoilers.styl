@@ -4,20 +4,26 @@
     transition: all .25s ease;
   }
 
-  .text-spoiler:not(.is-expanded) .text-spoiler__body:first-child {
-    max-height: none !important;
-    opacity: 1 !important;
+  // .text-spoiler:not(.is-expanded) .text-spoiler__body:first-child {
+  //   max-height: none !important;
+  //   opacity: 1 !important;
 
+  //   > *:nth-child(2) ~ * {
+  //     display: none;
+  //   }
+  // }
+
+  .text-spoiler:not(.is-expanded) .text-spoiler__body {
     > *:nth-child(2) ~ * {
       display: none;
     }
   }
 
   .text-spoiler:not(.is-expanded) {
-    .text-spoiler__body {
-      max-height: 0;
-      opacity: 0;
-    }
+    // .text-spoiler__body {
+    //   max-height: 0;
+    //   opacity: 0;
+    // }
 
     .text-spoiler__trigger {
       .expanded-text {

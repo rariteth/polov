@@ -34,31 +34,6 @@
     </div>
     <div class="fast-order-popup__form-caption">Контактная информация</div>
     <?php echo $this->fastOrderForm?>
-    <?php /*
-    <form class="form one-column-form fast-order-form" action="/" method="post">
-      <div class="form-row">
-        <div class="form-field">
-          <input type="text" class="inp" placeholder="Имя получателя" />
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-field">
-          <input type="tel" class="inp" placeholder="Телефон для связи*" />
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-field">
-          <input type="email" class="inp" placeholder="Email" />
-        </div>
-      </div>
-      <div class="form-hint">
-        Нажимая кнопку Оформить заказ, я подтверждаю, что ознакомлен и согласен с Политикой конфиденциальности и даю письменное согласие на обработку своих персональных данных
-      </div>
-      <div class="form-submit">
-        <button class="submit-button">Оформить заказ</button>
-      </div>
-    </form>
-    */?>
   </div>
   <!--/noindex-->
 <?php $fastOrder->endPopup()?>

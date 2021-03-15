@@ -30,7 +30,7 @@
           <div class="item__content">
             <div class="item__caption"><?php echo $service->name;?></div>
             <div class="item__footer">
-              <a class="item__order-button js-scroll-to js-select-service" data-service="<?php echo $service->id;?>" href="#service-order">Заказать</a>
+              <a class="item__order-button js-scroll-to js-select-service" data-event="click" data-event-name="clickService<?php echo $service->id;?>" data-service="<?php echo $service->id;?>" href="#service-order">Заказать</a>
               <?php if( !empty($service->notice) ) {?>
                 <button class="item__more-button js-toggle-service-details">Подробнее <i class="icon"></i></button>
               <?php }?>

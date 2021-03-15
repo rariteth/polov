@@ -228,6 +228,11 @@ class Utils
     return self::buildUrl($parts);
   }
 
+  public static function clearGetParams($url)
+  {
+    return preg_replace('/\?.*/', '', $url);
+  }
+
   public static function generatePassword($length = 8)
   {
     $randKey = "";

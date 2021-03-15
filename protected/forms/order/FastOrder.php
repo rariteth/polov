@@ -30,7 +30,9 @@ return array(
   'buttons' => array(
     $fastOrder->buttonSubmit(
       'Оформить заказ',
-      array('class' => 'submit-button')
+      array(
+        'class' => 'submit-button',
+      )
     ),
   )
 );

@@ -22,12 +22,12 @@
         <div class="header__phones" id="header-phones">
           <?php foreach(ViewHelper::phones() as $phone) {?>
             <div class="item">
-              <a href="tel:<?php echo $phone->getClearPhone();?>">
+              <a href="tel:<?php echo $phone->getClearPhone();?>" data-event="click" data-event-name="clicktel" >
                 <?php echo $phone->value.' '.$phone->description;?>
               </a>
             </div>
           <?php }?>
-          <a class="header__callback js-overlay" href="#callback-popup">Обратный звонок</a>
+          <a class="header__callback js-overlay" href="#callback-popup" data-event="click" data-event-name="callopen">Обратный звонок</a>
         </div>
       <?php }?>
       <div class="header__menu">
@@ -151,7 +151,7 @@
     <div class="mobile-menu__phones">
       <?php foreach(ViewHelper::phones() as $phone) {?>
         <div class="item">
-          <a href="tel:<?php echo $phone->getClearPhone();?>">
+          <a href="tel:<?php echo $phone->getClearPhone();?>" data-event="click" data-event-name="clicktel" >
             <?php echo $phone->value.' '.$phone->description;?>
           </a>
         </div>

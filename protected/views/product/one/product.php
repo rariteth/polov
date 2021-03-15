@@ -113,7 +113,7 @@
             <?php }?>
             <?php echo $description;?>
           </div>
-          <button class="text-spoiler__trigger js-toggle-spoiler js-scroll-to-closed-spoiler not-small-mobile"><span class="collapsed-text">Показать ещё</span><span class="expanded-text">Свернуть</span></button>
+          <button class="text-spoiler__trigger js-toggle-spoiler js-scroll-to-closed-spoiler not-small-mobile"><span class="collapsed-text">Читать далее</span><span class="expanded-text">Свернуть</span></button>
         </div>
         <?php }?>
 

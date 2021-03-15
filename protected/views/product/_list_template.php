@@ -33,10 +33,11 @@
 
 
   <?php if( ($text = $this->getBottomText()) && $this->isFirstPage() ) { ?>
-    <div class="catalogue-page__text catalogue-page__text--bottom text-container">
-      <div class="text-spoiler__announce">
+    <div class="catalogue-page__text catalogue-page__text--bottom text-container text-spoiler js-spoiler">
+      <div class="text-spoiler__body js-spoiler-body">
         <?php echo $text?>
       </div>
+      <button class="text-spoiler__trigger js-toggle-spoiler js-scroll-to-closed-spoiler"><span class="collapsed-text">Показать ещё</span><span class="expanded-text">Свернуть</span></button>
     </div>
   <?php } ?>
 

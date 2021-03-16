@@ -100,6 +100,13 @@ class ProductGridFactory extends \argilla\core\grid\ImportGridFactory
           'filter' => $dumpList,
           'value' => function($data) use ($dumpList) { return $dumpList[$data->dump]; }
         ],
+        [
+          'name' => 'BProductGroup',
+          'header' => 'Группы товаров',
+          'class' => 'BPopupColumn',
+          'parameters' => ['BProductGroup[type]' => 'product'],
+          'iframeAction' => '/product/group/productGroup/index',
+        ],
       ],
     ];
   }

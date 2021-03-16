@@ -57,9 +57,14 @@ class ImportImagesService extends AbstractService
 
   protected function setXmlFlag()
   {
+    $sql = "SELECT parent, xml, sum(xml) as xml_count  FROM `{{product_img}}` GROUP BY parent HAVING xml_count = 0";
+    $data = Yii::app()->db->commandBuilder->createSqlCommand($sql)->queryAll();
+    $idList = array_keys(\Arr::indexBy($data, 'parent'));
+
     $criteria = new \CDbCriteria();
     $criteria->compare('xml', 0);
     $criteria->compare('type', 'main');
+    $criteria->addInCondition('parent', $idList);
     Yii::app()->db->commandBuilder->createUpdateCommand('{{product_img}}', ['xml' => 1], $criteria)->execute();
   }
 }

@@ -98,11 +98,6 @@ class ElementFactory
       if( is_null($element) )
         continue;
 
-      if(1)
-      {
-        //$element
-      }
-
       if( $parentElementId = Arr::get($elementData, 'parent') )
       {
         $parentParameter = Arr::get($elementList[$parentElementId], 'parameter');
@@ -235,7 +230,9 @@ class ElementFactory
     if( $elementData['show_popular'] )
     {
       $element->setShowPopular(true);
-      $popularPositionField = Arr::get($elementData, 'popularPositionField', 'position');
+    }
+    if($popularPositionField = Arr::get($elementData, 'popularPositionField', 'position'))
+    {
       $element->setItemPositionList(CHtml::listData($elementData['items'], 'id', $popularPositionField));
     }
 

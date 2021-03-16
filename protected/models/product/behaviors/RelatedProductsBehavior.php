@@ -265,8 +265,9 @@ class RelatedProductsBehavior extends AssociationBehavior
    */
   private function getRelatedIdListByClosestStructureEntity(Product $product)
   {
-    $associationIds = [];
     $relatedProducts = [];
+
+    $associationIds = $product->getAssociationForMe('ProductGroup')->getKeys();
 
     if( !empty($product->type) )
       $associationIds = $product->type->getAssociationForMe('ProductGroup')->getKeys();
@@ -276,6 +277,7 @@ class RelatedProductsBehavior extends AssociationBehavior
 
     if( empty($associationIds) && !empty($product->partition) )
       $associationIds = $product->partition->getAssociationForMe('ProductGroup')->getKeys();
+
 
     /**
      * @var ProductGroup $group

@@ -54,7 +54,7 @@ class ImportService extends AbstractService
     $logger->log('Обновление цен');
     $logger->flush();
     Yii::app()->getCommandRunner()->run(['bin/yiic', 'updatecurrency']);
-    $logger->log('Импорт завершен цен');
+    $logger->log('Обновление цен завершено');
     $logger->flush();
 
     //Yii::app()->getCommandRunner()->run(['bin/yiic', 'product', 'updateProducts']); уже вызывается по событию в updatecurrency

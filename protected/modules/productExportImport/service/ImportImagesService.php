@@ -46,11 +46,20 @@ class ImportImagesService extends AbstractService
     $import->run();
     $this->process->setTextStatus('Очистка');
     $this->clearWorkDir();
+    $this->setXmlFlag();
   }
 
   protected function clearWorkDir()
   {
     $dir = $this->getFullPath($this->workPath);
     ImportHelper::clearDir($dir);
+  }
+
+  protected function setXmlFlag()
+  {
+    $criteria = new \CDbCriteria();
+    $criteria->compare('xml', 0);
+    $criteria->compare('type', 'main');
+    Yii::app()->db->commandBuilder->createUpdateCommand('{{product_img}}', ['xml' => 1], $criteria)->execute();
   }
 }

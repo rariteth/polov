@@ -49,7 +49,9 @@ class Module extends CWebModule
 
   public function registerConsoleCommand()
   {
-    if( $this instanceof UseConsoleCommand && \Yii::app() instanceof \CConsoleApplication )
+    $commandRunner = method_exists(\Yii::app(), 'getCommandRunner');
+
+    if( $this instanceof UseConsoleCommand && $commandRunner )
     {
       if( !($commands = $this->getConsoleCommandList()) )
         return;

@@ -21,8 +21,6 @@ class BApplication extends CWebApplication
 
   protected $_runner;
 
-  protected $_commandPath;
-
   /**
    * Удаление префикса класса
    *
@@ -122,28 +120,19 @@ class BApplication extends CWebApplication
 
   protected function setCommandRunner()
   {
-    $this->_runner=new CConsoleCommandRunner;
-    $commands = [
-      'product' => ['class' => ProductCommand::class]
-    ];
-    $commands = array_merge($commands, Yii::app()->getModule('elasticSearch')->getConsoleCommandList());
-
-    $this->_runner->commands = $commands;
-    $this->_runner->addCommands($this->getCommandPath());
+    if( is_null($this->_runner) )
+    {
+      $this->_runner = new CConsoleCommandRunner;
+      $config = require GlobalConfig::instance()->frontendPath.'/config/console.php';
+      $this->_runner->commands = $config['commandMap'];
+      $this->_runner->addCommands(GlobalConfig::instance()->frontendPath.DIRECTORY_SEPARATOR.'commands');
+      $moduleManager = new \argilla\core\module\ModuleManager();
+      $moduleManager->registerConsoleCommands();
+    }
   }
 
   public function getCommandRunner()
   {
     return $this->_runner;
   }
-
-  public function getCommandPath()
-  {
-    $applicationCommandPath = $this->getBasePath().DIRECTORY_SEPARATOR.'commands';
-    if($this->_commandPath===null && file_exists($applicationCommandPath))
-      $this->_commandPath = $applicationCommandPath;
-    return $this->_commandPath;
-  }
-
-
 }

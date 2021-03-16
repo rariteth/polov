@@ -58,6 +58,7 @@ class ProductUpdateManager
         'price' => $offer['price'],
         'price_old' => $offer['price_old'],
         'dump' => $offer['dump'],
+        'price_raw' => $offer['price_raw'],
       ), $productId);
     }
   }

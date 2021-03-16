@@ -18,7 +18,7 @@ trait ProductIcons
 
         return [
           'class' => 'item hint-anchor',
-          'style' => 'background: url('.$feature->image.') !important',
+          'style' => 'background-image: url('.$feature->image.') !important',
           'hint' => $feature->notice ? ['header' => $feature->name, 'text' => $feature->notice] : null
         ];
       }, $features);

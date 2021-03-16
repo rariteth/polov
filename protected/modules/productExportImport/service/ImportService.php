@@ -37,16 +37,20 @@ class ImportService extends AbstractService
 
     if($process)
       $process->setTextStatus('Гененация торговых предложений');
+
     $logger->log('Гененация торговых предложений');
     $logger->flush();
     Yii::app()->getCommandRunner()->run(['bin/yiic', 'generateOffers', 'generateForAllProducts']);
+
     if($process)
         $process->setTextStatus('Обновление скидок');
     $logger->log('Обновление скидок');
     $logger->flush();
+
     Yii::app()->getCommandRunner()->run(['bin/yiic', 'discount']);
     if($process)
         $process->setTextStatus('Обновление цен');
+
     $logger->log('Обновление цен');
     $logger->flush();
     Yii::app()->getCommandRunner()->run(['bin/yiic', 'updatecurrency']);

@@ -11,15 +11,17 @@ argilla.event.attachEventHandler('load.page', function(data) {
 });
 
 function yaReachGoal(name) {
-  console.log('ya goal ' + name);
-  //ym(24637505, 'reachGoal', name);
+  if(argilla.debug)
+    console.log('ya goal ' + name);
+  else
+    ym(24637505, 'reachGoal', name);
 }
 function gaReachGoal(action, type, desc, name) {
-  console.log('ga ' + action + type + desc + name);
-  //ga(action, type, desc, name)
+  if(argilla.debug)
+    console.log('ga ' + action + type + desc + name);
+  else
+    ga(action, type, desc, name)
 }
-
-ga('send', 'event', 'Отправка формы', 'callsend')
 
 argilla.event.attachEventHandler('click', function(eventName) {
   if( typeof eventName === 'number')
@@ -36,12 +38,11 @@ argilla.event.attachEventHandler('click', function(eventName) {
 
 argilla.event.attachEventHandler('response.success', function(data) {
 
-  if (data.form == "Question" && data.route == "info") // успешная отправка формы с info страниц
+  if (data.form == "Question" ) // успешная отправка формы с info страниц
   {
-    yaReachGoal('senduslugi');
-    gaReachGoal('send', 'event', 'Отправка формы', 'senduslugi');
+    yaReachGoal('sendform');
+    gaReachGoal('send', 'event', 'Отправка формы', 'sendform');
   }
-
   if (data.form == "FastOrder" ) // успешная отправка формы с info страниц
   {
     yaReachGoal('kup1click_ok');
@@ -67,7 +68,6 @@ argilla.event.attachEventHandler('response.success', function(data) {
   //console.log(data);
 });
 
-
 argilla.event.attachEventHandler('show.popup', function(data) {
 
   if (data.selector == "popup-fastOrderbasket") // открыта форма 1 клик
@@ -76,7 +76,6 @@ argilla.event.attachEventHandler('show.popup', function(data) {
   }
   //console.log(data);
 });
-
 
 argilla.event.attachEventHandler('quizFromSubmit', function(data) {
   if (data.result == "quizSentSuccess") //  Отправил онлайн-помощник

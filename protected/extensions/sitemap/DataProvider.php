@@ -79,7 +79,7 @@ class DataProvider
     }
 
     $assignmentsIterator = $this->getAssignmentsIterator();
-    $partitions = $sections = $categories = $products = $icons = [];
+    $partitions = $sections = $categories = $products = [];
 
     foreach($assignmentsIterator as $row)
     {
@@ -95,7 +95,7 @@ class DataProvider
 
       if(!\in_array($row['section_url'], $sections, true))
       {
-        $partitions[] = $row['section_url'];
+        $sections[] = $row['section_url'];
         $route = [
           'product/section',
           'section' => $row['section_url'],

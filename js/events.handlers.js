@@ -28,6 +28,11 @@ argilla.event.attachEventHandler('click', function(eventName) {
     return;
 
   switch (eventName) {
+
+    case "detailsClick":
+      yaReachGoal("cart_quantity");
+      break;
+
     default:
       yaReachGoal(eventName);
 /*      if (eventName.match(/clickService\d+/)) {

@@ -65,15 +65,44 @@ class DataProvider
    */
   private function fetchCatalog(): iterable
   {
-    yield $this->url(['product/sale'], null, Url::WEEKLY, 0.9);
     yield $this->url(['product/categories'], null, Url::WEEKLY, 0.9);
-    yield $this->url(['product/collections'], null, Url::WEEKLY, 0.9);
+
+    $icons = ['novelties', 'discounts', 'leaders', 'recommend'];
+
+    foreach($icons as $icon)
+    {
+      $route = [
+        'product/icon',
+        'icon' => $icon
+      ];
+      yield $this->url($route, null, Url::WEEKLY, 0.9);
+    }
 
     $assignmentsIterator = $this->getAssignmentsIterator();
-    $categories = $collections = $products = [];
+    $partitions = $sections = $categories = $products = $icons = [];
 
     foreach($assignmentsIterator as $row)
     {
+      if(!\in_array($row['partition_url'], $partitions, true))
+      {
+        $partitions[] = $row['partition_url'];
+        $route = [
+          'product/partition',
+          'partition' => $row['partition_url'],
+        ];
+        yield $this->url($route, null, Url::WEEKLY, 0.9);
+      }
+
+      if(!\in_array($row['section_url'], $sections, true))
+      {
+        $partitions[] = $row['section_url'];
+        $route = [
+          'product/section',
+          'section' => $row['section_url'],
+        ];
+        yield $this->url($route, null, Url::WEEKLY, 0.9);
+      }
+
       if(!\in_array($row['category_url'], $categories, true))
       {
         $categories[] = $row['category_url'];
@@ -84,25 +113,11 @@ class DataProvider
         yield $this->url($route, null, Url::WEEKLY, 0.9);
       }
 
-      if(!\in_array($row['collection_url'], $collections, true))
-      {
-        $collections[] = $row['collection_url'];
-        $route = [
-          'product/collectionCategory',
-          'category' => $row['category_url'],
-          'collection' => $row['collection_url']
-        ];
-        yield $this->url($route, null, Url::WEEKLY, 0.9);
-      }
-
       if(!\in_array($row['product_url'], $products, true))
       {
         $products[] = $row['product_url'];
         $route = [
           'product/one',
-          'category' => $row['category_url'],
-          'collection' => $row['collection_url'],
-          'partition' => $row['partition_url'],
           'url' => $row['product_url'],
         ];
         yield $this->url($route,null,Url::WEEKLY,0.9);
@@ -127,6 +142,7 @@ class DataProvider
         ->from('{{product}} as product')
         ->leftJoin('{{product_assignment}} as assignment', 'product.id = assignment.product_id')
         ->leftJoin('{{product_partition}} as partition', 'assignment.partition_id = partition.id')
+        ->leftJoin('{{product_section}} as section', 'assignment.section_id = section.id')
         ->leftJoin('{{product_category}} as category', 'assignment.category_id = category.id')
         ->leftJoin('{{product_collection}} as collection', 'assignment.collection_id = collection.id')
         ->where($conditions, $params);
@@ -138,6 +154,8 @@ class DataProvider
         product.url as product_url,
         partition.id as partition_id,
         partition.url as partition_url,
+        section.id as section_id,
+        section.url as section_url,        
         category.id as category_id,
         category.url as category_url,
         collection.id as collection_id,

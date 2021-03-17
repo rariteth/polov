@@ -113,7 +113,7 @@
                 <?php if( $phones = $model->getFields('phones') ) { ?>
                   <div class="contact-group">
                     <?php foreach($phones as $phone) { ?>
-                      <p><a href="tel:<?php echo $phone->getClearPhone(); ?>"><?php echo $phone->value?> <?php echo $phone->description?></a></p>
+                      <p><a href="tel:<?php echo $phone->getClearPhone(); ?>" data-event="click" data-event-name="clicktel"><?php echo $phone->value?> <?php echo $phone->description?></a></p>
                     <?php } ?>
                   </div>
                 <?php } ?>
@@ -165,7 +165,7 @@
           <div class="contact-page__content-group">
             <div class="contact-page__content-label">Наши телефоны:</div>
             <?php foreach($phones as $phone) { ?>
-              <p><a href="tel:<?php echo $phone->getClearPhone(); ?>"><?php echo $phone->value?> <?php echo $phone->description?></a></p>
+              <p><a href="tel:<?php echo $phone->getClearPhone(); ?>" data-event="click" data-event-name="clicktel"><?php echo $phone->value?> <?php echo $phone->description?></a></p>
             <?php } ?>
           </div>
         <?php } ?>

@@ -23,7 +23,7 @@
           <?php if( count($phones) > 0 ) { ?>
             <?php foreach ($phones as $key => $phone) {?>
               <p class="item">
-                <a href="tel:<?php echo $phone->getClearPhone();?>">
+                <a href="tel:<?php echo $phone->getClearPhone();?>" data-event="click" data-event-name="clicktel">
                   <?php echo $phone->value.' '.$phone->description;?>
                 </a>
               </p>

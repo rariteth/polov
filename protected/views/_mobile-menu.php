@@ -79,7 +79,7 @@
       <div class="mobile-menu--phones">
         <?php foreach(ViewHelper::phones() as $phone) {?>
           <div class="item">
-            <a href="tel:<?php echo $phone->getClearPhone();?>">
+            <a href="tel:<?php echo $phone->getClearPhone();?>" data-event="click" data-event-name="clicktel">
               <?php echo $phone->value.' '.$phone->description;?>
             </a>
           </div>

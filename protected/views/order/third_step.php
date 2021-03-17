@@ -17,7 +17,7 @@
 
       <?php $phonesText = array();?>
       <?php foreach(ViewHelper::phones() as $phone) {?>
-        <?php $phonesText[] = '<br><a href="tel:'.$phone->value.$phone->description.'">'.$phone->value.' '.$phone->description.'</a>';?>
+        <?php $phonesText[] = '<br><a href="tel:'.$phone->value.$phone->description.'" data-event="click" data-event-name="clicktel">'.$phone->value.' '.$phone->description.'</a>';?>
       <?php } ?>
 
       <?php $defaultText = '<p class="order-sucess__subcaption">Ваш заказ был успешно принят и&nbsp;находится в&nbsp;обработке.</p>

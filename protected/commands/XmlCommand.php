@@ -27,6 +27,8 @@ class XmlCommand extends CConsoleCommand
    */
   public function actionSitemap()
   {
+    $_SERVER['HTTPS'] = 1; // Включаем схему https
+
     $sitemap = dirname(__DIR__) . '/../f/sitemap/sitemap.xml';
     $index = dirname(__DIR__) . '/../f/sitemap/sitemap-index.xml';
 

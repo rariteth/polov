@@ -58,10 +58,13 @@ class NewsController extends FController
       $model->name
     ];
 
+    $criteria = new CDbCriteria();
+    $criteria->limit = 8;
+
     $this->render('news', array(
       'model' => $model,
       'relatedItems' => $this->getRelatedItems($model),
-      'relatedProductDataProvider' => $model->getAssociationForMe('Product')->getList()->getDataProvider()
+      'relatedProductDataProvider' => $model->getAssociationForMe('Product')->getList($criteria)->getDataProvider()
     ));
   }
 

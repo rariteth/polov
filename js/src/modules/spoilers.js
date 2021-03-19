@@ -30,19 +30,30 @@ $(function() {
         $(this).find('ul').removeClass('is-expanded-for-calc');
       });
     });
+
+    if ($this.hasClass('js-save-spoiler-state')) {
+      if (localStorage.getItem('SPOILER_STATE_' + $this.attr('id')) == 'true') {
+        $this.addClass('is-expanded');
+      }
+    }
   });
   setTimeout(() => {
     $(window).trigger('spoilersInit');
   }, 0);
 
   $(document).on('click', '.js-toggle-spoiler', function() {
-    const $spoiler = $(this).closest('.js-spoiler');
-    const scrollAfter = $(this).hasClass('js-scroll-to-closed-spoiler');
+    const $this = $(this);
+    const $spoiler = $this.closest('.js-spoiler');
+    const scrollAfter = $this.hasClass('js-scroll-to-closed-spoiler');
+    const saveState = $spoiler.hasClass('js-save-spoiler-state');
     $spoiler.toggleClass('is-expanded');
     if (scrollAfter && !$spoiler.hasClass('is-expanded')) {
       $(window).scrollTo($spoiler, { duration: 200, offset: -180 });
     }
     setTimeout(() => { $(window).trigger('spoilerToggled'); }, 250);
+    if (saveState) {
+      localStorage.setItem('SPOILER_STATE_' + $spoiler.attr('id'), $spoiler.hasClass('is-expanded'));
+    }
   });
 
   $('.js-toggle-mobile-spoiler').click(function() {

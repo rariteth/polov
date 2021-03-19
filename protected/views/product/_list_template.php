@@ -33,7 +33,7 @@
 
 
   <?php if( ($text = $this->getBottomText()) && $this->isFirstPage() ) { ?>
-    <div class="catalogue-page__text catalogue-page__text--bottom text-container text-spoiler js-spoiler">
+    <div class="catalogue-page__text catalogue-page__text--bottom text-container text-spoiler js-spoiler js-save-spoiler-state" id="spoiler-<?php echo md5('catalogue-page__text--bottom'.Yii::app()->request->url) ?>">
       <div class="text-spoiler__body js-spoiler-body">
         <?php echo $text?>
       </div>

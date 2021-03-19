@@ -78,7 +78,7 @@
         'class' => 'js-cart-basket-button product-card__buy-btn',
         'href' => $this->createUrl('order/firstStep'),
       ),
-      \argilla\collection\ui\BasketUI::BT_ADD_ALWAYS
+      \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION
     )?>
 
     <?php echo $this->basket->ui->getFastOrderUI()->button($model, 'Купить в один клик', [

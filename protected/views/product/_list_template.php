@@ -29,9 +29,6 @@
     {pager}
   </div>
 
-<?php $this->renderPartial('_tag_list', array_merge($_data_, ['menu' => $this->getMenuBuilder()->getBottomMenuFromCurrentUrl(), 'cssClass' => 'catalogue-page__tags--bottom']));?>
-
-
   <?php if( ($text = $this->getBottomText()) && $this->isFirstPage() ) { ?>
     <div class="catalogue-page__text catalogue-page__text--bottom text-container text-spoiler js-spoiler js-save-spoiler-state" id="spoiler-<?php echo md5('catalogue-page__text--bottom'.Yii::app()->request->url) ?>">
       <div class="text-spoiler__body js-spoiler-body">
@@ -41,6 +38,7 @@
     </div>
   <?php } ?>
 
+  <?php $this->renderPartial('_tag_list', array_merge($_data_, ['menu' => $this->getMenuBuilder()->getBottomMenuFromCurrentUrl(), 'cssClass' => 'catalogue-page__tags--bottom']));?>
 
 <?php /*
   <div class="catalogue-page--group">

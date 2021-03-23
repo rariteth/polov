@@ -18,6 +18,7 @@ trait FeaturesTrait
 
   public function setFeatures(array $features)
   {
+    uasort($features, \SortingHelper::sortByPosition());
     $this->features = $features;
   }
 

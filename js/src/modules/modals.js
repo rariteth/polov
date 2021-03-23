@@ -78,41 +78,53 @@ $(function() {
 
   $(document).on('click', '.text-hint, .hint-anchor', function(e) {
     e.stopPropagation();
+
+    if (IS_TOUCH_DEVICE) {
+      $(this).toggleClass('is-hovered');
+    }
   });
 
-  tippy.delegate('body', {
-    target: '.text-hint, .hint-anchor',
-    appendTo: () => document.body,
-    trigger: 'click',
-    content: (reference) => $(reference).find('.text-hint__content').clone().html(),
-    allowHTML: true,
-    interactive: true,
-    touch: false,
-    onTrigger(instance, event) {
-      event.stopPropagation();
-    },
-    onUntrigger(instance, event) {
-      event.stopPropagation();
-    },
-    popperOptions: {
-      strategy: 'fixed',
-      modifiers: [
-        {
-          name: 'flip',
-          options: {
-            fallbackPlacements: ['bottom', 'right'],
+  if (IS_TOUCH_DEVICE) {
+    $(document).on('click', '.text-hint .hint-content, .hint-anchor .hint-content', function(e) {
+      e.stopPropagation();
+    });
+  }
+
+  if (!IS_TOUCH_DEVICE) {
+    tippy.delegate('body', {
+      target: '.text-hint, .hint-anchor',
+      appendTo: () => document.body,
+      trigger: 'click',
+      content: (reference) => $(reference).find('.text-hint__content').clone().html(),
+      allowHTML: true,
+      interactive: true,
+      touch: false,
+      onTrigger(instance, event) {
+        event.stopPropagation();
+      },
+      onUntrigger(instance, event) {
+        event.stopPropagation();
+      },
+      popperOptions: {
+        strategy: 'fixed',
+        modifiers: [
+          {
+            name: 'flip',
+            options: {
+              fallbackPlacements: ['bottom', 'right'],
+            },
           },
-        },
-        {
-          name: 'preventOverflow',
-          options: {
-            altAxis: true,
-            tether: false,
+          {
+            name: 'preventOverflow',
+            options: {
+              altAxis: true,
+              tether: false,
+            },
           },
-        },
-      ],
-    },
-  });
+        ],
+      },
+    });
+  }
 
   // $(document).tooltip({
   //   items: '.hint-anchor',

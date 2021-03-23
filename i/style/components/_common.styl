@@ -127,10 +127,11 @@
         left: 0; top: 0;
         z-index: 1001;
         background: rgba(#000, .6);
-        pointer-events: none;
+        // pointer-events: none;
       }
 
-      &:hover:after {
+      // &:hover:after {
+      &.is-hovered:after {
         display: block;
       }
     }
@@ -181,8 +182,10 @@
   }
 
   @media $touch-device {
-    .text-hint:hover .text-hint__content,
-    .hint-anchor:hover .hint-content {
+    // .text-hint:hover .text-hint__content,
+    // .hint-anchor:hover .hint-content {
+    .text-hint.is-hovered .text-hint__content,
+    .hint-anchor.is-hovered .hint-content {
       display: block;
     }
   }

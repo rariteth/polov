@@ -22,7 +22,7 @@
  */
 class BProductCollection extends BProductStructure
 {
-  public function behaviors()
+/*  public function behaviors()
   {
     return [
       'uploadBehavior' => [
@@ -30,7 +30,7 @@ class BProductCollection extends BProductStructure
         'validAttributes' => 'product_collection_img'
       ],
     ];
-  }
+  }*/
 
   public function rules()
   {

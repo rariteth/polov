@@ -48,7 +48,7 @@ class NewsController extends FController
   public function actionOne($url)
   {
     /** @var News $model */
-    $model = News::model()->findByAttributes(['url' => $url]);
+    $model = News::model()->visible()->findByAttributes(['url' => $url]);
 
     if( !$model || !$model->section )
       throw new CHttpException(404, 'Страница не найдена');

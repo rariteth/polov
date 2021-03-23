@@ -338,8 +338,8 @@ class CollectionUI
     if( is_array($text) )
     {
       $linkText = Arr::reset($text);
-      $this->appendHtmlOption($htmlOptions, htmlspecialchars(Arr::get($text, 0)), 'data-not-added-text');
-      $this->appendHtmlOption($htmlOptions, htmlspecialchars(Arr::get($text, 1)), 'data-added-text');
+      $this->appendHtmlOption($htmlOptions, base64_encode(Arr::get($text, 0)), 'data-not-added-text');
+      $this->appendHtmlOption($htmlOptions, base64_encode(Arr::get($text, 1)), 'data-added-text');
     }
     else
       $linkText = $text;
@@ -426,7 +426,7 @@ class CollectionUI
                 e.data('remove-toggle', 1);
 
               if( e.data('added-text') )
-                e.html(e.data('added-text'));
+                e.html(decodeURIComponent(escape(atob(e.data('added-text')))));
             });
           }
         }
@@ -477,7 +477,7 @@ class CollectionUI
                   e.data('remove-toggle', 0);
 
                 if( e.data('not-added-text') )
-                  e.html(e.data('not-added-text'));
+                  e.html(decodeURIComponent(escape(atob(e.data('not-added-text')))));
               });
             }
           }

@@ -60,8 +60,24 @@
             </div>
           <?php }?>
           <div class="product-card__actions">
-            <?php echo $this->favorite->ui->buttonAdd($model, '<i class="icon">'.file_get_contents(dirname(__DIR__, 4) . '/i/favorite-icon-lines.svg').'</i>В избранное', array('class' => 'item item--favorite'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
-            <?php echo $this->compare->ui->buttonAdd($model, '<i class="icon">'.file_get_contents(dirname(__DIR__, 4) . '/i/compare-icon-lines.svg').'</i>Сравнить', array('class' => 'item item--compare'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
+            <?php echo $this->favorite->ui->buttonAdd(
+                $model,
+                [
+                  '<i class=icon>'.svg('/i/favorite-icon-lines.svg').'</i>В избранное',
+                  '<i class=icon>'.svg('/i/favorite-icon-lines.svg').'</i>В избранном'
+                ],
+                array('class' => 'item item--favorite', 'encode' => false),
+                \argilla\collection\ui\FavoriteUI::BT_TOGGLE
+              )?>
+            <?php echo $this->compare->ui->buttonAdd(
+                $model,
+                [
+                  '<i class=icon">'.svg('/i/compare-icon-lines.svg').'</i>Сравнить',
+                  '<i class=icon">'.svg('/i/compare-icon-lines.svg').'</i>В сравнении',
+                ],
+                array('class' => 'item item--compare'),
+                \argilla\collection\ui\FavoriteUI::BT_TOGGLE
+              )?>
           </div>
 
           <?php if( $model->category &&  $model->category->image ) {?>

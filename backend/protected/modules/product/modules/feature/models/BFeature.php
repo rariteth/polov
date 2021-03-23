@@ -39,7 +39,7 @@ class BFeature extends BActiveRecord
 
   public function behaviors()
   {
-    return array('uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => "img, img_black"));
+    return array('uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => "img"));
   }
 
   public function rules()

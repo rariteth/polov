@@ -33,7 +33,8 @@ class BRelatedActionDelete extends CAction
      */
     $model = new $this->controller->modelClass;
 
-    if($result = $this->deleteJsonField($id, $relation, $model, $modelId));
+    $result = $this->deleteJsonField($id, $relation, $model, $modelId);
+    if(!is_null($result))
       return $result;
 
     return $this->deleteRelation($id, $relation, $model);

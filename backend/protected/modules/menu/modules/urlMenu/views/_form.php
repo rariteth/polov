@@ -24,7 +24,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
   <?php echo $form->textFieldRow($model, 'name'); ?>
 
   <?php if( $this->isUpdate() ) { ?>
-    <?php echo $form->relatedItemsRow($model, 'items', [
+    <?php echo $form->relatedItemsRow($model, 'urlMenuItem', [
       'position' => ['class' => 'span1', 'label' => 'Позиция'],
       'name' => ['class' => 'span2', 'label' => 'Название'],
       'url' => ['label' => 'Url', 'class' => 'span2'],

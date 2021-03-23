@@ -61,6 +61,8 @@ class GiftManager
     Transaction::getInstance()->beginTransaction();
     try
     {
+      $this->resetHasGift();
+
       //Прямая привязка по продуктам
       $productCriteria = new \CDbCriteria();
       $productCriteria->select = 'src_id';
@@ -113,6 +115,15 @@ class GiftManager
     \SqlHelper::setFastInCondition($updateCriteria, 'id', $productsIdList, \SqlHelper::INT_TYPE);
     $daoProduct = new \DaoCommon('{{product}}');
     $daoProduct->updateByCriteria(['has_gift' => 1], $updateCriteria);
+  }
+
+  protected function resetHasGift()
+  {
+    $updateCriteria = new \CDbCriteria();
+    $updateCriteria->compare('has_gift', 1);
+
+    $daoProduct = new \DaoCommon('{{product}}');
+    $daoProduct->updateByCriteria(['has_gift' => 0], $updateCriteria);
   }
 
   protected function createDataProvider($productIdList): \CDataProvider

@@ -55,4 +55,29 @@ class DaoAssociation extends AbstractDao
 
     return $this->deleteData(self::ASSOCIATION_TABLE, $criteria);
   }
+
+  public function deleteAssociationsByModel(CActiveRecord $model)
+  {
+    $className = get_class($model);
+    $primaryKey = $model->primaryKey;
+    $criteria = new CDbCriteria();
+    $criteria->addColumnCondition([
+      'src' => $className,
+      'src_id' => $primaryKey,
+    ]);
+    $criteria->addColumnCondition([
+      'src_frontend' => $className,
+      'src_id' => $primaryKey,
+    ], 'AND', 'OR');
+    $criteria->addColumnCondition([
+      'dst' => $className,
+      'dst_id' => $primaryKey,
+    ], 'AND', 'OR');
+    $criteria->addColumnCondition([
+      'dst_frontend' => $className,
+      'dst_id' => $primaryKey,
+    ], 'AND', 'OR');
+
+    return $this->deleteData(self::ASSOCIATION_TABLE, $criteria);
+  }
 }

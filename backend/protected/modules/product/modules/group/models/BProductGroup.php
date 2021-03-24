@@ -67,4 +67,12 @@ class BProductGroup extends BActiveRecord
 
     return BAssociation::model()->with('product')->findAll($criteria);
   }
+
+  public function afterDelete()
+  {
+    parent::afterDelete();
+
+    $dao = new DaoAssociation();
+    $dao->deleteAssociationsByModel($this);
+  }
 }

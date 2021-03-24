@@ -106,7 +106,7 @@ $(function() {
 
         if ($this.find('.first-ten').length) {
           $this.slick('slickFilter', function() {
-            return !$(this).find('.first-ten').length;
+            return $(this).find('.first-ten').length;
           });
         }
       }

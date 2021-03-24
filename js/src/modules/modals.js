@@ -95,7 +95,10 @@ $(function() {
       target: '.text-hint, .hint-anchor',
       appendTo: () => document.body,
       trigger: 'click',
-      content: (reference) => $(reference).find('.text-hint__content').clone().html(),
+      content: (reference) => {
+        return $(reference).find('.text-hint__content') ?
+          $(reference).find('.text-hint__content').clone().html() : $(reference).find('.hint-content').clone().html();
+      },
       allowHTML: true,
       interactive: true,
       touch: false,

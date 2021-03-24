@@ -5,10 +5,11 @@ use argilla\modules\news\models\NewsSection;
 /**
  * @var NewsController $this
  * @var News $data
+ * @var integer $index
  */
 ?>
 
-<div class="item">
+<div class="item <?php echo $index < 10 ? ' first-ten' : ''?>">
   <?php if( $data->image ) { ?>
     <a href="<?php echo $data->getUrl()?>" class="item__image">
       <img src="<?php echo $data->image->pre?>" alt="" />

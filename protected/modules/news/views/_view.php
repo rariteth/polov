@@ -5,6 +5,7 @@ use argilla\modules\news\models\NewsSection;
 /**
  * @var NewsController $this
  * @var News $data
+ * @var integer $index
  */
 ?>
 <article class="news-announce m50">

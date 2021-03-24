@@ -96,7 +96,7 @@ $(function() {
       appendTo: () => document.body,
       trigger: 'click',
       content: (reference) => {
-        return $(reference).find('.text-hint__content') ?
+        return $(reference).find('.text-hint__content').length ?
           $(reference).find('.text-hint__content').clone().html() : $(reference).find('.hint-content').clone().html();
       },
       allowHTML: true,

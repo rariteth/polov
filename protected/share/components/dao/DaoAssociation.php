@@ -53,6 +53,11 @@ class DaoAssociation extends AbstractDao
   {
     $criteria = $this->createCriteriaByAttributes($attributes);
 
+    return $this->deleteAssociationByCriteria($criteria);
+  }
+
+  public function deleteAssociationByCriteria(CDbCriteria $criteria)
+  {
     return $this->deleteData(self::ASSOCIATION_TABLE, $criteria);
   }
 

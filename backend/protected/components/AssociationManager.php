@@ -97,6 +97,43 @@ class AssociationManager
     $this->daoAssociation->deleteAssociationByAttributes($condition);
   }
 
+  public function deleteAssociationsByModel(CActiveRecord $model,  $deleteFrontend = false)
+  {
+    $className = get_class($model);
+    $primaryKey = $model->primaryKey;
+
+    return $this->deleteAssociationsByClassNameAndPk($className, $primaryKey, $deleteFrontend);
+  }
+
+  public function deleteAssociationsByClassNameAndPk($className, $primaryKey, $deleteFrontend = false)
+  {
+    $criteria = new CDbCriteria();
+    $criteria->addColumnCondition([
+      'src' => $className,
+      'src_id' => $primaryKey,
+    ]);
+
+    $criteria->addColumnCondition([
+      'dst' => $className,
+      'dst_id' => $primaryKey,
+    ], 'AND', 'OR');
+
+    if($deleteFrontend)
+    {
+      $criteria->addColumnCondition([
+        'src_frontend' => $className,
+        'src_id' => $primaryKey,
+      ], 'AND', 'OR');
+
+      $criteria->addColumnCondition([
+        'dst_frontend' => $className,
+        'dst_id' => $primaryKey,
+      ], 'AND', 'OR');
+    }
+
+    return $this->daoAssociation->deleteAssociationByCriteria($criteria);
+  }
+
   /**
    * @param SActiveRecord|BackendActiveRecordTrait $sourceModel
    * @param $destination

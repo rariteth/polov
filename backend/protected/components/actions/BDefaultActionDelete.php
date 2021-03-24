@@ -41,7 +41,7 @@ class BDefaultActionDelete extends CAction
 
       if( $result )
       {
-        $this->associationManager->deleteAssociation(get_class($this->model), $this->model->primaryKey);
+        $this->associationManager->deleteAssociationsByModel($this->model);
 
         Yii::app()->user->setFlash('success', 'Запись успешно удалена.');
 

@@ -105,7 +105,9 @@ $(function() {
         });
 
         if ($this.find('.first-ten').length) {
-          $this.slick('slickFilter',':not(.first-ten)');
+          $this.slick('slickFilter', function() {
+            return !$(this).find('.first-ten').length;
+          });
         }
       }
     });

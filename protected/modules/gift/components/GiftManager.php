@@ -43,8 +43,13 @@ class GiftManager
 
     foreach($collectionManager->getCollection() as $offer)
     {
+      if($offer instanceof \ProductOffer)
+        $productId = $offer->product_id;
+      else
+        $productId = $offer->id;
+
       /**@var \ProductOffer $offer */
-      $productIdList[$offer->product_id] = $offer->product_id;
+      $productIdList[$productId] = $productId;
     }
 
     $giftIdList = array_unique(array_merge(

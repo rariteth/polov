@@ -348,19 +348,26 @@ class ProductController extends FController
   public function actionRelatedProducts()
   {
     $model = Product::model()->findByPk(Yii::app()->request->getParam('id'));
-    $index = intval(Yii::app()->request->getParam('index'));
 
     if( !Yii::app()->request->isAjaxRequest || !$model )
      throw new CHttpException(404, 'Страница не найдена');
 
-    $array = $this->basket->getCollection();
-    if( !isset($array[$index]) )
+    $hasProductInBasket = null;
+    foreach($this->basket->getCollection() as $item)
+    {
+      $product = $item  instanceof ProductOffer ? $item->product : $item;
+      if($product->id == $model->id)
+      {
+        $hasProductInBasket = $item;
+        break;
+      }
+    }
+
+    if( empty($hasProductInBasket) )
       throw new CHttpException(404, 'Страница не найдена');
 
-    $product = $array[$index] instanceof ProductOffer ? $array[$index]->product : $array[$index];
-
     $relatedByExpense = new site\components\RelatedByExpense();
-    $relatedDataProvider = $relatedByExpense->getRelatedProductsByModel($product);
+    $relatedDataProvider = $relatedByExpense->getRelatedProductsByModel($model);
 
     $this->renderPartial('product/_related_products_data', [
       'model' => $model,

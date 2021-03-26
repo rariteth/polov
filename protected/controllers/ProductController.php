@@ -529,6 +529,11 @@ class ProductController extends FController
 
       if( $count && $count <= 2 )
       {
+        $groutedByElementSelectedItems = [];
+        array_walk($selectedItems, function ($item) use(&$groutedByElementSelectedItems) {
+          $groutedByElementSelectedItems[$item->parent->id][$item->id] = $item;
+        });
+
         $urlParams = Yii::app()->request->getUrlParams();
 
         // Сортируем как url
@@ -537,8 +542,8 @@ class ProductController extends FController
         {
           foreach($items as $itemId)
           {
-            if( $item = Arr::get($selectedItems, $itemId) )
-              $sortedSelectedItems[] = $item;
+            if(isset($groutedByElementSelectedItems[$elementId][$itemId]))
+              $sortedSelectedItems[] = $groutedByElementSelectedItems[$elementId][$itemId];
           }
         }
 

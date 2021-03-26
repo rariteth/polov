@@ -63,7 +63,7 @@
   <?php echo $form->checkBoxRow($model, 'use_in_offer');?>
 <?php }?>
 
-<?php echo $form->checkBoxRow($model, 'show_popular');?>
+<?php //echo $form->checkBoxRow($model, 'show_popular');?>
 
 <?php echo $form->checkBoxRow($model, 'visible');?>
 

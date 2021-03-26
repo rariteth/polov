@@ -73,9 +73,9 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->checkBoxRow($model, 'show_one');?>
 
-    <?php echo $form->checkBoxRow($model, 'hidden');?>
+    <?php //echo $form->checkBoxRow($model, 'hidden');?>
 
-    <?php echo $form->checkBoxRow($model, 'show_popular');?>
+    <?php //echo $form->checkBoxRow($model, 'show_popular');?>
 
     <?php echo $form->checkBoxRow($model, 'visible');?>
 

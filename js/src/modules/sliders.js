@@ -103,6 +103,12 @@ $(function() {
           dots: true,
           arrows: false,
         });
+
+        if ($this.find('.first-ten').length) {
+          $this.slick('slickFilter', function() {
+            return $(this).find('.first-ten').length;
+          });
+        }
       }
     });
 

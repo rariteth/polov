@@ -63,8 +63,8 @@
             <?php echo $this->favorite->ui->buttonAdd(
                 $model,
                 [
-                  '<i class=icon>'.svg('/i/favorite-icon-lines.svg').'</i>В избранное',
-                  '<i class=icon>'.svg('/i/favorite-icon-lines.svg').'</i>В избранном'
+                  '<i class="icon">'.svg('/i/favorite-icon-lines.svg').'</i>В избранное',
+                  '<i class="icon">'.svg('/i/favorite-icon-lines.svg').'</i>В избранном'
                 ],
                 array('class' => 'item item--favorite', 'encode' => false),
                 \argilla\collection\ui\FavoriteUI::BT_TOGGLE
@@ -72,8 +72,8 @@
             <?php echo $this->compare->ui->buttonAdd(
                 $model,
                 [
-                  '<i class=icon">'.svg('/i/compare-icon-lines.svg').'</i>Сравнить',
-                  '<i class=icon">'.svg('/i/compare-icon-lines.svg').'</i>В сравнении',
+                  '<i class="icon">'.svg('/i/compare-icon-lines.svg').'</i>Сравнить',
+                  '<i class="icon">'.svg('/i/compare-icon-lines.svg').'</i>В сравнении',
                 ],
                 array('class' => 'item item--compare'),
                 \argilla\collection\ui\FavoriteUI::BT_TOGGLE

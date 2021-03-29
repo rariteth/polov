@@ -550,7 +550,8 @@ class ProductController extends FController
         array_walk($sortedSelectedItems, function (\argilla\filter\components\elements\items\FilterElementItem $item) use ($sortedSelectedItems) {
           $label = $item->getParent()->label.': '.$item->getLabel();
           //$label = $item->getLabel();
-          if( end($sortedSelectedItems)->id == $item->id )
+          $lastElement = end($sortedSelectedItems);
+          if( $lastElement->parent->id.$lastElement->id == $item->parent->id.$item->id )
             $this->breadcrumbs[] = $label;
           else
             $this->breadcrumbs[$label] = [Yii::app()->request->getFilterUrl([$item->getParent()->id => $item->id])];

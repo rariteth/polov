@@ -119,6 +119,16 @@ $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
     <div class="product-card__total-price">
       <span v-html="format(priceSum)"><?php echo PriceHelper::price($model->getPrice() * $inPack , ' руб.');?></span>
 
+      <!--noindex-->
+      <i class="text-hint hint-anchor only-small-mobile">
+        <div class="text-hint__content text-hint__content--small hint-content">
+          <div class="text-container">
+            <?php echo $this->textTemplateRegister('Подсказка в карточке (Запас в калькуляторе)', 'frontend.views.default.product.card.calculator');?>
+          </div>
+        </div>
+      </i>
+      <!--/noindex-->
+
       <?php /*
       <i class="text-hint hint-anchor">
         <div class="text-hint__content hint-content">

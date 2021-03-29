@@ -54,8 +54,13 @@
         <div class="footer-menu">
             <?php ViewHelper::menu($this->getMenuBuilder()->getMenu('bottom')) ?>
         </div>
-        <div><a class="footer__policy-link" href="/politika_konfidencialnosti/">Политика конфиденциальности</a></div>
-        <div><a class="footer__policy-link" href="/publichnaya_oferta/">Публичная оферта</a></div>
+        <div class="footer__menu-bottom">
+          <div>
+            <div><a class="footer__policy-link" href="/politika_konfidencialnosti/">Политика конфиденциальности</a></div>
+            <div><a class="footer__policy-link" href="/publichnaya_oferta/">Публичная оферта</a></div>
+          </div>
+          <a class="footer__yamarket" href="https://clck.yandex.ru/redir/dtype=stred/pid=47/cid=2508/*http://market.yandex.ru/shop/221783/reviews"><img src="https://clck.yandex.ru/redir/dtype=stred/pid=47/cid=2505/*https://grade.market.yandex.ru/?id=221783&action=image&size=0" style="border: none" width="88" height="31" alt="Читайте отзывы покупателей и оценивайте качество магазина на Яндекс.Маркете" /></a>
+        </div>
       </div>
 
     </div>

@@ -348,7 +348,10 @@ for $i in (10..40) {
       padding-bottom: 0;
       color: $orange;
       text-decoration: none;
-      border-bottom: 1px dashed $gray;
+
+      @media $not-small-mobile {
+        border-bottom: 1px dashed $gray;
+      }
 
       &:hover {
         color: $black;

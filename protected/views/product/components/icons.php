@@ -10,8 +10,8 @@
   <?php foreach($icons as $icon) {?>
     <div class="<?php echo $icon['class'];?>" <?php echo !empty($icon['style']) ? ' style="'.$icon['style'].'"' : '';?>>
       <?php if( !empty($icon['hint']) ) {?>
-        <div class="hint-content">
-          <p class="bb black m3"><?php echo $icon['hint']['header'];?></p>
+        <div class="hint-content text-container">
+          <span class="bb m3" style="display: block"><?php echo $icon['hint']['header'];?></span>
           <?php echo $icon['hint']['text'];?>
         </div>
       <?php }?>

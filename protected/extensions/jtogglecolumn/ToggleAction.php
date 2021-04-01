@@ -17,7 +17,14 @@ class ToggleAction extends CAction
        */
       $model = $this->controller->loadModel($id);
       $value = ($model->$attribute == 0) ? 1 : 0;
-      $result = $model->updateByPk($id, [$attribute => $value]);
+
+      if( $model instanceof BProductStructure)
+      {
+        $model->{$attribute} = $value;
+        $result = $model->update([$attribute]);
+      }
+      else
+        $result = $model->updateByPk($id, [$attribute => $value]);
       //$result = $model->asa('nestedSetBehavior') ? $model->saveNode() : $model->save();
 
       if( !$result )

@@ -11,8 +11,10 @@
     <div class="<?php echo $icon['class'];?>" <?php echo !empty($icon['style']) ? ' style="'.$icon['style'].'"' : '';?>>
       <?php if( !empty($icon['hint']) ) {?>
         <div class="hint-content">
-          <p class="bb black m3"><?php echo $icon['hint']['header'];?></p>
-          <?php echo $icon['hint']['text'];?>
+          <div class="bb m3"><?php echo $icon['hint']['header'];?></div>
+          <div class="text-container">
+            <?php echo $icon['hint']['text'];?>
+          </div>
         </div>
       <?php }?>
       <?php if( !empty($icon['text']) ) {?>

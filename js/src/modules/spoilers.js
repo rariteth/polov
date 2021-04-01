@@ -1,4 +1,4 @@
-import { IS_LANDSCAPE_MOBILE_WIDTH } from './helpers';
+import { IS_LANDSCAPE_MOBILE_WIDTH, IS_SMALL_MOBILE_WIDTH } from './helpers';
 
 $(function() {
 
@@ -92,6 +92,10 @@ $(function() {
     e.preventDefault();
 
     $(this).prev().toggleClass('is-expanded');
+
+    if (IS_SMALL_MOBILE_WIDTH() && $(this).prev().hasClass('is-expanded')) {
+      $(window).scrollTo($(this).prev(), { duration: 0, offset: -$('.header').height() });
+    }
   });
 
 });

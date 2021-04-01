@@ -64,10 +64,11 @@ class UrlFilterCoder
     $filterParams = [];
     list($uri, $get) = $this->cutGetParams($uri);
 
-    if( preg_match('/\/'.$filterKey.'\\'.$this->filerSuffix.'(.*)/', $uri, $matches) )
+    if( preg_match('/[^\/]+(\/'.$filterKey.'\\'.$this->filerSuffix.')(.*)/', $uri, $matches) )
     {
-      $uri = str_replace($matches[0], '/', $uri);
-      $params = explode('/', trim($matches[1], '/'));
+      //$uri = str_replace($matches[0], '/', $uri);
+      $uri = str_replace($matches[1].$matches[2], '/', $uri);
+      $params = explode('/', trim($matches[2], '/'));
 
       foreach($params as $param)
       {

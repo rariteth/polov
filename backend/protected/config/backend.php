@@ -67,6 +67,12 @@ $config = [
   ],
 
   'components' => [
+
+    'cache' => [
+      'class' =>  'system.caching.CDummyCache',
+    ],
+
+
     'alert' => [
       'class' => backend\components\alert\Alert::class
     ],

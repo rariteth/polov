@@ -269,6 +269,11 @@ class ProductController extends FController
      */
     $productModel = Product::model()->visible()->findByUrl($url);
 
+    if( ($offerId = Yii::app()->request->getParam('offer')) )
+    {
+      $productModel->setPresetOfferById($offerId);
+    }
+
     $this->breadcrumbs = [
       $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url]
     ];

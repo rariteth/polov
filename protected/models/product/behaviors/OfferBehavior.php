@@ -93,6 +93,16 @@ class OfferBehavior extends SActiveRecordBehavior
     }
   }
 
+  public function setPresetOfferById($offerId)
+  {
+    $offers = array_filter($this->getOffers(), function (ProductOffer $offer) use($offerId) {
+      return $offer->id == $offerId;
+    });
+
+    if($offers)
+      $this->setPresetOffer(Arr::reset($offers));
+  }
+
   public function setPresetOffer(ProductOffer $offer)
   {
     $this->presetOffer = $offer;

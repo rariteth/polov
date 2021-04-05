@@ -24,7 +24,7 @@ if( isset($model) && $model instanceof CModel )
   }
 }
 
-if( $model->asa('imagesBehavior') )
+if( $model instanceof CModel && $model->asa('imagesBehavior') )
 {
   $files = [];
   foreach($model->getImagesList(true) as $file)

@@ -54,7 +54,8 @@ git log -n 1"
 # RDUMP
 ################################
 RDUMP_SSH_HOST="polov"
-RDUMP_PROJECT_PATH="/var/www/polov/data/www/polov.ru"
+RDUMP_PROJECT_PATH="/var/www/polov.ru/data/www/polov.ru"
+
 RDUMP_REMOTE_COMMANDS="protected/yiic db dump --file=.sql/remote_dump.sql;
 ls -lah .sql/remote_dump.sql;
 tar -czvf .sql/remote_dump.sql.tar.gz .sql/remote_dump.sql;"

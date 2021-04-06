@@ -1,3 +1,4 @@
+import './modules/lazyload.js';
 import './modules/modals.js';
 import './modules/forms.js';
 import './modules/masks.js';

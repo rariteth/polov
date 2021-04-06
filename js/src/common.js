@@ -1,4 +1,3 @@
-import './modules/lazyload.js';
 import './modules/modals.js';
 import './modules/forms.js';
 import './modules/masks.js';
@@ -14,6 +13,7 @@ import './modules/history.js';
 import './modules/compare.js';
 import './modules/order.js';
 import './modules/layout.js';
+import './modules/lazyload.js';
 
 import './modules/card-choose-offer.js';
 import './modules/brands.js';

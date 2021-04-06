@@ -21,7 +21,7 @@
 
   <?php if( $image = $data->getImage() ) { ?>
     <a class="product__image" href="<?php echo $data->getUrl()?>">
-      <img class="js-lazy-pic" src="/i/default.png" data-src="<?php echo $image->pre?>" alt="<?php echo CHtml::encode($data->getHeader());?>">
+      <img class="js-lazy-pic" src="/i/sp.gif" data-src="<?php echo $image->pre?>" alt="<?php echo CHtml::encode($data->getHeader());?>">
     </a>
   <?php }?>
   <div class="product__icons action-icons">

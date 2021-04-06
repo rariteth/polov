@@ -5,7 +5,11 @@
  */ ?>
     <div class="item">
       <?php if($item->image) {?>
-        <a class="item__image" href="<?php echo $item->getUrl()?>"><img src="<?php echo $item->image->pre?>" alt=""></a>
+        <a class="item__image" href="<?php echo $item->getUrl()?>">
+          <img src="<?php echo $item->image->pre?>" alt=""
+            width="<?php echo getimagesize(Yii::getPathOfAlias('webroot').$image->pre)[0] ?>"
+            height="<?php echo getimagesize(Yii::getPathOfAlias('webroot').$image->pre)[1] ?>">
+        </a>
       <?php }?>
       <div class="item__content">
         <?php if( $date = $item->getFormatDate() ) {?>

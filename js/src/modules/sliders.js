@@ -79,6 +79,7 @@ $(function() {
     $('.js-mobile-features-slider, .js-mobile-reviews-slider, .js-mobile-vitrine-slider, .js-mobile-news-slider, .js-mobile-gallery-slider')
       .each(function() {
       const $this = $(this);
+      const isVitrine = $this.hasClass('js-mobile-vitrine-slider');
 
       if ($(window).width() > SMALL_MOBILE_WIDTH) {
         if (!$this.hasClass('slick-initialized')) return;
@@ -102,6 +103,7 @@ $(function() {
           infinite: false,
           dots: true,
           arrows: false,
+          useTransform: isVitrine ? false : true,
         });
 
         if ($this.find('.first-ten').length) {

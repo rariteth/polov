@@ -22,7 +22,8 @@ class ProjectController extends \FController
 
     $data = [
       'sections' => $projectService->getSections(),
-      'projectsDataProvider' => $projectService->getProjectsDataProvider()
+      'projectsDataProvider' => $projectService->getProjectsDataProvider(),
+      'allCount' => $projectService->getProjectsCountItems()
     ];
 
     $this->renderFirst(['projects_list', 'default-front/projects_list'], $data);
@@ -43,7 +44,8 @@ class ProjectController extends \FController
     $data = [
       'sections' => $projectService->getSections(),
       'currentSection' => $section,
-      'projectsDataProvider' => $projectService->getProjectsDataProvider($section->id)
+      'projectsDataProvider' => $projectService->getProjectsDataProvider($section->id),
+      'allCount' => $projectService->getProjectsCountItems()
     ];
 
     $this->renderFirst(['projects_list', 'default-front/projects_list'], $data);

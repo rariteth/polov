@@ -21,6 +21,10 @@
 
     <?php if( $sections ) {?>
     <div class="projects-page__tags tags-list">
+      <a class="item<?php echo Yii::app()->controller->route == 'project/index' ? ' item--active' : ''?>"
+         href="<?php echo $this->createUrl('project/index');?>">
+        Все работы (<?php echo $allCount ?>)
+      </a>
       <?php foreach($sections as $section) {?>
           <a class="item<?php echo !empty($currentSection) && $currentSection->id == $section->id ? ' item--active' : ''?>"
              href="<?php echo $this->createUrl('project/section', ['sectionUrl' => $section->url]);?>">

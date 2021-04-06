@@ -50,7 +50,14 @@ class ProjectService
 
     return $dataProvider;
   }
-
+  
+  public function getProjectsCountItems(string $sectionId = null): int
+  {
+    $dataProvider = $this->getProjectsDataProvider($sectionId);
+    
+    return $dataProvider->getTotalItemCount();
+  }
+  
   public function getRelatedProjects(Project $project)
   {
     $nextCriteria = new CDbCriteria();

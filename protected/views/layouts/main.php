@@ -17,6 +17,12 @@
     var yaParams = {/*Здесь параметры визита*/};
 </script>
 
+<div class="hidden">
+  <?php foreach($this->counters as $counter) {?>
+    <?php echo $counter?>
+  <?php } ?>
+</div>
+
 <div class="site-container">
 
   <?php $this->renderOverride('header');?>
@@ -27,12 +33,6 @@
 
   <?php $this->renderOverride('footer');?>
 
-</div>
-
-<div class="hidden">
-  <?php foreach($this->counters as $counter) {?>
-    <?php echo $counter?>
-  <?php } ?>
 </div>
 
 <?php if( env('APP_TEMPLATE_PANEL', env('APP_DEBUG', false)) ) $this->renderPartial('//template/_templates_navigation'); ?>

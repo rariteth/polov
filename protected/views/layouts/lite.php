@@ -16,6 +16,12 @@
     var yaParams = {/*Здесь параметры визита*/};
 </script>
 
+<div class="hidden">
+  <?php foreach($this->counters as $counter) {?>
+    <?php echo $counter?>
+  <?php } ?>
+</div>
+
 <div class="site-container">
 
   <?php $this->renderOverride('header_lite');?>

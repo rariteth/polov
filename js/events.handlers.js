@@ -1,12 +1,12 @@
 // data-event="click" data-event-name="clicktel"
 
 argilla.event.attachEventHandler('load.page', function(data) {
-
+/*
   switch (data.route) {
     case "order/thirdStep": //  3-й шаг корзины
       yaReachGoal('smart_checkout');
       break;
-  }
+  }*/
 
 });
 

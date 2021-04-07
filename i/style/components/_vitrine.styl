@@ -465,7 +465,16 @@
     +media-lt(700px) {
       .product {
         width: 40vw;
-        min-width: 40vw;
+        min-width: @width;
+      }
+    }
+
+    @media $small-mobile {
+      &.js-mobile-vitrine-slider {
+        .product {
+          width: calc(100vw - 26px);
+          min-width: @width;
+        }
       }
     }
   }

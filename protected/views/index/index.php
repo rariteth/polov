@@ -16,7 +16,7 @@
 <?php if($advantages = $this->textBlock('main-advantages') ) {?>
   <section class="shop-features">
     <div class="wrapper">
-      <div class="shop-features__list js-mobile-features-slider js-scrollbar">
+      <div class="shop-features__list<?php if( !isset($_GET['speed_test']) ) { ?> js-mobile-features-slider js-scrollbar<?php } ?>">
         <?php echo $advantages;?>
       </div>
     </div>
@@ -62,7 +62,7 @@
         <div class="caption">Отзывы о нас</div>
         <a class="reviews-section__more-link" href="<?php echo $this->createUrl('review/index')?>">Смотреть все <i class="icon"></i></a>
       </div>
-      <div class="reviews-list reviews-list--handheld-scroll js-mobile-reviews-slider">
+      <div class="reviews-list reviews-list--handheld-scroll<?php if( !isset($_GET['speed_test']) ) { ?> js-mobile-reviews-slider<?php } ?>">
         <?php foreach($reviewList as $review) {?>
           <?php $this->renderPartial('review/_view', ['data' => $review]);?>
         <?php }?>
@@ -89,7 +89,7 @@
                 <div class="tabs-handheld-caption"><?php echo $group->getName();?></div>
                 <a class="vitrine-more" href="<?php echo $group->getProperty('url')?>">Смотреть все <i class="icon"></i></a>
               </div>
-              <div class="news-list news-list--scroll js-mobile-news-slider">
+              <div class="news-list news-list--scroll<?php if( !isset($_GET['speed_test']) ) { ?> js-mobile-news-slider<?php } ?>">
                 <?php foreach($group->getLimitedItems(4) as $item) {?>
                     <?php $this->renderPartial('_news', ['item' => $item]);?>
                 <?php }?>

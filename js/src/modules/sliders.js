@@ -24,34 +24,36 @@ $('.js-homepage-slider').each(function() {
     pauseOnHover: true,
   });
 
-  $this.on('beforeChange', function(event, slick, currentSlide, nextSlide) {
-    clearInterval(progressInterval);
-    $this.data('progress', 0);
-    $('.homepage-slider__progress div').css('width', '0').removeClass('is-active');
-  });
+  if ($(window).width() > SMALL_MOBILE_WIDTH) {
+    $this.on('beforeChange', function(event, slick, currentSlide, nextSlide) {
+      clearInterval(progressInterval);
+      $this.data('progress', 0);
+      $('.homepage-slider__progress div').css('width', '0').removeClass('is-active');
+    });
 
-  $this.on('init afterChange', function(event, slick, currentSlide, nextSlide) {
-    resumeProgress();
-    $this.slick('slickSetOption', 'autoplaySpeed', speed);
-  }).trigger('init');
+    $this.on('init afterChange', function(event, slick, currentSlide, nextSlide) {
+      resumeProgress();
+      $this.slick('slickSetOption', 'autoplaySpeed', speed);
+    }).trigger('init');
 
-  $this.hover(function() {
-    clearInterval(progressInterval);
-  }, function() {
-    $this.slick('slickSetOption', 'autoplaySpeed', speed - speed * $this.data('progress') / 100, true);
-    resumeProgress(parseInt($this.data('progress')));
-  });
+    $this.hover(function() {
+      clearInterval(progressInterval);
+    }, function() {
+      $this.slick('slickSetOption', 'autoplaySpeed', speed - speed * $this.data('progress') / 100, true);
+      resumeProgress(parseInt($this.data('progress')));
+    });
 
-  function resumeProgress(percent = step) {
-    progressInterval = setInterval(() => {
-      percent += step;
-      if (percent > 100) {
-        percent = 100;
-        clearInterval(progressInterval);
-      }
-      $('.homepage-slider__progress div').css('width', percent + '%').addClass('is-active');
-      $this.data('progress', percent);
-    }, speed / (100 / step));
+    function resumeProgress(percent = step) {
+      progressInterval = setInterval(() => {
+        percent += step;
+        if (percent > 100) {
+          percent = 100;
+          clearInterval(progressInterval);
+        }
+        $('.homepage-slider__progress div').css('width', percent + '%').addClass('is-active');
+        $this.data('progress', percent);
+      }, speed / (100 / step));
+    }
   }
 });
 

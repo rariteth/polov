@@ -17,11 +17,13 @@
     var yaParams = {/*Здесь параметры визита*/};
 </script>
 
+<?php if( !isset($_GET['no_counters']) ) { ?>
 <div class="hidden">
   <?php foreach($this->counters as $counter) {?>
     <?php echo $counter?>
   <?php } ?>
 </div>
+<?php } ?>
 
 <div class="site-container">
 

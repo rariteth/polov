@@ -105,7 +105,7 @@ $(function() {
           infinite: false,
           dots: true,
           arrows: false,
-          // useTransform: isVitrine ? false : true,
+          useTransform: isVitrine ? false : true,
         });
 
         if ($this.find('.first-ten').length) {

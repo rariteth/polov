@@ -105,6 +105,7 @@ $(function() {
           infinite: false,
           dots: true,
           arrows: false,
+          adaptiveHeight: true,
           useTransform: isVitrine ? false : true,
         });
 

@@ -48,6 +48,21 @@
       }
     }
 
+    @media $small-mobile {
+      .item__image {
+        display: block;
+        position: relative;
+        padding-bottom: 50%;
+
+        img {
+          width: 100%; height: 100%;
+          object-fit: cover;
+          position: absolute;
+          left: 0; top: 0;
+        }
+      }
+    }
+
     .item__content {
       padding: 21px 21px 45px;
     }

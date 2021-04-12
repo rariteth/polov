@@ -14,6 +14,8 @@ document.addEventListener('DOMContentLoaded', function() {
           imageObserver.unobserve(image);
         }
       });
+    }, {
+      rootMargin: '200px',
     });
 
     lazyloadImages.forEach((image) => {

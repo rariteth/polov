@@ -38,5 +38,6 @@
   },
   "scripts": {
     "test": "node_modules/.bin/nightwatch"
-  }
+  },
+  "dependencies": {}
 }

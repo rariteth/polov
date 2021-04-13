@@ -472,11 +472,25 @@
     }
 
     @media $small-mobile {
-      &.js-mobile-vitrine-slider {
+      &.js-mobile-vitrine-slider,
+      &.css-mobile-vitrine-slider {
         .product {
           width: calc(100vw - 26px);
           min-width: @width;
         }
+      }
+    }
+
+    &.css-mobile-vitrine-slider {
+      scroll-snap-type: x mandatory;
+      margin-top: -10px;
+      margin-bottom: -10px;
+      position: relative;
+
+      .product {
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
+        display: flex !important;
       }
     }
   }

@@ -117,6 +117,73 @@ $(function() {
       }
     });
 
+    $('.css-mobile-vitrine-slider').each(function() {
+      const $slider = $(this);
+      const $pager = $('<ul class="slick-dots"></ul>');
+      const $products = $slider.find('.product');
+      let productsObserver;
+      let productObserveThrottleTimeout;
+
+      if ($(window).width() > SMALL_MOBILE_WIDTH) {
+        $slider.next('.vitrine').remove();
+        return false;
+      }
+
+      if (!$slider.next('.vitrine').length) {
+        $slider.after($('<div class="vitrine"></div>').append($pager));
+
+        $slider.find('.product').each(function(index) {
+          const $product = $(this);
+          const $dot = $('<li><button></button></li>');
+          $pager.append($dot);
+
+          $dot.click(function() {
+            $slider.scrollTo($product, 250);
+          });
+        });
+
+        if ('IntersectionObserver' in window) {
+          productsObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                let index = $(entry.target).index();
+                $pager.find(`li:nth-child(${index + 1})`).addClass('slick-active')
+                  .siblings().removeClass('slick-active');
+              }
+            });
+          });
+
+          $products.each(function() {
+            productsObserver.observe(this);
+          });
+        } else {
+          let productObserveThrottleTimeout;
+          $slider[0].addEventListener('scroll', changeDots);
+          $pager.find('li:first-child').addClass('slick-active');
+          window.addEventListener('resize', changeDots);
+          window.addEventListener('orientationChange', changeDots);
+        }
+
+        function changeDots() {
+          if (productObserveThrottleTimeout) {
+            clearTimeout(productObserveThrottleTimeout);
+          }
+          productObserveThrottleTimeout = setTimeout(() => {
+            let index;
+            let scrollLeft = $slider.scrollLeft();
+            $products.each((i, product) => {
+              if (scrollLeft < $(product)[0].offsetLeft) {
+                index = i;
+                return false;
+              }
+            });
+            $pager.find(`li:nth-child(${index + 1})`).addClass('slick-active')
+              .siblings().removeClass('slick-active');
+          }, 20);
+        }
+      }
+    });
+
     $('.js-gallery-thumbs').each(function() {
       const $this = $(this);
       const $connected = $this.closest('section').find('.js-gallery-slider');

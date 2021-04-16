@@ -28,7 +28,7 @@
 
             <?php $this->widget('FListView', array(
               'id' => 'showcase-list-'.$tab->index,
-              'itemsCssClass' => 'vitrine vitrine--two-lines vitrine--handheld-scroll js-mobile-vitrine-slider',
+              'itemsCssClass' => 'vitrine vitrine--two-lines vitrine--handheld-scroll css-mobile-vitrine-slider',
               'dataProvider' => $tab->getRandomDataProvider(),
               'itemView' => '/product/_product_block',
               'template' => '{items}',

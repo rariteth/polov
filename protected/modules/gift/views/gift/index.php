@@ -25,6 +25,7 @@
         'class' => 'BPopupColumn',
         'iframeAction' => '/product/product/index',
       ),
+      array('class' => 'JToggleColumn', 'name' => 'market_xml'),
       array('class' => 'JToggleColumn', 'name' => 'visible'),
       array('class' => 'BButtonColumn'),
     ),

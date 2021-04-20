@@ -558,7 +558,12 @@ hr {
 
 .video {
   position: relative;
-  padding-bottom: (9 / 21) * 100%; // 21:9 aspect ratio
+
+  &:before {
+    content: '';
+    display: block;
+    padding-bottom: (9 / 21) * 100%; // 21:9 aspect ratio
+  }
 
   > iframe {
     width: 100%;
@@ -567,11 +572,11 @@ hr {
     left: 0; top: 0;
   }
 
-  &.ar-16by9 {
+  &.ar-16by9:before {
     padding-bottom: (9 / 16) * 100%; // 16:9 aspect ratio
   }
 
-  &.ar-4by3 {
+  &.ar-4by3:before {
     padding-bottom: (3 / 4) * 100%; // 4:3 aspect ratio
   }
 }

@@ -89,6 +89,36 @@ argilla.event.attachEventHandler('quizFromSubmit', function(data) {
   }
 });
 
+argilla.event.attachEventHandler('purchase', function(order) {
+  var dfd = argilla.createCallbackDeferred();
+
+  try {
+    //Yandex ecommerce
+    dataLayer.push({
+      "ecommerce": {
+        "currencyCode": "RUB",
+        "purchase": {
+          "actionField": {
+            "id" : order.id,
+          },
+          "products": order.products,
+        }
+      }
+    });
+
+    yaReachGoal('purchase');
+  } catch (error) {
+    console.log(error);
+  }
+
+  console.log(order);
+
+  dfd.resolve();
+});
+
+
+
+
 
 
 

@@ -57,7 +57,7 @@ class ProcessFileStorage implements IProcessStorage
     $dir = realpath(__DIR__.'/../../../../runtime').DIRECTORY_SEPARATOR.trim($this->dir);
 
     if( !file_exists($dir) )
-      \CFileHelper::createDirectory($dir, intval('777', 8));
+      \CFileHelper::createDirectory($dir, 0777);
 
     return $dir.DIRECTORY_SEPARATOR.$this->processName.'.'.'process';
   }

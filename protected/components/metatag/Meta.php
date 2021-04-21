@@ -18,68 +18,68 @@ Yii::import('frontend.components.metatag.MetaTagCommand');
 class Meta extends CApplicationComponent
 {
   const VARIABLE_PATTERN = "/\{([^}]+)\}/";
-
+  
   /**
    * @var array
    */
   public $exceptedModels = array('ProductAssignment', 'ProductParameterAssignment', 'ProductTreeAssignment');
-
+  
   /**
    * @var array
    */
   public $replaces = array();
-
+  
   /**
    * @var int
    */
   public $maxSearchDepth = 1;
-
+  
   /**
    * @var FController
    */
   private $controller;
-
+  
   /**
    * @var string
    */
   private $route;
-
+  
   /**
    * @var string
    */
   private $requestUri;
-
+  
   /**
    * @var SActiveRecord[]
    */
   private $renderedModels = array();
-
+  
   /**
    * @var array
    */
   private $renderedVariabels = array();
-
+  
   private $header;
-
+  
   private $title;
-
+  
   private $description;
-
+  
   private $keywords;
-
+  
   private $custom;
-
+  
   private $noindex;
-
+  
   /**
    * @var MetaTagCommand
    */
   private $metaTagCommand;
-
+  
   public function init()
   {
     parent::init();
-
+    
     if( $controller = Yii::app()->controller )
     {
       $this->setController($controller);
@@ -87,17 +87,17 @@ class Meta extends CApplicationComponent
         $this->replaces['{url}'] = Yii::app()->controller->getCurrentAbsoluteUrl();
       });
     }
-
+    
     if( YII_DEBUG )
       Yii::app()->attachEventHandler('onEndRequest', array($this, 'updateRenderedModels'));
-
+    
     $this->replaces = array(
       '{project}' => Arr::get(Yii::app()->params, 'project'),
     );
-
+    
     $this->metaTagCommand = new MetaTagCommand();
   }
-
+  
   /**
    * @return string
    */
@@ -105,7 +105,7 @@ class Meta extends CApplicationComponent
   {
     return CHtml::encode($this->clear($this->title));
   }
-
+  
   /**
    * @return string
    */
@@ -113,7 +113,7 @@ class Meta extends CApplicationComponent
   {
     return $this->clear($this->description, true);
   }
-
+  
   /**
    * @return string
    */
@@ -121,7 +121,7 @@ class Meta extends CApplicationComponent
   {
     return $this->clear($this->keywords);
   }
-
+  
   /**
    * @param bool $stripTags
    *
@@ -131,7 +131,7 @@ class Meta extends CApplicationComponent
   {
     return $this->custom;
   }
-
+  
   /**
    * @param $header
    *
@@ -143,14 +143,19 @@ class Meta extends CApplicationComponent
     {
       $this->header = $header;
     }
-
+    
     $header = $this->clear($this->header);
-
+    
     $this->registerVar('h1', $header);
-
+    
     return $header;
   }
-
+  
+  public function setNoindex($noindex)
+  {
+    $this->noindex = $noindex;
+  }
+  
   /**
    * @param FController $controller
    */
@@ -158,11 +163,11 @@ class Meta extends CApplicationComponent
   {
     $this->controller = $controller;
     $this->setRoute();
-
+    
     $this->controller->attachEventHandler('onBeforeRender', array($this, 'setRenderedModels'));
     $this->controller->attachEventHandler('onBeforeRenderLayout', array($this, 'registerMeta'));
   }
-
+  
   /**
    * @param string $uri
    */
@@ -170,7 +175,7 @@ class Meta extends CApplicationComponent
   {
     $this->requestUri = preg_replace('/\?.*/', '', $uri);
   }
-
+  
   public function setMeta()
   {
     /**
@@ -179,22 +184,25 @@ class Meta extends CApplicationComponent
      */
     $metaMask = MetaMask::model()->findByUri($this->getRequestUri());
     $metaRoute = MetaRoute::model()->findByRoute($this->route);
-
+    
     foreach(array('header', 'title', 'keywords', 'description', 'noindex', 'custom') as $property)
     {
+      if( $property == 'noindex' && !empty($this->$property) )
+        continue;
+      
       if( $metaRoute )
         $this->$property = Arr::get($metaRoute, $property);
-
+      
       if( $metaMask && trim($metaMask->$property) !== '' )
         $this->$property = $metaMask->$property;
     }
-
+    
     if( empty($this->title) )
     {
       $this->title = $this->controller->getPageTitle();
     }
   }
-
+  
   /**
    * Собираем все модели, переданные в render()
    *
@@ -204,10 +212,10 @@ class Meta extends CApplicationComponent
   {
     $this->setRoute();
     $this->setMeta();
-
+    
     $this->processModels(Arr::get($event->params, 'data', array()));
   }
-
+  
   /**
    * @param SActiveRecord[] $models
    */
@@ -215,15 +223,15 @@ class Meta extends CApplicationComponent
   {
     $this->processModels($models);
   }
-
+  
   public function registerVar($name, $value, $description = null)
   {
     $this->replaces['{'.$name.'}'] = $value;
     $this->renderedVariabels[$name] = $name;
-
+    
     return $value;
   }
-
+  
   /**
    * Запись в базу моделей, найденных во время рендеринга
    */
@@ -233,46 +241,46 @@ class Meta extends CApplicationComponent
     {
       if( !$model = MetaRoute::model()->resetScope()->findByRoute($this->route, false) )
         $model = new MetaRoute();
-
+      
       $model->route = $this->route;
       $model->models = implode(',', array_keys($this->renderedModels));
       $model->clips = implode(',', array_keys($this->renderedVariabels));
       $model->save();
     }
   }
-
+  
   public function registerMeta()
   {
     if( $clientScript = Yii::app()->clientScript )
     {
       $clientScript->registerMetaTag($this->getDescription(), 'description', null, array('encode' => false), 'description');
       $clientScript->registerMetaTag($this->getKeywords(), 'keywords', null, array(), 'keywords');
-
+      
       if( $this->noindex )
       {
         $this->noindex();
       }
     }
   }
-
+  
   public function noindex()
   {
     Yii::app()->clientScript->registerMetaTag('noindex, nofollow', 'robots', null, array(), 'robots');
   }
-
+  
   private function setRoute()
   {
     if( isset($this->controller) )
       $this->route = $this->controller->route;
   }
-
+  
   /**
    * Удаление переменных моделей в строке метатегов
    *
    * @param string $string
    * @param bool $customHtmlEncode
-   *
    * @param bool $stripTags
+   *
    * @return string
    */
   private function clear($string, $customHtmlEncode = false, $stripTags = true)
@@ -285,10 +293,10 @@ class Meta extends CApplicationComponent
     $string = preg_replace('/\s+/', ' ', $string);
     if( $stripTags )
       $string = strip_tags($string);
-
+    
     return trim($string);
   }
-
+  
   private function customEncode($string)
   {
     if( preg_match_all('/<do_not_encode>(.*)<\/do_not_encode>/U', $string, $matches) )
@@ -301,10 +309,10 @@ class Meta extends CApplicationComponent
         $tempString = strtr($tempString, [$expression => $key]);
         $expressions[$key] = $matches[1][$index];
       }
-
+      
       $tempString = CHtml::encode($tempString);
       $tempString = strtr($tempString, $expressions);
-
+      
       return $tempString;
     }
     else
@@ -312,14 +320,14 @@ class Meta extends CApplicationComponent
       return CHtml::encode($string);
     }
   }
-
+  
   /**
    * @param SActiveRecord[] $data
    */
   private function processModels(array $data)
   {
     static $depth;
-
+    
     foreach($data as $model)
     {
       if( $model instanceof SActiveRecord )
@@ -331,12 +339,12 @@ class Meta extends CApplicationComponent
       }
       else
         continue;
-
+      
       if( in_array($modelName, $this->exceptedModels) )
         continue;
-
+      
       $this->renderedModels[$modelName] = $model;
-
+      
       if( $model instanceof SActiveRecord && $depth <= $this->maxSearchDepth )
       {
         $depth++;
@@ -344,7 +352,7 @@ class Meta extends CApplicationComponent
       }
     }
   }
-
+  
   /**
    * @param SActiveRecord $model
    */
@@ -361,7 +369,7 @@ class Meta extends CApplicationComponent
       }
     }
   }
-
+  
   /**
    * Замена встречающиеся переменных на значения свойств $model
    *
@@ -384,14 +392,14 @@ class Meta extends CApplicationComponent
       }
       $string = strtr($string, $this->getReplaceVariables());
     }
-
+    
     return $string;
   }
-
+  
   protected function getReplaceVariables()
   {
     $replaceVariables = [];
-
+    
     foreach($this->replaces as $key => $value)
     {
       if( is_callable($value) )
@@ -403,11 +411,11 @@ class Meta extends CApplicationComponent
         $replaceVariables[$key] = $value;
       }
     }
-
+    
     return $replaceVariables;
   }
-
-
+  
+  
   /**
    * @param $value
    * @param $replace
@@ -417,16 +425,16 @@ class Meta extends CApplicationComponent
     if( strpos($value, ':') !== false )
     {
       list($modelName, $attribute) = explode(':', $value);
-
+      
       $model = $this->findModel($modelName);
-
+      
       if( $model && ($property = $this->getPropertyValue($model, $attribute)) )
       {
         $this->replaces[$replace] = $property;
       }
     }
   }
-
+  
   /**
    * @param $modelName
    *
@@ -435,20 +443,20 @@ class Meta extends CApplicationComponent
   private function findModel($modelName)
   {
     $model = null;
-
-    if( !($model = Arr::get($this->renderedModels, $modelName)))
+    
+    if( !($model = Arr::get($this->renderedModels, $modelName)) )
     {
-      array_walk($this->renderedModels, function($value) use ($modelName, &$model){
+      array_walk($this->renderedModels, function ($value) use ($modelName, &$model) {
         if( Utils::getBaseName(get_class($value)) == $modelName )
         {
           $model = $value;
         }
       });
     }
-
+    
     return $model;
   }
-
+  
   /**
    * @param SActiveRecord $model
    * @param string $property
@@ -459,12 +467,12 @@ class Meta extends CApplicationComponent
   {
     return isset($model->$property) && !is_object($model->$property) && !is_array($model->$property) ? $model->$property : null;
   }
-
+  
   private function isSkip($string)
   {
     return $string === '-' || $string === '' || $string === null;
   }
-
+  
   private function getRequestUri()
   {
     if( is_null($this->requestUri) )
@@ -477,7 +485,7 @@ class Meta extends CApplicationComponent
           $this->setRequestUri(Yii::app()->request->requestUri);
       }
     }
-
+    
     return $this->requestUri;
   }
 }

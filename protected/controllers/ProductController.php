@@ -499,6 +499,9 @@ class ProductController extends FController
     $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, $this->getSorting(), $filter, $this->isTable());
     $dataProvider = $productList->getDataProvider();
 
+    if($dataProvider->totalItemCount <= 3)
+      Yii::app()->meta->setNoindex(true);
+    
     $data = CMap::mergeArray($renderData, [
       'headerManager' => $headerManager,
       'model' => $model,

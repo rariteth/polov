@@ -71,6 +71,8 @@ class Meta extends CApplicationComponent
   
   private $noindex;
   
+  private $page;
+  
   /**
    * @var MetaTagCommand
    */
@@ -94,6 +96,8 @@ class Meta extends CApplicationComponent
     $this->replaces = array(
       '{project}' => Arr::get(Yii::app()->params, 'project'),
     );
+  
+    $this->page = (($page = Yii::app()->request->getQuery('page')) && $page > 1) ? $page : null;
     
     $this->metaTagCommand = new MetaTagCommand();
   }
@@ -103,7 +107,7 @@ class Meta extends CApplicationComponent
    */
   public function getTitle()
   {
-    return CHtml::encode($this->clear($this->title));
+    return CHtml::encode($this->clear($this->title)).($this->page ? " - страница {$this->page}":'');
   }
   
   /**
@@ -111,7 +115,7 @@ class Meta extends CApplicationComponent
    */
   public function getDescription()
   {
-    return $this->clear($this->description, true);
+    return $this->clear($this->description, true).($this->page ? ". Страница {$this->page}":'');
   }
   
   /**
@@ -137,7 +141,7 @@ class Meta extends CApplicationComponent
    *
    * @return string
    */
-  public function setHeader($header)
+  public function setHeader($header, $addPage = false)
   {
     if( $this->isSkip($this->header) )
     {
@@ -148,7 +152,7 @@ class Meta extends CApplicationComponent
     
     $this->registerVar('h1', $header);
     
-    return $header;
+    return $header.($addPage && $this->page ? " - страница {$this->page}":'');
   }
   
   public function setNoindex($noindex)

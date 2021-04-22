@@ -138,8 +138,8 @@ class OrderService
     // Есил будет update заказа до конца рендера, то эти данные будут не актуальные, это нужно отследить и обновить данные
     Yii::app()->eventManager->triggerEndRequest(EventManager::ORDER_CREATED_ENDED_RENDER, $order);
 
-    Yii::app()->notification->send('OrderBackend', ['order' => $order], null, 'backend');
-    Yii::app()->notification->send('Order', ['order' => $order], $order->getBuyer()->getEmail());
+    Yii::app()->notification->send('OrderBackend', ['order' => $order, 'number' => $order->id], null, 'backend');
+    Yii::app()->notification->send('Order', ['order' => $order, 'number' => $order->id], $order->getBuyer()->getEmail());
 
     return $order;
   }

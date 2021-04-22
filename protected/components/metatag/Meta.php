@@ -115,7 +115,9 @@ class Meta extends CApplicationComponent
    */
   public function getDescription()
   {
-    return $this->clear($this->description, true).($this->page ? ". Страница {$this->page}":'');
+    $description = $this->clear($this->description, true);
+    
+    return ($this->page ? rtrim($description, '.').". Страница {$this->page}":$description);
   }
   
   /**

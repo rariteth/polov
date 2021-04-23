@@ -37,7 +37,7 @@ class ProductController extends FController
         'class' => 'PaginationBehavior',
         //'pageSizeRange' => [23, 47, 95, /*PaginationBehavior::IAS => ['label' => 'Все', 'size' => 47]*/], //PaginationBehavior::IAS => ['label' => 'Все', 'size' => 47]
         //'defaultIndex' => 1
-        'pageSizeRange' => [PaginationBehavior::IAS => ['label' => 'Все', 'size' => 47]],
+        'pageSizeRange' => [PaginationBehavior::IAS => ['label' => 'Все', 'size' => 30]],
         'defaultIndex' => PaginationBehavior::IAS
       ],
       'tableListToggleBehavior' => array('class' => 'TableListToggleBehavior'),

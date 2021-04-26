@@ -46,7 +46,7 @@
             
            $.post(createUrl, {
               'BFilterModel[query]': filterData,
-              'BFilterModel[destination]': 'BProduct',
+              'BFilterModel[destination]': '".Arr::get($widget->skin, 'destination', 'BProduct')."',
               'BFilterModel[source_id]': '{$model->id}',
               'BFilterModel[source]': '".addslashes(get_class($model))."',
               'BFilterModel[description]': description

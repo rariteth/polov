@@ -27,7 +27,9 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'alt_name'); ?>
 
-    <?php if( !$model->isNewRecord ) { ?>
+    <?php $this->widget('backend.modules.filter.components.BFilterGridWidget', ['model' => $model, 'destination' => 'BProduct'])?>
+
+    <?php /*if( !$model->isNewRecord ) { ?>
     <tr class="">
       <th class=""><label>Продукты</label></th>
       <td>
@@ -45,7 +47,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
         )); ?>
       </td>
     </tr>
-    <?php } ?>
+    <?php } */?>
 
   </tbody>
 </table>

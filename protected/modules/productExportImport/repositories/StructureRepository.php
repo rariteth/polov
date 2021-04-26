@@ -70,21 +70,24 @@ class StructureRepository implements RepositoryInterface
     $groupedDataByChains = StructureTreeManager::getInstance()->groupCellArrayByChains($cellsArray);
 
     array_walk($groupedDataByChains, function (array $chain) {
-
-      array_walk($chain, function (Cell $cell) {
-          if($this->isNeedWrite($cell))
-          {
-            if( $cell->getHeaderItem()->options()->isAllowAddNew() )
-              $this->saveStructureElement($cell);
-            else
-              $cell->error(ErrorsFactory::getInstance()->disallowCreatNew());
-          }
-      });
-
+      $this->checkAndSaveStructureByChain($chain);
       $this->saveTreeAssignment($chain);
     });
 
     StructureTreeManager::getInstance()->resetTree();
+  }
+
+  protected function checkAndSaveStructureByChain($chain)
+  {
+    array_walk($chain, function (Cell $cell) {
+      if($this->isNeedWrite($cell))
+      {
+        if( $cell->getHeaderItem()->options()->isAllowAddNew() )
+          $this->saveStructureElement($cell);
+        else
+          $cell->error(ErrorsFactory::getInstance()->disallowCreatNew());
+      }
+    });
   }
 
   protected function isNeedWrite(Cell $cell)
@@ -129,7 +132,7 @@ class StructureRepository implements RepositoryInterface
         if( $cell->getHeaderItem() == 'id' )
           continue;
 
-        if( !is_numeric($cell->getFormattedValue()) )
+        if( $this->isNeedWrite($cell) )
         {
           return true;
         }

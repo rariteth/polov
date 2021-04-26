@@ -4,6 +4,7 @@ namespace argilla\modules\productExportImport\service;
 
 use argilla\core\csv\CsvStreamIterator;
 use argilla\core\db\Transaction;
+use argilla\core\logger\ILogger;
 use argilla\core\logger\Logger;
 use argilla\core\process\Process;
 use argilla\modules\productExportImport\components\data\ProgressHandler;
@@ -21,6 +22,7 @@ class ImportService extends AbstractService
   public function import()
   {
     //$this->runImport();
+
     $this->importWithDependency();
   }
 
@@ -31,7 +33,19 @@ class ImportService extends AbstractService
     $logger->log('Старт');
     $logger->flush();
 
-    $this->runImport();
+    try
+    {
+      $this->runImport($logger);
+    }
+    catch(\Throwable $throwable)
+    {
+      $message = $throwable->getMessage().PHP_EOL;
+      $message .= 'Файл: '.$throwable->getFile().PHP_EOL;
+      $message .= 'Сторока: '.$throwable->getLine();
+
+      $logger->error($message);
+    }
+
     $logger->log('Импорт завершен');
     $logger->flush();
 
@@ -60,7 +74,7 @@ class ImportService extends AbstractService
     //Yii::app()->getCommandRunner()->run(['bin/yiic', 'product', 'updateProducts']); уже вызывается по событию в updatecurrency
   }
 
-  protected function runImport()
+  protected function runImport(ILogger $logger=null)
   {
     $this->columnConfig->validateUniqueFields();
     $iterator = new CsvStreamIterator($this->getCsvConfig());
@@ -80,6 +94,9 @@ class ImportService extends AbstractService
     catch(\Throwable $throwable)
     {
       $transaction->rollbackTransaction();
+      if($logger)
+        $logger->error($throwable->getMessage());
+      throw $throwable;
     }
   }
 }

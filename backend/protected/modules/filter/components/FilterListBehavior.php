@@ -18,6 +18,7 @@ class FilterListBehavior extends SActiveRecordBehavior
   {
     $filterManager = new BFilterManager();
     $filterManager->doAssociationBySourceModel($event->sender, 'BProduct');
+    $filterManager->doAssociationBySourceModel($event->sender, 'BProductReverse');
   }
 
   public function afterDelete($event)

@@ -7,7 +7,7 @@ class BProductReverse extends BProduct
 {
   public function tableName()
   {
-    return parent::tableName();
+    return '{{product}}';
   }
 
   public function getFrontendModelName()

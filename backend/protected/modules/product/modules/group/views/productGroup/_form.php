@@ -27,9 +27,18 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'alt_name'); ?>
 
-    <?php $this->widget('backend.modules.filter.components.BFilterGridWidget', ['model' => $model, 'destination' => 'BProduct'])?>
+    <?php $this->widget('backend.modules.filter.components.BFilterGridWidget', [
+        'model' => $model,
+        'destination' => 'BProduct',
+        'header' => 'Фильтры товаров группы'
+    ])?>
 
-    <?php $this->widget('backend.modules.filter.components.BFilterGridWidget', ['model' => $model, 'destination' => 'BProductReverse'])?>
+    <?php $this->widget('backend.modules.filter.components.BFilterGridWidget', [
+        'model' => $model,
+        'destination' => 'BProductReverse',
+        'header' => 'Фильтры товаров к каким привязыть'
+
+    ])?>
 
     <?php /*if( !$model->isNewRecord ) { ?>
     <tr class="">

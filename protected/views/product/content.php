@@ -31,7 +31,7 @@
     <?php } ?>
 
     <h1 class="catalogue-page__caption caption">
-      <?php echo Yii::app()->meta->setHeader($headerManager->createHeader())?>
+      <?php echo Yii::app()->meta->setHeader($headerManager->createHeader(), true)?>
       <?php if( $hint = trim($this->getHeaderHint()) ) {?>
       <!--noindex-->
       <i class="text-hint hint-anchor">

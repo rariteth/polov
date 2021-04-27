@@ -269,6 +269,8 @@ class RelatedProductsBehavior extends AssociationBehavior
 
     $associationIds = $product->getAssociationForMe('ProductGroup')->getKeys();
 
+    $associationIds = array_merge($associationIds, $this->getReverseAssociatedProductGroupIdList($product));
+
     if( !empty($product->type) )
       $associationIds = $product->type->getAssociationForMe('ProductGroup')->getKeys();
 
@@ -286,6 +288,27 @@ class RelatedProductsBehavior extends AssociationBehavior
       $relatedProducts = CMap::mergeArray($relatedProducts, $group->getAssociationForMe('Product')->getKeys());
 
     return $relatedProducts;
+  }
+
+  /**
+   * Возвращает список id ProductGroup заданныех через обратные привязки
+   * @param Product $product
+   *
+   * @return array
+   */
+  protected function getReverseAssociatedProductGroupIdList(Product $product)
+  {
+    //Получаем обратные привязки
+    $daoAssociation = new DaoAssociation();
+    $reverseData = $daoAssociation->getAssociationsByAttributes([
+      'dst_frontend' => 'ProductReverse',
+      'dst_id' => $product->id,
+      'src_frontend' => 'ProductGroup',
+    ]);
+
+    return array_map(function (array $item){
+      return $item['src_id'];
+    }, $reverseData);
   }
 
   private function getAvailableProductsIdList(): array

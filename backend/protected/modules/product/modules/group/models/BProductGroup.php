@@ -26,6 +26,13 @@
  */
 class BProductGroup extends BActiveRecord
 {
+  public function behaviors()
+  {
+    return array_merge(parent::behaviors(), [
+      'FilterListBehavior' => 'backend.modules.filter.components.FilterListBehavior'
+    ]);
+  }
+
   public function rules()
   {
     return array(

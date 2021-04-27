@@ -8,10 +8,14 @@
 
 <div class="pull-right">
   <?php
+    $modelName = Arr::get($grid->skin, 'destination', 'BProduct');
+    $url = $modelName == 'BProduct' ?  "/product/product/index" : "/product/product/indexReverse";
+
+
     $this->widget('BAssignerButton', [
       'label' => 'Создать',
       'assignerOptions' => [
-        'iframeUrl' => $this->createUrl("/product/product/index", ['popup' => true, 'noChangeId' => true]),
+        'iframeUrl' => $this->createUrl($url, ['popup' => true, 'noChangeId' => true]),
         'updateGridId' => $grid->id,
         'addButton' => false,
         'buttons' => [[
@@ -46,7 +50,7 @@
             
            $.post(createUrl, {
               'BFilterModel[query]': filterData,
-              'BFilterModel[destination]': 'BProduct',
+              'BFilterModel[destination]': '".$modelName."',
               'BFilterModel[source_id]': '{$model->id}',
               'BFilterModel[source]': '".addslashes(get_class($model))."',
               'BFilterModel[description]': description

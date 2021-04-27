@@ -19,11 +19,23 @@ class BProductController extends BController implements ImportGridControllerInte
 
   public function createGrid(): \argilla\core\grid\abstracts\ImportGridInterface
   {
-    return ProductGridFactory::create();
+    return ProductGridFactory::create($this->modelClass);
   }
 
   public function actionIndex()
   {
+    $grid = $this->createGrid();
+
+    $this->render('index', [
+      'grid' => $grid
+    ]);
+  }
+
+
+  public function actionIndexReverse()
+  {
+    $this->modelClass = BProductReverse::class;
+
     $grid = $this->createGrid();
 
     $this->render('index', [

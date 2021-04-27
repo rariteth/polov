@@ -19,7 +19,13 @@ $this->widget('BGridView', array(
     array('name' => 'section_id', 'value' => 'isset($data->section) ? $data->section->name : ""', 'filter' => BProductSection::listData()),
     array(
       'name' => 'BProduct',
-      'header' => 'Продукты',
+      'header' => 'Продукты (что)',
+      'class' => 'BPopupColumn',
+      'iframeAction' => '/product/product/index',
+    ),
+    array(
+      'name' => 'BProductReverse',
+      'header' => 'Продукты (к чему)',
       'class' => 'BPopupColumn',
       'iframeAction' => '/product/product/index',
     ),

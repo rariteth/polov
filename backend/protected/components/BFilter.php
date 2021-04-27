@@ -29,7 +29,7 @@ class BFilter
     $criteria = $model->getFinalSearchCriteria();
     $criteria->select = 't.'.$pk;
 
-    if( $model instanceof BProduct )
+    if( $model instanceof BProduct || $model instanceof BProductReverse  )
       $criteria->join = "JOIN ".BProductAssignment::model()->tableName()." AS assignment ON assignment.product_id = t.id {$criteria->join}";
 
     $command = Yii::app()->db->schema->commandBuilder->createFindCommand($model->tableName(), $criteria);

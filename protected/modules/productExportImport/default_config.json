@@ -1,4 +1,9 @@
 {
+  "import": {
+    "csv": {
+      "delimiter": ";"
+    }
+  },
   "sections": {
     "product": {
       "enabled": true,

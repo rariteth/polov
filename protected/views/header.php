@@ -106,9 +106,9 @@
             <ul class="dropdown dropdown--first-level">
               <li class="dropdown__back-link js-menu-back"></li>
               <?php if( $item instanceof MenuElement && $item->getSysname() == 'services') {?>
-                <li><a href="<?php echo CHtml::normalizeUrl($item['url']);?>">Все услуги</a></li>
+                <li class="back-link"><a href="<?php echo CHtml::normalizeUrl($item['url']);?>">Все услуги</a></li>
             <?php } else {?>
-                <li><a href="<?php echo CHtml::normalizeUrl($item['url']);?>">Все товары</a></li>
+                <li class="back-link"><a href="<?php echo CHtml::normalizeUrl($item['url']);?>">Все товары</a></li>
             <?php }?>
               <?php foreach($item['items'] as $level2) {?>
                 <?php if( empty($level2['items']) ) {?>
@@ -118,7 +118,7 @@
                   <a href="<?php echo CHtml::normalizeUrl($level2['url']);?>"><?php echo $level2['label'];?></a>
                   <ul class="dropdown dropdown--second-level">
                     <li class="dropdown__back-link js-menu-back"></li>
-                    <li><a href="<?php echo CHtml::normalizeUrl($level2['url']);?>">Все товары</a></li>
+                    <li class="back-link"><a href="<?php echo CHtml::normalizeUrl($level2['url']);?>">Все товары</a></li>
                     <?php foreach($level2['items'] as $level3) {?>
                       <?php if( $level3['sysname'] =='column' && !empty($level3['items']) ) {?>
                         <li class="dropdown__column">

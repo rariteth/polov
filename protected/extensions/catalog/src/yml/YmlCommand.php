@@ -5,10 +5,13 @@ namespace argilla\catalog\yml;
 
 use argilla\catalog\yml\builder\GoogleItemBuilder;
 use argilla\catalog\yml\builder\GoogleXmlBuilder;
+use argilla\catalog\yml\builder\YadvertBuilder;
+use argilla\catalog\yml\builder\YadvertOfferBuilder;
 use argilla\catalog\yml\builder\YmlBuilder;
 use argilla\catalog\yml\builder\YmlCategoryBuilder;
 use argilla\catalog\yml\builder\YmlOfferBuilder;
 use argilla\modules\gift\components\MarketPromo;
+use argilla\modules\yandexYml\components\YadvertRepository;
 use argilla\modules\yandexYml\components\YmlRepository;
 use argilla\modules\yandexYml\components\YmlSearchRepository;
 use CConsoleCommand;
@@ -69,6 +72,33 @@ class YmlCommand extends CConsoleCommand
     ]);
 
     $builder->promo = new MarketPromo();
+    
+    $builder->build();
+  }
+
+  public function actionYadvert($baseUrl = null)
+  {
+    \Utils::longLife(30);
+    
+    $baseUrl = $baseUrl ?? env('APP_BASE_URL');
+    
+    /** @var YmlBuilder $builder */
+    $builder = Yii::createComponent([
+      'class' => YadvertBuilder::class,
+      'fileName' => 'yandexAdvert.xml',
+      'shopOptions' => $this->getShopOptions(),
+      'urlManager' => $this->getUrlManager($baseUrl),
+    ]);
+    
+    $ymlRepository = new YadvertRepository();
+    
+    $builder->setRepository($ymlRepository);
+    
+    $builder->offerBuilder = Yii::createComponent([
+      'class' => YadvertOfferBuilder::class,
+      'xml' => $builder->xml,
+      'urlManager' => $builder->urlManager,
+    ]);
     
     $builder->build();
   }

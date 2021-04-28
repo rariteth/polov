@@ -28,6 +28,7 @@ namespace argilla\catalog\yml\activeRecord;
  * @property-read Type | null $type
  * @property-read Category | null $category
  * @property-read Image | null $image
+ * @property-read Images | null $images
  * @property-read Offer[] $offers
  * @property ProductParam[] $params
  */
@@ -85,6 +86,12 @@ class Product extends \CActiveRecord
         Image::class,
         'parent',
         'on' => "type = 'main'",
+      ],
+      'images' => [
+        self::HAS_MANY,
+        Image::class,
+        'parent',
+        //'on' => "type = 'main'",
       ],
       'imageXml' => [
         self::HAS_ONE,

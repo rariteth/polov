@@ -294,7 +294,7 @@ class ProductController extends FController
     $publicationCriteria = new CDbCriteria();
     $publicationCriteria->compare('visible', '1');
     $publicationCriteria->order = 'date DESC';
-    $publicationsDataProvider = new FArrayDataProvider($productModel->getAssociationWithMe(\argilla\modules\news\models\News::class)->getModels(), ['pagination' => false]);
+    $publicationsDataProvider = new FArrayDataProvider($productModel->getAssociationWithMe(\argilla\modules\news\models\News::class)->getModels($publicationCriteria), ['pagination' => false]);
 
     $viewedIdList = \argilla\modules\viewCounter\ViewedPage::getInstance()->rememberAndGet($productModel, 12, 'products');
     $viewedProductsDataProvider = ProductListFactory::getInstance()->createOrderedProductListByIdList($viewedIdList)->getDataProvider();

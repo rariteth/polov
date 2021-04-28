@@ -16,6 +16,10 @@ $config = [
   ],
 
   'components' => [
+    
+    'cache' => [
+      'class' =>  'system.caching.CDummyCache',
+    ],
 
     'log' => [
       'class' => 'CLogRouter',

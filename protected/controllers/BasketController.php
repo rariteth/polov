@@ -42,8 +42,8 @@ class BasketController extends FController
       Yii::app()->eventManager->trigger(EventManager::FAST_ORDER_CREATED, $order);
       Yii::app()->eventManager->triggerEndRequest(EventManager::FAST_ORDER_CREATED_ENDED_RENDER, $order);
 
-      Yii::app()->notification->send('FastOrderBackend', ['order' => $order], null, 'backend');
-      Yii::app()->notification->send('FastOrder', ['model' => $order], $order->getBuyer()->getEmail());
+      Yii::app()->notification->send('FastOrderBackend', ['order' => $order, 'number' => $order->id], null, 'backend');
+      Yii::app()->notification->send('FastOrder', ['model' => $order, 'number' => $order->id], $order->getBuyer()->getEmail());
 
       $responseData = new ResponseData();
       $responseData->hideElement($form->id);

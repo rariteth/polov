@@ -45,6 +45,8 @@ class ProductTextBehavior extends SBehavior
     else
       $url = $this->owner->getCurrentUrl();
 
+    $url = Utils::clearGetParams($url);
+
     if( !($textModel = $this->findTextModel($url)) )
       return '';
 

@@ -31,6 +31,15 @@ class YandexYmlController extends FController
     readfile($fileName);
   }
   
+  public function actionYadvert()
+  {
+    $fileName = Yii::getPathOfAlias('frontend')."/../f/xml/yandexAdvert.xml";
+    
+    header('Content-Type: application/xml; charset=utf-8');
+    header('Content-Length: '.filesize(realpath($fileName)));
+    readfile($fileName);
+  }
+  
   public function actionSearchYml()
   {
 /*    if( Yii::app()->request->getParam('force') === 'force' )

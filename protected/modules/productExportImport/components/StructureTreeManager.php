@@ -19,6 +19,9 @@ class StructureTreeManager
 {
   use Singleton;
 
+  /**
+   * @param Cell[] $cellArray
+   */
   public function formatCellArray(array $cellArray)
   {
     $structureChains = $this->getStructureChains();
@@ -32,7 +35,7 @@ class StructureTreeManager
       foreach($structureList as $structureElement)
       {
         $fieldName = \AssignmentHelper::typeToField($structureElement);
-        $arrayForIndex[] = mb_strtolower($cellArray[$fieldName]->getFormattedValue());
+        $arrayForIndex[] = mb_strtolower(trim($cellArray[$fieldName]->getValueRaw())); // getFormattedValue() использовать нельзя, потому что он заменяется на id, а в индекс идет текст
 
         if( !($element = Arr::get($structureTreeData, $this->createIndex($arrayForIndex))) )
           break;

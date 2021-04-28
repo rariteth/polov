@@ -27,6 +27,8 @@ class BFilterGridWidget extends CWidget
 
   public $grid;
 
+  public $reverse = false;
+
   private $filterList;
 
   public function init()
@@ -43,6 +45,7 @@ class BFilterGridWidget extends CWidget
       $criteria->compare('source_id', $this->model->id);
       $criteria->compare('source', get_class($this->model));
       $criteria->compare('destination', $this->destination);
+
       $this->filterList = FilterModel::model()->findAll($criteria);
     }
   }
@@ -93,7 +96,8 @@ class BFilterGridWidget extends CWidget
       'template' => "<div class='navbar'>{buttons}</div>\n{items}\n{pager}\n{scripts}",
       'filter' => $this->model,
       'buttonsTemplate' => 'backend.modules.filter.views.create_filter_button',
-      'columns' => $offerColumns
+      'columns' => $offerColumns,
+      'skin' => ['destination' => $this->destination]
     ]);
     Yii::app()->controller->popup = $state;
     //$this->registerUpdateScript($grid->id, $updateButtonClass);

@@ -68,7 +68,7 @@ class DataHelper
   public function mergeColumn($newItem, $oldData)
   {
     $oldDataItem = Arr::extract($oldData, array_keys($newItem));
-    $diff = array_diff($newItem, $oldDataItem);
+    $diff = array_diff_assoc($newItem, $oldDataItem);
     if(empty($diff))
       return null;
     return array_merge($oldData, $newItem);

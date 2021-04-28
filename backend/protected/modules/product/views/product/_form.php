@@ -133,6 +133,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
   <?php //echo $form->checkBoxRow($model, 'free_delivery');?>
 
   <?php echo $form->checkBoxRow($model, 'xml');?>
+  <?php echo $form->checkBoxRow($model, 'xml_advert');?>
+  <?php echo $form->checkBoxRow($model, 'xml_google');?>
 
   <?php //*************************************************** ?>
 

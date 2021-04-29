@@ -101,7 +101,8 @@ class Banner extends SActiveRecord
    */
   public function getByCurrentUrlAll($location = null)
   {
-    $url = $this->getPrepareUrl(Yii::app()->controller->getCurrentUrl());
+    //$url = $this->getPrepareUrl(Yii::app()->controller->getCurrentUrl());
+    $url = $this->getPrepareUrl(Yii::app()->request->getCurrentFilterUrl());
 
     if( !isset($this->bannersUrl[$url]) )
     {

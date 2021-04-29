@@ -32,6 +32,8 @@ Yii::import('backend.components.db.BActiveRecord');
  * @property integer $dump
  * @property integer $archive
  * @property integer $xml
+ * @property integer $xml_advert
+ * @property integer $xml_google
  * @property integer $sale
  * @property integer $free_delivery
  * @property integer $section_id
@@ -134,7 +136,7 @@ class BProduct extends BActiveRecord
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale, recommendable, free_delivery', 'numerical', 'integerOnly' => true),
+      array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, xml_advert, xml_google, sale, recommendable, free_delivery', 'numerical', 'integerOnly' => true),
       array('sync_id, url, name, articul, alt_name', 'length', 'max' => 255),
       array('notice, content, video', 'safe'),
       array('price, price_old, currency_id', 'numerical'),
@@ -268,6 +270,9 @@ class BProduct extends BActiveRecord
       'min_order_count' => 'Мин. кол-во для заказа',
       'delivery_time' => 'Время доставки',
       'xml_sales_notes' => 'XML описание',
+      'xml_advert' => 'Y-XML объявления',
+      'xml_google' => 'G-XML FID',
+      'xml' => 'Y-XML маркет',
       'currency_id' => 'Валюта',
       'expense_on_unit' => 'Расход на единицу',
       'price_raw' => 'Цена в валюте (без скидки)',

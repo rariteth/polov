@@ -24,7 +24,7 @@ class BContactTextBlock extends BActiveRecord
   public function rules()
   {
     return array(
-      array('name, contact_id', 'required'),
+      array('name, sysname', 'required'),
       array('sysname', 'unique'),
       array('position, visible', 'numerical', 'integerOnly' => true),
       array('name, sysname, content, position, visible', 'safe')

@@ -18,7 +18,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId())); ?
 
   <?php echo $form->textFieldRow($model, 'name'); ?>
 
-  <?php echo $form->dropDownListRow($model, 'contact_id', $model->contactList)?>
+  <?php //echo $form->dropDownListRow($model, 'contact_id', $model->contactList)?>
 
   <?php if( empty($model->sysname) ):?>
     <?php echo $form->textFieldRow($model, 'sysname'); ?>
@@ -26,8 +26,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId())); ?
    <?php echo $form->uneditableRow($model, 'sysname');?>
   <?php endif;?>
 
-  <?php echo $form->textareaRow($model, 'content'); ?>
-  <?php echo $form->textFieldRow($model, 'position', array('class' => 'span1')); ?>
+  <?php echo $form->ckeditorRow($model, 'content'); ?>
+  <?php //echo $form->textFieldRow($model, 'position', array('class' => 'span1')); ?>
 
 </tbody>
 </table>

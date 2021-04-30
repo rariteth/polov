@@ -41,6 +41,12 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->ckeditorRow($model, 'content');?>
 
+  <?php $this->widget('backend.modules.filter.components.BFilterGridWidget', [
+    'model' => $model,
+    'destination' => 'BProduct',
+    'header' => 'Фильтры товаров'
+  ])?>
+
   <?php echo $form->checkBoxRow($model, 'main');?>
 
   <?php echo $form->checkBoxRow($model, 'visible');?>

@@ -15,6 +15,9 @@
     'itemView' => '/product/_product_block',
   ]);
   ?>
+
+  <a class="vitrine-more only-desktop" href="<?php  echo Yii::app()->controller->createUrl('product/relatedProductsNews', ['url' => $model->url ])?>">Смотреть все<i class="icon"></i></a>
+  
 </section>
 <?php } ?>
 

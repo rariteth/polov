@@ -36,7 +36,8 @@ class BNews extends News
         'class' => 'backend.models.behaviors.DateFilterBehavior',
         'attribute' => 'date',
         'defaultNow' => true
-      ]
+      ],
+      'FilterListBehavior' => 'backend.modules.filter.components.FilterListBehavior'
     ];
   }
 

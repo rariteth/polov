@@ -379,7 +379,29 @@ class ProductController extends FController
       'dataProvider' => $relatedDataProvider,
     ]);
   }
-
+  
+  public function actionRelatedProductsNews($url)
+  {
+    $model = \argilla\modules\news\models\News::model()->findByUrl($url);
+    
+    if( !$model )
+      throw new CHttpException(404, 'Страница не найдена');
+    
+    $this->breadcrumbs = [$model->name];
+  
+    $productIds = $model->getAssociationForMe('Product')->getKeys();
+    $criteria = new CDbCriteria();
+    $criteria->addInCondition('t.id', $productIds);
+  
+    $this->activeUrl = [$this->getCurrentUrl()];
+  
+    Yii::app()->filter->changeStorageType('session');
+  
+    $model->name = 'Товары из статьи "'.$model->name.'"';
+  
+    $this->renderPage([$model], $criteria, []);
+  }
+  
   public function getShowCase($sectionId)
   {
     /**

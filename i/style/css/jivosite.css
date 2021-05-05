@@ -1,0 +1,2 @@
+#jivo_chat_widget{display:none}#jivo_custom_widget{position:fixed;left:-3px;top:30%;width:35px;z-index:300000;cursor:pointer;height:170px;background-image:url("images/jivo_widget_offline.png")}#jivo_custom_widget:hover{left:0}#jivo_custom_widget.jivo_online{height:215px;background-image:url("images/jivo_widget_online.png")}
+/*# sourceMappingURL=jivosite.css.map */

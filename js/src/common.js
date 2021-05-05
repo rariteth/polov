@@ -14,6 +14,7 @@ import './modules/compare.js';
 import './modules/order.js';
 import './modules/layout.js';
 import './modules/lazyload.js';
+import './modules/jivosite.js';
 
 import './modules/card-choose-offer.js';
 import './modules/brands.js';

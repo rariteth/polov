@@ -84,4 +84,15 @@
   </div>
 </footer>
 
+<!-- jivosite -->
+<section class="jivo_widget" id="jivo_custom_widget">
+  <div class="jivo_widget-img">
+    <img src="/i/jivo_widget.svg" alt="маскот" >  
+  </div>
+  <div class="jivo_widget-text">
+   <span>Пол Полыч</span>
+  </div>
+</section>
+<!-------------->
+
 <?php $this->renderPartial('/popups/popups'); ?>

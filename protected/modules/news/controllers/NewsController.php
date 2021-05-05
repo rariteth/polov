@@ -60,6 +60,7 @@ class NewsController extends FController
 
     $criteria = new CDbCriteria();
     $criteria->limit = 8;
+    $criteria->order = 'IF(position = 0, 1, 0), position, dump DESC';
 
     $this->render('news', array(
       'model' => $model,

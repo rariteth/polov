@@ -180,6 +180,15 @@
           <?php } ?>
         <?php } ?>
       </div>
+
+      <?php if(!empty($contactManager) && !empty($contactManager->content)){?>
+        <div class="contact-page__requisites m20">
+          <div class="contact-page__requisites-text">
+           <?php  echo $contactManager->content; ?>
+          </div>
+        </div>
+      <?php }?>
+      
       <div class="contact-page__form">
         <div class="contact-page__form-caption">Поделитесь своим мнением о нашем магазине:</div>
         <?php echo $this->getContactForm()->render();?>

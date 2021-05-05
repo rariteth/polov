@@ -55,18 +55,13 @@ class YadverOffer extends YmlOffer
   
   public function getCategory()
   {
-    $categoryDefault = 'Напольные покрытия';
+    $categoryName = 'Напольные покрытия';
     
-    $dataLinckSections = [
-      2 => 'Ламинат',
-      6 => 'Ламинат',
-      23 => 'Массивная доска',
-      1 => 'Плитка ПВХ',
-      7 => 'Подложка',
-      8 => 'Пробковый пол',
-    ];
+    if($this->product->section)
+      $categoryName = !empty($this->product->section->name_xml_advert) ? $this->product->section->name_xml_advert : $this->product->section->name;
     
-    return ($this->product->section && isset($dataLinckSections[$this->product->section->id])) ? $dataLinckSections[$this->product->section->id] : $categoryDefault;
+    
+    return $categoryName;
   }
   
   public function getDescription(): ?string

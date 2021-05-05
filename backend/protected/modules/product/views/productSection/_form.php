@@ -25,6 +25,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php if( !$model->isNewRecord ) echo $form->textFieldRow($model, 'seoTemplate', ['label' => 'шаблон h1']); ?>
 
+  <?php echo $form->textFieldRow($model, 'name_xml_advert'); ?>
+  
   <?php echo $form->urlRow($model, 'url'); ?>
 
   <?php echo $form->structureListRow($model)?>

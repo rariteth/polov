@@ -38,7 +38,7 @@ class BProductSection extends BProductStructure
       array('url', 'unique'),
       array('position, visible', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
-      array('name, notice, minimal_price, delivery', 'safe'),
+      array('name, notice, minimal_price, delivery, name_xml_advert', 'safe'),
     );
   }
 
@@ -54,7 +54,8 @@ class BProductSection extends BProductStructure
   {
     return array_merge(parent::attributeLabels(), [
       'minimal_price' => 'Мин. цена',
-      'delivery' => 'Доставка'
+      'delivery' => 'Доставка',
+      'name_xml_advert' => 'Раздел в Y-XML объявления',
     ]);
   }
 }

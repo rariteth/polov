@@ -17,11 +17,13 @@ class ContactController extends FController
   {
     $model = Contact::model()->findByAttributes(['sysname' => 'base']);
     $items = Contact::model()->findAllByAttributes(['parent' => $model->id]);
+    $contactManager = ContactTextBlock::model()->getByKey('manager_contact');
     $this->breadcrumbs = ['Контакты'];
 
     $this->render('index', [
       'model' => $model,
-      'items' => $items
+      'items' => $items,
+      'contactManager' => $contactManager,
     ]);
   }
 }

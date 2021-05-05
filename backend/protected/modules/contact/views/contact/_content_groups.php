@@ -41,7 +41,7 @@
 <!-- END FIELDGROUPS -->
 
 <!-- TEXTBLOCKS -->
-<?php if( !empty($model->textblocks) ):?>
+<?php /*if( !empty($model->textblocks) ):?>
   <tr>
     <th>
       Текстовые блоки
@@ -64,7 +64,7 @@
       </ul>
     </td>
   </tr>
-<?php endif;?>
+<?php endif; */?>
 <!-- END TEXTBLOCKS -->
 
 <!-- ADD FIELDGROUP -->
@@ -77,14 +77,14 @@
 <!-- END ADD FIELDGROUP -->
 
 <!-- ADD TEXTBLOCK -->
-
+<?php /*?>
 <tr>
   <th>
     <span data-action="add-textblock" class="btn btn-primary btn-flat action">Добавить текстовое поле</span>
   </th>
   <td id="textblock-add-cell"></td>
 </tr>
-
+<?php */?>
 <!-- END ADD TEXTBLOCK -->
 <script>
   $(function(){

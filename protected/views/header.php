@@ -79,6 +79,8 @@
               )
             ));
           ?>
+          <!-- <a href="#!" class="clear-btn"></a> -->
+          <button type='reset' class="clear-btn"></button>
           <button class="btn" type="submit"></button>
         </form>
 

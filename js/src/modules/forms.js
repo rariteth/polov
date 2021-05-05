@@ -90,3 +90,25 @@ $(document).on('click', '.js-toggle-mobile-filters', function(e) {
   //   });
   // }
 });
+
+(() => {
+
+  const $searchBlock = $('#search-popup');
+  const $searchForm = $searchBlock.find('form');
+  const $searchInput = $searchForm.find('.inp');
+  const $searchButton = $searchForm.find('.clear-btn');
+  const touchedClass = 'is-touched';
+  
+  $searchInput.on('keyup paste change', function() {
+    if ($searchInput.val() == '') {
+      $searchInput.removeClass(touchedClass);
+      return;
+    }
+    $searchInput.addClass(touchedClass);
+  });
+  
+  $searchForm.on('reset', () => {
+    setTimeout(() => { $searchInput.trigger('change'); }, 0);
+  });
+
+})();

@@ -57,15 +57,17 @@ class NewsController extends FController
       $model->section->name => ['news/section', 'section' => $model->section->url],
       $model->name
     ];
-
+    
     $criteria = new CDbCriteria();
-    $criteria->limit = 8;
-    $criteria->order = 'IF(position = 0, 1, 0), position, dump DESC';
+    $criteria->limit = '8';
+    $criteria->addInCondition('t.id', $model->getAssociationForMe('Product')->getKeys());
+    $productList =  \ProductListFactory::getInstance()->createProductListLite($criteria, 'default', false, true, false);
+    $dataProvider = $productList->getDataProvider();
 
     $this->render('news', array(
       'model' => $model,
       'relatedItems' => $this->getRelatedItems($model),
-      'relatedProductDataProvider' => $model->getAssociationForMe('Product')->getList($criteria)->getDataProvider()
+      'relatedProductDataProvider' => $dataProvider
     ));
   }
 

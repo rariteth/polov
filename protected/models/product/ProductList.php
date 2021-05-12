@@ -12,6 +12,7 @@ class ProductList extends BaseList
   public $parameterModel = 'ProductParameter';
 
   public $sortingRange = array(
+    'default' => 'dump DESC, IF(position = 0, 1 , 0), position ASC,  price DESC',
     'default_up' => 'dump DESC, IF(price=0, 1, 0), price ASC',
     'default_down' => 'dump DESC, IF(price=0, 1, 0), price DESC',
   );

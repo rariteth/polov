@@ -189,7 +189,22 @@ class SearchIndexer implements IndexerInterface
   {
     return [
       'rus_eng' => [
-        'char_filter' => ['html_strip', 'rus_eng_key_replace'],
+        //'char_filter' => ['html_strip', 'rus_eng_key_replace'],
+        'char_filter' => ['html_strip'], // здесь
+        'tokenizer' => 'standard',
+        'filter' => [
+          'lowercase',
+          //'synonym_list', // синонмы не работают корректно с rus_eng_key_replace
+          'russian_morphology',
+          'english_morphology',
+          'russian_stemmer',
+          'english_stemmer',
+          'rus_eng_stop_words',
+        ],
+      ],
+
+      'rus_eng_synonym' => [
+        'char_filter' => ['html_strip'],
         'tokenizer' => 'standard',
         'filter' => [
           'lowercase',
@@ -218,6 +233,13 @@ class SearchIndexer implements IndexerInterface
           'lowercase',
         ],
       ],
+
+      'part' => [
+        'tokenizer' => 'part_tokenizer',
+        'filter' => [
+          'lowercase',
+        ]
+      ]
     ];
   }
 
@@ -239,8 +261,25 @@ class SearchIndexer implements IndexerInterface
         ]
       ],
       'strict_tokenizer' => [
-        "type" => "standard",
+        "type" => "ngram",
         "min_token_length" => 10,
+        "token_chars" => [
+          "letter",
+          "digit",
+          "symbol",
+          "punctuation"
+        ]
+      ],
+      'part_tokenizer' => [
+        "type" => "ngram",
+        "min_gram" => 3,
+        "max_gram" => 30,
+        "token_chars" => [
+          "letter",
+          "digit",
+          "symbol",
+          "punctuation"
+        ]
       ]
     ];
   }
@@ -254,13 +293,13 @@ class SearchIndexer implements IndexerInterface
       ],
 
       'name' => [
-        'analyzer' => 'rus_eng',
+        'analyzer' => 'rus_eng_synonym',
         'type' => 'string',
       ],
 
       'all' => [
         'type' => 'string',
-        'analyzer' => 'rus_eng',
+        'analyzer' => 'rus_eng_synonym',
       ],
 
       'all_extended' => [
@@ -272,6 +311,11 @@ class SearchIndexer implements IndexerInterface
         'type' => 'string',
         'analyzer' => 'ngram',
       ],
+
+      'all_part' => [
+        'type' => 'string',
+        'analyzer' => 'part',
+      ]
     ];
 
     return $properties;
@@ -288,13 +332,15 @@ class SearchIndexer implements IndexerInterface
     $rows = array_map(function ($row) {
       $words = explode(',', $row);
       $words = array_map('trim', $words);
-      $row = implode(',', $words);
+      $row = implode(', ', $words);
+
       return $row;
     }, $rows);
 
     $data = array_filter($rows, function ($string) {
       return !empty($string);
     });
+
     return $data;
   }
 }

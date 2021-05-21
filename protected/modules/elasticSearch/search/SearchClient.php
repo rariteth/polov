@@ -23,60 +23,52 @@ class SearchClient extends ElasticClient
   {
     if( !($productIdList = $this->strictSearch($query, $offset, $size)) )
     {
-      if( !($productIdList = $this->extendedSearch($query, $offset, $size)) )
-      {
-        if( !($productIdList = $this->partCompareSearch($query, 0, $offset, $size)) )
+      //if( !($productIdList = $this->partCompareSearch($query, $offset, $size)) )
+      //{
+        if( !($productIdList = $this->extendedSearch($query, $offset, $size)) )
         {
           if( !($productIdList = $this->fuzzySearch($query, 1, $offset, $size)) )
           {
             $productIdList = $this->fuzzySearch($query, 2, $offset, $size);
           }
         }
-      }
+      //}
     }
-
 
     return $productIdList;
   }
 
 
-  public function partCompareSearch($query, $fuzzy = 'auto', $offset = 0, $size = 100)
+  public function partCompareSearch($query, $offset = 0, $size = 100)
   {
-    /*   $searchQuery = [
+    $query = $this->escapeQuery($query);
+
+       $searchQuery = [
           'simple_query_string' => [
             'query' => $query,
             'fields' => [
-              'keywords_with_parts',
+              'all_part'
             ],
             'default_operator' => 'and',
           ]
-        ];*/
-
-    $searchQuery = [
-      'match' => [
-        'all_with_parts' => [
-          'query' => $query,
-          'fuzziness' => $fuzzy, // 0, 1, 2
-          'operator' => 'and',
-          //'prefix_length' => sizeof($query),
-          //'max_expansions' => 100
-        ]
-      ]
-    ];
+        ];
 
     return $this->doSearch($searchQuery, $offset, $size);
   }
 
   public function strictSearch($query, $offset = 0, $size = 100)
   {
+    $query= $this->escapeQuery($query);
+
     //Поиск прямого вхождения
     $searchQuery = [
       'simple_query_string' => [
         'query' => $query,
         'fields' => [
-          'name_strictly^5',
-          'name^4',
-          'all^3',
+          'name_strictly^5', // полное вхождение
+          'all_part^4', // частичное вхождение
+          //'name^2',
+          //'all^2',
 //          'all_extended^2',
 //          'all_ngram^1',
           //'tags^1',
@@ -95,9 +87,10 @@ class SearchClient extends ElasticClient
         'query' => $query,
         'fields' => [
           'name_strictly^5',
-          'name^4',
-          'all^3',
-          'all_extended^2',
+          'all_part^4',
+          'name^3',
+          'all^2',
+          'all_extended^1',
           'all_ngram^1',
           'tags^1',
         ],
@@ -134,5 +127,17 @@ class SearchClient extends ElasticClient
     $productIdList = $this->extractIdList($result);
 
     return $productIdList;
+  }
+
+  /**
+   * Экранирует зарезервированные в elastic символы
+   * @param $query
+   *
+   * @return string
+   */
+  protected function escapeQuery($query)
+  {
+    //return  $query;
+    return addcslashes($query ,'+-=&|><!(){}[]^"~*?:\/ ');
   }
 }

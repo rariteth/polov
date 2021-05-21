@@ -1,5 +1,6 @@
 <?php
 use argilla\elasticSearch\section\SectionClient;
+use argilla\filter\components\FilterAfterApplyEvent;
 use argilla\modules\news\models\News;
 
 class SearchController extends FController
@@ -9,7 +10,7 @@ class SearchController extends FController
     return CMap::mergeArray(parent::behaviors(), array(
       'paginationBehavior' => array(
         'class' => 'PaginationBehavior',
-        'pageSizeRange' => [24, 48, 96 /*PaginationBehavior::IAS => ['label' => 'Все', 'size' => 45]*/],
+        'pageSizeRange' => [30, /*PaginationBehavior::IAS => ['label' => 'Все', 'size' => 45]*/],
         'defaultIndex' => 1
       ),
     ));
@@ -26,12 +27,14 @@ class SearchController extends FController
 
     //Yii::app()->filter->changeStorageType('session');
     $filter = Yii::app()->filter->createByGroups(['search'], 'search');
-
     try
     {
       $criteria = $this->createElasticCriteria($query, 1000);
       $searchOrder = $criteria->order;
       $criteria->order = null;
+      $filter->getEmitter()->addListener(FilterAfterApplyEvent::class, function (FilterAfterApplyEvent $event) use ($filter, $searchOrder) {
+        $event->getCriteria()->order = $searchOrder;
+      });
 
       if( is_null($filter) )
       {
@@ -39,8 +42,9 @@ class SearchController extends FController
       }
 
       $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, null, $filter, true);
+      $productList->sortingRange = [];
       $dataProvider = $productList->getDataProvider();
-      $dataProvider->criteria->order = $searchOrder;
+
     }
     catch(Exception $exception)
     {
@@ -211,15 +215,16 @@ class SearchController extends FController
     if( empty($ids) )
       throw new RuntimeException('Ничего не найдено');
 
-
     $criteria = new CDbCriteria();
-    $criteria->order = 't.dump DESC';
+    //$criteria->order = 't.dump DESC';
     $criteria->limit = $limit;
     $criteria->addInCondition('t.id', $ids);
 
     if( !empty($ids) )
-      $criteria->order .= ', FIELD(t.id,'.implode(',', $ids).')';
-
+    {
+      $order = 'FIELD(t.id,'.implode(',', $ids).')';
+      $criteria->order = empty($criteria->order) ? $order :  ', '.$order;
+    }
     return $criteria;
   }
 

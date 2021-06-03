@@ -31,7 +31,7 @@ class GoogleItem extends YmlOffer
 {
   public function getAvailable(): string
   {
-    $dump = !empty($this->offer->dump) ? $this->offer->dump : $this->product->dump;
+    $dump = $this->isOffer() ? $this->offer->dump : $this->product->dump;
     
     switch($dump)
     {

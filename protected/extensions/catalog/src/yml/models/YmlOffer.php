@@ -66,7 +66,7 @@ class YmlOffer extends \CComponent
   {
     return sprintf("1%'.08d%'.08d", $this->product->id, $this->offer->id);
   }
-
+  
   public function getRealProductId(): int
   {
     return $this->product->id;
@@ -117,20 +117,20 @@ class YmlOffer extends \CComponent
   {
     return 'RUR';
   }
-
+  
   public function getsales_notes()
   {
     return $this->product->xml_sales_notes;
   }
-
+  
   public function getcountry_of_origin()
   {
     if( empty($this->product->category) )
       return '';
-
+    
     return CountryValidator::getInstance()->validate($this->product->category->country) ? $this->product->category->country : '';
   }
-
+  
   public function getCategoryId(): int
   {
     return sprintf("1%'.03d%'.03d%'.03d",
@@ -139,7 +139,7 @@ class YmlOffer extends \CComponent
       $this->product->type->id ?? null
     );
   }
-
+  
   public function getPartitionId(): int
   {
     return sprintf("1%'.03d%'.03d%'.03d",
@@ -148,7 +148,7 @@ class YmlOffer extends \CComponent
       null
     );
   }
-
+  
   public function getSectionId(): int
   {
     return sprintf("1%'.03d%'.03d%'.03d",
@@ -157,7 +157,7 @@ class YmlOffer extends \CComponent
       null
     );
   }
-
+  
   public function getTypeName(): string
   {
     $ret = '';
@@ -173,8 +173,8 @@ class YmlOffer extends \CComponent
     {
       return $this->urlManager->createUrl('f/product/'.$this->product->imageXml->name);
     }
-
-
+    
+    
     if( $this->product->image )
     {
       return $this->urlManager->createUrl('f/product/'.$this->product->image->name);
@@ -185,7 +185,12 @@ class YmlOffer extends \CComponent
   
   public function getName(): string
   {
-    return !empty($this->product->yandex_name) ? $this->product->yandex_name : trim(strip_tags($this->product->name));
+    if( !empty($this->offer) )
+      $name = !empty($this->offer->yandex_name) ? $this->offer->yandex_name : $this->offer->name;
+    else
+      $name = !empty($this->product->yandex_name) ? $this->product->yandex_name : trim(strip_tags($this->product->name));
+    
+    return trim(strip_tags($name));
   }
   
   public function getVendor(): ?string
@@ -196,6 +201,7 @@ class YmlOffer extends \CComponent
   public function getVendorCode(): ?string
   {
     $articul = $this->isOffer() ? $this->offer->articul : $this->product->articul;
+    
     return $articul ? $articul : $this->product->articul;
   }
   
@@ -218,5 +224,24 @@ class YmlOffer extends \CComponent
   public function isOffer()
   {
     return !empty($this->offer->id);
+  }
+  
+  public function getImages()
+  {
+    $images = [];
+    
+    $imgXml = [];
+    $imgOther = [];
+    
+    foreach($this->product->images as $image)
+    {
+      
+      /*      if( $image->xml != 0 )
+              $imgXml[] = $this->urlManager->createUrl('f/product/'.$image->name);
+            else*/
+      $imgOther[] = $this->urlManager->createUrl('f/product/'.$image->name);
+    }
+    
+    return !empty($imgXml) ? $imgXml : $imgOther;
   }
 }

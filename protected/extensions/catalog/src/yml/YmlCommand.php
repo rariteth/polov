@@ -11,6 +11,7 @@ use argilla\catalog\yml\builder\YmlBuilder;
 use argilla\catalog\yml\builder\YmlCategoryBuilder;
 use argilla\catalog\yml\builder\YmlOfferBuilder;
 use argilla\modules\gift\components\MarketPromo;
+use argilla\modules\googleXml\components\XmlRepository;
 use argilla\modules\yandexYml\components\YadvertRepository;
 use argilla\modules\yandexYml\components\YmlRepository;
 use argilla\modules\yandexYml\components\YmlSearchRepository;
@@ -149,17 +150,12 @@ class YmlCommand extends CConsoleCommand
       'urlManager' => $this->getUrlManager($baseUrl),
     ]);
     
-    $builder->setRepository(new YmlRepository());
+    $builder->setRepository(new XmlRepository());
     
     $builder->offerBuilder = Yii::createComponent([
       'class' => GoogleItemBuilder::class,
       'xml' => $builder->xml,
       'urlManager' => $builder->urlManager,
-    ]);
-    
-    $builder->categoryBuilder = Yii::createComponent([
-      'class' => YmlCategoryBuilder::class,
-      'xml' => $builder->xml,
     ]);
     
     $builder->build();

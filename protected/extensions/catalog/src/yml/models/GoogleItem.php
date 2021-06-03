@@ -52,32 +52,48 @@ class GoogleItem extends YmlOffer
   public function getCategories(): array
   {
     $data = [];
-  
-    if($this->product->partition)
+    
+    if( $this->product->partition )
       $data[] = $this->product->partition->name;
-    if($this->product->section)
+    if( $this->product->section )
       $data[] = $this->product->section->name;
-    if($this->product->type)
+    if( $this->product->type )
       $data[] = $this->product->type->name;
     
     return $data;
   }
   
-  public function getGtin() : ?string
+  public function getGtin(): ?string
   {
     $gtin = !empty($this->offer->gtin) ? $this->offer->gtin : $this->product->gtin;
+    
     return !empty($gtin) ? $gtin : null;
   }
   
-  public function getMpn() : ?string
+  public function getMpn(): ?string
   {
-    $mpn = !empty($this->offer->articul) ? $this->offer->articul : $this->product->articul;
-    return !empty($mpn) ? $mpn : null;
+    $articul = $this->isOffer() ? $this->offer->articul : $this->product->articul;
+    
+    return $articul ? $articul : $this->product->articul;
   }
   
-  public function getProductType() : ?string
+  public function getProductType(): ?string
   {
     return implode(' > ', $this->getCategories());
+  }
+  
+  public function getPicture(): ?string
+  {
+    $images = $this->getImages();
+    
+    return reset($images);
+  }
+  
+  public function getAdditionalImageLink(): ?array
+  {
+    $images = array_slice($this->getImages(), 1,2);
+    
+    return $images;
   }
   
 }

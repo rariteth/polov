@@ -77,6 +77,9 @@ return [
     'yandexXml' => [
       'class' => \argilla\modules\yandexYml\YandexYmlModule::class
     ],
+    'googleXml' => [
+      'class' => \argilla\modules\googleXml\GoogleXmlModule::class
+    ],
     'abandonedCart' => ['class' => \argilla\modules\abandonedCart\AbandonedCartModule::class],
     'quiz' => ['class' => \argilla\modules\quiz\QuizModule::class],
     'review' => ['class' => \argilla\modules\review\ReviewModule::class],

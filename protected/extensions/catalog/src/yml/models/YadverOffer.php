@@ -50,7 +50,7 @@ class YadverOffer extends YmlOffer
   
   public function getTitle()
   {
-    return !empty($this->product->yandex_name) ? $this->product->yandex_name : trim(strip_tags($this->product->name));
+    return parent::getName();
   }
   
   public function getCategory()
@@ -69,22 +69,4 @@ class YadverOffer extends YmlOffer
     return !empty($this->product->content) ? '<![CDATA['.strip_tags($this->product->content, '<p><ul><li><h2><h3><h4>').']]>' : null;
   }
   
-  public function getImages()
-  {
-    $images = [];
-  
-    $imgXml = [];
-    $imgOther = [];
-    
-    foreach($this->product->images as $image)
-    {
-    
-/*      if( $image->xml != 0 )
-        $imgXml[] = $this->urlManager->createUrl('f/product/'.$image->name);
-      else*/
-        $imgOther[] = $this->urlManager->createUrl('f/product/'.$image->name);
-    }
-    
-    return !empty($imgXml) ? $imgXml : $imgOther;
-  }
 }

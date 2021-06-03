@@ -92,6 +92,7 @@ class SectionDocumentIterator extends SqlIterator implements DocumentIteratorInt
       'all' => '',
       'all_extended' => '',
       'all_ngram' => '',
+      'all_part' => '',
       'content' => '',
       'keywords' => []
     ];
@@ -109,6 +110,7 @@ class SectionDocumentIterator extends SqlIterator implements DocumentIteratorInt
     }
     $source['all_extended'] = $source['all'];
     $source['all_ngram'] = $source['all'];
+    $source['all_part'] = $source['all'];
 
     return $source;
   }

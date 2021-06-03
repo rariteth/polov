@@ -32,6 +32,7 @@ class SearchDocumentIterator extends ProductDocumentIterator implements Document
       'all' => '',
       'all_extended' => '',
       'all_ngram' => '',
+      'all_part' => '',
       'content' => $product['notice'].' '.$product['content'],
       'keywords' => []
     ];
@@ -42,6 +43,7 @@ class SearchDocumentIterator extends ProductDocumentIterator implements Document
 
     $source['all_extended'] = $source['all'];
     $source['all_ngram'] = $source['all'];
+    $source['all_part'] = $source['all'];
 
     return $source;
   }

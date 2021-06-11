@@ -108,7 +108,18 @@ class BOfferController extends BController
     $model->product_id = Yii::app()->request->getQuery('product_id', $model->product_id);
     parent::actionSave($model);
   }
-
+  
+  public function actionToggle($id, $attribute)
+  {
+    $action=$this->createActionFromMap($this->actions(),'toggle','toggle');
+    $action->run($id, $attribute);
+    
+    $model = $this->loadModel($id);
+    $productUpdateManager = new ProductUpdateManager();
+    $productUpdateManager->updateByProductIdList(array($model->product_id));
+    
+  }
+  
   /**
    * @param BOffer $model
    */

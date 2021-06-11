@@ -42,7 +42,7 @@ class ProductUpdateManager
 
   protected function findOfferWithOptimalPrice(array $offers)
   {
-    uasort($offers, SortingHelper::sortBy(array('dump' => SortingHelper::DESC, 'price_old' => SortingHelper::DESC, 'price' => SortingHelper::ASC)));
+    uasort($offers, SortingHelper::sortBy(array('visible' => SortingHelper::DESC, 'dump' => SortingHelper::DESC, 'price_old' => SortingHelper::DESC, 'price' => SortingHelper::ASC)));
 
     return Arr::reset($offers);
   }

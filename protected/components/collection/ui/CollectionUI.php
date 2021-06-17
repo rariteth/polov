@@ -176,7 +176,7 @@ class CollectionUI
     $this->appendHtmlOption($htmlOptions, '.'.$this->classAdd, 'data-button-selector');
     $this->appendHtmlOption($htmlOptions, $step, 'data-step');
 
-    return CHtml::textField('amount', $defaultAmount, $htmlOptions);
+    return CHtml::numberField('amount', $defaultAmount, $htmlOptions);
   }
 
   /**

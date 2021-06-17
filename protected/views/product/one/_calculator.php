@@ -54,7 +54,7 @@ $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
         <?php if( $calc ) {?>
           <tr class="mobile-column">
             <th><?php echo $calcLabel;?>:</th>
-            <td><input type="text" class="inp" v-model.number="rateCalc"> <span class="unit"><?php echo $mainUnit;?></span></td>
+            <td><input type="number" step="0.01" min="0" class="inp" v-model.number="rateCalc"> <span class="unit"><?php echo $mainUnit;?></span></td>
           </tr>
         <?php }?>
         <tr class="mobile-column">

@@ -29,20 +29,22 @@ $DOCUMENT.on('click.overlay-open', '.js-ajax-overlay, .js-ajax-page-form', funct
       ...OVERLAY_LOADER_DEFAULTS,
     });
 
-  if($replase !== 'undefined')
+  if($replase !== 'undefined' && $('#'+$replase).html().length == 0)
     $.ajax({
       type: $self.data('type'),
       url: $self.data('ajax-url'),
       data: _parseAjaxOverlayParams($self.data('ajax-params')),
       timeout: 10000,
       success(data) {
-        $('#'+$replase).replaceWith('<div id="$replase">'+data+'</div>');
+        $('#'+$replase).replaceWith('<div id="'+$replase+'">'+data+'</div>');
         setTimeout(() => {
           $(document).trigger('ajaxPopupLoaded');
         }, 350);
       },
       error(data) {},
     });
+  else
+    $(document).trigger('ajaxPopupLoaded');
 });
 
 

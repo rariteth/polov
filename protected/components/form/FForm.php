@@ -112,6 +112,19 @@ class FForm extends CForm
     parent::__construct($config, $model, $parent);
   }
 
+  /**
+   * Возвращает html код формы вместе со скриптами
+   * @return string
+   */
+  public function renderAjax(): string
+  {
+    Yii::app()->clientScript->blockLoadMainScripts = true;
+    $formContent = $this->render();
+    Yii::app()->getClientScript()->render($scripts);
+    $formContent .= $scripts;
+    return $formContent;
+  }
+
   public function __toString()
   {
     return $this->render();
@@ -324,9 +337,12 @@ class FForm extends CForm
 
   /**
    * Обработка формы: получение данных и валидация
+   *
+   * @param bool $loadData
+   *
    * @return bool
    */
-  public function process()
+  public function process($loadData = true)
   {
     if( $this->loadFromSession )
       $this->loadFromSession();
@@ -334,7 +350,9 @@ class FForm extends CForm
     if( !Yii::app()->request->isPostRequest )
       return false;
 
-    $this->loadData();
+    if($loadData)
+      $this->loadData();
+
     $errors = json_decode(CActiveForm::validate($this->getModels(), null, false), true);
 
     if( !$errors )
@@ -389,20 +407,7 @@ class FForm extends CForm
     {
       $responseData = $data;
     }
-
-    $eventData = [
-      'form' => $this->formName,
-      'route' => 'undefined',
-      'url' => 'undefined'
-    ];
-
-    if( $this->parent instanceof CController)
-    {
-      $eventData['route'] = $this->parent->route;
-      $eventData['url'] = trim(Utils::clearGetParams(Yii::app()->request->getRequestUri()), '/');
-    }
-
-    $responseData->addEvent('response.success', $eventData);
+    $responseData->addEvent('response.success', ['form' => $this->formName]);
 
     if( $scrollToMessage )
       $responseData->scrollToMessage();
@@ -412,12 +417,16 @@ class FForm extends CForm
 
   /**
    * Валидация и сохранение данных в модель
+   *
+   * @param bool $loadData
+   *
    * @return bool
+   * @throws CException
    * @throws CHttpException
    */
-  public function save()
+  public function save($loadData = true)
   {
-    if( $this->process() )
+    if( $this->process($loadData) )
     {
       Yii::app()->db->beginTransaction();
 

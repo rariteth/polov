@@ -1,6 +1,8 @@
 <?php
 return [
   'class' => 'form one-column-form',
+  
+  'id' => 'reviews-form',
 
   'elementsLayout' => '<div class="form-row"><div class="form-label">{label}</div><div class="form-field">{input}{error}{hint}</div></div>',
 

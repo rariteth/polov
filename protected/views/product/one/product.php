@@ -10,6 +10,7 @@
  * @var array $_data_
  * @var FForm $reviewsForm
  * @var CDataProvider $reviewsDataProvider
+ * @var string $reviewsFormUrl
  */
 ?>
 
@@ -201,7 +202,11 @@
           <div class="mobile-spoiler__body js-spoiler-body">
             <div class="product-reviews">
               <div class="product-reviews-form">
-                <button class="h3 big product-reviews-form-toggler js-toggle-reviews-form">
+                <button class="h3 big product-reviews-form-toggler js-toggle-reviews-form js-ajax-page-form"
+                        data-replase="js-ajax-data-review"
+                        data-type="post"
+                        data-ajax-url="<?php  echo $reviewsFormUrl?>"
+                        data-ajax-params =<?php echo json_encode(['model' => get_class($model), 'modelId' => $model->primaryKey])?>  >
                   Оставить отзыв <i class="icon"></i>
                 </button>
                 <script>
@@ -211,8 +216,10 @@
                     });
                   });
                 </script>
-                <?php echo $reviewsForm->render();?>
-
+                
+                <?php //форма для отзыва AJAX подгрузка ?>
+                <div id="js-ajax-data-review"></div>
+                
               </div>
 
               <?php if(  $reviewsDataProvider->totalItemCount ) {?>

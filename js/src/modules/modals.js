@@ -1,6 +1,10 @@
 import { $DOCUMENT, IS_TOUCH_DEVICE } from './globals.js';
 
-// Open popup
+const OVERLAY_LOADER_DEFAULTS = {
+  hideSelector: '.js-close-popup',
+  fixedElements: '.js-fixed-element',
+};
+
 $DOCUMENT.on('click.overlay-open', '.js-overlay', function(e) {
   e.preventDefault();
 
@@ -8,44 +12,51 @@ $DOCUMENT.on('click.overlay-open', '.js-overlay', function(e) {
 
   $.overlayLoader(true, {
     node: $popup,
-    hideSelector: '.js-close-popup',
-    fixedElements: '.js-fixed-element',
+    ...OVERLAY_LOADER_DEFAULTS,
   });
 });
 
-$DOCUMENT.on('click.overlay-open', '.js-ajax-overlay', function(e) {
+$DOCUMENT.on('click.overlay-open', '.js-ajax-overlay, .js-ajax-page-form', function(e) {
   e.preventDefault();
 
   const $self = $(this);
   const $node = $($self.attr('href'));
+  const $replase = $self.data('replase');
 
-  $.overlayLoader(true, {
-    node: $node,
-    hideSelector: '.js-close-popup',
-    fixedElements: '.js-fixed-element',
-  });
+  if($(this).hasClass('js-ajax-overlay'))
+    $.overlayLoader(true, {
+      node: $node,
+      ...OVERLAY_LOADER_DEFAULTS,
+    });
 
-  $.ajax({
-    type: $self.data('type'),
-    url: $self.data('ajax-url'),
-    data: _parseAjaxOverlayParams($self.data('ajax-params')),
-    timeout: 10000,
-    success(data) {
-      $node.find('.js-ajax-data').html(data);
-      // window.initPriceApp('#js-card-price-app-details');
-      initPriceApp('#' + $node.find('.js-card-price-app').attr('id'));
-      setTimeout(() => {
-        $(document).trigger('ajaxPopupLoaded');
-      }, 350);
-    },
-    error(data) {},
-  });
+  if($replase !== 'undefined')
+    $.ajax({
+      type: $self.data('type'),
+      url: $self.data('ajax-url'),
+      data: _parseAjaxOverlayParams($self.data('ajax-params')),
+      timeout: 10000,
+      success(data) {
+        $('#'+$replase).replaceWith('<div id="$replase">'+data+'</div>');
+        setTimeout(() => {
+          $(document).trigger('ajaxPopupLoaded');
+        }, 350);
+      },
+      error(data) {},
+    });
 });
+
 
 function _parseAjaxOverlayParams(str) {
 
   if( str == undefined || str == '' )
     return {};
+
+  if( typeof str === 'object' )
+    return str;
+
+  var jsonParams = JSON.parse(str);
+  if(jsonParams)
+    return jsonParams;
 
   const obj = {};
   const array = str.split('&');

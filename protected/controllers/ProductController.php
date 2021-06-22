@@ -311,7 +311,8 @@ class ProductController extends FController
       'viewedProductsDataProvider' => $viewedProductsDataProvider,
       'giftsDataProvider' => \argilla\modules\gift\components\GiftManager::getInstance()->getGiftsDataProviderByProductId($productModel->id),
       'showRelatedByExpose' => $relatedByExpense->hasRelatedInBasket($productModel),
-      'reviewsForm' => $reviewService->createForm($productModel),
+      //'reviewsForm' => $reviewService->createForm($productModel),
+      'reviewsFormUrl' => $reviewService->createFromPostUrl(),
       'reviewsDataProvider' => $reviewService->getDataProvider($productModel)
       // 'relatedGroupList' => $productModel->getGroupedRelatedProducts(),
     );

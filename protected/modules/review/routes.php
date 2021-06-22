@@ -9,4 +9,8 @@ return [
     'review/submit',
     'pattern' => 'reviews/submit',
   ],
+  'reviewGetForm' => [
+    'review/getForm',
+    'pattern' => 'reviews/form',
+  ],
 ];

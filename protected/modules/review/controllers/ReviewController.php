@@ -18,9 +18,25 @@ class ReviewController extends \FController
 
     $this->render('index', $data);
   }
-
+  
+  public function actionGetForm()
+  {
+    $reviewService = new ReviewService();
+    
+    $modelName = Yii::app()->request->getParam('model');
+    $modelId = Yii::app()->request->getParam('modelId');
+    
+    $form = $reviewService->createFormByModelName($modelName, $modelId);
+    $formContent = $form->renderAjax();
+    
+    echo $formContent;
+  }
+  
   public function actionSubmit()
   {
+    if(!Yii::app()->request->isPostRequest)
+      new \Http404Exception();
+    
     $reviewService = new ReviewService();
     $form = $reviewService->createForm();
 

@@ -22,14 +22,21 @@ $DOCUMENT.on('click.overlay-open', '.js-ajax-overlay, .js-ajax-page-form', funct
   const $self = $(this);
   const $node = $($self.attr('href'));
   const $replase = $self.data('replase');
+  const $allUpdate = $self.data('all-update');
 
-  if($(this).hasClass('js-ajax-overlay'))
-    $.overlayLoader(true, {
-      node: $node,
-      ...OVERLAY_LOADER_DEFAULTS,
-    });
+  $.mouseLoader(true);
+  //$(document).trigger('ajaxPopupLoaded');
 
-  if($replase !== 'undefined' && $('#'+$replase).html().length == 0)
+  function  overlay($el){
+    if($el.hasClass('js-ajax-overlay')) {
+      $.overlayLoader(true, {
+        node: $node,
+        ...OVERLAY_LOADER_DEFAULTS,
+      });
+    }
+  }
+
+  if($replase !== 'undefined' && ($('#'+$replase).html().length == 0 || $allUpdate == 1))
     $.ajax({
       type: $self.data('type'),
       url: $self.data('ajax-url'),
@@ -38,13 +45,18 @@ $DOCUMENT.on('click.overlay-open', '.js-ajax-overlay, .js-ajax-page-form', funct
       success(data) {
         $('#'+$replase).replaceWith('<div id="'+$replase+'">'+data+'</div>');
         setTimeout(() => {
-          $(document).trigger('ajaxPopupLoaded');
+          overlay($self);
+          $.mouseLoader(false);
+          //$(document).trigger('ajaxPopupLoaded');
         }, 350);
       },
       error(data) {},
     });
-  else
-    $(document).trigger('ajaxPopupLoaded');
+  else{
+    overlay($self);
+    $.mouseLoader(false);
+    //$(document).trigger('ajaxPopupLoaded');
+  }
 });
 
 

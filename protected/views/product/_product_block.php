@@ -64,7 +64,14 @@
       <?php echo $this->compare->ui->buttonAdd($data, '', array('class' => 'item item--compare'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
     <?php }?>
     <?php if( $image = $data->getImage() ) { ?>
-      <a class="item item--zoom js-ajax-overlay" data-event="click" data-event-name="detailsClick" href="#quick-view-popup" data-ajax-url="<?php echo $data->getUrl() ?>"></a>
+      <a class="item item--zoom js-ajax-overlay"
+         href="#quick-view-popup"
+         data-ajax-url="<?php echo $data->getUrl() ?>"
+         data-replase="quick-view-data"
+         data-all-update="1"
+         data-event="click"
+         data-event-name="detailsClick"
+         ></a>
     <?php }?>
   </div>
 </div>

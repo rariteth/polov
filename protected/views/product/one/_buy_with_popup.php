@@ -16,7 +16,7 @@ $this->basket->ui->addAfterAjaxScript(new CJavaScriptExpression("
       var url = $('#js-related-block .js-ajax-overlay').data('base-url');
       $('#js-related-block .js-ajax-overlay').data('ajax-url', url);
       $('#js-related-block').show();
-     } 
+     }
   }
 "));?>
 
@@ -27,11 +27,14 @@ $this->basket->ui->addAfterAjaxScript(new CJavaScriptExpression("
       Пожалуйста ознакомьтесь со&nbsp;списком товаров.
     </div>
     <a class="product-card__related-block-link js-ajax-overlay"
+       href="#related-popup"
        data-ajax-url="<?php echo $this->createUrl('product/relatedProducts', ['id' => $model instanceof ProductOffer ? $model->product->id : $model->id]);?>"
-       href="#related-popup">Вам может понадобиться</a>
+       data-replase="related-popup-data"
+       data-all-update="0"
+       >Вам может понадобиться</a>
   </div>
 
   <div class="popup related-popup" id="related-popup" >
     <button class="popup__close js-close-popup js-close-popup-related-list"></button>
-    <div class="js-ajax-data"></div>
+    <div id="related-popup-data"></div>
   </div>

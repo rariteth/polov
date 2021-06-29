@@ -25,7 +25,6 @@ $DOCUMENT.on('click.overlay-open', '.js-ajax-overlay, .js-ajax-page-form', funct
   const $allUpdate = $self.data('all-update');
 
   $.mouseLoader(true);
-  $(document).trigger('ajaxPopupLoaded');
 
   function  overlay($el){
     if($el.hasClass('js-ajax-overlay')) {
@@ -44,6 +43,7 @@ $DOCUMENT.on('click.overlay-open', '.js-ajax-overlay, .js-ajax-page-form', funct
       timeout: 10000,
       success(data) {
         $('#'+$replase).replaceWith('<div id="'+$replase+'">'+data+'</div>');
+        initPriceApp('#' + $node.find('.js-card-price-app').attr('id'));
         setTimeout(() => {
           overlay($self);
           $.mouseLoader(false);
@@ -55,7 +55,6 @@ $DOCUMENT.on('click.overlay-open', '.js-ajax-overlay, .js-ajax-page-form', funct
   else{
     overlay($self);
     $.mouseLoader(false);
-    $(document).trigger('ajaxPopupLoaded');
   }
 });
 

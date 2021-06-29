@@ -25,7 +25,7 @@ $DOCUMENT.on('click.overlay-open', '.js-ajax-overlay, .js-ajax-page-form', funct
   const $allUpdate = $self.data('all-update');
 
   $.mouseLoader(true);
-  //$(document).trigger('ajaxPopupLoaded');
+  $(document).trigger('ajaxPopupLoaded');
 
   function  overlay($el){
     if($el.hasClass('js-ajax-overlay')) {
@@ -47,7 +47,7 @@ $DOCUMENT.on('click.overlay-open', '.js-ajax-overlay, .js-ajax-page-form', funct
         setTimeout(() => {
           overlay($self);
           $.mouseLoader(false);
-          //$(document).trigger('ajaxPopupLoaded');
+          $(document).trigger('ajaxPopupLoaded');
         }, 350);
       },
       error(data) {},
@@ -55,7 +55,7 @@ $DOCUMENT.on('click.overlay-open', '.js-ajax-overlay, .js-ajax-page-form', funct
   else{
     overlay($self);
     $.mouseLoader(false);
-    //$(document).trigger('ajaxPopupLoaded');
+    $(document).trigger('ajaxPopupLoaded');
   }
 });
 

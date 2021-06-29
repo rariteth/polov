@@ -21,7 +21,7 @@ $DOCUMENT.on('click.overlay-open', '.js-ajax-overlay, .js-ajax-page-form', funct
 
   const $self = $(this);
   const $node = $($self.attr('href'));
-  const $replase = $self.data('replase');
+  const replaceContainerId = $self.data('replase');
   const $allUpdate = $self.data('all-update');
 
   $.mouseLoader(true);
@@ -35,24 +35,24 @@ $DOCUMENT.on('click.overlay-open', '.js-ajax-overlay, .js-ajax-page-form', funct
     }
   }
 
-  if($replase !== 'undefined' && ($('#'+$replase).html().length == 0 || $allUpdate == 1))
+  if (replaceContainerId !== 'undefined' && ($('#'+replaceContainerId).html() == '' || $allUpdate == 1)) {
     $.ajax({
       type: $self.data('type'),
       url: $self.data('ajax-url'),
       data: _parseAjaxOverlayParams($self.data('ajax-params')),
       timeout: 10000,
       success(data) {
-        $('#'+$replase).replaceWith('<div id="'+$replase+'">'+data+'</div>');
+        $('#' + replaceContainerId).replaceWith($(`<div id="${replaceContainerId}">${data}</div>`));
         initPriceApp('#' + $node.find('.js-card-price-app').attr('id'));
+        overlay($self);
+        $.mouseLoader(false);
         setTimeout(() => {
-          overlay($self);
-          $.mouseLoader(false);
-          $(document).trigger('ajaxPopupLoaded');
+          $(window).trigger('ajaxPopupLoaded');
         }, 350);
       },
       error(data) {},
     });
-  else{
+  } else {
     overlay($self);
     $.mouseLoader(false);
   }

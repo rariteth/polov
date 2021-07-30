@@ -24,7 +24,8 @@ class BillDetails extends CFormModel
   public function rules()
   {
     return [
-      ['name,inn,kpp,legalAddress,address,bank,bik,account,corAccount', 'requiredInDepended'],
+      //['name,inn,kpp,legalAddress,address,bank,bik,account,corAccount', 'requiredInDepended'],
+      ['name,inn,kpp,legalAddress,address,bank,bik,account,corAccount', 'safe'],
       ['withNds', 'safe']
     ];
   }

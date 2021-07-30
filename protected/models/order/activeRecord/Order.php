@@ -47,7 +47,7 @@ class Order extends SActiveRecord
   public function rules()
   {
     return array(
-      array('phone', 'required', 'except' => 'fastOrder, market'),
+      array('phone, name', 'required', 'except' => 'fastOrder, market'),
       array('phone', 'required', 'on' => 'fastOrder'),
       array('phone', 'match', 'pattern' => '/^[+\d()\-\s]+$/'),
       array('phone', 'length', 'min' => 18, 'max' => 18,

@@ -229,7 +229,7 @@ class CollectionUI
     {
       $isInCollection = $this->collection->isInCollection($preparedData['data-type'], $preparedData['data-id']);
 
-      if( !$isInCollection )
+      if( !$isInCollection && !($data instanceof \ProductOffer))
       {
         foreach($this->collection->getIterator() as $item)
         {
@@ -518,16 +518,16 @@ class CollectionUI
       $('.forwardElement').removeClass('forwardElement');
       $(this).addClass('forwardElement');
   
-       var self = $(this); 
+       var self = $(this);
       $.post('{$url}', {'id' : $(this).data('id')}, function(resp, status, xhr) {
         var ct = xhr.getResponseHeader(\"content-type\") || \"\";
-        if (ct.indexOf('json') > -1) 
+        if (ct.indexOf('json') > -1)
         {
           if(resp.action == 'buyNow')
           {
             var data = self.data();
             data['items'] = {pickpointId : resp.pickpointId};
-            addToBasket(self, data, '{$this->addButtonAjaxUrl}'); 
+            addToBasket(self, data, '{$this->addButtonAjaxUrl}');
           }
           else if(resp.action == 'showPopup')
           {

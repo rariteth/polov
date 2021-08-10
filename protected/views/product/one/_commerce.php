@@ -72,14 +72,27 @@
   <?php $this->renderPartial('one/_calculator', $_data_);?>
 
   <div class="product-card__controls">
-    <?php echo $this->basket->ui->buttonAdd($model,
-      array('Добавить в корзину', 'Перейти в корзину'),
-      array(
-        'class' => 'js-cart-basket-button product-card__buy-btn',
-        'href' => $this->createUrl('order/firstStep'),
-      ),
-      \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION
-    )?>
+    
+    <?php
+    if( count($model->getOffersWithParameter(false)) > 1 )
+      echo $this->basket->ui->buttonAdd($model,
+        array('Добавить в корзину'),
+        array(
+          'class' => 'js-cart-basket-button product-card__buy-btn',
+          'href' => $this->createUrl('order/firstStep'),
+        ),
+        \argilla\collection\ui\BasketUI::BT_ADD_ALWAYS
+      );
+    else
+      echo $this->basket->ui->buttonAdd($model,
+        array('Добавить в корзину', 'Перейти в корзину'),
+        array(
+          'class' => 'js-cart-basket-button product-card__buy-btn',
+          'href' => $this->createUrl('order/firstStep'),
+        ),
+        \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION
+      );
+    ?>
 
     <?php echo $this->basket->ui->getFastOrderUI()->button($model, 'Купить в один клик', [
           'class' => 'product-card__fast-order-link',

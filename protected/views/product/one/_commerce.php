@@ -76,7 +76,7 @@
     <?php
     if( count($model->getOffersWithParameter(false)) > 1 )
       echo $this->basket->ui->buttonAdd($model,
-        array('Добавить в корзину'),
+        'Добавить в корзину',
         array(
           'class' => 'js-cart-basket-button product-card__buy-btn',
           'href' => $this->createUrl('order/firstStep'),

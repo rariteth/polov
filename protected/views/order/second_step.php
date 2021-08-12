@@ -85,7 +85,7 @@
           */?>
 
           <div class="form__fieldset-part">
-            <div class="form__fieldset-subcaption">Реквизиты для выставления счета для юр. лиц<span class="required">*</span></div>
+            <div class="form__fieldset-subcaption">Реквизиты для выставления счета (для юр. лиц)<span class="required">*</span></div>
             <?php echo $form->getPaymentForm()->elements['billDetails']->renderElements()?>
           </div>
         </fieldset>

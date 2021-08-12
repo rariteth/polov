@@ -78,7 +78,7 @@
       echo $this->basket->ui->buttonAdd($model,
         'Добавить в корзину',
         array(
-          'class' => 'js-cart-basket-button product-card__buy-btn',
+          'class' => 'js-cart-basket-button product-card__buy-btn product-card__buy-btn--no-active-state',
           'href' => $this->createUrl('order/firstStep'),
         ),
         \argilla\collection\ui\BasketUI::BT_ADD_ALWAYS

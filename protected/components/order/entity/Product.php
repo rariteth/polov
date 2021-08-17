@@ -379,7 +379,12 @@ class Product implements \JsonSerializable
   {
     return $this->itemCollection;
   }
-
+  
+  public function getItemsByTypes(array $type)
+  {
+    return $this->itemCollection->getItemsByType($type);
+  }
+  
   public function setPartitionId($partitionId)
   {
     $this->partitionId = $partitionId;

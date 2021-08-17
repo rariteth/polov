@@ -34,13 +34,15 @@ Yii::import('frontend.models.order.delivery.OrderDeliveryType');
             <?php echo $product->getName()?>
           </a>
           <div style="padding-top: 15px; color: #888; font-size: 12px;">
-            <?php echo $product->getArticul()?>
+            Артикул: <?php echo $product->getArticul()?>
           </div>
-          <?php /*if( $parameters = $product->getItems('ProductParameter', array('ProductOption')) ) {?>
+          <?php if( $parameters = $product->getItemsByTypes(['ProductOfferParam']) ) {?>
             <?php foreach($parameters as $parameter) {?>
-              <div style="font-size: 16px"><?php echo $parameter->name?>: <?php echo $parameter->value?></div>
+              <div style="padding-top: 5px; color: #888; font-size: 12px;">
+                <?php echo $parameter->getName() ?>: <?php echo $parameter->getValue() ?>
+              </div>
             <?php }?>
-          <?php } */?>
+          <?php } ?>
         </td>
         <?php /*
         <td style="border-top: 1px solid #c4c4c4; border-bottom: 1px solid #c4c4c4; padding: 40px 10px 30px; text-align: center; font-size: 17px; font-weight: bold; padding-bottom: 60px">

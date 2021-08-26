@@ -140,9 +140,13 @@ class ActiveImageBehavior extends SBehavior
           $filter = Arr::reset($list->filters);
           foreach($filter->getSelectedItems(false) as $item)
           {
-            if(!empty(($item->getParent()->id)) && !empty($item->id) ){
+            try
+            {
               $model->setImageFilter($item->getParent()->id, $item->id);
+            }catch(\Throwable $exception){
+ 
             }
+
           }
         }
       });

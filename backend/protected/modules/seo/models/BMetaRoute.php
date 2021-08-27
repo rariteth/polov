@@ -34,7 +34,7 @@ class BMetaRoute extends BActiveRecord
     return array(
       array('route', 'unique'),
       array('route', 'length', 'max' => 255),
-      array('noindex, visible', 'numerical', 'integerOnly' => true),
+      array('noindex, always_index, visible', 'numerical', 'integerOnly' => true),
       array('custom, title, description, keywords, header', 'safe'),
     );
   }
@@ -52,7 +52,15 @@ class BMetaRoute extends BActiveRecord
   {
     return '{'.implode('}, {', explode(',', $this->clips)).'}';
   }
-
+  
+  public function beforeSave()
+  {
+    if(!empty($this->always_index) )
+      $this->noindex = 0;
+    
+    return parent::beforeSave();
+  }
+  
   public function attributeLabels()
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
@@ -62,6 +70,7 @@ class BMetaRoute extends BActiveRecord
       'title' => 'Title страницы',
       'header' => 'Заголовок h1',
       'noindex' => 'Запретить индексацию',
+      'always_index' => 'Всегда индексировать',
     ));
   }
 

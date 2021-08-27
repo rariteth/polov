@@ -71,6 +71,8 @@ class Meta extends CApplicationComponent
   
   private $noindex;
   
+  private $always_index;
+  
   private $page;
   
   /**
@@ -96,7 +98,7 @@ class Meta extends CApplicationComponent
     $this->replaces = array(
       '{project}' => Arr::get(Yii::app()->params, 'project'),
     );
-  
+    
     $this->page = (($page = Yii::app()->request->getQuery('page')) && $page > 1) ? $page : null;
     
     $this->metaTagCommand = new MetaTagCommand();
@@ -107,7 +109,7 @@ class Meta extends CApplicationComponent
    */
   public function getTitle()
   {
-    return CHtml::encode($this->clear($this->title)).($this->page ? " - страница {$this->page}":'');
+    return CHtml::encode($this->clear($this->title)).($this->page ? " - страница {$this->page}" : '');
   }
   
   /**
@@ -117,7 +119,7 @@ class Meta extends CApplicationComponent
   {
     $description = $this->clear($this->description, true);
     
-    return ($this->page ? rtrim($description, '.').". Страница {$this->page}":$description);
+    return ($this->page ? rtrim($description, '.').". Страница {$this->page}" : $description);
   }
   
   /**
@@ -154,7 +156,7 @@ class Meta extends CApplicationComponent
     
     $this->registerVar('h1', $header);
     
-    return $header.($addPage && $this->page ? " - страница {$this->page}":'');
+    return $header.($addPage && $this->page ? " - страница {$this->page}" : '');
   }
   
   public function setNoindex($noindex)
@@ -191,7 +193,7 @@ class Meta extends CApplicationComponent
     $metaMask = MetaMask::model()->findByUri($this->getRequestUri());
     $metaRoute = MetaRoute::model()->findByRoute($this->route);
     
-    foreach(array('header', 'title', 'keywords', 'description', 'noindex', 'custom') as $property)
+    foreach(array('header', 'title', 'keywords', 'description', 'noindex', 'custom', 'always_index') as $property)
     {
       if( $property == 'noindex' && !empty($this->$property) )
         continue;
@@ -263,15 +265,14 @@ class Meta extends CApplicationComponent
       $clientScript->registerMetaTag($this->getKeywords(), 'keywords', null, array(), 'keywords');
       
       if( $this->noindex )
-      {
         $this->noindex();
-      }
     }
   }
   
   public function noindex()
   {
-    Yii::app()->clientScript->registerMetaTag('noindex, nofollow', 'robots', null, array(), 'robots');
+    if( empty($this->always_index) )
+      Yii::app()->clientScript->registerMetaTag('noindex, nofollow', 'robots', null, array(), 'robots');
   }
   
   private function setRoute()

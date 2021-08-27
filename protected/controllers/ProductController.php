@@ -604,7 +604,7 @@ class ProductController extends FController
       if( $element instanceof \argilla\filter\components\elements\url\FilterElementUrlParameter )
       {
         if( !empty($element->selected) && count(($items = CHtml::listData($element->getItems(), 'id', 'id'))) == 1 && empty((array_diff($element->selected, $items))) )
-          Yii::app()->meta->noindex();
+          Yii::app()->meta->setNoindex(1);
       }
     }
   }

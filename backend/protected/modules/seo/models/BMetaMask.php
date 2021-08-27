@@ -34,7 +34,7 @@ class BMetaMask extends BActiveRecord
       array('url_mask', 'unique'),
       array('url_mask', 'length', 'max' => 2000),
       array('notice', 'length', 'max' => 1000),
-      array('noindex, visible, priority', 'numerical', 'integerOnly' => true),
+      array('noindex, always_index, visible, priority', 'numerical', 'integerOnly' => true),
       array('custom, title, description, keywords, header', 'safe'),
     );
   }
@@ -44,6 +44,9 @@ class BMetaMask extends BActiveRecord
     if( !preg_match('/^#.*#$/', $this->url_mask) )
       $this->url_mask = Utils::getRelativeUrl($this->url_mask);
 
+    if(!empty($this->always_index) )
+      $this->noindex = 0;
+      
     return parent::beforeSave();
   }
 
@@ -55,6 +58,7 @@ class BMetaMask extends BActiveRecord
       'header' => 'Заголовок h1',
       'noindex' => 'Запретить индексацию',
       'notice' => 'Описание',
+      'always_index' => 'Всегда индексировать',
       'priority' => 'Приоритет'
     ));
   }

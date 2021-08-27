@@ -106,10 +106,11 @@ class MenuBuilder extends BaseMenuBuilder
     $menuData = array_filter($this->getAssignments(['section', 'category']), function ($item) use($categoryId){
       return isset($item['category_id']) && $categoryId == $item['category_id'];
     });
-
+    
     $menu = array_map(function ($item) {
+      
       $data = $this->buildSectionItem($item);
-      $data['url'] = CHtml::normalizeUrl($data['url'])."f/category_id-".$item['category_id']."/";
+      $data['url'] = Yii::app()->filter->request->getFilterUrl(['category_id' => $item['category_id']], CHtml::normalizeUrl($data['url']));
       return $data;
     }, $menuData);
 

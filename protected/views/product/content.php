@@ -29,22 +29,9 @@
       </div>
     </div>
     <?php } ?>
-
-    <h1 class="catalogue-page__caption caption">
-      <?php echo Yii::app()->meta->setHeader($headerManager->createHeader(), true)?>
-      <?php if( $hint = trim($this->getHeaderHint()) ) {?>
-      <!--noindex-->
-      <i class="text-hint hint-anchor">
-        <div class="text-hint__content hint-content">
-          <div class="text-container">
-            <?php echo $hint;?>
-          </div>
-        </div>
-      </i>
-      <!--/noindex-->
-      <?php }?>
-    </h1>
-  </div>
+      <h1 class="catalogue-page__caption caption"><?php echo Yii::app()->meta->setHeader(trim($headerManager->createHeader()), true)?><?php if( $hint = trim($this->getHeaderHint()) ) {?><!--noindex--><i class="text-hint hint-anchor"><div class="text-hint__content hint-content"><div class="text-container"><?php echo $hint;?></div></div></i><!--/noindex--><?php }?></h1>
+  
+    </div>
   <?php if( $topBanner ) {?>
     </div>
   <?php } ?>

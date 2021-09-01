@@ -296,58 +296,186 @@ for $i in (10..40) {
 
 // Text container
 
-.text-container {
-  clearfix();
+@critical {
+  .text-container {
+    clearfix();
 
-  * + p,
-  * + table,
-  * + ul,
-  * + ol,
-  * + div {
-    margin-top: 1.25em;
-  }
-
-  * + section {
-    padding-top: 4.5em;
-  }
-
-  * + blockquote {
-    margin-top: 2em;
-  }
-
-  h1, h2, h3, h4,
-  .h1, .h2, .h3, .h4 {
-    margin-bottom: .75em;
-
-    & + * {
-      margin-top: 0;
+    * + p,
+    * + table,
+    * + ul,
+    * + ol,
+    * + div {
+      margin-top: 1.25em;
     }
-  }
 
-  * + h1,
-  * + h2,
-  * + h3,
-  * + h4,
-  * + .h1,
-  * + .h2,
-  * + .h3 {
-    margin-top: 3em;
-  }
+    * + section {
+      padding-top: 4.5em;
+    }
 
-  * + .h4 {
-    margin-top: 1.5em;
-  }
+    * + blockquote {
+      margin-top: 2em;
+    }
 
-  blockquote {
-    box-sizing: border-box;
-    background: $sand;
-    border-radius: 4px;
-    padding: 25px 22px;
+    h1, h2, h3, h4,
+    .h1, .h2, .h3, .h4 {
+      margin-bottom: .75em;
 
-    a {
-      padding-bottom: 0;
+      & + * {
+        margin-top: 0;
+      }
+    }
+
+    * + h1,
+    * + h2,
+    * + h3,
+    * + h4,
+    * + .h1,
+    * + .h2,
+    * + .h3 {
+      margin-top: 3em;
+    }
+
+    * + .h4 {
+      margin-top: 1.5em;
+    }
+
+    blockquote {
+      box-sizing: border-box;
+      background: $sand;
+      border-radius: 4px;
+      padding: 25px 22px;
+
+      a {
+        padding-bottom: 0;
+        color: $orange;
+        text-decoration: none;
+
+        @media $not-small-mobile {
+          border-bottom: 1px dashed $gray;
+        }
+
+        &:hover {
+          color: $black;
+        }
+      }
+
+      @media $small-mobile {
+        margin-left: -13px;
+        margin-right: @margin-left;
+        padding-left: 13px;
+        padding-right: @padding-left;
+      }
+    }
+
+    abbr {
+      text-decoration: none;
+      border-bottom: 2px dotted $gray;
+      padding-bottom: 1px;
+    }
+
+    img {
+      margin-top: 1.5em;
+      margin-bottom: 1.5em;
+    }
+
+    ol {
+      margin-left: 0;
+      counter-reset: custom-list;
+
+      li {
+        padding-left: 25px;
+        position: relative;
+        list-style: none;
+        padding-top: .5em;
+
+        @media $small-mobile {
+          padding-top: .25em;
+        }
+
+        &:before {
+          counter-increment: custom-list;
+          content: counter(custom-list) '.';
+          color: $orange;
+          font-size: 2.4rem;
+          font-weight: $bold;
+          position: absolute;
+          left: 0; top: 0;
+
+          @media $small-mobile {
+            font-size: 1.8rem;
+          }
+        }
+      }
+    }
+
+    ol ul {
+      margin-left: 0 !important;
+
+      li {
+        padding-left: 10px;
+        margin-bottom: .25em;
+        margin-top: .25em;
+        padding-top: 0;
+      }
+
+      li:before {
+        font-size: .5em;
+        margin-top: 1em;
+      }
+    }
+
+    ul {
+      line-height: 1.5;
+    }
+
+    ul > li {
+      list-style: none;
+
+      &:before {
+        content: '●';
+        font-size: 1.25em;
+        display: inline-block;
+        position: absolute;
+        left: 0; top: -.2em;
+        color: $orange;
+      }
+    }
+
+    li {
+      padding-left: 20px;
+      position: relative;
+    }
+
+    li {
+      margin: .5em 0;
+
+      > ul, ol {
+        margin-left: 1em;
+      }
+    }
+
+    ul.contents {
+      a {
+        color: $black;
+        border-bottom: none;
+        text-decoration: none;
+
+        &:hover {
+          color: $orange;
+        }
+      }
+    }
+
+    hr {
+      background: $gray;
+      margin-top: 3em;
+      margin-bottom: 1.5em;
+    }
+
+    a:not([class]) {
       color: $orange;
       text-decoration: none;
+      padding-bottom: 2px;
 
       @media $not-small-mobile {
         border-bottom: 1px dashed $gray;
@@ -355,145 +483,19 @@ for $i in (10..40) {
 
       &:hover {
         color: $black;
+        border-bottom-color: $orange;
       }
     }
 
-    @media $small-mobile {
-      margin-left: -13px;
-      margin-right: @margin-left;
-      padding-left: 13px;
-      padding-right: @padding-left;
-    }
-  }
-
-  abbr {
-    text-decoration: none;
-    border-bottom: 2px dotted $gray;
-    padding-bottom: 1px;
-  }
-
-  img {
-    margin-top: 1.5em;
-    margin-bottom: 1.5em;
-  }
-
-  ol {
-    margin-left: 0;
-    counter-reset: custom-list;
-
-    li {
-      padding-left: 25px;
-      position: relative;
-      list-style: none;
-      padding-top: .5em;
-
-      @media $small-mobile {
-        padding-top: .25em;
-      }
-
-      &:before {
-        counter-increment: custom-list;
-        content: counter(custom-list) '.';
-        color: $orange;
-        font-size: 2.4rem;
-        font-weight: $bold;
-        position: absolute;
-        left: 0; top: 0;
-
-        @media $small-mobile {
-          font-size: 1.8rem;
-        }
-      }
-    }
-  }
-
-  ol ul {
-    margin-left: 0 !important;
-
-    li {
-      padding-left: 10px;
-      margin-bottom: .25em;
-      margin-top: .25em;
-      padding-top: 0;
+    .small-text,
+    &.small-text {
+      font-size: 0.875em;
     }
 
-    li:before {
-      font-size: .5em;
-      margin-top: 1em;
+    .big-text,
+    &.big-text {
+      font-size: 1.143em;
     }
-  }
-
-  ul {
-    line-height: 1.5;
-  }
-
-  ul > li {
-    list-style: none;
-
-    &:before {
-      content: '●';
-      font-size: 1.25em;
-      display: inline-block;
-      position: absolute;
-      left: 0; top: -.2em;
-      color: $orange;
-    }
-  }
-
-  li {
-    padding-left: 20px;
-    position: relative;
-  }
-
-  li {
-    margin: .5em 0;
-
-    > ul, ol {
-      margin-left: 1em;
-    }
-  }
-
-  ul.contents {
-    a {
-      color: $black;
-      border-bottom: none;
-      text-decoration: none;
-
-      &:hover {
-        color: $orange;
-      }
-    }
-  }
-
-  hr {
-    background: $gray;
-    margin-top: 3em;
-    margin-bottom: 1.5em;
-  }
-
-  a:not([class]) {
-    color: $orange;
-    text-decoration: none;
-    padding-bottom: 2px;
-
-    @media $not-small-mobile {
-      border-bottom: 1px dashed $gray;
-    }
-
-    &:hover {
-      color: $black;
-      border-bottom-color: $orange;
-    }
-  }
-
-  .small-text,
-  &.small-text {
-    font-size: 0.875em;
-  }
-
-  .big-text,
-  &.big-text {
-    font-size: 1.143em;
   }
 }
 

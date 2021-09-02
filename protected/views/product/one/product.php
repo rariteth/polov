@@ -14,6 +14,11 @@
  */
 ?>
 
+<?php
+$image = $model->getImage();
+Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['as'=>'image']);
+?>
+
 <div class="wrapper">
   <?php $this->renderPartial('/_breadcrumbs');?>
 </div>

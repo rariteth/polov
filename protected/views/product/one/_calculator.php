@@ -112,7 +112,7 @@ $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
       <div class="product-card__minimal-offer"><?php echo $model->xml_sales_notes;?></div>
     <?php }?>
 
-      <div class="product-card__economy" v-if="economySum">
+      <div class="product-card__economy" v-if="economySum" v-cloak>
         Вы экономите: <span v-html="format(economySum)"><?php echo PriceHelper::price(PriceHelper::getEconomy($model->getPriceOld(), $model->getPrice()), ' руб.');?></span>
       </div>
     <div class="product-card__total-price-label">Ваша цена:</div>

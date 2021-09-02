@@ -259,7 +259,8 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
         <div class="vitrine-section__caption subcaption">Аналоги</div>
         <?php $this->widget('FListView', [
           'pagerContainerTag' => null,
-          'itemsCssClass' => 'vitrine vitrine--two-lines vitrine--handheld-scroll js-mobile-vitrine-slider',
+          // 'itemsCssClass' => 'vitrine vitrine--two-lines vitrine--handheld-scroll js-mobile-vitrine-slider',
+          'itemsCssClass' => 'vitrine vitrine--two-lines vitrine--handheld-scroll css-mobile-vitrine-slider',
           'dataProvider' => $similarDataProvider,
           'template' => '{items}',
           'itemView' => '/product/_product_block',
@@ -274,7 +275,8 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
         <div class="vitrine-section__caption subcaption">Сопутствующие товары</div>
         <?php $this->widget('FListView', [
           'pagerContainerTag' => null,
-          'itemsCssClass' => 'vitrine vitrine--two-lines vitrine--handheld-scroll js-mobile-vitrine-slider',
+          // 'itemsCssClass' => 'vitrine vitrine--two-lines vitrine--handheld-scroll js-mobile-vitrine-slider',
+          'itemsCssClass' => 'vitrine vitrine--two-lines vitrine--handheld-scroll css-mobile-vitrine-slider',
           'dataProvider' => $relatedDataProvider,
           'template' => '{items}',
           'itemView' => '/product/_product_block',
@@ -288,7 +290,8 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
         <div class="vitrine-section__caption subcaption">Просмотренные товары</div>
         <?php $this->widget('FListView', [
           'pagerContainerTag' => null,
-          'itemsCssClass' => 'vitrine vitrine--two-lines vitrine--handheld-scroll js-mobile-vitrine-slider',
+          // 'itemsCssClass' => 'vitrine vitrine--two-lines vitrine--handheld-scroll js-mobile-vitrine-slider',
+          'itemsCssClass' => 'vitrine vitrine--two-lines vitrine--handheld-scroll css-mobile-vitrine-slider',
           'dataProvider' => $viewedProductsDataProvider,
           'template' => '{items}',
           'itemView' => '/product/_product_block',

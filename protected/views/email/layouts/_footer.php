@@ -13,6 +13,17 @@
  * @var ContactField $phone
  */
 ?>
+<?php
+
+$emailsData = [];
+foreach($emails as $email)
+  $emailsData[] = '<a href="mailto:'.$email->value.'" style="text-decoration:none;color:#595959;" target="_blank">'.$email->value.'</a>';
+
+$phonesData = [];
+foreach($phones as $phone)
+  $phonesData[] = $phone->value.' '.$phone->description;
+?>
+
 
 <div style="width:100%;padding:20px 0 65px;">
 
@@ -20,7 +31,7 @@
     <tr>
       <td style="width: 526px; color: #888888; font-size: 12px; line-height: 16px;">
         Если Вам необходима помощь или у Вас возникли вопросы по Вашему заказу,
-        напишите нам на <?php foreach($emails as $email) {?><a href="mailto:<?php echo $email->value?>" style="text-decoration:none;color:#595959;" target="_blank"><?php echo $email->value?></a><?php }?> или позвоните по телефону 8 495 201-19-95.
+        напишите нам на  <?php echo implode(', ', $emailsData)?> или позвоните по телефонам <?php echo implode(', ', $phonesData)?>
         Пожалуйста, не забудьте указать в письме номер Вашего заказа.
       </td>
       <td></td>

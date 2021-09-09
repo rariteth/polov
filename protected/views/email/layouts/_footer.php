@@ -31,7 +31,7 @@ foreach($phones as $phone)
     <tr>
       <td style="width: 526px; color: #888888; font-size: 12px; line-height: 16px;">
         Если Вам необходима помощь или у Вас возникли вопросы по Вашему заказу,
-        напишите нам на  <?php echo implode(', ', $emailsData)?> или позвоните по телефонам <?php echo implode(', ', $phonesData)?>
+        напишите нам на info@polov.ru или позвоните по телефону 8 800 444 65 62.
         Пожалуйста, не забудьте указать в письме номер Вашего заказа.
       </td>
       <td></td>

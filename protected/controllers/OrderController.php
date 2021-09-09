@@ -144,4 +144,17 @@ class OrderController extends FController
       'paymentUrl' => $paymentUrl
     ));
   }
+
+  /**
+   * @throws CException
+   */
+  public function actionPaymentSuccess()
+  {
+    $paymentUrl = Yii::app()->session->get('paymentUrl');
+
+    $this->breadcrumbs = ['Заказ оплачен'];
+
+    $this->render('payment_success', array());
+  }
+
 }

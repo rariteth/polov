@@ -104,7 +104,7 @@ $(function() {
     e.stopPropagation();
 
     if (IS_TOUCH_DEVICE) {
-      if ($(this).find('.data-hint-content')) {
+      if ($(this).find('.data-hint-content').length) {
         const $hintOrigin = $(this).find('.data-hint-content');
         $hintOrigin.append($hintOrigin.data('content')).removeClass('data-hint-content');
       }
@@ -124,7 +124,7 @@ $(function() {
       appendTo: () => document.body,
       trigger: 'click',
       content: (reference) => {
-        if ($(reference).find('.data-hint-content')) {
+        if ($(reference).find('.data-hint-content').length) {
           const $hintOrigin = $(reference).find('.data-hint-content');
           return $hintOrigin.clone().append($hintOrigin.data('content')).html();
         }

@@ -10,7 +10,7 @@
     <div class="header__wrapper wrapper">
       <a class="header__burger not-desktop js-toggle-mobile-menu" href="#mobile-menu"><i class="icon"></i></a>
       <div class="header__logo-container">
-        <a class="header__logo" href="<?php echo $this->createUrl('index/index')?>" rel="home">
+        <a class="header__logo" <?php echo(Yii::app()->controller->route != 'index/index' ?'href="'.$this->createUrl('index/index').'"' : '' ) ?> rel="home">
           ПоловЪ
         </a>
         <div class="header__tagline">
@@ -39,7 +39,7 @@
 
   <div class="header__bottom">
     <div class="header__wrapper wrapper">
-      <a class="header__logo" href="<?php echo $this->createUrl('index/index')?>" rel="home">
+      <a class="header__logo"  <?php echo(Yii::app()->controller->route != 'index/index' ?'href="'.$this->createUrl('index/index').'"' : '' ) ?> rel="home">
         ПоловЪ
       </a>
       <?php $this->renderPartial('/_menu', $_data_);?>

@@ -9,7 +9,7 @@
   <div class="header__top">
     <div class="header__wrapper wrapper">
       <div class="header__logo-container">
-        <a class="header__logo" href="<?php echo $this->createUrl('index/index')?>" rel="home">
+        <a class="header__logo" <?php echo(Yii::app()->controller->route != 'index/index' ?'href="'.$this->createUrl('index/index').'"' : '' ) ?> rel="home">
           ПоловЪ
         </a>
         <div class="header__tagline">

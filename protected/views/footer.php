@@ -56,8 +56,8 @@
         </div>
         <div class="footer__menu-bottom">
           <div>
-            <div><a class="footer__policy-link" href="/politika_konfidencialnosti/">Политика конфиденциальности</a></div>
-            <div><a class="footer__policy-link" href="/publichnaya_oferta/">Публичная оферта</a></div>
+            <div><a class="footer__policy-link" <?php echo(Yii::app()->request->getCurrentFilterUrl() != '/politika_konfidencialnosti/' ?'href="/politika_konfidencialnosti/"' : '' ) ?>>Политика конфиденциальности</a></div>
+            <div><a class="footer__policy-link" <?php echo(Yii::app()->request->getCurrentFilterUrl() != '/publichnaya_oferta/' ?'href="/publichnaya_oferta/"' : '' ) ?>>Публичная оферта</a></div>
           </div>
           <a class="footer__yamarket" href="https://clck.yandex.ru/redir/dtype=stred/pid=47/cid=2508/*http://market.yandex.ru/shop/221783/reviews" target="_blank"><img src="https://clck.yandex.ru/redir/dtype=stred/pid=47/cid=2505/*https://grade.market.yandex.ru/?id=221783&action=image&size=0" style="border: none" width="88" height="31" alt="Читайте отзывы покупателей и оценивайте качество магазина на Яндекс.Маркете" /></a>
         </div>
@@ -87,7 +87,7 @@
 <!-- jivosite -->
 <section class="jivo_widget" id="jivo_custom_widget">
   <div class="jivo_widget-img">
-    <img src="/i/jivo_widget.svg" alt="маскот" >  
+    <img src="/i/jivo_widget.svg" alt="маскот" >
   </div>
   <div class="jivo_widget-text">
    <span>Пол Полыч</span>

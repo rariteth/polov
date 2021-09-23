@@ -43,7 +43,7 @@ class FMenu extends CMenu
 
     return false;
   }
-
+  
   protected function isItemActiveOne($item, $route)
   {
     if( is_array($route) )
@@ -53,24 +53,32 @@ class FMenu extends CMenu
     }
     else
       $params = $_GET;
-
-    if( isset($item['url']) && is_array($item['url']) && !strcasecmp(trim($item['url'][0], '/'), $route) )
+    
+    if( isset($item['url']) )
     {
-      if( isset($item['url']['#']) )
-        unset($item['url']['#']);
-      if( count($item['url']) > 1 )
+      if( is_array($item['url']) && !strcasecmp(trim($item['url'][0], '/'), $route) )
       {
-        $url = $item['url'];
-
-        foreach(array_splice($url, 1) as $name => $value)
+        if( isset($item['url']['#']) )
+          unset($item['url']['#']);
+        if( count($item['url']) > 1 )
         {
-          if( !isset($params[$name]) || $params[$name] != $value )
-            return false;
+          $url = $item['url'];
+          
+          foreach(array_splice($url, 1) as $name => $value)
+          {
+            if( !isset($params[$name]) || $params[$name] != $value )
+              return false;
+          }
         }
+        
+        return true;
       }
-      return true;
+      else
+      {
+        return self::isActiveItem($item);
+      }
     }
-
+    
     return false;
   }
 
@@ -158,4 +166,27 @@ class FMenu extends CMenu
       if ($this->menuWrapperTag) echo CHtml::closeTag($this->menuWrapperTag);
     }
   }
+  
+  protected function renderMenuItem($item)
+  {
+    if( isset($item['url']) )
+    {
+      $label = $this->linkLabelWrapper === null ? $item['label'] : CHtml::tag($this->linkLabelWrapper, $this->linkLabelWrapperHtmlOptions, $item['label']);
+      
+      if( $item['active'] )
+        return CHtml::link($label, null, isset($item['linkOptions']) ? $item['linkOptions'] : array());
+      else
+        return CHtml::link($label, $item['url'], isset($item['linkOptions']) ? $item['linkOptions'] : array());
+    }
+    else
+      return CHtml::tag('span', isset($item['linkOptions']) ? $item['linkOptions'] : array(), $item['label']);
+  }
+  
+  public static function isActiveItem($item)
+  {
+    $request = preg_replace('#(.+)\?.*#', '$1', Yii::app()->request->getCurrentFilterUrl());
+    
+    return (CHtml::normalizeUrl($item['url']) == $request);
+  }
+  
 }

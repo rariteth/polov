@@ -98,8 +98,16 @@ class FLinkPager extends CLinkPager
       if($addMobileClass)
         $class .= ' '.$this->hideMobileCssClass;
     }
-
-    return $separator.parent::createPageButton($label, $page, $class, $hidden, $selected);
+  
+    if( $hidden || $selected )
+      $class .= ' '.($hidden ? $this->hiddenPageCssClass : $this->selectedPageCssClass);
+  
+    if( $selected )
+      $linck =  '<li class="'.$class.'">'.CHtml::link($label, null).'</li>';
+    else
+      $linck =  '<li class="'.$class.'">'.CHtml::link($label, $this->createPageUrl($page)).'</li>';
+  
+    return $separator.$linck;
   }
 
   protected function registerMetaPrevNext()

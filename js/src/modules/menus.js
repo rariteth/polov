@@ -36,8 +36,8 @@ if (IS_MOBILE) {
 
     $parent.siblings().removeClass('is-hovered');
 
-    if (!has_dropdown) {
-      location.href = $anchor.attr('href');
+    if (!has_dropdown && link) {
+      location.href = link;
     } else {
       if (is_hovered && link) {
         location.href = link;

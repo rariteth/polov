@@ -20,10 +20,12 @@
           <a href="{url}">{name}</a>
         </div>
         {articul}
+        <br/>
+        Выбрано: {amount} {amountSuffix}
       </div>
       <div class="fast-order-popup__product-price">
 <?php /*        <div class="old-price">1 999 руб.</div> */?>
-        <div class="price">{price}</div>
+        <div class="price">{sum}</div>
       </div>
     </div>
   <?php $fastOrder->endTemplate()?>

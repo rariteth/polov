@@ -5,32 +5,16 @@
  * @var FActiveDataProvider $similarDataProvider
  * @var FActiveDataProvider $relatedDataProvider
  * @var array $_data_
+ * @var  $inPack
+ * @var  $minOrderCount
+ * @var  $mainUnit
+ * @var  $calc
+ * @var  $calcLabel
+ * @var  $amountLabel
+ * @var  $amountSuffix
+ * @var  $unit
+ * @var  $reserve
  */
-?>
-<?php
-$inPack = floatval($model->value_in_pack);
-$unitInPack = ViewHelper::unit($model->unit_in_pack); //единица измерения
-$unit = ViewHelper::unit($model->unit); //единица продажи
-
-$showInPack = $inPack != 1 && !empty($inPack);
-$mainUnit = $unitInPack ? $unitInPack : $unit; // подставляется единаца в зависимосте от условия
-$otherUnit = $unitInPack;
-$calc = $unitInPack && $showInPack;
-$reserve = $model->unit_in_pack == 1 && $model->unit == 4;// 1 - м2; 4 - уп
-$amountLabel = $calc ? 'Нужно использовать' : 'Количество';
-$calcLabel = $model->unit_in_pack == 1 ? 'Для Вашего метража' : 'Сколько вам нужно';
-if( $unitInPack != $unit )
-{
-  $amountSuffix = $unit;
-  if($showInPack)
-    $amountSuffix .= ' (<span v-html="needUse">'.$inPack.'</span>) '.$unitInPack;
-}
-else
-{
-  $amountSuffix = $unit;
-}
-
-$minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
 ?>
 <price-component
     :price-base="this.offer.price"
@@ -62,7 +46,7 @@ $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
           <td>
             <div class="spinner js-spinner-calc">
               <button class="spinner__control spinner__control--down js-spinner-calc-down"></button>
-              <?php echo $this->basket->ui->inputAmountButtonAdd('.js-cart-basket-button', [
+              <?php echo $this->basket->ui->inputAmountButtonAdd('.js-cart-basket-button, .js-cart-fast-button', [
                   'class' => 'inp',
                   'v-model.number' => "amountInput",
                   'data-min-value' => $minOrderCount,
@@ -117,7 +101,7 @@ $minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
       </div>
     <div class="product-card__total-price-label">Ваша цена:</div>
     <div class="product-card__total-price">
-      <span v-html="format(priceSum)"><?php echo PriceHelper::price($model->getPrice() * $inPack , ' руб.');?></span>
+      <span v-html="format(priceSum)" class="price-sum"><?php echo PriceHelper::price($model->getPrice() * $inPack , ' руб.');?></span>
 
       <!--noindex-->
       <i class="text-hint hint-anchor only-small-mobile">

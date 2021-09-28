@@ -155,6 +155,10 @@ class PopupUI
 
       if( data != undefined && data['formData'] != undefined )
       {
+        data['formData']['amount'] = data['amount'];
+        data['formData']['amountSuffix'] = $('.js-card-price-app .spinner__units').html();
+        data['formData']['sum'] = $('.js-card-price-app .price-sum').html();
+      
         for(templateId in templates)
         {
           if( templates.hasOwnProperty(templateId) )

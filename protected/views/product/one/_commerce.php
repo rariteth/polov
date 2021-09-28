@@ -8,6 +8,35 @@
  */
 ?>
 
+<?php
+$inPack = floatval($model->value_in_pack);
+$unitInPack = ViewHelper::unit($model->unit_in_pack); //единица измерения
+$unit = ViewHelper::unit($model->unit); //единица продажи
+
+$showInPack = $inPack != 1 && !empty($inPack);
+$mainUnit = $unitInPack ? $unitInPack : $unit; // подставляется единаца в зависимосте от условия
+$otherUnit = $unitInPack;
+$calc = $unitInPack && $showInPack;
+$reserve = $model->unit_in_pack == 1 && $model->unit == 4;// 1 - м2; 4 - уп
+$amountLabel = $calc ? 'Нужно использовать' : 'Количество';
+$calcLabel = $model->unit_in_pack == 1 ? 'Для Вашего метража' : 'Сколько вам нужно';
+if( $unitInPack != $unit )
+{
+  $amountSuffix = $unit;
+  if($showInPack)
+    $amountSuffix .= ' (<span v-html="needUse">'.$inPack.'</span>) '.$unitInPack;
+}
+else
+{
+  $amountSuffix = $unit;
+}
+
+$minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
+
+$dataCalculator = ['unitInPack'=>$unitInPack, 'inPack'=>$inPack, 'minOrderCount'=>$minOrderCount, 'mainUnit'=>$mainUnit, 'calc'=>$calc, 'calcLabel'=>$calcLabel, 'amountLabel'=>$amountLabel, 'amountSuffix'=>$amountSuffix, 'unit'=>$unit, 'reserve'=>$reserve];
+
+?>
+
 <div id="js-card-price-app-<?php echo $model->id?>" class="product-card__controls-column js-card-price-app" data-default-offer='<?=$model->getBasketObjectJson()?>' data-target-button=".js-cart-basket-button">
 
   <?php if( $offers = $model->getSortedOffersWithParameter(false) ) {?>
@@ -69,7 +98,7 @@
   <?php }*/?>
 
 
-  <?php $this->renderPartial('one/_calculator', $_data_);?>
+  <?php $this->renderPartial('one/_calculator', Arr::mergeAssoc($_data_, $dataCalculator) );?>
 
   <div class="product-card__controls">
     
@@ -95,9 +124,12 @@
     ?>
 
     <?php echo $this->basket->ui->getFastOrderUI()->button($model, 'Купить в один клик', [
-          'class' => 'product-card__fast-order-link',
+          'class' => 'product-card__fast-order-link js-cart-fast-button',
         ],
         [
+          'amountSuffix' => $amountSuffix,
+          'amount' => $minOrderCount,
+          'sum' => PriceHelper::price($model->getPrice() * $inPack , ' руб.'),
           'name' => $model->getName(),
           'url' => $model->getUrl(),
           'img' => $model->image->pre,

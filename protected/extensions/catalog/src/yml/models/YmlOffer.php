@@ -207,7 +207,8 @@ class YmlOffer extends \CComponent
   
   public function getDescription(): ?string
   {
-    return !empty($this->product->content) ? '<![CDATA['.$this->product->content.']]>' : null;
+    //return !empty($this->product->content) ? '<![CDATA['.$this->product->content.']]>' : null;
+    return !empty($this->product->content) ? strip_tags($this->product->content) : null;
   }
   
   /**

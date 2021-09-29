@@ -136,6 +136,119 @@ class OrderController extends FController
     Yii::app()->session->remove('paymentUrl');
 
     $this->breadcrumbs = ['Заказ оформлен'];
+    
+    // Генерация текстового письма
+    //
+    
+    $connection = Yii::app()->db;
+
+    $sql = "SELECT `value` FROM `settings` WHERE `id` = 1";
+    $dataReader = $connection->createCommand($sql)->query();
+    $rows = $dataReader->readAll();    
+    
+    $email_to = $rows[0]['value'];
+    
+    $sql = "SELECT * FROM `order` WHERE `id` = " . $orderId;
+    $dataReader = $connection->createCommand($sql)->query();
+    $rows = $dataReader->readAll();
+    
+    $comment = '—';
+    
+    if ($rows[0]['comment'] != '') {
+        $comment = $rows[0]['comment'];
+    }
+    
+    $TXT = '';
+    $TXT .= "[ID]:$orderId\r\n
+[NAME]:" . $rows[0]['name'] . "\r\n
+[EMAIL]:" . $rows[0]['email'] . "\r\n
+[PHONE]:" . $rows[0]['phone'] . "\r\n
+[DATE]:" . date('YmdHis', time()) . "\r\n
+[CHANNEL]:Сайт\r\n
+[SOURCE]:Polov.ru\r\n
+[COMMENTS]:$comment";
+
+    $headers  = 'MIME-Version: 1.0' . "\r\n";
+    $headers .= 'Content-type: text/plain; charset=utf-8' . "\r\n";
+    $headers .= 'From: polov.ru <noreply@polov.ru>';
+    
+    //mail($email_to, 'Текстовая информация о заказе #' . $orderid, $TXT, $headers);
+    
+    // XLS
+    //
+    
+    $xls_products = array();
+    $sql = "SELECT * FROM `order_product` WHERE `order_id` = " . $orderId;
+    $dataReader = $connection->createCommand($sql)->query();
+    $rows = $dataReader->readAll();
+    
+    file_put_contents($_SERVER['DOCUMENT_ROOT'] . '/tmp_xls/xls.csv', 'Артикул;Номенклатура;Количество;Цена;Сумма' . "\n");
+    //file_put_contents($_SERVER['DOCUMENT_ROOT'] . '/tmp_xls/xls.csv', '');
+    
+    $i = 0;
+    
+    foreach ($rows as $key => $value) {
+        
+        $sql = 'SELECT `articul` FROM `product` WHERE `name` = "' . $value['name'] . '"';
+        $dataReader = $connection->createCommand($sql)->query();
+        $arows = $dataReader->readAll();  
+        
+        $articul = $arows[0]['articul'];
+        
+        $xls_products[$i]['articul'] = $articul;
+        
+        $asql = 'SELECT `articul` FROM `order_product_history` WHERE `order_product_id` = ' . $value['id'];
+
+        $adataReader = $connection->createCommand($asql)->query();
+        $aarows = $adataReader->readAll();
+        
+        $xls_products[$i]['articul'] = $aarows[0]['articul'];
+        
+        $xls_products[$i]['name'] = $value['name'];
+        $xls_products[$i]['count'] = $value['count'];
+        $xls_products[$i]['price'] = $value['price'];
+        $xls_products[$i]['sum'] = $value['sum'];
+        
+        file_put_contents($_SERVER['DOCUMENT_ROOT'] . '/tmp_xls/xls.csv', implode(';', $xls_products[$i]) . "\n", FILE_APPEND);
+        
+        $i++;
+    }
+
+    $dsql = "SELECT `delivery_price` FROM `order_delivery` WHERE `order_id` = " . $orderId;
+    $dataReader = $connection->createCommand($dsql)->query();
+    $drows = $dataReader->readAll();
+    
+    file_put_contents($_SERVER['DOCUMENT_ROOT'] . '/tmp_xls/xls.csv', '24;Услуга доставки;1;' . $drows[0]['delivery_price'] . ';' . $drows[0]['delivery_price'] . "\n", FILE_APPEND);
+    
+    file_get_contents('https://polov.ru/?t=anoi4ogg560');
+ 
+    $EOL = "\r\n";
+    $boundary     = "--".md5(uniqid(time()));
+    
+    $message = $TXT;
+
+    $subject= '=?utf-8?B?' . base64_encode($subject_text) . '?=';
+
+    $headers    = "MIME-Version: 1.0;$EOL";   
+    $headers   .= "Content-Type: multipart/mixed; boundary=\"$boundary\"$EOL";  
+    $headers   .= "From: polov.ru <noreply@polov.ru>\nReply-To: polov.ru <noreply@polov.ru>\n";  
+
+    $multipart  = "--$boundary$EOL";   
+    $multipart .= "Content-Type: text/plain; charset=utf-8$EOL";   
+    $multipart .= "Content-Transfer-Encoding: base64$EOL";   
+    $multipart .= $EOL; 
+    $multipart .= chunk_split(base64_encode($message));  
+    
+    $multipart .=  "$EOL--$boundary$EOL";   
+    $multipart .= "Content-Type: application/octet-stream; name=\"xls.xls\"$EOL";   
+    $multipart .= "Content-Transfer-Encoding: base64$EOL";   
+    $multipart .= "Content-Disposition: attachment; filename=\"xls.xls\"$EOL";   
+    $multipart .= $EOL;
+    $multipart .= chunk_split(base64_encode(file_get_contents($_SERVER['DOCUMENT_ROOT'] . '/tmp_xls/xls.xls')));      
+    
+    mail($email_to, 'XLS-информация о заказе #' . $orderId, $multipart, $headers);
+
+    //
 
     $this->render('third_step', array(
       'orderId' => $orderId,
@@ -144,17 +257,4 @@ class OrderController extends FController
       'paymentUrl' => $paymentUrl
     ));
   }
-
-  /**
-   * @throws CException
-   */
-  public function actionPaymentSuccess()
-  {
-    $paymentUrl = Yii::app()->session->get('paymentUrl');
-
-    $this->breadcrumbs = ['Заказ оплачен'];
-
-    $this->render('payment_success', array());
-  }
-
 }

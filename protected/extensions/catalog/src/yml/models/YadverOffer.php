@@ -64,9 +64,9 @@ class YadverOffer extends YmlOffer
     return $categoryName;
   }
   
-  public function getDescription(): ?string
+/*  public function getDescription(): ?string
   {
     return !empty($this->product->content) ? '<![CDATA['.strip_tags($this->product->content, '<p><ul><li><h2><h3><h4>').']]>' : null;
-  }
+  }*/
   
 }

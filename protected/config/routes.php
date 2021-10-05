@@ -69,6 +69,7 @@ return array(
   'orderFirstStep' => array('order/firstStep', 'pattern' => 'order_first_step'),
   'orderSecondStep' => array('order/secondStep', 'pattern' => 'order_second_step'),
   'orderThirdStep' => array('order/thirdStep', 'pattern' => 'order_third_step'),
+  'orderThirdStepPayment' => array('order/paymentSuccess', 'pattern' => 'order_payment_success'),
 
   // basket
   'basket' => array('basket/ajax', 'pattern' => 'basket/ajax'),

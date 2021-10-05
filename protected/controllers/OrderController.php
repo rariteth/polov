@@ -144,7 +144,7 @@ class OrderController extends FController
 
     $sql = "SELECT `value` FROM `settings` WHERE `id` = 1";
     $dataReader = $connection->createCommand($sql)->query();
-    $rows = $dataReader->readAll();    
+    $rows = $dataReader->readAll();
     
     $email_to = $rows[0]['value'];
     
@@ -191,7 +191,7 @@ class OrderController extends FController
         
         $sql = 'SELECT `articul` FROM `product` WHERE `name` = "' . $value['name'] . '"';
         $dataReader = $connection->createCommand($sql)->query();
-        $arows = $dataReader->readAll();  
+        $arows = $dataReader->readAll();
         
         $articul = $arows[0]['articul'];
         
@@ -229,22 +229,22 @@ class OrderController extends FController
 
     $subject= '=?utf-8?B?' . base64_encode($subject_text) . '?=';
 
-    $headers    = "MIME-Version: 1.0;$EOL";   
-    $headers   .= "Content-Type: multipart/mixed; boundary=\"$boundary\"$EOL";  
-    $headers   .= "From: polov.ru <noreply@polov.ru>\nReply-To: polov.ru <noreply@polov.ru>\n";  
+    $headers    = "MIME-Version: 1.0;$EOL";
+    $headers   .= "Content-Type: multipart/mixed; boundary=\"$boundary\"$EOL";
+    $headers   .= "From: polov.ru <noreply@polov.ru>\nReply-To: polov.ru <noreply@polov.ru>\n";
 
-    $multipart  = "--$boundary$EOL";   
-    $multipart .= "Content-Type: text/plain; charset=utf-8$EOL";   
-    $multipart .= "Content-Transfer-Encoding: base64$EOL";   
-    $multipart .= $EOL; 
-    $multipart .= chunk_split(base64_encode($message));  
-    
-    $multipart .=  "$EOL--$boundary$EOL";   
-    $multipart .= "Content-Type: application/octet-stream; name=\"xls.xls\"$EOL";   
-    $multipart .= "Content-Transfer-Encoding: base64$EOL";   
-    $multipart .= "Content-Disposition: attachment; filename=\"xls.xls\"$EOL";   
+    $multipart  = "--$boundary$EOL";
+    $multipart .= "Content-Type: text/plain; charset=utf-8$EOL";
+    $multipart .= "Content-Transfer-Encoding: base64$EOL";
     $multipart .= $EOL;
-    $multipart .= chunk_split(base64_encode(file_get_contents($_SERVER['DOCUMENT_ROOT'] . '/tmp_xls/xls.xls')));      
+    $multipart .= chunk_split(base64_encode($message));
+    
+    $multipart .=  "$EOL--$boundary$EOL";
+    $multipart .= "Content-Type: application/octet-stream; name=\"xls.xls\"$EOL";
+    $multipart .= "Content-Transfer-Encoding: base64$EOL";
+    $multipart .= "Content-Disposition: attachment; filename=\"xls.xls\"$EOL";
+    $multipart .= $EOL;
+    $multipart .= chunk_split(base64_encode(file_get_contents($_SERVER['DOCUMENT_ROOT'] . '/tmp_xls/xls.xls')));
     
     mail($email_to, 'XLS-информация о заказе #' . $orderId, $multipart, $headers);
 
@@ -256,5 +256,12 @@ class OrderController extends FController
       'username' => $order->getBuyer()->getName(),
       'paymentUrl' => $paymentUrl
     ));
+  }
+  
+  public function actionPaymentSuccess()
+  {
+    $this->breadcrumbs = ['Заказ оплачен'];
+    
+    $this->render('payment_success', array());
   }
 }

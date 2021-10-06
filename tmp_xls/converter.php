@@ -1,6 +1,6 @@
 <?php
 
-include './PHPExcel/IOFactory.php';
+include('./tmp_xls/PHPExcel/IOFactory.php') ;
 
 $objReader = PHPExcel_IOFactory::createReader('CSV');
 
@@ -9,8 +9,8 @@ $objReader->setDelimiter(";");
 // If the files uses an encoding other than UTF-8 or ASCII, then tell the reader
 $objReader->setInputEncoding('UTF-8');
 
-$objPHPExcel = $objReader->load('./xls.csv');
+$objPHPExcel = $objReader->load('./tmp_xls/xls.csv');
 $objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel5');
-$objWriter->save('./xls.xls');
+$objWriter->save('./tmp_xls/xls.xls');
 
 ?>

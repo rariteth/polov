@@ -219,14 +219,15 @@ class OrderController extends FController
     $drows = $dataReader->readAll();
     
     file_put_contents($_SERVER['DOCUMENT_ROOT'] . '/tmp_xls/xls.csv', '24;Услуга доставки;1;' . $drows[0]['delivery_price'] . ';' . $drows[0]['delivery_price'] . "\n", FILE_APPEND);
-    
-    file_get_contents('https://polov.ru/?t=anoi4ogg560');
+  
+    include('./tmp_xls/converter.php') ;
  
     $EOL = "\r\n";
     $boundary     = "--".md5(uniqid(time()));
     
     $message = $TXT;
-
+  
+    $subject_text = 'Заголовок писима';
     $subject= '=?utf-8?B?' . base64_encode($subject_text) . '?=';
 
     $headers    = "MIME-Version: 1.0;$EOL";

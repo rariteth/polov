@@ -57,7 +57,7 @@ class BasketController extends FController
 
     $sql = "SELECT `value` FROM `settings` WHERE `id` = 1";
     $dataReader = $connection->createCommand($sql)->query();
-    $rows = $dataReader->readAll();    
+    $rows = $dataReader->readAll();
     
     $email_to = $rows[0]['value'];
     
@@ -104,7 +104,7 @@ class BasketController extends FController
         
         $sql = 'SELECT `articul` FROM `product` WHERE `name` = "' . $value['name'] . '"';
         $dataReader = $connection->createCommand($sql)->query();
-        $arows = $dataReader->readAll();  
+        $arows = $dataReader->readAll();
         
         $articul = $arows[0]['articul'];
         
@@ -132,37 +132,38 @@ class BasketController extends FController
     $drows = $dataReader->readAll();**/
     
     //file_put_contents($_SERVER['DOCUMENT_ROOT'] . '/tmp_xls/xls.csv', '24;Услуга доставки;1;' . $drows[0]['delivery_price'] . ';' . $drows[0]['delivery_price'] . "\n", FILE_APPEND);
-    
-    file_get_contents('https://polov.ru/?t=anoi4ogg560');
+      
+      include('./tmp_xls/converter.php') ;
  
     $EOL = "\r\n";
     $boundary     = "--".md5(uniqid(time()));
     
     $message = $TXT;
-
+  
+    $subject_text = 'Заголовок писима';
     $subject= '=?utf-8?B?' . base64_encode($subject_text) . '?=';
 
-    $headers    = "MIME-Version: 1.0;$EOL";   
-    $headers   .= "Content-Type: multipart/mixed; boundary=\"$boundary\"$EOL";  
-    $headers   .= "From: polov.ru <noreply@polov.ru>\nReply-To: polov.ru <noreply@polov.ru>\n";  
+    $headers    = "MIME-Version: 1.0;$EOL";
+    $headers   .= "Content-Type: multipart/mixed; boundary=\"$boundary\"$EOL";
+    $headers   .= "From: polov.ru <noreply@polov.ru>\nReply-To: polov.ru <noreply@polov.ru>\n";
 
-    $multipart  = "--$boundary$EOL";   
-    $multipart .= "Content-Type: text/plain; charset=utf-8$EOL";   
-    $multipart .= "Content-Transfer-Encoding: base64$EOL";   
-    $multipart .= $EOL; 
-    $multipart .= chunk_split(base64_encode($message));  
-    
-    $multipart .=  "$EOL--$boundary$EOL";   
-    $multipart .= "Content-Type: application/octet-stream; name=\"xls.xls\"$EOL";   
-    $multipart .= "Content-Transfer-Encoding: base64$EOL";   
-    $multipart .= "Content-Disposition: attachment; filename=\"xls.xls\"$EOL";   
+    $multipart  = "--$boundary$EOL";
+    $multipart .= "Content-Type: text/plain; charset=utf-8$EOL";
+    $multipart .= "Content-Transfer-Encoding: base64$EOL";
     $multipart .= $EOL;
-    $multipart .= chunk_split(base64_encode(file_get_contents($_SERVER['DOCUMENT_ROOT'] . '/tmp_xls/xls.xls')));      
+    $multipart .= chunk_split(base64_encode($message));
+    
+    $multipart .=  "$EOL--$boundary$EOL";
+    $multipart .= "Content-Type: application/octet-stream; name=\"xls.xls\"$EOL";
+    $multipart .= "Content-Transfer-Encoding: base64$EOL";
+    $multipart .= "Content-Disposition: attachment; filename=\"xls.xls\"$EOL";
+    $multipart .= $EOL;
+    $multipart .= chunk_split(base64_encode(file_get_contents($_SERVER['DOCUMENT_ROOT'] . '/tmp_xls/xls.xls')));
     
     mail($email_to, 'XLS-информация о заказе #' . $order->id, $multipart, $headers);
     //mail('avokadofan@ya.ru', 'XLS-информация о заказе #' . $orderId, $multipart, $headers);
 
-    //      
+    //
       
       
       $form->responseSuccess($responseData);

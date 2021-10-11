@@ -21,7 +21,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php if(!$model->getIsNewRecord()) echo $form->contentRow($model, 'date', $model->date); ?>
 
-    <?php echo $form->textFieldRow($model, 'name'); ?>
+    <?php //echo $form->textFieldRow($model, 'name'); ?>
 
     <?php echo $form->textFieldRow($model, 'email'); ?>
     

@@ -35,6 +35,17 @@ import './modules/quiz.js';
 // });
 
 
+// Init whatsapp widget
+// --------------------
+(function() { 
+  var s = document.createElement("script"); 
+  s.type = "text/javascript"; 
+  s.async = true; 
+  s.src = "https://leadball.ru/whats/float.php?id=KSEfCdiWNloEsLCbfCaY"; 
+  var wKSEfCd = document.getElementsByTagName("script")[0]; 
+  wKSEfCd.parentNode.insertBefore(s, wKSEfCd); 
+})();
+
 // Init closable teaser
 // --------------------
 

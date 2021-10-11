@@ -98,6 +98,56 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
         <?php $this->renderPartial('one/_commerce', $_data_);?>
         <?php $this->renderPartial('one/_parameters', array('parameters' => $model->getParametersCardWithFilterLinks(), 'model' => $model))?>
       </div>
+      <div class="product-card__photos">
+        <span class="product-card__photos-title">Мы можем сфотографировать образец и выслать вам</span>
+        <a href="#product-card__photos-popup" class="product-card__photos-btn btn orange-bordered-btn js-overlay">Хочу фото образца</a>
+      </div>
+
+      <div class="popup product-card__photos-popup" id="product-card__photos-popup">
+        <div class="popup__inner">
+          <div class="popup__title">Фото образцов</div>
+          <div class="popup__subtitle">Куда отправить вам фото?<br>Введите E-mail или выберите один из мессенджеров</div>
+          <form action="">
+
+            <div class="form-row">
+              <div class="form-label">
+              <label for="photos_email" class="required">E-mail<span class="required">*</span></label>
+              </div>
+              <div class="form-field">
+                <input type="text" class="inp" placeholder="Ваш e-mail" id='photos_email'>
+                <div class="errorMessage" style="display:none"></div>
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <img src="/i/photos-popup-whatsapp.png" alt="" class="form-pic">
+              <div class="form-label">
+                <label for="photos_phone" class="required">Телефон<span class="required">*</span></label>
+              </div>
+              <div class="form-field">
+                <input class="inp" placehoder="Телефон" id="photos_phone" type="tel" maxlength="18">
+                <div class="errorMessage" style="display:none"></div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <img src="/i/photos-popup-telegram.png" alt="" class="form-pic">
+              <div class="form-label">
+                <label for="photos_phone" class="required">Телефон<span class="required">*</span></label>
+              </div>
+              <div class="form-field">
+                <input class="inp" placehoder="Телефон" id="photos_phone" type="tel" maxlength="18">
+                <div class="errorMessage" style="display:none"></div>
+              </div>
+            </div>
+
+            <div class="form-submit">
+              <button class="submit-button btn orange-btn" type="button">Отправить</button>
+            </div>
+
+          </form>
+        </div>
+      </div>
     </section>
 
     <section class="tabs tabs--default tabs--mobile-spoilers card-tabs js-tabs">

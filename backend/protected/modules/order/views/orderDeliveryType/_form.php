@@ -26,7 +26,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'position', array('class' => 'span1')); ?>
 
-    <?php echo RetailCrmHelper::getInstance()->fromElement($form, $model, Dictionaries::getInstance()->getDeliveryListByTemplate()); ?>
+    <?php //echo RetailCrmHelper::getInstance()->fromElement($form, $model, Dictionaries::getInstance()->getDeliveryListByTemplate()); ?>
 
     <?php echo $form->checkBoxRow($model, 'price_dependent_sum', [' v-model'=> "showDependentChecked"]); ?>
 

@@ -54,6 +54,7 @@
       //creditRussianStandard: 5, //Онлайн кредит "Русский Стандарт"
       //creditDirect: 7, //Онлайн кредит "Директ Кредит"
       eMany: 12, //Электронные деньги
+      QRCode: 14, //QRCode
       credit: 18, //Кредит
       tinkoff: 15 // Тинькофф Эквайринг
     };
@@ -110,7 +111,7 @@
             $('#OrderDelivery_address').attr('placeholder', 'Город доставки').val(cityAddress).trigger('change');
             $('#OrderDelivery_address_em_').text('Необходимо заполнить поле «Город доставки».');
             $('.js-delivery-city-block').show();
-            showPaymentElements([pay.bankCard, pay.bankTransfer]);
+            showPaymentElements([pay.bankCard, pay.bankTransfer, pay.QRCode]);
             lastSelectedDelivery = delivery.region;
             break;
 
@@ -123,7 +124,7 @@
             $('#OrderDelivery_address_em_').text('Необходимо заполнить поле «Адрес доставки».');
             //$('.js-delivery-calc-link').show();
             $('.js-delivery-city-block').show();
-            showPaymentElements([pay.cash, pay.bankCard, pay.bankTransfer]);
+            showPaymentElements([pay.cash, pay.bankCard, pay.bankTransfer, pay.QRCode]);
             lastSelectedDelivery = delivery.moscowRegion;
             break;
 
@@ -132,17 +133,17 @@
             $('#OrderDelivery_address').val('Москва, ').attr('placeholder', 'Адрес доставки').trigger('change');
             $('#OrderDelivery_address_em_').text('Необходимо заполнить поле «Адрес доставки».');
             $('.js-delivery-city-block').hide();
-            showPaymentElements([pay.cash, pay.bankCard, pay.bankTransfer]);
+            showPaymentElements([pay.cash, pay.bankCard, pay.bankTransfer, pay.QRCode]);
             lastSelectedDelivery = delivery.moscow;
             break;
 
           case delivery.self.toString():
-            showPaymentElements([pay.cash, pay.bankCard, pay.bankTransfer]);
+            showPaymentElements([pay.cash, pay.bankCard, pay.bankTransfer, pay.QRCode]);
             lastSelectedDelivery = delivery.self;
             break;
 
           case delivery.fast.toString():
-            //showPaymentElements([pay.cash, pay.bankCard, pay.bankCardOnReceipt, pay.bankTransfer, pay.eMany, pay.credit]);
+            //showPaymentElements([pay.cash, pay.bankCard, pay.bankCardOnReceipt, pay.bankTransfer, pay.eMany, pay.credit, pay.QRCode]);
             break;
 
           default:

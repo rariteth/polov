@@ -29,7 +29,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'position', array('class' => 'span1')); ?>
 
-    <?php echo RetailCrmHelper::getInstance()->fromElement($form, $model, Dictionaries::getInstance()->getPaymentListByTemplate()); ?>
+    <?php// echo RetailCrmHelper::getInstance()->fromElement($form, $model, Dictionaries::getInstance()->getPaymentListByTemplate()); ?>
 
     <?php echo $form->ckeditorRow($model, 'notice'); ?>
 

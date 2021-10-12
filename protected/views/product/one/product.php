@@ -105,6 +105,7 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
 
       <div class="popup product-card__photos-popup" id="product-card__photos-popup">
         <div class="popup__inner">
+          <button class="popup__close js-close-popup"></button>
           <div class="popup__title">Фото образцов</div>
           <?php echo $this->getSampleRequestForm()->render();?>
         </div>

@@ -32,6 +32,7 @@ class SampleRequest extends SActiveRecord
       array('phone_telegram, phone_whatsapp, email', 'orOneRequired'),
       array('name, phone_whatsapp, phone_telegram, email, url', 'length', 'max' => 255),
       array('email', 'email'),
+      array('name', 'required'),
     );
   }
   

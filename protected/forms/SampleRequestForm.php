@@ -2,6 +2,18 @@
 return array(
   'class' => '',
   'elements' => array(
+    'name' => array(
+      'type' => 'text',
+      'placeholder' => 'Ваше имя',
+      'layout' => '<div class="form-row">
+                    <div class="form-label">
+                    {label}
+                    </div>
+                    <div class="form-field">
+                      {input}{error}
+                    </div>
+                  </div>'
+    ),
     '<div class="popup__subtitle">Куда отправить вам фото?<br>Введите E-mail или выберите один из мессенджеров</div>',
     'email' => array(
       'type' => 'text',

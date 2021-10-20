@@ -24,7 +24,7 @@ Yii::app()->breadcrumbs->show();
     ),
   ];
 
-RetailCrmHelper::getInstance()->mergeGridColumn($columns, 2, Dictionaries::getInstance()->getPaymentListByTemplate());
+ //RetailCrmHelper::getInstance()->mergeGridColumn($columns, 2, Dictionaries::getInstance()->getPaymentListByTemplate());
 
   $this->widget('BGridView', array(
   'filter' => $model,

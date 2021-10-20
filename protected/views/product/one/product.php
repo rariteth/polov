@@ -98,6 +98,19 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
         <?php $this->renderPartial('one/_commerce', $_data_);?>
         <?php $this->renderPartial('one/_parameters', array('parameters' => $model->getParametersCardWithFilterLinks(), 'model' => $model))?>
       </div>
+      <div class="product-card__photos">
+        <span class="product-card__photos-title">Мы можем сфотографировать образец и выслать вам</span>
+        <a href="#product-card__photos-popup" class="product-card__photos-btn btn orange-bordered-btn js-overlay">Хочу фото образца</a>
+      </div>
+
+      <div class="popup product-card__photos-popup" id="product-card__photos-popup">
+        <div class="popup__inner">
+          <button class="popup__close js-close-popup"></button>
+          <div class="popup__title">Фото образцов</div>
+          <?php echo $this->getSampleRequestForm()->render();?>
+        </div>
+      </div>
+      
     </section>
 
     <section class="tabs tabs--default tabs--mobile-spoilers card-tabs js-tabs">

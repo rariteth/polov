@@ -36,6 +36,8 @@ class OrderPaymentType extends SActiveRecord
   const BANK_CARD_ON_RECEIPT = 8;
 
   const E_PAY = 12;
+  
+  const QR_CODE = 14;
 
   public function defaultScope()
   {

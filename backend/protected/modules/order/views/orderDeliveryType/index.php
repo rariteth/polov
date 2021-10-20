@@ -51,7 +51,7 @@ $columns = [
   ),
 ];
 
-RetailCrmHelper::getInstance()->mergeGridColumn($columns, 2, Dictionaries::getInstance()->getDeliveryListByTemplate());
+//RetailCrmHelper::getInstance()->mergeGridColumn($columns, 2, Dictionaries::getInstance()->getDeliveryListByTemplate());
 
 $this->widget('BGridView', array(
   'filter' => $model,

@@ -30,6 +30,6 @@ class BButtonQuestionColumn extends BButtonColumn
 
     parent::init();
 
-    $this->buttons['delete']['url'] = 'Yii::app()->controller->createUrl("menuCustomItem/delete", array("id" => $data->primaryKey))';
+    $this->buttons['delete']['url'] = 'Yii::app()->controller->createUrl("/quiz/quizQuestion/delete", array("id" => $data->primaryKey))';
   }
 }

@@ -37,12 +37,17 @@ $('.js-checkbox input').trigger('initCheckboxes');
 
 $BODY.on('change initRadio', '.js-radio input', function(event) {
   const $inp = $(event.target);
+  const $label = $inp.closest('.js-radio');
   const $group = $('[name="' + $inp.attr('name') + '"]');
   const $labels = $group.closest('.js-radio');
   const $selected_item = $labels.find('input').filter(':checked').closest('.js-radio');
 
   $labels.removeClass('is-checked');
   $selected_item.addClass('is-checked');
+
+  if ($inp.prop('disabled')) {
+    $label.addClass('is-disabled');
+  }
 });
 $('.js-radio input').trigger('initRadio');
 

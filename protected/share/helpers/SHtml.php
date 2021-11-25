@@ -128,6 +128,7 @@ class SHtml extends CHtml
     $id = 0;
     foreach($data as $value => $element)
     {
+      $itemOptions = [];
       $htmlOptions['id'] = $baseID.'_'.$id++;
       if( !is_object($element) )
       {
@@ -143,13 +144,20 @@ class SHtml extends CHtml
         $value = $element->{$attributeValue};
         $labelTitle = $element->{$attributeLabel};
         $label = static::label($labelTitle, $htmlOptions['id'], $labelOptions);
+        
+        if( method_exists($element, 'gethtmlOptions') ){
+          $itemOptions = $element->gethtmlOptions();
+        }
       }
 
       $checked = !strcmp($value, $select);
       $htmlOptions['value'] = $value;
       $options = Arr::cut($htmlOptions, 'options', []);
 
-      $option = static::radioButton($name, $checked, $htmlOptions);
+      $options = array_merge($htmlOptions, $itemOptions);
+      unset($options['hintTemplate']);
+      
+      $option = static::radioButton($name, $checked, $options);
       $beginLabel = static::openTag('label', $labelOptions);
       $endLabel = static::closeTag('label');
 

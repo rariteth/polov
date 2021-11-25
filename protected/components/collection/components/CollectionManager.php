@@ -75,9 +75,9 @@ abstract class CollectionManager
     return $this->sumManager->getItemSumWithoutDiscount($this->collection);
   }
 
-  public function getSumTotal()
+  public function getSumTotal($fromCach = false)
   {
-    return $this->sumManager->getSumTotal($this->collection);
+    return $this->sumManager->getSumTotal($this->collection, $fromCach);
   }
 
   public function getEconomy()

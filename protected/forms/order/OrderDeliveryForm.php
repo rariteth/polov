@@ -1,6 +1,6 @@
 <?php
 $deliveryTypeList = OrderDeliveryType::model()->findAll();
-(new site\filters\OrderDeliveryTypeFilter)->filter($deliveryTypeList);
+//(new site\filters\OrderDeliveryTypeFilter)->filter($deliveryTypeList);
 
 return array(
   'type' => 'form',

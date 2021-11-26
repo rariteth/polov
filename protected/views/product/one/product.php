@@ -94,7 +94,7 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
         </div>
         <?php ViewHelper::header($model->getHeader(), 'h1', array('class' => 'product-card__caption subcaption'))?>
         <?php Yii::app()->meta->registerVar('цена', $model->getPrice().' руб.');?>
-        <div class="product-card__article">Артикул: <?php echo $model->getArticul(); ?></div>
+        <div class="product-card__article">Артикул: <?php echo ($model->getSomeOffer() ? $model->getSomeOffer()->getArticul() : $model->getArticul()); ?></div>
         <?php $this->renderPartial('one/_commerce', $_data_);?>
         <?php $this->renderPartial('one/_parameters', array('parameters' => $model->getParametersCardWithFilterLinks(), 'model' => $model))?>
       </div>

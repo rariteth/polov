@@ -634,6 +634,22 @@
       font-weight: $bold;
     }
 
+    .green-item > a {
+      padding-left: 30px;
+      position: relative;
+
+      &:before {
+        content: '';
+        display: block;
+        width: 24px; height: 24px;
+        background: url(/i/green-icon.svg) no-repeat 50%;
+        background-size: cover;
+        position: absolute;
+        left: 0; top: 50%;
+        transform: translateY(-50%);
+      }
+    }
+
     .helper-item > a {
       padding-left: 23px;
       position: relative;

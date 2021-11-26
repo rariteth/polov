@@ -299,6 +299,25 @@
       text-transform: uppercase;
     }
 
+    .green-item > a {
+      position: relative;
+
+      &:before {
+        content: '';
+        display: block;
+        width: 24px; height: 24px;
+        background: url(/i/green-icon.svg) no-repeat 50%;
+        background-size: cover;
+        position: absolute;
+        left: 58%; top: 50%;
+        transform: translateY(-50%);
+
+        @media $small-mobile {
+          left: 140px;
+        }
+      }
+    }
+
     .helper-item a:after {
       content: '';
       display: inline-block;

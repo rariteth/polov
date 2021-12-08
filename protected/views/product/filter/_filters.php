@@ -21,10 +21,19 @@
       <?php if( $filter->showClearButton() ) { ?>
         <!--noindex-->
         <fieldset class="filter__group filter__group--reset">
-          <?php echo $filter->ui()->form()->renderClearFilterButton('Очистить фильтры<i class="icon"></i>', ['class' => 'filter__reset']); ?>
+          <?php echo $filter->ui()->form()->renderClearFilterButton('Очистить фильтры<i class="icon"></i>', ['class' => 'filter__reset js-collapse-filters']); ?>
         </fieldset>
         <!--/noindex-->
       <?php } ?>
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          $(document).on('click', '.js-collapse-filters', function() {
+            $(document).on('yiiListViewUpdated', function() {
+              $('.filter__group--collapsible.is-expanded').removeClass('is-expanded');
+            });
+          });
+        });
+      </script>
 
       <?php $counter = 1; ?>
       <?php foreach($filter->elements()->filter()->onlyMultipleItems()->getAll() as $element) { ?>

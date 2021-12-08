@@ -18,19 +18,26 @@
       <div class="wrapper">
    <?php } else {?>
     <div class="wrapper" id="ajax-header">
-  <?php }?>
+   <?php }?>
 
-    <?php $this->renderPartial('/_breadcrumbs');?>
+      <?php $this->renderPartial('/_breadcrumbs');?>
 
-    <?php if (isset($model->brag) && !empty($model->brag)) { ?>
-    <div class="attention-block">
-      <div class="attention-block--content">
-        <?php echo $model->brag; ?>
+      <?php if (isset($model->brag) && !empty($model->brag)) { ?>
+      <div class="attention-block">
+        <div class="attention-block--content">
+          <?php echo $model->brag; ?>
+        </div>
       </div>
-    </div>
-    <?php } ?>
-      <h1 class="catalogue-page__caption caption"><?php echo Yii::app()->meta->setHeader(trim($headerManager->createHeader()), true)?><?php if( $hint = trim($this->getHeaderHint()) ) {?><!--noindex--><i class="text-hint hint-anchor"><div class="text-hint__content hint-content"><div class="text-container"><?php echo $hint;?></div></div></i><!--/noindex--><?php }?></h1>
-  
+      <?php } ?>
+      <div class="catalogue-page__caption caption">
+        <h1 class="catalogue-page__caption caption"><?php echo Yii::app()->meta->setHeader(trim($headerManager->createHeader()), true)?></h1>
+        <?php if( $hint = trim($this->getHeaderHint()) ) {?>
+          <!--noindex-->
+          <i class="text-hint hint-anchor"><div class="text-hint__content hint-content"><div class="text-container"><?php echo $hint;?></div></div></i>
+          <!--/noindex-->
+        <?php }?>
+      </div>
+
     </div>
   <?php if( $topBanner ) {?>
     </div>

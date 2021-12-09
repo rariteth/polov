@@ -304,9 +304,9 @@ class Order implements \JsonSerializable
   /**
    * @return string
    */
-  public function getComment()
+  public function getComment($defauult = '')
   {
-    return $this->comment;
+    return !empty($this->comment) ? $this->comment : $defauult;
   }
 
   /**

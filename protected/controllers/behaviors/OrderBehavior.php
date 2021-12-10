@@ -20,6 +20,13 @@ class OrderBehavior extends CBehavior
     
     $repository = new argilla\order\repository\OrderRepository();
     $order = $repository->getOrderById($orderId);
+  
+    $commets[] = !empty($order->getComment()) ? $order->getComment() : null;
+    $commets[] = !empty(($payment = $this->getPaymentMethodFor1C($order->getPayment()))) ? "Оплата: {$payment}" : null;
+    $commets[] = !empty(($delivery = $this->getDeliveryMethodFor1C($order->getDelivery()))) ? "Доставка: {$delivery}" : null;
+    $commets[] = !empty(($address = $order->getDelivery()->getAddress())) ? "Адрес: {$address}" : null;
+  
+    array_filter($commets);
     
     $TXT = "[ID]:".$order->getId()."\r\n
 [NAME]:".$order->getBuyer()->getName()."\r\n
@@ -28,19 +35,12 @@ class OrderBehavior extends CBehavior
 [DATE]:".$order->createdAt->format('YmdHis')."\r\n
 [CHANNEL]:Сайт\r\n
 [SOURCE]:Polov.ru\r\n
+[COMMENTS]:".implode(', ', $commets)."\r\n
 [PAYMENT_METHOD]:".$this->getPaymentMethodFor1C($order->getPayment())."\r\n
 [CURRENCY]: RUB \r\n
 [ADDRESS]:".$order->getDelivery()->getAddress()."\r\n
 [DELIVERY_METHOD]:".$this->getDeliveryMethodFor1C($order->getDelivery())."\r\n";
     
-    $commets[] = !empty($order->getComment()) ? $order->getComment() : null;
-    $commets[] = !empty(($payment = $this->getPaymentMethodFor1C($order->getPayment()))) ? "Оплата: {$payment}" : null;
-    $commets[] = !empty(($delivery = $this->getDeliveryMethodFor1C($order->getDelivery()))) ? "Доставка: {$delivery}" : null;
-    $commets[] = !empty(($address = $order->getDelivery()->getAddress())) ? "Адрес: {$address}" : null;
-    
-    array_filter($commets);
-    
-    $TXT .= "\r\n[COMMENTS]:".implode(', ', $commets);
     
     file_put_contents($_SERVER['DOCUMENT_ROOT'].'/tmp_xls/xls.csv', 'Артикул;Номенклатура;Количество;Цена;Сумма'."\n");
     

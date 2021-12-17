@@ -103,10 +103,10 @@ class OrderBehavior extends CBehavior
   public function getDeliveryMethodFor1C(\argilla\order\entity\Delivery $delivery)
   {
     $data = [
-      1 => 'Самовывоз (с нашего склада)',
-      2 => 'Наша транспортная служба до клиента',
-      3 => 'Наша транспортная служба до клиента',
-      4 => 'Наша транспортная служба до перевозчика',
+      1 => 'Самовывоз',
+      2 => 'ДоКлиента',
+      3 => 'ДоКлиента',
+      4 => 'СиламиПеревозчикаПоАдресу',
     ];
     
     return isset($data[$delivery->getTypeId()]) ? $data[$delivery->getTypeId()] : null;

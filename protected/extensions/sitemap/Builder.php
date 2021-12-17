@@ -14,13 +14,13 @@ use samdark\sitemap\Sitemap;
 class Builder
 {
   private $baseUrl;
-
+  
   private $filePath;
-
+  
   private $indexPath;
-
+  
   private $dataProvider;
-
+  
   public function __construct(DataProvider $urlDataProvider, string $baseUrl, string $filePath, string $indexPath)
   {
     $this->dataProvider = $urlDataProvider;
@@ -28,21 +28,22 @@ class Builder
     $this->filePath = $filePath;
     $this->indexPath = $indexPath;
   }
-
+  
   public function exec()
   {
-    $sitemap = new Sitemap($this->filePath);
+    $sitemap = new SitemapGenerator($this->filePath);
     $index = new Index($this->indexPath);
-
+    
     foreach($this->dataProvider->getData() as $url)
-      $sitemap->addItem($url->location, $url->lastModified, $url->changeFrequency, $url->priority);
-
+      if( $url )
+        $sitemap->addItem($url->location, $url->lastModified, $url->changeFrequency, $url->priority);
+    
     $sitemap->write();
-
+    
     $sitemapFiles = $sitemap->getSitemapUrls($this->baseUrl);
     foreach($sitemapFiles as $sitemapFile)
       $index->addSitemap($sitemapFile);
-
+    
     $index->write();
   }
 }

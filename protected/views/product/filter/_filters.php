@@ -28,8 +28,9 @@
       <script>
         document.addEventListener('DOMContentLoaded', function() {
           $(document).on('click', '.js-collapse-filters', function() {
-            $(document).on('yiiListViewUpdated', function() {
+            $(document).on('yiiListViewUpdated.clearFilters', function() {
               $('.filter__group--collapsible.is-expanded').removeClass('is-expanded');
+              $(document).off('yiiListViewUpdated.clearFilters');
             });
           });
         });

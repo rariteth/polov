@@ -418,12 +418,10 @@ class DataProvider
     {
       if( $urlCheck == $maskEl['url_mask'] || ( strpos($maskEl['url_mask'], '#') !== false && @preg_match($maskEl['url_mask'], $urlCheck)) )
       {
-        if( !empty($maskEl['noindex']) ){
+        if( !empty($maskEl['noindex']) )
           return null;
-        }
-        else{
+        else
           return $url;
-        }
       }
     }
     

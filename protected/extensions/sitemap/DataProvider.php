@@ -388,23 +388,42 @@ class DataProvider
   
   private function filterExclusion($url)
   {
-    if( !$this->dataExclusion )
+    if( !$this->dataMetaMask )
     {
-      $this->dataExclusion = \Yii::app()->db->createCommand()
-        ->select('mask.url_mask')
+      $this->dataMetaMask['alwaysIndex'] = \Yii::app()->db->createCommand()
+        ->select('mask.url_mask, mask.noindex')
         ->from('{{seo_meta_mask}} as mask')
-        ->where('mask.visible = 1')
-        ->where('mask.noindex = 1')
+        ->where('mask.visible = 1 AND  mask.always_index = 1')
         ->order('mask.priority DESC, mask.url_mask DESC')
-        ->queryColumn();
+        ->queryAll();
+      
+      $this->dataMetaMask['other'] = \Yii::app()->db->createCommand()
+        ->select('mask.url_mask, mask.noindex')
+        ->from('{{seo_meta_mask}} as mask')
+        ->where('mask.visible = 1 AND mask.always_index = 0')
+        ->order('mask.priority DESC, mask.url_mask DESC')
+        ->queryAll();
     }
     
     $urlCheck = str_replace($this->urlManager->getBaseUrl(), '', $url);
-    foreach($this->dataExclusion as $maskEl)
+    
+    //порядок именно такой
+    //всегда индексируем
+    foreach($this->dataMetaMask['alwaysIndex'] as $maskEl)
+      if( $urlCheck == $maskEl['url_mask'] || ( strpos($maskEl['url_mask'], '#') !== false && @preg_match($maskEl['url_mask'], $urlCheck)) )
+        return $url;
+    
+    //остальные проверки
+    foreach($this->dataMetaMask['other'] as $maskEl)
     {
-      if( $urlCheck == $maskEl || @preg_match($maskEl, $urlCheck) )
+      if( $urlCheck == $maskEl['url_mask'] || ( strpos($maskEl['url_mask'], '#') !== false && @preg_match($maskEl['url_mask'], $urlCheck)) )
       {
-        return null;
+        if( !empty($maskEl['noindex']) ){
+          return null;
+        }
+        else{
+          return $url;
+        }
       }
     }
     

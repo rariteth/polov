@@ -153,7 +153,13 @@ class MenuBuilder extends BaseMenuBuilder
 
     $this->sortRecursive($catalogMenu);
     $mergeLineExtendData = $this->getMenu('catalog');
-    unset($mergeLineExtendData[0]);
+    
+    foreach($mergeLineExtendData as $key => $extMenu)
+      if($extMenu->getLabel() == 'Каталог')
+      {
+        unset($mergeLineExtendData[$key]);
+      }
+    
     return ViewHelper::mergeMenu($catalogMenu, $mergeLineExtendData);
   }
 

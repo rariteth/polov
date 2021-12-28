@@ -118,7 +118,15 @@ class FController extends CController
 
     return $model;
   }
-
+  
+  public function renderPartial($view,$data=null,$return=false,$processOutput=false,$addEvent=null)
+  {
+    if($addEvent)
+      $this->onBeforeRender(new CEvent($this, array('data' => $data, 'view' => $view)));
+    
+    return parent::renderPartial($view, $data, $return, $processOutput);
+  }
+  
   /**
    * @param string $view
    * @param null $data

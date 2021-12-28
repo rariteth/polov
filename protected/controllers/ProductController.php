@@ -540,7 +540,7 @@ class ProductController extends FController
     $this->setVarProxy($data);
     if( Yii::app()->request->isAjaxRequest )
     {
-      $this->renderPartial('content', $data);
+      $this->renderPartial('content', $data, false, false, true);
     }
     else
     {

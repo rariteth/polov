@@ -52,6 +52,9 @@ class DataProvider
     
     foreach($this->fetchCatalog() as $url)
       yield $url;
+  
+    foreach($this->fetchDopSEO() as $url)
+      yield $url;
   }
   
   /**
@@ -196,7 +199,7 @@ class DataProvider
           yield $this->url($route, null, Url::WEEKLY, 0.8);
         }
         
-        $key = $row['section_url'].'_'.$row['category_url'];
+/*        $key = $row['section_url'].'_'.$row['category_url'];
         if( !\in_array($key, $categories, true) )
         {
           $categories[] = $key;
@@ -205,10 +208,10 @@ class DataProvider
             'section' => $row['section_url'],
           ];
           yield $this->url($route, null, Url::WEEKLY, 0.8, "f/category_id-{$row['category_url']}/");
-        }
+        }*/
       }
       
-      if( !empty($row['collection_url']) )
+/*      if( !empty($row['collection_url']) )
       {
         $key = $row['section_url'].'_'.$row['category_url'].'_'.$row['collection_url'];
         if( !\in_array($key, $collections, true) )
@@ -220,8 +223,8 @@ class DataProvider
           ];
           yield $this->url($route, null, Url::WEEKLY, 0.8, "f/category_id-{$row['category_url']}/collection_id-{$row['collection_url']}/");
         }
-      }
-      
+      }*/
+/*
       foreach($paramsIds as $paramsId)
       {
         if( !empty($row['variant_id']) )
@@ -242,9 +245,9 @@ class DataProvider
             yield $this->url($route, null, Url::WEEKLY, 0.8, "f/{$paramAlias}-{$variantAlias}/");
           }
         }
-      }
+      }*/
       
-      foreach($paramsIds as $paramsId)
+/*      foreach($paramsIds as $paramsId)
       {
         if( !empty($row['variant_id']) )
         {
@@ -264,7 +267,8 @@ class DataProvider
             yield $this->url($route, null, Url::WEEKLY, 0.8, "f/category_id-{$row['category_url']}/{$paramAlias}-{$variantAlias}/");
           }
         }
-      }
+      }*/
+      
       if( !\in_array($row['product_url'], $products, true) )
       {
         $products[] = $row['product_url'];
@@ -276,6 +280,24 @@ class DataProvider
       }
     }
   }
+  
+  /**
+   * @return iterable
+   * @throws \CException
+   */
+  private function fetchDopSEO(): iterable
+  {
+    $metaMask = \Yii::app()->db->createCommand()
+      ->select('mask.url_mask')
+      ->from('{{seo_meta_mask}} as mask')
+      ->where('mask.visible = 1 AND (mask.noindex = 0 || mask.always_index = 1) AND mask.url_mask NOT like \'#%#\' AND mask.url_mask like \'%/f/%\' ')
+      ->order('mask.priority DESC, mask.url_mask DESC')
+      ->queryColumn();
+    
+    foreach($metaMask as $url)
+      yield $this->url([$url]);
+  }
+  
   
   /**
    * @return iterable
@@ -388,6 +410,9 @@ class DataProvider
   
   private function filterExclusion($url)
   {
+    //пока не   фильтруем #69036#note-27
+    return $url;
+    
     if( !$this->dataMetaMask )
     {
       $this->dataMetaMask['alwaysIndex'] = \Yii::app()->db->createCommand()

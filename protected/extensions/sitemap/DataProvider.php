@@ -166,7 +166,7 @@ class DataProvider
     
     foreach($assignmentsIterator as $row)
     {
-      if( !\in_array($row['partition_url'], $partitions, true) )
+      if( empty($row['partition_url']) &&  !in_array($row['partition_url'], $partitions, true) )
       {
         $partitions[] = $row['partition_url'];
         $route = [
@@ -176,7 +176,7 @@ class DataProvider
         yield $this->url($route, null, Url::WEEKLY, 0.8);
       }
       
-      if( !\in_array($row['section_url'], $sections, true) )
+      if( empty($row['section_url']) &&  !in_array($row['section_url'], $sections, true) )
       {
         $sections[] = $row['section_url'];
         $route = [
@@ -189,7 +189,7 @@ class DataProvider
       if( !empty($row['category_url']) )
       {
         $key = $row['category_url'];
-        if( !\in_array($key, $categories, true) )
+        if( !in_array($key, $categories, true) )
         {
           $categories[] = $key;
           $route = [
@@ -200,7 +200,7 @@ class DataProvider
         }
         
 /*        $key = $row['section_url'].'_'.$row['category_url'];
-        if( !\in_array($key, $categories, true) )
+        if( !in_array($key, $categories, true) )
         {
           $categories[] = $key;
           $route = [
@@ -214,7 +214,7 @@ class DataProvider
 /*      if( !empty($row['collection_url']) )
       {
         $key = $row['section_url'].'_'.$row['category_url'].'_'.$row['collection_url'];
-        if( !\in_array($key, $collections, true) )
+        if( !in_array($key, $collections, true) )
         {
           $collections[] = $key;
           $route = [
@@ -269,7 +269,7 @@ class DataProvider
         }
       }*/
       
-      if( !\in_array($row['product_url'], $products, true) )
+      if( empty($row['product_url']) &&  !in_array($row['product_url'], $products, true) )
       {
         $products[] = $row['product_url'];
         $route = [

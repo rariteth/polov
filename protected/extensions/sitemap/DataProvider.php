@@ -398,12 +398,15 @@ class DataProvider
       $location .= $filterStr;
     
     if( ($location = $this->filterExclusion($location)) )
+    {
+      $location = rtrim($location, '/') . '/';
       return new Url(
         $location,
         $lastModified ? $lastModified->format('U') : $this->getDefaultLastModified()->format('U'),
         $changeFrequency,
         $priority
       );
+    }
     else
       return null;
   }

@@ -309,8 +309,7 @@ class DataProvider
     
     if( $iterator === null )
     {
-      $conditions = 'product.visible = 1';
-      $conditions = 'assignment.visible = 1';
+      $conditions = 'product.visible = 1 AND assignment.visible = 1';
       $params = [];
       
       $find = \Yii::app()->db->createCommand()

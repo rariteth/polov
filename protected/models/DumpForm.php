@@ -57,4 +57,14 @@ class DumpForm extends SActiveRecord
     return ($product && $url) ? '<a href="'.$product->getUrl(true).'">'.$product->getHeader().'</a>' : ($product && !$url ? $product->getHeader() : '-');
   }
   
+  public function getBody1C()
+  {
+    $body = [];
+    $body[] = 'Товар: '.$this->getProductInfo(false);
+    $body[] = 'Необходимое количество: '.(!empty($this->count) ?  $this->count : 'не указано');
+    $body[] = 'Срок поставки: '.(!empty($this->delivery_date) ?  date('d.m.Y', strtotime($this->delivery_date)) : 'не указано');
+    
+    return implode("\r\n", $body);
+  }
+  
 }

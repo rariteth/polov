@@ -8,6 +8,13 @@
  */
 class DumpFormController extends FController
 {
+  public function behaviors()
+  {
+    return CMap::mergeArray(parent::behaviors(), array(
+      'FormBehavior' => array('class' => 'FormBehavior'),
+    ));
+  }
+  
   public function actionIndex()
   {
     $form = static::getFormDump();
@@ -20,6 +27,8 @@ class DumpFormController extends FController
     if( $form->save() )
     {
       $form->sendNotificationBackend();
+  
+      $this->createXlsFor1C($form->model, 'Запрос наличие');
       
       $responseData = new ResponseData();
       $responseData->hideElement($form->id);

@@ -38,6 +38,35 @@
     }
   }
 
+  .filter__group[data-index="142"] {
+    padding-top: 66px;
+    background: #fff4e9;
+    border: 3px solid #f2874b;
+    border-radius: 10px;
+    position: relative;
+
+    @media $not-small-handheld {
+      margin-top: -1px;
+      margin-left: -31px;
+      margin-right: -13px;
+      padding-left: 28px;
+      padding-right: 10px;
+    }
+
+    .filter__group-caption {
+      width: calc(100% - 40px);
+      position: absolute;
+      top: 0;
+      color: #f2874b;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .filter__group-body li + li {
+      margin-top: 1.35em;
+    }
+  }
+
   .filter__group--reset {
     padding-bottom: 32px;
 

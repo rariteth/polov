@@ -69,7 +69,6 @@
     */ ?>
     <div class="popup__content">
       <div class="wrapper">
-        <?php /*
         <form action="<?php echo $this->createUrl('search/index')?>" method="get" class="search-popup__form">
           <?php
             $this->widget('SearchWidget', array(
@@ -84,7 +83,6 @@
           <button type='reset' class="clear-btn"></button>
           <button class="btn" type="submit"></button>
         </form>
-        */ ?>
 
         <div class="search-popup__results" id="search-results"></div>
         <div class="search-popup__results" id="search-text-results"></div>

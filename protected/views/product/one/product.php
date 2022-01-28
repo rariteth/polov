@@ -32,7 +32,7 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
       <?php $this->renderPartial('gift/_gifts', ['dataProvider' => $giftsDataProvider])?>
 
       <div class="product-card__main">
-        <?php /*if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
+        <?php if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
           <div class="product-card__availability product-card__availability--not-avail only-small-handheld">
             Нет в наличии
             <?php $this->renderPartial('components/hint', ['hint' => $this->textBlock('hint-not-available')]);?>
@@ -40,17 +40,17 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
         <?php } else if ( $model->dump == ProductDump::AVAILABLE_ORDER ) { ?>
           <div class="product-card__availability product-card__availability--not-avail only-small-handheld">
             Под заказ
-            <?php //$this->renderPartial('components/hint', ['hint' => $this->renderPartial('/default/product/default_card_hint', null, true)]);?>
+            <?php $this->renderPartial('components/hint', ['hint' => $this->renderPartial('/default/product/default_card_hint', null, true)]);?>
           </div>
         <?php } else { ?>
           <div class="product-card__availability product-card__availability--avail only-small-handheld">
             В наличии
             <?php $this->renderPartial('components/hint', ['hint' => $this->textBlock('hint-available')]);?>
           </div>
-        <?php }*/?>
-          <a href="#product-card__availability-popup" class="product-card__availability-btn btn orange-bordered-btn js-overlay only-small-handheld">Узнать о наличии</a>
+        <?php }?>
+         <?php /* <a href="#product-card__availability-popup" class="product-card__availability-btn btn orange-bordered-btn js-overlay only-small-handheld">Узнать о наличии</a>*/?>
         <div class="product-card__main-header">
-          <?php /*if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
+          <?php if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
             <div class="product-card__availability product-card__availability--not-avail not-small-handheld">
               Нет в наличии
               <?php $this->renderPartial('components/hint', ['hint' => $this->textBlock('hint-not-available')]);?>
@@ -58,15 +58,15 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
           <?php } else if ( $model->dump == ProductDump::AVAILABLE_ORDER ) { ?>
             <div class="product-card__availability product-card__availability--not-avail not-small-handheld">
               Под заказ
-              <?php //$this->renderPartial('components/hint', ['hint' => $this->renderPartial('/default/product/default_card_hint', null, true)]);?>
+              <?php $this->renderPartial('components/hint', ['hint' => $this->renderPartial('/default/product/default_card_hint', null, true)]);?>
             </div>
           <?php } else { ?>
             <div class="product-card__availability product-card__availability--avail not-small-handheld">
               В наличии
               <?php $this->renderPartial('components/hint', ['hint' => $this->textBlock('hint-available')]);?>
             </div>
-          <?php }*/?>
-          <a href="#product-card__availability-popup" class="product-card__availability-btn btn orange-bordered-btn js-overlay not-small-handheld">Узнать о наличии</a>
+          <?php }?>
+          <?php /* <a href="#product-card__availability-popup" class="product-card__availability-btn btn orange-bordered-btn js-overlay not-small-handheld">Узнать о наличии</a>*/?>
           <div class="product-card__actions">
             <?php echo $this->favorite->ui->buttonAdd(
                 $model,

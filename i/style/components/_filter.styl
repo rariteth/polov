@@ -39,7 +39,7 @@
   }
 
   .filter__group[data-index="142"] {
-    padding-top: 66px;
+    padding-top: 72px;
     background: #fff4e9;
     border: 3px solid #f2874b;
     border-radius: 10px;
@@ -53,6 +53,10 @@
       padding-right: 10px;
     }
 
+    @media $small-handheld {
+      margin-top: 24px;
+    }
+
     .filter__group-caption {
       width: calc(100% - 40px);
       position: absolute;
@@ -60,6 +64,10 @@
       color: #f2874b;
       font-size: 2rem;
       font-weight: bold;
+
+      @media $small-handheld {
+        width: calc(100% - 28px);
+      }
     }
 
     .filter__group-body li + li {

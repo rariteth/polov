@@ -48,9 +48,11 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
             <?php $this->renderPartial('components/hint', ['hint' => $this->textBlock('hint-available')]);?>
           </div>
         <?php }?>
-         <?php /* <a href="#product-card__availability-popup" class="product-card__availability-btn btn orange-bordered-btn js-overlay only-small-handheld">Узнать о наличии</a>*/?>
+  
+        <?php echo $this->basket->ui->getDumpOrderUI()->button(['product_id' => $model->id], 'Узнать о наличии', ['class' => 'product-card__availability-btn btn orange-bordered-btn only-small-handheld'])?>
+        
         <div class="product-card__main-header">
-          <?php if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
+          <?php /* if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
             <div class="product-card__availability product-card__availability--not-avail not-small-handheld">
               Нет в наличии
               <?php $this->renderPartial('components/hint', ['hint' => $this->textBlock('hint-not-available')]);?>
@@ -65,8 +67,10 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
               В наличии
               <?php $this->renderPartial('components/hint', ['hint' => $this->textBlock('hint-available')]);?>
             </div>
-          <?php }?>
-          <?php /* <a href="#product-card__availability-popup" class="product-card__availability-btn btn orange-bordered-btn js-overlay not-small-handheld">Узнать о наличии</a>*/?>
+          <?php } */?>
+  
+          <?php echo $this->basket->ui->getDumpOrderUI()->button(['product_id' => $model->id], 'Узнать о наличии', ['class' => 'product-card__availability-btn btn orange-bordered-btn not-small-handheld'])?>
+          
           <div class="product-card__actions">
             <?php echo $this->favorite->ui->buttonAdd(
                 $model,
@@ -112,55 +116,6 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
           <?php echo $this->getSampleRequestForm()->render();?>
         </div>
       </div>
-
-      <div class="popup product-card__availability-popup" id="product-card__availability-popup">
-        <div class="popup__inner">
-          <button class="popup__close js-close-popup"></button>
-          <div class="popup__title">Узнать о наличии</div>
-          <form action="/" method="post">
-            <div class="form-row">
-              <div class="form-label">
-                <label for="availability_name" class="required">Имя <span class="required">*</span></label>
-              </div>
-              <div class="form-field">
-                <input placeholder="Ваше имя" class="inp" id="availability_name" type="text" />
-                <div class="errorMessage"></div>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-label">
-                <label for="availability_email">Необходимое количество</label>
-              </div>
-              <div class="form-field">
-                <input class="inp" type="number" id="availability_email" type="text" />
-                <div class="errorMessage"></div>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-label">
-                <label for="availability_date">Срок поставки</label>
-              </div>
-              <div class="form-field">
-                <input placeholder="Срок поставки" class="inp" id="availability_date" type="date" />
-                <div class="errorMessage"></div>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-label">
-                <label for="availability_phone">Контакт для связи</label>
-              </div>
-              <div class="form-field">
-                <input placeholder="Телефон" class="inp" id="availability_phone" type="tel" maxlength="18" />
-                <div class="errorMessage"></div>
-              </div>
-            </div>
-
-            <div class="form-submit"><input class="submit-button btn orange-btn" value="Отправить" id="yw0_submit" name="submit" type="submit" /></div>
-          </form>
-        </div>
-      </div>
-
-
       
     </section>
 

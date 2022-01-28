@@ -19,6 +19,8 @@ class BasketUI extends CollectionUI
   protected $classOnCreditButton = 'js-on-credit-button';
 
   private $fastOrder;
+  
+  private $dumpOrder;
 
   private $requestProduct;
 
@@ -82,7 +84,18 @@ class BasketUI extends CollectionUI
 
     return $this->fastOrder;
   }
-
+  
+  /**
+   * @return PopupUI
+   */
+  public function getDumpOrderUI()
+  {
+    if( is_null($this->dumpOrder) )
+      $this->dumpOrder = new PopupUI($this, 'dumpOrder', 'dump');
+    
+    return $this->dumpOrder;
+  }
+  
   /**
    * @return PopupUI
    */
@@ -101,6 +114,7 @@ class BasketUI extends CollectionUI
     parent::registerScripts();
 
     $this->getFastOrderUI()->registerScripts();
+    $this->getDumpOrderUI()->registerScripts();
     $this->getRequestUI()->registerScripts();
     $this->registerScriptButtonRepeatOrder();
     $this->registerScriptButtonOnCredit();

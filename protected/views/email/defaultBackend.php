@@ -34,12 +34,12 @@ if( $model instanceof CModel && $model->asa('imagesBehavior') )
   $modelFields['Фалы'] = implode('<br/>', $files);
 }
 
-if( !($sourceUrl = Yii::app()->request->getParam('sourceUrl')) )
+/*if( !($sourceUrl = Yii::app()->request->getParam('sourceUrl')) )
 {
   $sourceUrl = Yii::app()->request->hostInfo.Yii::app()->request->url;
 }
 
-$modelFields['Форма отправлена со страницы'] = CHtml::link($sourceUrl, $sourceUrl, ['target' => '_blank']);
+$modelFields['Форма отправлена со страницы'] = CHtml::link($sourceUrl, $sourceUrl, ['target' => '_blank']);*/
 ?>
 
 <?php if( !empty($modelFields) ) { ?>

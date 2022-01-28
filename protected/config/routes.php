@@ -59,6 +59,7 @@ return array(
   // forms
   'callback' => array('callback/index', 'pattern' => 'callback'),
   'response' => array('response/add', 'pattern' => 'add_response'),
+  'dumpForm' => array('dumpForm/index', 'pattern' => 'get_dump'),
   //'partner' => ['form/formPartner', 'pattern' => 'form-partner'],
   //'provider' => ['form/formProvider', 'pattern' => 'form-provider'],
 

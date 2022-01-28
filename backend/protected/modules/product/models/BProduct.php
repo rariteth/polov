@@ -458,4 +458,11 @@ class BProduct extends BActiveRecord
 
     return $clearedName;
   }
+  
+  public function getFrontendUrl()
+  {
+    $clearedName = $this->url;
+    
+    return "http://{$_SERVER['HTTP_HOST']}/p-{$this->url}/";
+  }
 }

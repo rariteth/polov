@@ -463,6 +463,6 @@ class BProduct extends BActiveRecord
   {
     $clearedName = $this->url;
     
-    return "http://{$_SERVER['HTTP_HOST']}/p-{$this->url}/";
+    return "https://{$_SERVER['HTTP_HOST']}/p-{$this->url}/";
   }
 }

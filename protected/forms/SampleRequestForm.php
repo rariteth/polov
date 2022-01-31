@@ -53,6 +53,9 @@ return array(
                     </div>
                   </div>'
     ),
+    'product_id' => array(
+      'type' => 'hidden',
+    ),
   ),
   'buttons' => array(
     'submit' => array(

@@ -55,7 +55,11 @@ class SampleRequestFormBehavior extends SBehavior
 
       if( $form->save() )
       {
+  
+        $this->owner->createXlsFor1C($form->model, 'Запросить фото образца');
+        
         $form->sendNotificationBackend();
+        
         $form->responseSuccess(
           $this->owner->textBlockRegister('Текст успешной отправки формы запроса фото образца', '<div class="m7">Данные успешно отправлены</div>', null)
         );

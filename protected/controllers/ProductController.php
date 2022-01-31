@@ -44,7 +44,8 @@ class ProductController extends FController
       'productGroupBehavior' => array('class' => 'backend.modules.product.modules.group.frontend.ProductGroupBehavior'),
       'assignmentContentBehavior' => array('class' => 'backend.modules.product.modules.assignmentContent.frontend.AssignmentContentBehavior'),
       //'assignmentContent' => 'ProductAssignmentContentBehavior',
-      'sampleRequestFormBehavior' => array('class' => 'SampleRequestFormBehavior')
+      'formBehavior' => array('class' => 'FormBehavior'),
+      'sampleRequestFormBehavior' => array('class' => 'SampleRequestFormBehavior'),
     ));
   }
   

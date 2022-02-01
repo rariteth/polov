@@ -104,7 +104,7 @@ class XmlCommand extends CConsoleCommand
    */
   public function actionYandexDbs()
   {
-    $xmlPath = __DIR__ . '/../../f/xml/yandex_dbs.xml';
+    $xmlPath = __DIR__ . '/../../f/xml/yandex_dbsn.xml';
     if(!file_exists(pathinfo($xmlPath, PATHINFO_DIRNAME)))
       CFileHelper::createDirectory(pathinfo($xmlPath, PATHINFO_DIRNAME), 0775, true);
     

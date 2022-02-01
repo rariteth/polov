@@ -104,13 +104,13 @@ class YmlOffer extends \CComponent
     return round(floatval($price));
   }
   
-  public function getOldprice(): ?float
+  public function getOldprice()
   {
     $price = $this->price;
     $oldPrice = !empty($this->offer->price_old) ? $this->offer->price_old : $this->product->price_old;
     $oldPrice = ($oldPrice > $price) && ($price / $oldPrice < 0.955) ? $oldPrice : null;
     
-    return round(floatval($oldPrice));
+    return !empty(($oldPrice = (round(floatval($oldPrice))))) ? $oldPrice :  null ;
   }
   
   public function getCurrencyId(): string
@@ -120,7 +120,7 @@ class YmlOffer extends \CComponent
   
   public function getsales_notes()
   {
-    return $this->product->xml_sales_notes;
+    return !empty($this->product->xml_sales_notes) ? $this->product->xml_sales_notes : null;
   }
   
   public function getcountry_of_origin()
@@ -128,7 +128,7 @@ class YmlOffer extends \CComponent
     if( empty($this->product->category) )
       return '';
     
-    return CountryValidator::getInstance()->validate($this->product->category->country) ? $this->product->category->country : '';
+    return CountryValidator::getInstance()->validate($this->product->category->country) ? $this->product->category->country : null;
   }
   
   public function getCategoryId(): int
@@ -201,8 +201,10 @@ class YmlOffer extends \CComponent
   public function getVendorCode(): ?string
   {
     $articul = $this->isOffer() ? $this->offer->articul : $this->product->articul;
+  
+    $articul = $articul ? $articul : $this->product->articul;
     
-    return $articul ? $articul : $this->product->articul;
+    return !empty($articul) ? $articul : null;
   }
   
   public function getDescription(): ?string

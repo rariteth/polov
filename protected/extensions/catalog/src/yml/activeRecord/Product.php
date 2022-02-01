@@ -116,4 +116,34 @@ class Product extends \CActiveRecord
   {
     return '{{product}}';
   }
+  
+  public function getParameters($paramIds = []): array
+  {
+    $data = [];
+  
+    $from = '{{product_param}} as param JOIN {{product_param_name}} as pn on(pn.id = param.param_id) LEFT JOIN {{product_param_variant}} as pv on(pv.id = param.variant_id)';
+  
+    $conditions = "param.product_id = {$this->id}";
+    
+    if( !empty($paramIds) )
+      $conditions .= ' AND param.param_id in('.implode(', ', $paramIds).')';
+  
+    $command = new \CDbCommand($this->getDbConnection());
+    $command->select('param.*, pn.name as pn_name, pv.name as pv_name');
+    $command->from($from);
+    $command->where($conditions);
+  
+    $data = [];
+    foreach($command->query() as $row)
+    {
+      if( empty($row['pn_name']) )
+        continue;
+    
+      $data[$row['pn_name']][$row['variant_id']] = (!empty($row['pv_name'])) ? $row['pv_name'] : $row['value'];
+      $data[$row['pn_name']][$row['variant_id']] = (!empty($row['pv_name'])) ? $row['pv_name'] : $row['value'];
+    }
+  
+    return $data;
+  }
+  
 }

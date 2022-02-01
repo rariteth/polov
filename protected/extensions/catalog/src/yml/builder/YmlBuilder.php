@@ -208,7 +208,7 @@ class YmlBuilder extends \CComponent
     fclose($resource);
   }
 
-  private function collectCategories(YmlOffer $ymlOffer, &$categories)
+  protected function collectCategories(YmlOffer $ymlOffer, &$categories)
   {
     if( !isset($categories[$ymlOffer->getPartitionId()]) ) {
       $categories[$ymlOffer->getPartitionId()] = [
@@ -236,7 +236,7 @@ class YmlBuilder extends \CComponent
 
   }
 
-  private function buildName()
+  protected function buildName()
   {
     if (!empty($this->shopOptions['name'])) {
       $this->xml->writeElement('name', $this->shopOptions['name']);
@@ -244,7 +244,7 @@ class YmlBuilder extends \CComponent
     return $this;
   }
   
-  private function buildCompany()
+  protected function buildCompany()
   {
     if (!empty($this->shopOptions['company'])) {
       $this->xml->writeElement('company', $this->shopOptions['company']);
@@ -252,7 +252,7 @@ class YmlBuilder extends \CComponent
     return $this;
   }
   
-  private function buildUrl()
+  protected function buildUrl()
   {
     if (($url = $this->shopOptions['url'] ?? $this->urlManager->baseUrl)) {
       $this->xml->writeElement('url', $url);
@@ -260,7 +260,7 @@ class YmlBuilder extends \CComponent
     return $this;
   }
   
-  private function buildDeliveryOptions()
+  protected function buildDeliveryOptions()
   {
     if (!empty($this->shopOptions['delivery-options']) && is_array($this->shopOptions['delivery-options'])) {
       $this->xml->startElement('delivery-options');
@@ -276,7 +276,7 @@ class YmlBuilder extends \CComponent
     return $this;
   }
   
-  private function buildCurrencies()
+  protected function buildCurrencies()
   {
     $this->xml->startElement('currencies');
       $this->xml->startElement('currency');

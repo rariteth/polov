@@ -9,10 +9,13 @@ use argilla\catalog\yml\builder\YadvertBuilder;
 use argilla\catalog\yml\builder\YadvertOfferBuilder;
 use argilla\catalog\yml\builder\YmlBuilder;
 use argilla\catalog\yml\builder\YmlCategoryBuilder;
+use argilla\catalog\yml\builder\YmlDbsBuilder;
+use argilla\catalog\yml\builder\YmlDbsOfferBuilder;
 use argilla\catalog\yml\builder\YmlOfferBuilder;
 use argilla\modules\gift\components\MarketPromo;
 use argilla\modules\googleXml\components\XmlRepository;
 use argilla\modules\yandexYml\components\YadvertRepository;
+use argilla\modules\yandexYml\components\YmlDbsRepository;
 use argilla\modules\yandexYml\components\YmlRepository;
 use argilla\modules\yandexYml\components\YmlSearchRepository;
 use CConsoleCommand;
@@ -76,7 +79,39 @@ class YmlCommand extends CConsoleCommand
     
     $builder->build();
   }
-
+  
+  public function actionYandexDbs($baseUrl = null)
+  {
+    \Utils::longLife(30);
+    
+    $baseUrl = $baseUrl ?? env('APP_BASE_URL');
+    
+    /** @var YmlBuilder $builder */
+    $builder = Yii::createComponent([
+      'class' => YmlDbsBuilder::class,
+      'fileName' => 'yandex_dbs.xml',
+      'shopOptions' => $this->getShopOptions(),
+      'urlManager' => $this->getUrlManager($baseUrl),
+    ]);
+    
+    $ymlRepository = new YmlDbsRepository();
+    
+    $builder->setRepository($ymlRepository);
+    
+    $builder->offerBuilder = Yii::createComponent([
+      'class' => YmlDbsOfferBuilder::class,
+      'xml' => $builder->xml,
+      'urlManager' => $builder->urlManager,
+    ]);
+    
+    $builder->categoryBuilder = Yii::createComponent([
+      'class' => YmlCategoryBuilder::class,
+      'xml' => $builder->xml,
+    ]);
+    
+    $builder->build();
+  }
+  
   public function actionYadvert($baseUrl = null)
   {
     \Utils::longLife(30);

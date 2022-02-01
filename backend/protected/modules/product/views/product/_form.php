@@ -84,6 +84,10 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
   <?php echo $form->textFieldRow($model, 'delivery_time'); ?>
 
   <?php echo $form->textFieldRow($model, 'xml_sales_notes'); ?>
+  
+  <?php echo $form->textFieldRow($model, 'weight'); ?>
+  
+  <?php echo $form->textFieldRow($model, 'dimensions'); ?>
 
   <?php //*************************************************** ?>
 

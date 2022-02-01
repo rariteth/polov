@@ -48,7 +48,7 @@ class BOffer extends BActiveRecord
   {
     return array(
       array('product_id, name', 'required'),
-      array('position, product_id, visible', 'numerical', 'integerOnly' => true),
+      array('position, product_id, visible, availability_count', 'numerical', 'integerOnly' => true),
       array('content, price, price_old, name_suffix, articul', 'safe'),
       array('dump', 'numerical', 'integerOnly' => true),
     );
@@ -69,7 +69,8 @@ class BOffer extends BActiveRecord
       'product_id' => 'ID продукта',
       'header' => 'Заголовок',
       'currencyName' => 'Валюта',
-      'price_raw' => 'Цена в валюте (без скидки)'
+      'price_raw' => 'Цена в валюте (без скидки)',
+      'availability_count' => 'В наличии (кол-во)',
     ]);
   }
 

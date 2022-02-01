@@ -57,6 +57,7 @@ $columns = array(
     'value' => 'Arr::get(BProductDump::listData(), $data->dump, "")',
     'filter' => BProductDump::listData()
   ),
+  array('name' => 'availability_count', 'class' => 'OnFlyEditField', 'filter' => false),
 );
 
 if( $model->asa('remainderBehavior') )

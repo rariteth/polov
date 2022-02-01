@@ -16,6 +16,9 @@ class Category
 
   /** @var string */
   public $name;
+  
+  /** @var string */
+  public $country;
 
   /** @var integer */
   public $position;

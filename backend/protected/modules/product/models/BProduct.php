@@ -138,7 +138,7 @@ class BProduct extends BActiveRecord
       array('url', 'unique'),
       array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, xml_advert, xml_google, sale, recommendable, free_delivery', 'numerical', 'integerOnly' => true),
       array('sync_id, url, name, articul, alt_name', 'length', 'max' => 255),
-      array('notice, content, video', 'safe'),
+      array('notice, content, video, weight, dimensions', 'safe'),
       array('price, price_old, currency_id', 'numerical'),
 
       array('price_old', 'filter', 'filter' => function ($value) {
@@ -276,7 +276,9 @@ class BProduct extends BActiveRecord
       'currency_id' => 'Валюта',
       'expense_on_unit' => 'Расход на единицу',
       'price_raw' => 'Цена в валюте (без скидки)',
-      'visible' => 'Видимость'
+      'visible' => 'Видимость',
+      'weight' => 'Вес с упаковкой (кг.)',
+      'dimensions' => 'Габариты с упаковкой <br/>(дл./шир./выс.) (см.)',
     ));
   }
 

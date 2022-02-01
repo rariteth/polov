@@ -42,8 +42,16 @@ class Product
 
   /** @var integer */
   public $dump;
-
-
+  
+  /** @var float */
+  public $weight;
+  
+  /** @var string */
+  public $dimensions;
+  
+  /** @var integer */
+  public $count;
+  
   /** @var Price */
   public $price;
 
@@ -58,6 +66,10 @@ class Product
 
   /** @var Recommend[] */
   public $recommends = [];
+  
+  public $params = [];
+  
+  public $value_in_pack = 1;
 
   public function getFullName()
   {

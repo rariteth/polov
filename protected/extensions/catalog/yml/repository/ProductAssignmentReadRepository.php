@@ -45,13 +45,14 @@ class ProductAssignmentReadRepository
         'partition.position as partition_position',
         'partition.url as partition_url',
         'partition.name as partition_name',
-        'partition.market_category as partition_market_category',
+        //'partition.market_category as partition_market_category',
         'partition.visible as partition_visible',
 
         'category.id as category_id',
         'category.position as category_position',
         'category.url as category_url',
         'category.name as category_name',
+        'category.country as category_country',
         'category.visible as category_visible',
 
         'collection.id as collection_id',
@@ -69,7 +70,7 @@ class ProductAssignmentReadRepository
         'id' => (int) $row['partition_id'],
         'url' => $row['partition_url'],
         'name' => $row['partition_name'],
-        'marketCategory' => $row['partition_market_category'],
+        //'marketCategory' => $row['partition_market_category'],
         'position' => (int) $row['partition_position'],
         'visible' => (bool) $row['partition_visible'],
       ]);
@@ -79,6 +80,7 @@ class ProductAssignmentReadRepository
         'position' => (int) $row['category_position'],
         'url' => $row['category_url'],
         'name' => $row['category_name'],
+        'country' => $row['category_country'],
         'visible' => (bool) $row['category_visible'],
       ]);
 

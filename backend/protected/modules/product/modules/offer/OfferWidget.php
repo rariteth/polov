@@ -112,6 +112,13 @@ class OfferWidget extends CWidget
         'value' => 'Arr::get(BProductDump::listData(), $data->dump, "")'
       ),
       array(
+        'name' => 'availability_count',
+        'class' => 'OnFlyEditField',
+        'ajaxUrl' => Yii::app()->controller->createUrl('offer/offer/onflyedit'),
+        'header' => 'В наличии (кол-во)',
+        'htmlOptions' => array('class' => 'span1'),
+      ),
+      array(
         'name' => 'visible',
         'header' => 'Вид',
         'class' => 'JToggleColumn',

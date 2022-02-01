@@ -16,16 +16,16 @@ use Yii;
 class YandexXmlBuilder extends CComponent
 {
   /** @var CDbCriteria */
-  private $criteria;
+  protected $criteria;
 
   /** @var ProductReadRepository */
-  private $productRepository;
+  protected $productRepository;
 
   /** @var array */
-  private $categoriesTree = [];
+  protected $categoriesTree = [];
 
   /** @var CUrlManager */
-  private $urlManager;
+  protected $urlManager;
 
   /**
    * YandexXmlBuilder constructor.
@@ -86,9 +86,9 @@ class YandexXmlBuilder extends CComponent
     fwrite($file, $xml->outputMemory(true));
     fclose($file);
   }
-
-
-  private function writeOffers(string $filePath)
+  
+  
+  protected function writeOffers(string $filePath)
   {
     $handle = fopen($filePath, 'w+');
 
@@ -131,7 +131,7 @@ class YandexXmlBuilder extends CComponent
     fclose($handle);
   }
 
-  private function writeCategories(string $filePath)
+  protected function writeCategories(string $filePath)
   {
     $handle = fopen($filePath, 'w+');
 
@@ -152,8 +152,8 @@ class YandexXmlBuilder extends CComponent
     fwrite($handle, $xml->outputMemory(true));
     fclose($handle);
   }
-
-  private function insertCategory(Product $product)
+  
+  protected function insertCategory(Product $product)
   {
     if (!isset($this->categoriesTree[$product->getYmlCategoryId()])) {
       $this->categoriesTree[$product->getYmlCategoryId()] = [
@@ -163,8 +163,8 @@ class YandexXmlBuilder extends CComponent
       ];
     }
   }
-
-  private function yml(XMLWriter $xml, Product $product, CUrlManager $urlManager)
+  
+  protected function yml(XMLWriter $xml, Product $product, CUrlManager $urlManager)
   {
     return new YmlOfferBuilder($xml, $product, $urlManager);
   }

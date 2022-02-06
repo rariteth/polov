@@ -13,7 +13,7 @@ class FormBehavior extends CBehavior
    */
   public function createXlsFor1C($modelForm, $typeMail = '')
   {
-    if( !$modelTo = Settings::model()->findByPk(1) )
+    if( !$modelTo = Settings::model()->findByPk(2) )
       return;
     
     $TXT = [];

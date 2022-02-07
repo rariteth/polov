@@ -1,7 +1,6 @@
 <fieldset class="filter__group filter__group--collapsible js-spoiler is-expanded">
   <legend class="filter__group-caption js-toggle-spoiler">
     Раздел
-    <i class="filter__group-toggler"></i>
   </legend>
   <div class="filter__group-body js-spoiler-body">
     <ul class="">

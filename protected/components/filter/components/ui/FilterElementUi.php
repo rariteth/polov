@@ -22,7 +22,7 @@ class FilterElementUi
 
   private $localStorageKey = 'filter';
 
-  private $cssClassCollapsed = 'is-collapsed';
+  private $cssClassCollapsed = 'is-expanded';
 
   public function __construct(FilterElement $element)
   {
@@ -33,7 +33,7 @@ class FilterElementUi
   {
     $options = ['class' => $class];
 
-    if( !$this->element->isSelected() && $this->element->isCollapsed() )
+    if( $this->element->isSelected() || !$this->element->isCollapsed() )
     {
       $options = Arr::mergeElement($options, ['class' => $this->cssClassCollapsed], ' ');
     }
@@ -41,7 +41,8 @@ class FilterElementUi
     $collapseOptions = [
       'data-index' => $this->element->id,
       'data-default-show' => intval($this->element->isCollapsed()),
-      'data-storage-key' => $this->localStorageKey
+      'data-storage-key' => $this->localStorageKey,
+      'id' => 'filter-fieldset-id-'.$this->element->id
     ];
 
     $mergedOptions = array_merge($options, $collapseOptions);

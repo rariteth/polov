@@ -12,6 +12,12 @@
     <button class="filter-close-button js-toggle-mobile-filters">Закрыть</button>
     <div class="catalogue-page__filter">
 
+      <?php if (false) { ?>
+      <div class="filter__group">
+        <a class="catalogue-page__aside-helper-link" href="/quiz/">Онлайн-помощник</a>
+      </div>
+      <?php } ?>
+
       <?php if( !empty($_data_['filterMenu']) ) $this->renderPartial('_filter_menu', ['menu' => $_data_['filterMenu']]);?>
 
       <?php $form = $filter->ui()->form()?>

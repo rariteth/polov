@@ -81,6 +81,29 @@
     }
   }
 
+  .catalogue-page__aside-helper-link {
+    display: inline-block;
+    padding-left: 23px;
+    position: relative;
+    text-decoration: none;
+    margin-bottom: 2em;
+
+    @media $small-handheld {
+      margin-top: 1em;
+      margin-bottom: 1em;
+    }
+
+    &:before {
+      content: '';
+      display: block;
+      width: 18px; height: 18px;
+      background: url(/i/helper-icon.svg) no-repeat 50%;
+      position: absolute;
+      left: 0; top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+
   .catalogue-page__content {
     flex: 3.3;
   }

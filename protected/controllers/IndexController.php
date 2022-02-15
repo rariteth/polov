@@ -42,9 +42,9 @@ class IndexController extends FController
     $showcase = new Showcase($criteria);
     $discountCriteria = new CDbCriteria();
     $discountCriteria->condition = "t.price_old > 0 AND t.price_old > t.price";
-    $showcase->createTabByCondition('Новинки', 't.novelty', 1);
     $showcase->createTabByCondition('Лидеры продаж', 't.spec', 1);
     $showcase->createTabByCriteria('Товары со скидкой', $discountCriteria);
+    $showcase->createTabByCondition('Новинки', 't.novelty', 1);
 
     /** @var ShowcaseTab[] $showcase */
     if($showcase['Новинки'])

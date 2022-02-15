@@ -32,44 +32,9 @@
 </section>
 <?php }?>
 
-<?php $this->renderPartial('_rotator_solutions', ['bannerList' => $bannerSolutionsList])?>
-
-<?php if($services = $this->textBlock('main-services') ) {?>
-  <section class="services-section">
-  <div class="wrapper">
-    <div class="services-section__caption caption">Наши услуги</div>
-    <?php echo $services;?>
-  </div>
-</section>
-<?php }?>
-
 <?php if($this->beginCache('index/showcase', array('duration' => 300))) { ?>
   <?php $this->renderPartial('_showcase', array('showcase' => $this->getShowCase())); ?>
 <?php $this->endCache(); } ?>
-
-<?php if( $aboutCompany = $this->textBlockRegister('Текст О компании на главной') ) {?>
-  <section class="about-company">
-    <div class="wrapper">
-      <?php echo $aboutCompany?>
-    </div>
-  </section>
-<?php }?>
-
-<?php if( $reviewList ) {?>
-  <section class="reviews-section">
-    <div class="wrapper">
-      <div class="reviews-section__header">
-        <div class="caption">Отзывы о нас</div>
-        <a class="reviews-section__more-link" href="<?php echo $this->createUrl('review/index')?>">Смотреть все <i class="icon"></i></a>
-      </div>
-      <div class="reviews-list reviews-list--handheld-scroll<?php if( !isset($_GET['speed_test']) ) { ?> js-mobile-reviews-slider<?php } ?>">
-        <?php foreach($reviewList as $review) {?>
-          <?php $this->renderPartial('review/_view', ['data' => $review]);?>
-        <?php }?>
-      </div>
-    </div>
-  </section>
-<?php }?>
 
 <?php if( $publicationGroupList->isNotEmpty() ) {?>
   <section class="news-section">
@@ -99,6 +64,41 @@
           <?php }?>
         </div>
 
+      </div>
+    </div>
+  </section>
+<?php }?>
+
+<?php if( $aboutCompany = $this->textBlockRegister('Текст О компании на главной') ) {?>
+  <section class="about-company">
+    <div class="wrapper">
+      <?php echo $aboutCompany?>
+    </div>
+  </section>
+<?php }?>
+
+<?php $this->renderPartial('_rotator_solutions', ['bannerList' => $bannerSolutionsList])?>
+
+<?php if($services = $this->textBlock('main-services') ) {?>
+  <section class="services-section">
+  <div class="wrapper">
+    <div class="services-section__caption caption">Наши услуги</div>
+    <?php echo $services;?>
+  </div>
+</section>
+<?php }?>
+
+<?php if( $reviewList ) {?>
+  <section class="reviews-section">
+    <div class="wrapper">
+      <div class="reviews-section__header">
+        <div class="caption">Отзывы о нас</div>
+        <a class="reviews-section__more-link" href="<?php echo $this->createUrl('review/index')?>">Смотреть все <i class="icon"></i></a>
+      </div>
+      <div class="reviews-list reviews-list--handheld-scroll<?php if( !isset($_GET['speed_test']) ) { ?> js-mobile-reviews-slider<?php } ?>">
+        <?php foreach($reviewList as $review) {?>
+          <?php $this->renderPartial('review/_view', ['data' => $review]);?>
+        <?php }?>
       </div>
     </div>
   </section>

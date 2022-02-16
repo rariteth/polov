@@ -12,7 +12,7 @@
     <button class="filter-close-button js-toggle-mobile-filters">Закрыть</button>
     <div class="catalogue-page__filter">
 
-      <?php if (false) { ?>
+      <?php if (!empty($linckOnlineHelper)) { ?>
       <div class="filter__group">
         <a class="catalogue-page__aside-helper-link" href="/quiz/">Онлайн-помощник</a>
       </div>

@@ -17,6 +17,8 @@ Yii::import('frontend.share.components.SActiveRecord');
  */
 class ProductPartition extends SActiveRecord
 {
+  const FLOOR_ID = 1;
+  
   public function behaviors()
   {
     return array(

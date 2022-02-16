@@ -105,7 +105,8 @@ class ProductController extends FController
     $criteria->compare('a.partition_id', $partitionModel->id);
     
     $data = [
-      'filterMenu' => Arr::get($this->getMenuBuilder()->getCatalogMenu()[$partitionModel->id], 'items', [])
+      'filterMenu' => Arr::get($this->getMenuBuilder()->getCatalogMenu()[$partitionModel->id], 'items', []),
+      'linckOnlineHelper' => $partitionModel->id == ProductPartition::FLOOR_ID,
     ];
     $this->renderPage([$partitionModel], $criteria, $data, $filter);
   }
@@ -131,10 +132,14 @@ class ProductController extends FController
     );
     
     //Yii::app()->filter->changeStorageType('session');
+  
+    $data = [
+      'linckOnlineHelper' => $sectionModel->partition->id == ProductPartition::FLOOR_ID,
+    ];
     
     $criteria = new CDbCriteria();
     $criteria->compare('a.section_id', $sectionModel->id);
-    $this->renderPage([$sectionModel], $criteria, [], $filter);
+    $this->renderPage([$sectionModel], $criteria, $data, $filter);
   }
   
   public function actionType($type)

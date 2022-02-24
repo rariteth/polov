@@ -8,38 +8,40 @@
 class AssignmentTreeWidget extends CWidget
 {
   public $data;
-
+  
   public function init()
   {
-
+  
   }
-
+  
   public function run()
   {
     $this->renderHtml();
     $this->registerScripts();
   }
-
+  
   protected function renderHtml()
   {
-    $html = CHtml::openTag('div', ['class' => 'checkboxes-tree']);
+    $html = CHtml::tag('h4', [], 'Раздел&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[раздел по умолчанию]');
+    $html .= CHtml::openTag('div', ['class' => 'checkboxes-tree']);
     $html .= $this->renderNodeList($this->data);
     $html .= CHtml::closeTag('div');
-
+    
     echo $html;
   }
-
+  
   protected function renderNodeList($data)
   {
     $html = '';
-
+    
     foreach($data as $item)
     {
       $html .= $this->renderNode($item);
     }
+    
     return $html;
   }
-
+  
   protected function renderNode($item)
   {
     $html = CHtml::openTag('div', ['class' => 'spoiler']);
@@ -56,29 +58,34 @@ class AssignmentTreeWidget extends CWidget
       $html .= $this->renderElement($item);
     }
     $html .= CHtml::closeTag('div');
-
+    
     return $html;
   }
-
+  
   protected function renderElement($item)
   {
     $html = CHtml::openTag('div');
     $html .= CHtml::label(
       CHtml::checkBox($item['name'],
-      !empty($item['selected']), ['value' => $item['id']])
+        !empty($item['selected']), ['value' => $item['id']])
       .' '
       .$item['text'],
       null);
-
+    
+    $html .= '&nbsp;&nbsp;&nbsp;';
+    $html .= CHtml::tag('span', [], CHtml::radioButton($item['nameDefault'], !empty($item['selectedDefault']), ['value' => $item['name']]));
+    
+    
     $html .= CHtml::closeTag('div');
+    
     return $html;
   }
-
+  
   protected function getJsonData()
   {
     return json_encode($this->data);
   }
-
+  
   protected function registerScripts()
   {
     Yii::app()->clientScript->registerScript($this->getId().'#Scritp', "

@@ -70,7 +70,7 @@ class DaoAssignment extends AbstractDao
   {
     $table = $this->builder->getSchema()->getTable(self::PRODUCT_ASSIGNMENT_TABLE);
     $columns = $table->columns;
-    unset($columns['id'], $columns['product_id'],$columns['visible']);
+    unset($columns['id'], $columns['product_id'],$columns['visible'],$columns['default_select']);
 
     array_keys($table->columns);
     $structureTables = array_map(function ($value){

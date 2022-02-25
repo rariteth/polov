@@ -60,7 +60,8 @@
         "id",
         "visible",
         "type_id",
-        "product_id"
+        "product_id",
+        "default_select"
       ],
       "fields_options": {
         "partition_id" : {

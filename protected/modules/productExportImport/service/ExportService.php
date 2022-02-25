@@ -185,6 +185,7 @@ class ExportService extends AbstractService
     $criteria = new CDbCriteria();
     $criteria->select = array_merge(['product_id'], $filedList);
     $criteria->addInCondition('product_id', $productIdList);
+    $criteria->compare('default_select', 1);
 
     $assignmentsData = $daoStructure->getAssignmentsRaw($criteria);
 

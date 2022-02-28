@@ -47,8 +47,9 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php //*************************************************** ?>
 
-  <?php echo $form->dependedInputsChainRow($model, ['partition_id', 'section_id']); ?>
+  <?php echo $form->treeAssignmentsRow($model, ['partition_id', 'section_id']); ?>
 
+  <?php //echo $form->treeAssignmentsRow($model, ['section_id']); ?>
 
   <?php echo $form->dependedInputsChainRow($model, ['category_id', 'collection_id']); ?>
 

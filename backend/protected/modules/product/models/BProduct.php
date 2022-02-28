@@ -209,11 +209,11 @@ class BProduct extends BActiveRecord
       'assignment' => array(self::HAS_MANY, 'BProductAssignment', 'product_id'),
       'associations' => array(self::HAS_MANY, 'BAssociation', 'src_id', 'on' => 'src="bproduct"'),
       'products' => array(self::HAS_MANY, 'BProduct', 'dst_id', 'on' => 'dst="product"', 'through' => 'associations'),
-      'partition' => array(self::HAS_ONE, 'BProductPartition', 'partition_id', 'through' => 'assignment'),
-      'section' => array(self::HAS_ONE, 'BProductSection', 'section_id', 'through' => 'assignment'),
+      'partition' => array(self::HAS_MANY, 'BProductPartition', 'partition_id', 'through' => 'assignment'),
+      'section' => array(self::HAS_MANY, 'BProductSection', 'section_id', 'through' => 'assignment'),
       'category' => array(self::HAS_ONE, 'BProductCategory', 'category_id', 'through' => 'assignment'),
       'collection' => array(self::HAS_ONE, 'BProductCollection', 'collection_id', 'through' => 'assignment'),
-      'type' => array(self::HAS_ONE, 'BProductType', 'type_id', 'through' => 'assignment'),
+      'type' => array(self::HAS_MANY, 'BProductType', 'type_id', 'through' => 'assignment'),
     );
   }
 

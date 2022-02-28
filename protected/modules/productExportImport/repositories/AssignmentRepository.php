@@ -46,7 +46,7 @@ class AssignmentRepository implements RepositoryInterface
 
   protected function getOldData($productIdList): array
   {
-    return $this->dao->getAssignmentsRawByAttributes(['product_id' => $productIdList]);
+    return $this->dao->getAssignmentsRawByAttributes(['product_id' => $productIdList, 'default_select' => 1]);
   }
 
   protected function mergeData($oldData, $dataList)
@@ -58,6 +58,7 @@ class AssignmentRepository implements RepositoryInterface
     {
       $productId = Arr::cut($dataList[$index], 'id');
       $dataList[$index]['product_id'] = $productId;
+      $dataList[$index]['default_select'] = 1;
 
       array_walk($dataList[$index], function (&$item) {
         if( empty($item) )

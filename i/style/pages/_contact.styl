@@ -242,6 +242,10 @@
 
     a {
       text-decoration: none;
+
+      &:hover {
+        color: $orange;
+      }
     }
 
     a:not([href^="tel:"]) {
@@ -297,10 +301,14 @@
       border-bottom: 1px dotted $gray;
 
       &:hover {
-        color: $orange;
-        border-bottom-color: $orange;
+        color: $black;
+        border-bottom-color: $black;
       }
     }
+  }
+
+  .contact-page__content-group p a:hover {
+    color: $black;
   }
 
   .contact-page__content-group + .contact-page__content-group {

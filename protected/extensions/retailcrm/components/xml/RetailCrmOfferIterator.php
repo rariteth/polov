@@ -355,6 +355,7 @@ class RetailCrmOfferIterator extends SqlIterator
   {
     $criteria = new CDbCriteria();
     $criteria->addInCondition('product.id', $this->keys);
+    $criteria->compare('a.default_select', 1);
     $criteria->select = 'a.id, product.id AS product_id';
 
     $this->assignmentsGroupByProduct = [];

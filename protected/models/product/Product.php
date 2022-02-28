@@ -99,7 +99,7 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
   public function relations()
   {
     return array(
-      'assignment' => array(self::HAS_ONE, 'ProductAssignment', 'product_id', 'alias' => 'a'),
+      'assignment' => array(self::HAS_ONE, 'ProductAssignment', 'product_id', 'alias' => 'a', 'condition' => 'a.default_select = 1'),
       'partition' => array(self::HAS_ONE, 'ProductPartition', array('partition_id' => 'id'), 'through' => 'assignment'),
       'section' => array(self::HAS_ONE, 'ProductSection', array('section_id' => 'id'), 'through' => 'assignment'),
       'type' => array(self::HAS_ONE, 'ProductType', array('type_id' => 'id'), 'through' => 'assignment'),

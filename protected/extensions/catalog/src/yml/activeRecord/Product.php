@@ -45,6 +45,7 @@ class Product extends \CActiveRecord
         self::HAS_ONE,
         Assignment::class,
         ['product_id' => 'id'],
+        'condition' => 'assignment.default_select = 1'
       ],
       'partition' => [
         self::HAS_ONE,

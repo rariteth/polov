@@ -35,6 +35,7 @@ class StructureTreeCreator
   {
     $criteria = new CDbCriteria();
     $criteria->addCondition('product.parent IS NULL OR product.parent=0');
+    $criteria->compare('a.default_select', 1);
     $criteria->mergeWith($this->criteria);
     
     return $this->daoAssignment->getVisibleAssignments($criteria);

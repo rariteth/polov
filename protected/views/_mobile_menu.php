@@ -8,13 +8,14 @@
     <button class="mobile-menu__close js-toggle-mobile-menu"></button>
   </div>
   <div class="mobile-menu__catalogue js-menu">
-    <?php $menu = ViewHelper::mergeMenu($this->getMenuBuilder()->getCatalogExtendedMenu());?>
+    <?php //$menu = ViewHelper::mergeMenu($this->getMenuBuilder()->getCatalogExtendedMenu());?>
+    <?php $menu = ViewHelper::mergeMenu($this->getMenuBuilder()->getCatalogMobileMenu());?>
     <ul>
       <?php foreach($menu as $item) {?>
         <?php  $url = (FMenu::isActiveItem($item)) ? null : CHtml::normalizeUrl($item['url']);?>
-        <?php if( empty($item['items']) ) {?>
+        <?php if( true || empty($item['items']) ) {?>
           <li class="<?php echo !empty($item['cssclass']) ? $item['cssclass'] : '';?>"><a <?php echo $url ? 'href="'.$url.'"' : '' ?> ><?php echo $item['label'];?></a></li>
-        <?php } else {?>
+        <?php /*} else {?>
           <li class="has-dropdown">
             <a  <?php echo $url ? 'href="'.$url.'"' : '' ?> ><?php echo $item['label'];?></a>
             <ul class="dropdown dropdown--first-level">
@@ -56,7 +57,7 @@
               <?php }?>
             </ul>
           </li>
-        <?php }?>
+        <?php */} ?>
       <?php }?>
     </ul>
   </div>

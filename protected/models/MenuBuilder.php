@@ -118,7 +118,26 @@ class MenuBuilder extends BaseMenuBuilder
 
     return $menu;
   }
-
+  
+  public function getCatalogMobileMenu()
+  {
+    $menu = $this->getMenu('catalog-mobil');
+    $mergeLineExtendData = $this->getMenu('catalog');
+  
+    foreach($mergeLineExtendData as $key => $extMenu)
+      if($extMenu->getLabel() == 'Каталог')
+      {
+        unset($mergeLineExtendData[$key]);
+      }
+  
+    $menu = ViewHelper::mergeMenu($menu, $mergeLineExtendData);
+    
+    $this->sortRecursive($menu);
+    
+    return $menu;
+  }
+  
+  
   public function getCatalogExtendedMenu()
   {
     $catalogMenu = $this->getCatalogMenu();

@@ -226,7 +226,10 @@ class BFrontendMenu extends BAbstractMenuEntry
     }
 
     $dataProvider = new CArrayDataProvider($data);
-    $dataProvider->getPagination()->pageSize = 30;
+    $pagination = new BPagination();
+    $pagination->pageSize = 500;
+    
+    $dataProvider->setPagination($pagination);
 
     return $dataProvider;
   }

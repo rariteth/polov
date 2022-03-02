@@ -217,7 +217,7 @@ class BFrontendMenu extends BAbstractMenuEntry
     foreach($this->entries as $entry)
     {
       $item = BFrontendMenuGridAdapter::convertFromMenuEntry($entry);
-      $data[] = new BFrontendMenuGridAdapter($item, true, $entry->position);
+      $data[] = new BFrontendMenuGridAdapter($item, true, $entry->position, $entry->css_class);
     }
 
     foreach($this->getAvailableEntries() as $entry)

@@ -70,7 +70,7 @@ class BMenuController extends BController
     }
   }
 
-  public function actionSetPosition()
+  public function actionSetAjaxField()
   {
     BFrontendMenu::loadExtraModels();
 

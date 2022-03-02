@@ -27,6 +27,8 @@ class BFrontendMenuGridAdapter extends CModel
    * @var int
    */
   public $position;
+  
+  public $css_class;
 
   /**
    * @param BFrontendMenuItem $i
@@ -46,12 +48,13 @@ class BFrontendMenuGridAdapter extends CModel
    * @param bool $active
    * @param null $position
    */
-  public function __construct(BAbstractMenuEntry $model, $active = false, $position = null)
+  public function __construct(BAbstractMenuEntry $model, $active = false, $position = null, $css_class = null)
   {
     $this->isCustom = $model instanceof BFrontendCustomMenuItem;
     $this->model = $model;
     $this->active = $active;
     $this->position = $position;
+    $this->css_class = $css_class;
   }
 
   /**
@@ -105,6 +108,7 @@ class BFrontendMenuGridAdapter extends CModel
       'position' => 'Позиция',
       'url' => 'Url',
       'type' => 'Тип',
+      'css_class' => 'css class',
       'active' => 'Вид',
     );
   }

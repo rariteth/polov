@@ -40,12 +40,19 @@ echo $form->renderRequire();
           array(
             'name' => 'position',
             'header' => 'Позиция',
-            'class' => 'BFrontendMenuGridPositionColumn',
+            'class' => 'BFrontendMenuGridOnFlyEdColumn',
             'gridId' => $gridId,
-            'action' => 'setPosition',
+            'action' => 'setAjaxField',
             'gridUpdate' => true
           ),
           array('name' => 'url', 'header' => 'Url'),
+          array(
+            'name' => 'css_class',
+            'header' => 'css class',
+            'class' => 'BFrontendMenuGridOnFlyEdColumn',
+            'gridId' => $gridId,
+            'action' => 'setAjaxField',
+          ),
           array('name' => 'type', 'header' => 'Тип', 'class' => 'BFrontendMenuGridTypeColumn'),
           array(
             'name' => 'active',

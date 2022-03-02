@@ -98,6 +98,7 @@ class AssignmentRepository implements RepositoryInterface
     
     foreach($dataList as $data)
     {
+      unset($data['id'], $data['visible']);
       $data['default_select'] = 0;
       $this->dao->deleteAssignmentsByAttributes($data);
     }

@@ -98,6 +98,18 @@
       font-weight: bold;
       font-size: 1.1em;
     }
+
+    .highlighted.colored a {
+      margin: 0 15px;
+      padding-left: 20px;
+      background: $sand;
+      border: 3px solid $orange;
+      border-radius: 10px;
+
+      @media $small-mobile {
+        display: inline-block;
+      }
+    }
   }
 
   .menu-is-opened .site-container:before {

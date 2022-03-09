@@ -42,6 +42,7 @@ class QuizForm extends SActiveRecord
       'name' => 'Имя',
       'phone' => 'Телефон',
       'email' => 'E-mail',
+      'result' => 'Результат опроса',
     ));
   }
 }

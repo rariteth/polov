@@ -49,7 +49,7 @@ class QuizForm extends SActiveRecord
   
   public function getMailResult()
   {
-    $result = nl2br(nl2br($this->result));
+    $result = nl2br($this->result);
   
     $result = preg_replace('#(.+)(:.+)#', '<b>$1</b>$2', $result);
     

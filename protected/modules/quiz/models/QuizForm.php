@@ -45,4 +45,15 @@ class QuizForm extends SActiveRecord
       'result' => 'Результат опроса',
     ));
   }
+  
+  
+  public function getMailResult()
+  {
+    $result = nl2br(nl2br($this->result));
+  
+    $result = preg_replace('#(.+)(:.+)#', '<b>$1</b>$2', $result);
+    
+    return $result;
+  }
+  
 }

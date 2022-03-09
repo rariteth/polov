@@ -18,8 +18,10 @@ if( isset($model) && $model instanceof CModel )
     {
       if( $model instanceof Request && $attribute == 'type' )
         $modelFields[$label] = Request::getTypes()[$model->$attribute];
+      elseif($model instanceof \argilla\modules\quiz\models\QuizForm && $attribute == 'result')
+        $modelFields[$label] = $model->getMailResult();
       else
-        $modelFields[$label] = nl2br($model->$attribute);
+        $modelFields[$label] = $model->$attribute;
     }
   }
 }

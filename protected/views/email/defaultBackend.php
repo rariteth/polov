@@ -19,7 +19,7 @@ if( isset($model) && $model instanceof CModel )
       if( $model instanceof Request && $attribute == 'type' )
         $modelFields[$label] = Request::getTypes()[$model->$attribute];
       else
-        $modelFields[$label] = $model->$attribute;
+        $modelFields[$label] = nl2br($model->$attribute);
     }
   }
 }

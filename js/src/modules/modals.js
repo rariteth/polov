@@ -5,7 +5,7 @@ const OVERLAY_LOADER_DEFAULTS = {
   fixedElements: '.js-fixed-element',
 };
 
-$DOCUMENT.on('click.overlay-open', '.js-overlay', function(e) {
+$DOCUMENT.on('click.overlay-open', '.js-overlay', function (e) {
   e.preventDefault();
 
   const $popup = $(this).attr('href');
@@ -16,7 +16,7 @@ $DOCUMENT.on('click.overlay-open', '.js-overlay', function(e) {
   });
 });
 
-$DOCUMENT.on('click.overlay-open', '.js-ajax-overlay, .js-ajax-page-form', function(e) {
+$DOCUMENT.on('click.overlay-open', '.js-ajax-overlay, .js-ajax-page-form', function (e) {
   e.preventDefault();
 
   const $self = $(this);
@@ -26,8 +26,8 @@ $DOCUMENT.on('click.overlay-open', '.js-ajax-overlay, .js-ajax-page-form', funct
 
   $.mouseLoader(true);
 
-  function  overlay($el){
-    if($el.hasClass('js-ajax-overlay')) {
+  function overlay($el) {
+    if ($el.hasClass('js-ajax-overlay')) {
       $.overlayLoader(true, {
         node: $node,
         ...OVERLAY_LOADER_DEFAULTS,
@@ -35,7 +35,7 @@ $DOCUMENT.on('click.overlay-open', '.js-ajax-overlay, .js-ajax-page-form', funct
     }
   }
 
-  if (replaceContainerId !== 'undefined' && ($('#'+replaceContainerId).html() == '' || $allUpdate == 1)) {
+  if (replaceContainerId !== 'undefined' && ($('#' + replaceContainerId).html() == '' || $allUpdate == 1)) {
     $.ajax({
       type: $self.data('type'),
       url: $self.data('ajax-url'),
@@ -50,7 +50,7 @@ $DOCUMENT.on('click.overlay-open', '.js-ajax-overlay, .js-ajax-page-form', funct
           $(window).trigger('ajaxPopupLoaded');
         }, 350);
       },
-      error(data) {},
+      error(data) { },
     });
   } else {
     overlay($self);
@@ -61,20 +61,20 @@ $DOCUMENT.on('click.overlay-open', '.js-ajax-overlay, .js-ajax-page-form', funct
 
 function _parseAjaxOverlayParams(str) {
 
-  if( str == undefined || str == '' )
+  if (str == undefined || str == '')
     return {};
 
-  if( typeof str === 'object' )
+  if (typeof str === 'object')
     return str;
 
   var jsonParams = JSON.parse(str);
-  if(jsonParams)
+  if (jsonParams)
     return jsonParams;
 
   const obj = {};
   const array = str.split('&');
 
-  array.forEach(function(value) {
+  array.forEach(function (value) {
     const _a = value.split('=');
     obj[_a[0]] = _a[1];
   });
@@ -89,7 +89,7 @@ $DOCUMENT.on('overlayLoaderShow', (e, $node) => {
 
 
 // Tooltips
-$(function() {
+$(function () {
   // $(document).tooltip({
   //   items: '.text-hint',
   //   position: { my: 'left top', at: 'left+30 top', collision: 'flipfit' },
@@ -100,7 +100,7 @@ $(function() {
   //   },
   // });
 
-  $(document).on('click', '.text-hint, .hint-anchor', function(e) {
+  $(document).on('click', '.text-hint, .hint-anchor', function (e) {
     e.stopPropagation();
 
     if (IS_TOUCH_DEVICE) {
@@ -113,7 +113,7 @@ $(function() {
   });
 
   if (IS_TOUCH_DEVICE) {
-    $(document).on('click', '.text-hint .hint-content, .hint-anchor .hint-content', function(e) {
+    $(document).on('click', '.text-hint .hint-content, .hint-anchor .hint-content', function (e) {
       e.stopPropagation();
     });
   }
@@ -122,7 +122,7 @@ $(function() {
     tippy.delegate('body', {
       target: '.text-hint, .hint-anchor',
       appendTo: () => document.body,
-      trigger: 'click',
+      trigger: 'mouseenter click',
       content: (reference) => {
         if ($(reference).find('.data-hint-content').length) {
           const $hintOrigin = $(reference).find('.data-hint-content');

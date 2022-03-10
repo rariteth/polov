@@ -10,7 +10,7 @@
       <?php echo $element->label?>
       <?php if( !empty($element->notice) ) {?>
         <!--noindex-->
-        <i class="text-hint hint-anchor">
+        <i class="text-hint hint-anchor" data-tooltip-on-click="">
           <div class="text-hint__content hint-content">
             <div class="text-container">
               <?php echo $element->notice?>
@@ -33,7 +33,7 @@
             ?>
             <?php if( $hint = $item->getHint() ) {?>
               <!--noindex-->
-              <i class="text-hint hint-anchor">
+              <i class="text-hint hint-anchor" data-tooltip-on-click="">
                 <div class="text-hint__content hint-content">
                   <div class="text-container">
                     <?php echo $hint?>

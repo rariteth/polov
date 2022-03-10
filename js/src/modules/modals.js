@@ -120,9 +120,51 @@ $(function () {
 
   if (!IS_TOUCH_DEVICE) {
     tippy.delegate('body', {
-      target: '.text-hint, .hint-anchor',
+      target: '.text-hint:not([data-tooltip-on-click]), .hint-anchor:not([data-tooltip-on-click])',
       appendTo: () => document.body,
-      trigger: 'mouseenter click',
+      trigger: 'mouseenter focus',
+      content: (reference) => {
+        if ($(reference).find('.data-hint-content').length) {
+          const $hintOrigin = $(reference).find('.data-hint-content');
+          return $hintOrigin.clone().append($hintOrigin.data('content')).html();
+        }
+
+        return $(reference).find('.text-hint__content').length ?
+          $(reference).find('.text-hint__content').clone().html() : $(reference).find('.hint-content').clone().html();
+      },
+      allowHTML: true,
+      interactive: true,
+      touch: false,
+      onTrigger(instance, event) {
+        event.stopPropagation();
+      },
+      onUntrigger(instance, event) {
+        event.stopPropagation();
+      },
+      popperOptions: {
+        strategy: 'fixed',
+        modifiers: [
+          {
+            name: 'flip',
+            options: {
+              fallbackPlacements: ['bottom', 'right'],
+            },
+          },
+          {
+            name: 'preventOverflow',
+            options: {
+              altAxis: true,
+              tether: false,
+            },
+          },
+        ],
+      },
+    });
+
+    tippy.delegate('body', {
+      target: '.text-hint[data-tooltip-on-click], .hint-anchor[data-tooltip-on-click]',
+      appendTo: () => document.body,
+      trigger: 'click',
       content: (reference) => {
         if ($(reference).find('.data-hint-content').length) {
           const $hintOrigin = $(reference).find('.data-hint-content');

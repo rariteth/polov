@@ -30,8 +30,8 @@
       var IS_MOBILE = navigator.userAgent.match(/(iPad)|(iPhone)|(iPod)|(android)|(webOS)/i) !== null;
       ymaps.ready(function() {
         var map = new ymaps.Map('moscow-map', {
-          center: $(window).width() > 480 ? [55.712431, 37.210293] : [55.642431, 37.295293],
-          zoom: $(window).width() > 1024 ? 11 : 10,
+          center: [55.714346 - (IS_MOBILE ? 0 : 0.001), 37.418990 - (IS_MOBILE ? 0 : 0.003)],
+          zoom: $(window).width() > 1024 ? 17 : 16,
           controls: ['zoomControl', 'typeSelector', 'geolocationControl', 'trafficControl', 'routeEditor']
         });
 
@@ -82,9 +82,19 @@
           $('.js-show-on-map[data-id="' + id + '"]').click(function() {
             // placemark.balloon.open();
             // $(window).scrollTo('.tabs-content', { duration: 200, offset: -$('.header').height() });
+            map.setCenter([placemark.geometry.getCoordinates()[0] * 1 - (IS_MOBILE ? 0 : 0.001), placemark.geometry.getCoordinates()[1] * 1 - (IS_MOBILE ? 0 : 0.003)]);
           });
 
           map.geoObjects.add(placemark);
+
+          var polyline = new ymaps.Polyline([
+              [55.713042, 37.420277], [55.713136, 37.420180], [55.712929, 37.419453], [55.713601, 37.418911], [55.713665, 37.419157]
+          ], null, {
+              strokeColor: '#f2874b',
+              strokeWidth: $(window).width() > 480 ? 5 : 2
+          });
+          map.geoObjects.add(polyline);
+
         });
       });
     </script>
@@ -188,7 +198,7 @@
           </div>
         </div>
       <?php }?>
-      
+
       <div class="contact-page__form">
         <div class="contact-page__form-caption">Поделитесь своим мнением о нашем магазине:</div>
         <?php echo $this->getContactForm()->render();?>

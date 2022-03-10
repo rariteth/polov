@@ -5,6 +5,12 @@
  * @var int $index
  * @var FListView $widget
  */
+
+$inPack = floatval($data->value_in_pack);
+$unitInPack = ViewHelper::unit($data->unit_in_pack);
+$unit = ViewHelper::unit($data->unit);
+$mainUnit = $unitInPack ? $unitInPack : $unit;
+
 ?>
 
 <div class="product">
@@ -36,6 +42,7 @@
       <?php echo implode(', ', $valueList);?>
     </div>
   <?php }?>
+  
   <div class="product__footer">
     <div class="product__price">
       <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
@@ -56,6 +63,15 @@
       \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION
     );?>
   </div>
+  
+  <?php if(  $unit != $mainUnit  && false  ) {?>
+    <div class="product__description">
+      Стоимость 1 <?php echo $unit;?> <?php echo PriceHelper::price($data->getPrice() * $inPack , ' руб.');?>
+      &nbsp;&nbsp;
+      В 1 <?php echo $unit;?> = <span> <?php echo $inPack?> <?php echo $mainUnit?></span>
+    </div>
+  <?php }?>
+  
   <div class="product__actions">
     <?php if( empty($widget->skin['isFavorite']) ) {?>
       <?php echo $this->favorite->ui->buttonAdd($data, '', array('class' => 'item item--favorite'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>

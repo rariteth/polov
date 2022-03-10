@@ -4,6 +4,11 @@
  * @var Product $data
  * @var int $index
  */
+
+$inPack = floatval($data->value_in_pack);
+$unitInPack = ViewHelper::unit($data->unit_in_pack);
+$unit = ViewHelper::unit($data->unit);
+$mainUnit = $unitInPack ? $unitInPack : $unit;
 ?>
 
 <div class="product">
@@ -60,5 +65,14 @@
       ),
       \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION
     );?>
+  
+    <?php if(  $unit != $mainUnit && false ) {?>
+      <div class="product__description">
+        Стоимость 1 <?php echo $unit;?> <?php echo PriceHelper::price($data->getPrice() * $inPack , ' руб.');?>
+        &nbsp;&nbsp;
+        В 1 <?php echo $unit;?> = <span> <?php echo $inPack?> <?php echo $mainUnit?></span>
+      </div>
+    <?php }?>
+    
   </div>
 </div>

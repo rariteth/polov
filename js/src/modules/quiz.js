@@ -23,10 +23,12 @@
         };
       },
       quizFindProduct() {
-        return this.currentQuestion == this.questionsCounter;
+        //return this.currentQuestion == this.questionsCounter;
+        return false;
       },
       isFormShow() {
-        return this.formShowFlag && !this.formSended
+        //return this.currentQuestion > this.questionsCounter;
+        return this.currentQuestion == this.questionsCounter;
       },
       showSpecialLabel() {
         if( this.quiz.questions[this.currentQuestion-1] === undefined)
@@ -49,10 +51,10 @@
 
             let textAnswer=[];
 
-            console.log(valueList);
+            //console.log(valueList);
 
             for(let value of valueList) {
-              console.log(value);
+              //console.log(value);
 
               let answer = self.findField(question.answers, 'id', value);
 
@@ -128,7 +130,7 @@
             $.mouseLoader(false);
           });
         }
-        else if( this.currentQuestion > this.questionsCounter) {
+        else if( vm.isFormShow ) {
           this.formShowFlag = true;
           this.showProducts = false;
           this.quizCompleted = true;

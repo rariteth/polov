@@ -12,10 +12,6 @@
 <div class="quiz-page">
   <div class="wrapper">
     <section class="quiz-widget" id="js-quiz-widget" >
-      <?php  /* debug info:
-      {{currentQuestion}} {{questionsCounter}}
-      {{isFormShow}}  -  isFormShow  |  {{showProducts}} -  showProducts |  {{quizCompleted}} -  quizCompleted
-      */?>
       <div class="quiz-widget__questions-container" v-show="!quizCompleted" v-bind:class="{ wide: showSpecialLabel }">
         <h1 class="quiz-page__caption subcaption" v-show="!showSpecialLabel"><?php echo $model->name;?></h1>
         <div class="quiz-page__caption subcaption" v-show="showSpecialLabel">
@@ -85,6 +81,7 @@
                   </div>
                 </div>
               </fieldset>
+              
             </form>
           </div>
           <div class="quiz-widget__footer">

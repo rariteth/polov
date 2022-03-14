@@ -97,10 +97,9 @@
         <div class="quiz-widget__results-form-container">
           <div class="subcaption">Вы&nbsp;прошли всё до&nbsp;конца</div>
           <div class="quiz-widget__results-text" v-show="!formSended" style="display: none">
-            <p>Не&nbsp;нашли ничего подходящего?</p>
             <p>
               Заполните форму!<br>
-              Мы&nbsp;перезвоним вам и&nbsp;сделаем более индивидуальную подборку.<br>
+              Мы&nbsp;перезвоним вам и&nbsp;сделаем индивидуальную подборку.<br>
               Рассчитаем полный бюджет проекта с&nbsp;учетом доставки.
             </p>
           </div>

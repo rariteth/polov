@@ -81,7 +81,7 @@
                   </div>
                 </div>
               </fieldset>
-              
+
             </form>
           </div>
           <div class="quiz-widget__footer">
@@ -95,12 +95,17 @@
       </div>
       <div class="quiz-widget__results" v-show="quizCompleted" style="display: none">
         <div class="quiz-widget__results-form-container">
+          <?php /*
           <div class="subcaption">Вы&nbsp;прошли всё до&nbsp;конца</div>
+          */ ?>
           <div class="quiz-widget__results-text" v-show="!formSended" style="display: none">
             <p>
-              Заполните форму!<br>
-              Мы&nbsp;перезвоним вам и&nbsp;сделаем индивидуальную подборку.<br>
-              Рассчитаем полный бюджет проекта с&nbsp;учетом доставки.
+              Мы&nbsp;уже формируем подборку дизайнов<br>
+              по&nbsp;заданным вами параметрам.
+            </p>
+            <p>
+              Заполните форму и&nbsp;мы&nbsp;свяжемся<br>
+              с&nbsp;вами в&nbsp;ближайшее время!
             </p>
           </div>
           <div v-show="!formSended" style="display: none">

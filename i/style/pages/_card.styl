@@ -134,12 +134,12 @@
       top: 0 !important;
       height: 100vh;
     }
-    
+
     .popup__title {
       font-weight: bold;
       font-size: 3.6rem;
       margin-bottom: 30px;
-      
+
       @media $small-mobile {
         font-size: 2.5rem;
       }
@@ -1247,7 +1247,7 @@
     @media $handheld {
       width: 100%;
       margin-bottom: 25px;
-      margin-right: 0; 
+      margin-right: 0;
     }
 
     @media $small-mobile {
@@ -1346,10 +1346,11 @@
     display: flex;
     align-items: center;
     margin-top: 0;
-    
 
-    &:last-child {
-      margin-top: 25px;
+    @media $not-small-mobile {
+      &:last-child {
+        margin-top: 25px;
+      }
     }
 
     @media $small-notebook-and-less {
@@ -1400,6 +1401,7 @@
   }
 
   .item__content {
+    margin-top: 0 !important;
     font-size: 1.6rem;
     font-weight: $semi-bold;
 
@@ -1451,6 +1453,30 @@
 
     @media $handheld {
       margin-top: 1em;
+    }
+  }
+}
+
+@media only screen and (min-width: 701px) {
+  .payment-variants--four-cols {
+    .item {
+      width: 24%;
+      padding-top: 25px;
+      padding-bottom: 25px;
+      min-height: 0;
+
+      &:last-child {
+        margin-top: 0;
+      }
+    }
+
+    .item__icon {
+      width: 112px;
+      margin-right: 30px;
+    }
+
+    img[src="/i/payment-qr.svg"] {
+      width: 94px;
     }
   }
 }

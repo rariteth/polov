@@ -67,11 +67,9 @@ $mainUnit = $unitInPack ? $unitInPack : $unit;
     );?>
   
     <?php if( $unit != $mainUnit ) {?>
-      <div class="product__item-price">
-        Стоимость 1 <?php echo $unit;?> <?php echo PriceHelper::price($data->getPrice() * $inPack , ' руб.');?>
-        &nbsp;&nbsp;
+      <div class="product__item-price">&nbsp;&nbsp;
         <span class="nowrap">
-          В 1 <?php echo $unit;?> = <span> <?php echo $inPack?> <?php echo $mainUnit?></span>
+           <?php echo PriceHelper::price($data->getPrice() * $inPack , ' руб.');?>/<?php echo $unit;?> - <?php echo $inPack?> <?php echo $mainUnit?>
         </span>
       </div>
     <?php }?>

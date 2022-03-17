@@ -36,9 +36,9 @@ let PriceComponent = {
       default: 1
     },
     minAmount: { // Минимальное число допустимых для заказа единиц
+      type: Number,
       default: 1
     }
-
   },
   data() {
     return {
@@ -161,7 +161,7 @@ let PriceComponent = {
         disableOnMobile: false,
         nativeOnMobile: true,
       }).on('change', function() {
-        vm.reserve = $(this).val();
+        vm.reserve = parseFloat($(this).val());
       });
     });
   },

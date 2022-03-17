@@ -1,10 +1,10 @@
 import { $DOCUMENT } from './globals.js';
 
 function fixMinVal(value) {
-  let min_value = $('.js-spinner-calc .inp').data('min-value')
-  if( value < min_value )
+  const min_value = $('.js-spinner-calc .inp').data('min-value')
+  if (value < min_value) {
     value = min_value;
-
+  }
   return value;
 }
 
@@ -81,26 +81,26 @@ $DOCUMENT.on('keydown', '.js-spinner-calc .inp', function(e) {
   }
 });
 
-$DOCUMENT.on('keyup paste', '.js-spinner-calc .inp', function(e) {
-  const $input = $(this);
-  const may_be_zero = $input.data('zero') ? $input.data('zero') : false;
+// $DOCUMENT.on('keyup paste', '.js-spinner-calc .inp', function(e) {
+//   const $input = $(this);
+//   const may_be_zero = $input.data('zero') ? $input.data('zero') : false;
 
-  //$input.val().change();
+//   //$input.val().change();
 
-/*  if ($input.val() == 0 || $input.val() == '') {
-    if (!may_be_zero) {
-      $input.val(1).change();
-    } else {
-      $input.val(0).change();
-    }
-  }*/
-});
+// /*  if ($input.val() == 0 || $input.val() == '') {
+//     if (!may_be_zero) {
+//       $input.val(1).change();
+//     } else {
+//       $input.val(0).change();
+//     }
+//   }*/
+// });
 
 
-$DOCUMENT.on('focusout mouseout', '.js-spinner-calc .inp', function(e) {
-  let valBefore = $('.js-spinner-calc .inp').val();
-  let value = fixMinVal(valBefore);
-  if(valBefore != value ) {
+$DOCUMENT.on('change', '.js-spinner-calc .inp', function(e) {
+  const valBefore = $('.js-spinner-calc .inp').val();
+  const value = fixMinVal(valBefore);
+  if (valBefore != value) {
     $('.js-spinner-calc .inp').val(value).change();
     $('.js-spinner-calc .inp').get(0).dispatchEvent(new Event('input'));
   }

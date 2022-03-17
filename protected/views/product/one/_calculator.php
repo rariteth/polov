@@ -21,7 +21,7 @@
     :old-price-base="this.offer.oldPrice"
     :rate="<?php echo $inPack ? $inPack : 1;?>"
     currency-suffix=" руб."
-    min-amount="<?php echo $minOrderCount;?>"
+    :min-amount="<?php echo $minOrderCount;?>"
     inline-template>
   <div class="product-card__price-block">
 
@@ -50,7 +50,7 @@
                   'class' => 'inp',
                   'v-model.number' => "amountInput",
                   'data-min-value' => $minOrderCount,
-                  'onClick' => "this.setSelectionRange(0, this.value.length)",
+                  // 'onClick' => "this.setSelectionRange(0, this.value.length)",
                   ],
                 $minOrderCount
               )?>

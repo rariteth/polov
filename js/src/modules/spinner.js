@@ -72,7 +72,7 @@ $DOCUMENT.on('keydown', '.js-spinner .inp', function(e) {
   }
 });
 
-$DOCUMENT.on('keyup paste', '.js-spinner .inp', function(e) {
+$DOCUMENT.on('change', '.js-spinner .inp', function(e) {
   const $input = $(this);
   const may_be_zero = $input.data('zero') ? $input.data('zero') : false;
 

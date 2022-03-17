@@ -5,7 +5,7 @@
  * @var integer $counter
  */
 ?>
-<?php echo $element->ui()->begin('filter__group filter__group--collapsible js-spoiler');?>
+<?php echo $element->ui()->begin('filter__group filter__group--collapsible js-spoiler js-save-spoiler-state');?>
     <legend class="filter__group-caption <?php echo $element->ui()->collapseTogglerClass()?>">
       <?php echo $element->label?>
       <?php if( !empty($element->notice) ) {?>

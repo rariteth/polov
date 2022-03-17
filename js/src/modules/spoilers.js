@@ -85,7 +85,19 @@ $(function() {
     e.preventDefault();
     e.stopPropagation();
 
+    const $spoiler = $(this).closest('.js-spoiler');
+
     $(this).parent().find('ul').toggleClass('is-expanded');
+
+    localStorage.setItem('SPOILER_STATE_UL' + $spoiler.attr('id'), $spoiler.hasClass('is-expanded'));
+  });
+
+  $('.js-toggle-filter-list').each(function() {
+    const $spoiler = $(this).closest('.js-spoiler');
+    const $ul = $spoiler.find('ul');
+    if (localStorage.getItem('SPOILER_STATE_UL' + $spoiler.attr('id')) == 'true') {
+      $ul.addClass('is-expanded');
+    }
   });
 
   $('.js-toggle-all-params').click(function(e) {

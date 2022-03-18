@@ -27,9 +27,9 @@
           <li>
             <?php
             if( $item->isSelected() )
-              echo $item->renderSelectedItem('{beginLabel}{labelTitle} {input}{endLabel}', ['class' => 'checkbox js-checkbox is-checked']);
+              echo $item->renderSelectedItem('{beginLabel}{labelTitle} {input}{endLabel}', ['class' => 'checkbox js-checkbox is-checked', 'data-id' => "{$element->id}-el-{$item->id}"]);
             else
-              echo $item->render('{beginLabel}{labelTitle} {input}{endLabel}', ['class' => 'checkbox js-checkbox']);
+              echo $item->render('{beginLabel}{labelTitle} {input}{endLabel}', ['class' => 'checkbox js-checkbox', 'data-id' => "{$element->id}-el-{$item->id}"]);
             ?>
             <?php if( $hint = $item->getHint() ) {?>
               <!--noindex-->

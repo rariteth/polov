@@ -37,6 +37,10 @@
             $(document).on('yiiListViewUpdated.clearFilters', function() {
               $('.filter__group--collapsible.is-expanded').removeClass('is-expanded');
               $(document).off('yiiListViewUpdated.clearFilters');
+              $('.js-toggle-filter-list').each(function() {
+                var $spoiler = $(this).closest('.js-spoiler');
+                localStorage.setItem('SPOILER_STATE_UL' + $spoiler.attr('id'), false);
+              });
             });
           });
         });
@@ -66,6 +70,39 @@
       <?php echo $form->end()?>
 
     </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+
+        $(document).off('click.setFilterPosition').on('click.setFilterPosition', '#filter-aside .js-checkbox', function() {
+          window.filterLastCheckedElement = $(this).attr('for') ? $(this).attr('for') : $(this).data('id');
+          window.filterOffset = -$(this).offset().top;
+        });
+
+        $('body').off('argillaFilterUpdated.getFilterPosition')
+          .on('argillaFilterUpdated.getFilterPosition', function() {
+
+            $('.js-toggle-filter-list').each(function() {
+              var $spoiler = $(this).closest('.js-spoiler');
+              var $ul = $spoiler.find('ul');
+              if (localStorage.getItem('SPOILER_STATE_UL' + $spoiler.attr('id')) == 'true') {
+                $ul.addClass('is-expanded');
+              }
+            });
+
+            if ($('.filter-is-opened').length && filterLastCheckedElement) {
+              var $elementToScroll = $('.js-checkbox[for="' + filterLastCheckedElement + '"]');
+              if (!$elementToScroll.length) {
+                $elementToScroll = $('.js-checkbox[data-id="' + filterLastCheckedElement + '"]');
+              }
+              $('#filter-aside').scrollTo($elementToScroll, { offset: filterOffset });
+            }
+
+        });
+
+      });
+    </script>
+
   </div>
 
 <?php }?>

@@ -4,7 +4,7 @@
  * @var \argilla\filter\components\elements\FilterElementSlider $element
  */
 ?>
-<fieldset class="filter__group filter__group--collapsible js-spoiler is-expanded">
+<fieldset class="filter__group filter__group--collapsible js-spoiler js-save-spoiler-state is-expanded">
   <legend class="filter__group-caption js-toggle-spoiler">
     <?php echo $element->label;?>
   </legend>

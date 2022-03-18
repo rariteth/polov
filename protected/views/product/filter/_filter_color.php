@@ -7,7 +7,7 @@
  * * @var \argilla\filter\components\elements\items\url\FilterElementItemUrlColor $item
  */
 ?>
-<?php echo $element->ui()->begin('filter__group filter__group--collapsible js-spoiler');?>
+<?php echo $element->ui()->begin('filter__group filter__group--collapsible js-spoiler js-save-spoiler-state');?>
 
 <legend class="filter__group-caption js-toggle-spoiler <?php echo $element->ui()->collapseTogglerClass()?>">
   <?php echo $element->label;?>

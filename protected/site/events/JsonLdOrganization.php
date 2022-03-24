@@ -22,9 +22,9 @@ class JsonLdOrganization extends AbstractListener
         ->addEmail('info@polov.ru')
         ->addTelephone('+7 (800) 444-65-62')
         ->addTelephone('+7 (495) 740-65-62')
-        ->addSameAs('https://www.instagram.com/polov.ru/')
+        //->addSameAs('https://www.instagram.com/polov.ru/')
         ->addSameAs('https://vk.com/polov_ru')
-        ->addSameAs('https://www.facebook.com/polov24/')
+        //->addSameAs('https://www.facebook.com/polov24/')
     );
 
     Jsonld::register(

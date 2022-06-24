@@ -54,6 +54,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   $(document).on('yiiListViewUpdated', () => { addImagesToObserver() });
   $('body').on('iasRender', () => { addImagesToObserver() });
+  $(window).on('compareInit', () => { addImagesToObserver() });
 
   function addImagesToObserver() {
     lazyloadImages = document.querySelectorAll('.js-lazy-pic');

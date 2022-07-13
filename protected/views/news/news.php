@@ -39,6 +39,11 @@ use argilla\modules\news\models\NewsSection;
 
     </div>
 
+    <nav class="articles-navigation only-desktop js-articles-nav" style="display: none">
+      <span class="articles-navigation__title">Содержание</span>
+      <ol></ol>
+    </nav>
+
   </div>
 
 <?php $this->renderOverride('_subscribe', $_data_);?>

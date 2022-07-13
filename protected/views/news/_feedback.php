@@ -10,7 +10,7 @@ use argilla\modules\news\models\NewsSection;
  */
 ?>
 
-<section class="feedback-section">
+<section class="feedback-section js-feedback-section">
   <div class="subcaption">Возникли вопросы?<br> Пишите, мы ответим.</div>
   <?php echo $this->getQuestionForm()->render();?>
 </section>

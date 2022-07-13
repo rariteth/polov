@@ -40,3 +40,14 @@
 
 
   <?php $this->renderPartial('_tag_list', array_merge($_data_, ['menu' => $this->getMenuBuilder()->getBottomMenuFromCurrentUrl(), 'cssClass' => 'catalogue-page__tags--bottom']));?>
+
+
+<script language="JavaScript">
+  document.addEventListener('DOMContentLoaded', function() {
+    $(document).on('yiiListViewUpdated', function() {
+      $('html, body').animate({
+      scrollTop: $('#product_list').offset().top - $('.header').height() - 15
+      }, 10, 'linear');
+    });
+  });
+</script>

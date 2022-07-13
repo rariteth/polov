@@ -69,3 +69,38 @@ $('.js-scrollbar').each(function() {
     ps.update();
   });
 });
+
+// Articles navigation
+// ----------------
+
+$(function() {
+  const $navElements = $('*[data-nav]'); // + h2
+  const $navBlock = $('.js-articles-nav ol');
+
+  if($navElements.length) {
+
+    if($navElements.length > 0) {
+      $navElements.each(function() {
+        const $this = $(this);
+
+        $navBlock.append(`<li><a href="#${$this.attr('id')}" class="js-scroll-to" data-offset="-50">${$this.data('nav')}</a></li>`);
+      });
+
+      $navBlock.parent().show();
+    }
+
+    $WINDOW.on('scroll', () => {
+      const $nav = $('.js-articles-nav');
+      const $navPos = $nav.offset().top;
+      const $hidePoint = $('.js-feedback-section').offset().top - 600 - $nav.height();
+
+      if( $hidePoint <= $navPos ) {
+        $nav.addClass('--hidden');
+      } else {
+        $nav.removeClass('--hidden');
+      }
+    });
+  }
+
+
+});

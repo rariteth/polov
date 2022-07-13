@@ -15,7 +15,7 @@ use Yii;
  */
 class QuizController extends FController
 {
-  public $layout = 'lite';
+//  public $layout = 'lite';
 
  public function behaviors()
  {

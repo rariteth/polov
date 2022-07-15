@@ -118,8 +118,11 @@
           padding-left: 10px;
         }
       }
-    }
 
+      .order-table__header + .product td {
+        border-top: none;
+      }
+    }
 
     .product__image {
       @media $not-small-mobile {
@@ -307,6 +310,30 @@
           stroke: $black;
         }
       }
+    }
+  }
+
+  .order-table__header {
+    background: $near-white;
+    color: $dark-gray;
+    font-size: 1.4rem;
+
+    @media $small-handheld {
+      font-size: 1.2rem;
+    }
+
+    @media $small-mobile {
+      display: none;
+    }
+  }
+
+  .order-table__label {
+    font-weight: normal;
+    text-align: left;
+    padding: 0.83em 0 0.83em 30px;
+
+    @media $small-handheld {
+      padding-left: 10px;
     }
   }
 

@@ -16,6 +16,18 @@ $DOCUMENT.on('click.overlay-open', '.js-overlay', function (e) {
   });
 });
 
+$('.js-call-popup').on('mouseenter', function() {
+  $(this).find('.js-call-popup-content').addClass('shown');
+});
+
+$('.js-call-popup').on('mouseout', function() {
+  $(this).find('.js-call-popup-content').removeClass('shown');
+});
+
+$('.js-call-popup-content').on('mouseenter mousemove', function() {
+  $(this).find('.js-call-popup-content').addClass('shown');
+})
+
 $DOCUMENT.on('click.overlay-open', '.js-ajax-overlay, .js-ajax-page-form', function (e) {
   e.preventDefault();
 
@@ -203,6 +215,8 @@ $(function () {
       },
     });
   }
+
+
 
   // $(document).tooltip({
   //   items: '.hint-anchor',

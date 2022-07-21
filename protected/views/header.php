@@ -30,8 +30,7 @@
           <i class="header-call-time__hint js-call-popup">
             <div class="header-call-time__hint-content js-call-popup-content">
               <p>Кол-центр:</p>
-              <p><span style="color: #f2874b">Пн - Пт</span> с 9:00 до 18:00</p>
-              <p><span style="color: #f2874b">Сб - Вс</span> с 9:00 до 17:00</p>
+              <p><span style="color: #f2874b">Пн - Вс</span> с 9:00 до 19:00</p>
             </div>
           </i>
           <a class="header__callback js-overlay" href="#callback-popup" data-event="click" data-event-name="callopen">Обратный звонок</a>

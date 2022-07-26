@@ -29,7 +29,7 @@
           <?php }?>
           <i class="header-call-time__hint js-call-popup">
             <div class="header-call-time__hint-content js-call-popup-content">
-              <p>Кол-центр:</p>
+              <p>Колл-центр:</p>
               <p><span style="color: #f2874b">Пн - Вс</span> с 9:00 до 19:00</p>
             </div>
           </i>

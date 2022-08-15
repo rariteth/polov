@@ -11,10 +11,10 @@
         <div class="footer__address">
           <div class="footer__address-caption">Магазин-салон и пункт самовывоза:</div>
           <p>
-            Москва, Дорогобужская&nbsp;14, корпус&nbsp;1, подъезд&nbsp;7, проходная Мосточлегмаш.
+            <a href="/contacts/">Москва, Дорогобужская&nbsp;14, корпус&nbsp;1, подъезд&nbsp;7, проходная Мосточлегмаш.</a>
           </p>
           <p>
-            МО, Одинцово, Маковского&nbsp;20
+            <a href="/contacts/">МО, Одинцово, Маковского&nbsp;20</a>
           </p>
           <?php // echo ViewHelper::contact()->address;?>
         </div>

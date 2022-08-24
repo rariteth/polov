@@ -215,3 +215,17 @@
 
 <?php // Критические стили для текущей страницы ?>
 <?php Yii::app()->css->head('contact-critical.css')?>
+
+<?php if (isset($_GET['address'])) { ?>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      $(function() {
+        $('[data-id="shop-id-3"]').click();
+
+        setTimeout(() => {
+          $('[data-id="shop-id-3"]').click();
+        }, 3000);
+      });
+    });
+  </script>
+<?php } ?>

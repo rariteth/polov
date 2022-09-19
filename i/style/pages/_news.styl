@@ -471,6 +471,37 @@
       opacity: 0;
       pointer-events: none;
     }
+
+    @media $handheld {
+      position: relative;
+      top: auto; right: auto; left: 41px;
+      margin-top: -20px;
+      margin-bottom: 2em;
+      order: 3;
+    }
+
+    @media $small-handheld {
+      left: 13px;
+    }
+  }
+
+  @media $handheld {
+    .article-content-page {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .article-content-page > .wrapper:nth-child(1) {
+      order: 1;
+    }
+
+    .article-content-page > .wrapper:nth-child(2) {
+      order: 2;
+    }
+
+    .article-content-page > .wrapper:nth-child(2) ~ *:not(.articles-navigation) {
+      order: 4;
+    }
   }
 
   .articles-navigation__title {

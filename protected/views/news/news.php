@@ -39,7 +39,7 @@ use argilla\modules\news\models\NewsSection;
 
     </div>
 
-    <nav class="articles-navigation only-desktop js-articles-nav" style="display: none">
+    <nav class="articles-navigation js-articles-nav" style="display: none">
       <span class="articles-navigation__title">Содержание</span>
       <ol></ol>
     </nav>

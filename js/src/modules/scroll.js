@@ -19,7 +19,7 @@ $DOCUMENT.on('click.scroll-to', '.js-scroll-to', function(e) {
 // Scrolling to top
 // ----------------
 
-if (!IS_MOBILE_WIDTH()) {
+// if (!IS_MOBILE_WIDTH()) {
   const $go_top_btn = $('<div class="go-top-btn"></div>');
 
   $go_top_btn.click(() => {
@@ -36,7 +36,7 @@ if (!IS_MOBILE_WIDTH()) {
   });
 
   $BODY.append($go_top_btn);
-}
+// }
 
 // Scroll direction
 // ----------------

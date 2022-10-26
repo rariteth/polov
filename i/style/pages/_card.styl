@@ -840,6 +840,12 @@
     font-size: 1.8rem;
   }
 
+  .product-card__old-price + .product-card__price {
+    span {
+      color: $orange;
+    }
+  }
+
   .product-card__minimal-offer {
     font-size: 1.2rem;
     padding-bottom: .75em;
@@ -931,6 +937,10 @@
     font-size: 3.6rem;
     font-weight: $semi-bold;
     margin-bottom: .35em;
+
+    .price-sum.has-old-price {
+      color: $orange;
+    }
   }
 
   .product-card__controls-column {

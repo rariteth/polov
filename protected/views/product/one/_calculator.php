@@ -101,7 +101,7 @@
       </div>
     <div class="product-card__total-price-label">Ваша цена:</div>
     <div class="product-card__total-price">
-      <span v-html="format(priceSum)" class="price-sum"><?php echo PriceHelper::price($model->getPrice() * $inPack , ' руб.');?></span>
+      <span v-html="format(priceSum)" class="price-sum" :class="{ 'has-old-price': oldPriceBase }"><?php echo PriceHelper::price($model->getPrice() * $inPack , ' руб.');?></span>
 
       <!--noindex-->
       <i class="text-hint hint-anchor only-small-mobile">

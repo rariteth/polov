@@ -327,6 +327,62 @@
     }
   }
 
+  .header-call-time__hint {
+    margin-left: 15px;
+    background-color: transparent;
+    display: inline-block;
+    box-sizing: borer-box;
+    width: 24px; height: @width;
+    line-height: @height;
+    text-align: center;
+    margin-top: -3px;
+    border-radius: 50%;
+    border: 1px solid $orange;
+    font-size: 1.4rem;
+    color: $orange;
+    font-style: normal;
+    vertical-align: middle;
+    cursor: pointer;
+    position: relative;
+
+    @media only screen and (max-width: 1440px) and (min-width: 1280px) {
+      margin-left: 10px;
+    }
+
+    @media $handheld {
+      margin-top: 5px;
+    }
+
+    @media $small-handheld {
+      display: none !important;
+    }
+
+    &:before {
+      content: '?';
+    }
+
+    .header-call-time__hint-content {
+      opacity: 0;
+      pointer-events: none;
+      transition: all 150ms ease;
+      z-index: 101;
+      cursor: default;
+      position: absolute;
+      top: 100%; left: -225px;
+      background-color: $white;
+      color: $black;
+      padding: 20px;
+      width: 200px;
+      text-align: left;
+      box-shadow: 0px 4px 15px rgba($black, 0.2);
+
+      &.shown {
+        opacity: 1;
+        pointer-events: all;
+      }
+    }
+  }
+
   .mobile-menu__phones {
     display: block;
     flex-basis: auto;
@@ -361,6 +417,10 @@
 
     +media-lt(1800px) {
       margin-top: 4px;
+    }
+
+    @media only screen and (max-width: 1440px) and (min-width: 1280px) {
+      margin-left: 5px;
     }
 
     @media $small-handheld {

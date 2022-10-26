@@ -453,7 +453,7 @@
 
   .articles-navigation {
     position: fixed;
-    top: 350px;
+    top: 193px;
     right: 11%;
     max-width: 425px;
     transition: all 150ms ease;
@@ -470,6 +470,37 @@
       transition: all 150ms ease;
       opacity: 0;
       pointer-events: none;
+    }
+
+    @media $handheld {
+      position: relative;
+      top: auto; right: auto; left: 41px;
+      margin-top: -20px;
+      margin-bottom: 2em;
+      order: 3;
+    }
+
+    @media $small-handheld {
+      left: 13px;
+    }
+  }
+
+  @media $handheld {
+    .article-content-page {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .article-content-page > .wrapper:nth-child(1) {
+      order: 1;
+    }
+
+    .article-content-page > .wrapper:nth-child(2) {
+      order: 2;
+    }
+
+    .article-content-page > .wrapper:nth-child(2) ~ *:not(.articles-navigation) {
+      order: 4;
     }
   }
 

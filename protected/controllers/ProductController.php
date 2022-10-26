@@ -98,7 +98,7 @@ class ProductController extends FController
       array('product/partition', 'partition' => $partitionModel->url),
     );
     
-    Yii::app()->filter->changeStorageType('session');
+    //Yii::app()->filter->changeStorageType('session');
     $filter = Yii::app()->filter->createByGroups(['partition']);
     
     $criteria = new CDbCriteria();

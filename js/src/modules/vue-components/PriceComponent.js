@@ -58,6 +58,9 @@ let PriceComponent = {
     priceSum() {
       return this.round(this.priceBase * this.rate * this.getAmount());
     },
+    minValue() {
+      return this.minAmount;
+    },
     oldPriceSum() {
       return this.round(this.oldPriceBase * this.rate * this.getAmount());
     },
@@ -78,7 +81,7 @@ let PriceComponent = {
     },
     amountInput: {
       get() {
-        return this.amount;
+        return this.getAmount();
       },
       set(newValue) {
         this.amount = newValue;

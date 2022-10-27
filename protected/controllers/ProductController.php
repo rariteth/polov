@@ -132,7 +132,7 @@ class ProductController extends FController
     );
     
     //Yii::app()->filter->changeStorageType('session');
-  
+    
     $data = [
       'linckOnlineHelper' => $sectionModel->partition->id == ProductPartition::FLOOR_ID,
     ];
@@ -277,9 +277,9 @@ class ProductController extends FController
     $productModel = Product::model()->visible()->findByUrl($url);
     
     if( ($offerId = Yii::app()->request->getParam('offer')) )
-    {
       $productModel->setPresetOfferById($offerId);
-    }
+    else
+      $productModel->setPresetOffer($productModel->getSomeOffer());
     
     $this->breadcrumbs = [
       $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url]

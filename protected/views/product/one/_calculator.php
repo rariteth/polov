@@ -21,7 +21,7 @@
     :old-price-base="this.offer.oldPrice"
     :rate="<?php echo $inPack ? $inPack : 1;?>"
     currency-suffix=" руб."
-    :min-amount="<?php echo $minOrderCount;?>"
+    :min-amount="this.offer.minValue"
     inline-template>
   <div class="product-card__price-block">
 
@@ -88,10 +88,7 @@
         </tr>
 
       </table>
-
-      <?php /*if( $model->min_order_count > 0 ) {?>
-        <div class="product-card__minimal-offer">Мин. заказ <?php echo $model->min_order_count * $inPack;?><?php echo $unitInPack;?>. Предоплата.</div>
-      <?php }*/?>
+    
     <?php if( $model->xml_sales_notes ) {?>
       <div class="product-card__minimal-offer"><?php echo $model->xml_sales_notes;?></div>
     <?php }?>

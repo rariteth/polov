@@ -307,11 +307,10 @@ class CollectionUI
     if( is_object($data) && $data instanceof MinimalOrder)
     {
       $minOrder = $data->getMinimalOrder();
-      if( !empty($minOrder) &&  $minOrder != 1 )
-      {
-        $preparedData[$prefix.'min-value'] = $minOrder;
-        $preparedData[$prefix.'amount'] = $minOrder;
-      }
+      $minOrder = !empty($minOrder) ? $minOrder : 1;
+      
+      $preparedData[$prefix.'min-value'] = $minOrder;
+      $preparedData[$prefix.'amount'] = $minOrder;
     }
 
     return $preparedData;

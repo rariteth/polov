@@ -107,7 +107,12 @@ class OfferBehavior extends SActiveRecordBehavior
   {
     $this->presetOffer = $offer;
   }
-
+  
+  public function getPresetOffer()
+  {
+    return $this->presetOffer;
+  }
+  
   /**
    * @return ProductOffer
    */

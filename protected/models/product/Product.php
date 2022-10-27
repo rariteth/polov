@@ -1,4 +1,5 @@
 <?php
+
 use argilla\core\property\PropertiesListInterface;
 
 Yii::import('frontend.models.product.components.RelatedProductData');
@@ -65,20 +66,20 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
    * @var RelatedProductData
    */
   protected $relatedData;
-
+  
   use argilla\basket\traits\PriceTrait;
   use argilla\basket\traits\DiscountPromoCode;
   use site\traits\ProductIcons;
   use \argilla\core\property\PropertyTrait;
-
+  
   public function __get($name)
   {
     if( in_array($name, array('price', 'price_old')) )
       throw new CHttpException(500, 'Ошибка! Прямой вызов свойства '.$name.' запрещен, используйте метод get'.Utils::toCamelCase($name));
-
+    
     return parent::__get($name);
   }
-
+  
   public function behaviors()
   {
     return array(
@@ -95,7 +96,7 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
       'color' => ['class' => 'frontend.models.product.behaviors.ColorByModelBehavior'],
     );
   }
-
+  
   public function relations()
   {
     return array(
@@ -109,20 +110,20 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
       'associations' => array(self::HAS_MANY, 'Association', 'src_id', 'on' => 'src_frontend="Product"'),
     );
   }
-
+  
   public function defaultScope()
   {
     $alias = $this->getTableAlias(false, false);
-
+    
     return array(
       'order' => $alias.'.position',
     );
   }
-
+  
   public function scopes()
   {
     $alias = $this->getTableAlias(false, false);
-
+    
     return array(
       'visible' => array(
         'condition' => $alias.'.visible=1 AND a.visible=1',
@@ -134,7 +135,7 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
       )
     );
   }
-
+  
   /**
    * @return string
    */
@@ -142,7 +143,7 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
   {
     return !empty($this->name_site) ? $this->name_site : $this->name;
   }
-
+  
   /**
    * @param bool $absolute
    *
@@ -152,40 +153,40 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
   {
     $route = 'product/one';
     $data = array('url' => $this->url);
-
+    
     return $absolute ? Yii::app()->createAbsoluteUrl($route, $data) : Yii::app()->createUrl($route, $data);
   }
-
+  
   public function getName()
   {
     return $this->name;
   }
-
+  
   public function isNotAvailable()
   {
     return $this->dump == ProductDump::NOT_AVAILABLE;
   }
-
+  
   public function isAvailable()
   {
     return !$this->isNotAvailable();
   }
-
+  
   public function getGetExternalId()
   {
     return $this->sync_id;
   }
-
+  
   public function getCode()
   {
     return $this->id;
   }
-
+  
   public function getArticul()
   {
     return $this->articul;
   }
-
+  
   /**
    * @return RelatedProductData
    */
@@ -195,22 +196,22 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
     {
       $this->relatedData = new RelatedProductData($this);
     }
-
+    
     return $this->relatedData;
   }
-
+  
   public function hasGift()
   {
     return $this->has_gift;
   }
-
+  
   public function innerCollectionItems()
   {
     $retailCrmParams = [];
-
+    
     return $retailCrmParams;
   }
-
+  
   /**
    * Возврашенные свойства будут записаны в \argilla\order\entity\Product в properties
    * @return array
@@ -218,26 +219,26 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
   public function getPropertiesList(): array
   {
     $propertiesList = [];
-
+    
     if( floatval($this->value_in_pack) > 0 )
       $propertiesList['value_in_pack'] = $this->value_in_pack;
-
-    if( floatval($this->min_order_count) > 0 )
-      $propertiesList['min_order_count'] = $this->min_order_count;
-
+    
+    if( floatval($this->getMinimalOrder()) > 0 )
+      $propertiesList['min_order_count'] = $this->getMinimalOrder();
+    
     return $propertiesList;
   }
-
+  
   public function getProduct(): self
   {
     return $this;
   }
-
+  
   public function getMinimalOrder(): float
   {
-    return $this->min_order_count;
+    return ($this->getPresetOffer() && !empty(($minOrderCount = $this->getPresetOffer()->min_order_count))) ? $minOrderCount : $this->min_order_count;
   }
-
+  
   public function getUnitAmount()
   {
     return floatval($this->value_in_pack);

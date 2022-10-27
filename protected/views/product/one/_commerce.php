@@ -31,13 +31,13 @@ else
   $amountSuffix = $unit;
 }
 
-$minOrderCount = $model->min_order_count > 0 ? $model->min_order_count : 1;
+$minOrderCount = !empty(($minOrderCount = $model->getMinimalOrder())) ? $minOrderCount : 1;
 
 $dataCalculator = ['unitInPack'=>$unitInPack, 'inPack'=>$inPack, 'minOrderCount'=>$minOrderCount, 'mainUnit'=>$mainUnit, 'calc'=>$calc, 'calcLabel'=>$calcLabel, 'amountLabel'=>$amountLabel, 'amountSuffix'=>$amountSuffix, 'unit'=>$unit, 'reserve'=>$reserve];
 
 ?>
 
-<div id="js-card-price-app-<?php echo $model->id?>" class="product-card__controls-column js-card-price-app" data-default-offer='<?=$model->getBasketObjectJson()?>' data-target-button=".js-cart-basket-button">
+<div id="js-card-price-app-<?php echo $model->id?>" class="product-card__controls-column js-card-price-app" data-default-offer='<?=$model->getBasketObjectJson()?>' data-target-button=".js-cart-basket-button" data-target-fast-button=".js-cart-fast-button">
 
   <?php if( $offers = $model->getSortedOffersWithParameter(false) ) {?>
     <?php if($defaultOffer = $model->getSomeOffer()) {?>

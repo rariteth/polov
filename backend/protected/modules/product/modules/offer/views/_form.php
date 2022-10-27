@@ -46,6 +46,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
       <?php echo $form->textFieldRow($model, 'price_old'); ?>
     <?php }?>
 
+    <?php echo $form->textFieldRow($model, 'min_order_count'); ?>
+    
     <?php //echo $form->uploadRow($model, 'img', false); ?>
 
     <?php //echo $form->contentRow($model, 'dump', $model->dump ? 'Да' : 'Нет'); ?>

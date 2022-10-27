@@ -41,11 +41,13 @@ window.initPriceApp = function(selector = '#js-card-price-app') {
     data: {
       offer: {},
       targetButton: '',
+      targetFastButton: '',
     },
     mounted: function() {
       this.$nextTick(function() {
         this.offer = JSON.parse(this.$el.getAttribute('data-default-offer'));
         this.targetButton = this.$el.getAttribute('data-target-button');
+        this.targetFastButton = this.$el.getAttribute('data-target-fast-button');
         // $(this.$el).find('select.js-init-later').selectric({
         //   disableOnMobile: false,
         //   nativeOnMobile: true,
@@ -58,6 +60,7 @@ window.initPriceApp = function(selector = '#js-card-price-app') {
         let data = $(this.targetButton).data();
         $.extend(data, val.basketData);
         $(this.targetButton).data(data);
+        $(this.targetFastButton).data(data);
       }
     }
   });

@@ -46,8 +46,7 @@ class BContact extends BActiveRecord
       array('name', 'required'),
       array('position, visible, parent', 'numerical', 'integerOnly' => true),
       array('url, name, coordinates', 'length', 'max' => 255),
-      array('work_time', 'length', 'max' => 512),
-      array('notice, map, mobile_map, address, parking', 'length', 'max' => 65535),
+      array('notice, map, mobile_map, address, parking, work_time', 'length', 'max' => 65535),
       array('name, sysname, url, address, notice, map', 'safe'),
 
       array('name, sysname, url, visible', 'safe', 'on' => 'search'),

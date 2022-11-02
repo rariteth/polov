@@ -14,10 +14,15 @@
         <div class="m15 bb">Общая информация</div>
         <?php $this->widget('FMenu', array('items' => $this->getSiteMapMenu()))?>
       </div>
-      <div class="r-main">
-        <div class="m15 bb">Каталог</div>
-        <?php //$this->widget('FMenu', array('items' => $this->getMenuBuilder()->getPartitionSectionTypeMenu()))?>
+      <div class="r-main unhova">
+        <?php foreach($this->getCustomCatalogMenu() as $menu){?>
+        
+        <div class="m15 bb"><?php  echo $menu->name ?></div>
+           <?php $this->widget('FMenu', array('items' => $menu->getItems()))?>
+        <?php }?>
+        
       </div>
+      
     </div>
 
   </section>

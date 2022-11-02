@@ -22,7 +22,15 @@ class SitemapController extends FController
     $criteria = new CDbCriteria();
     $criteria->compare('sitemap', 1);
     $infoMenu = Info::model()->resetScope()->findByPk(Info::ROOT_ID)->getMenu($criteria);
-
+  
+    $customCatalogMenu = SitemapMenu::model()->findAll();
+    
     return CMap::mergeArray($customMenu, $infoMenu);
   }
+  
+  public function getCustomCatalogMenu()
+  {
+    return $customCatalogMenu = SitemapMenu::model()->findAll();
+  }
+  
 }

@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  * @package backend.modules.seo
  */
+
 class SeoModule extends BModule
 {
   public $defaultController = 'BRobots';
@@ -65,6 +66,13 @@ class SeoModule extends BModule
         'itemOptions' => array('class' => 'robots'),
         'icon' => 'fa-file-text-o',
       ),
+      'BSitemapMenu' => array(
+        'label' => 'Карта сайта по ссылкам',
+        'menu' => array('BSitemapMenu'),
+        'itemOptions' => array('class' => 'sitemapmenu'),
+        'icon' => 'fa-sitemap',
+      ),
     );
   }
+  
 }

@@ -12,6 +12,7 @@ $this->widget('BGridView', [
   'columns' => [
     ['name' => 'id', 'htmlOptions' => ['class' => 'center span1'], 'filter' => false],
     ['name' => 'name'],
+    ['name' => 'url'],
     ['class' => 'JToggleColumn', 'name' => 'visible'],
     ['class' => 'BButtonColumn']
   ]

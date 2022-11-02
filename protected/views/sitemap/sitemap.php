@@ -17,7 +17,7 @@
       <div class="r-main unhova">
         <?php foreach($this->getCustomCatalogMenu() as $menu){?>
         
-        <div class="m15 bb"><?php  echo $menu->name ?></div>
+        <div class="m15 bb"><a  <?php  echo(!empty($menu->url) ? 'href="'.$menu->url.'"' : '')?> ><?php  echo $menu->name ?></a></div>
            <?php $this->widget('FMenu', array('items' => $menu->getItems()))?>
         <?php }?>
         

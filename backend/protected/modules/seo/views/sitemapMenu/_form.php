@@ -17,6 +17,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 <table class="detail-view table table-striped table-bordered">
 <tbody>
   <?php echo $form->textFieldRow($model, 'name'); ?>
+  
+  <?php echo $form->textFieldRow($model, 'url'); ?>
 
   <?php if( $this->isUpdate() ) { ?>
     <?php echo $form->relatedItemsRow($model, 'sitemapMenuItem', [

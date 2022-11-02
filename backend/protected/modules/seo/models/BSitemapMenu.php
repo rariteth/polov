@@ -13,7 +13,8 @@ class BSitemapMenu extends BActiveRecord
   {
     return [
       ['name', 'required'],
-      ['name', 'length', 'max' => 255],
+      ['url', 'unique'],
+      ['name, url', 'length', 'max' => 255],
       ['visible', 'numerical', 'integerOnly' => true]
     ];
   }
@@ -29,6 +30,7 @@ class BSitemapMenu extends BActiveRecord
   {
     return [
       'items' => 'Меню',
+      'url' => 'Ссылка',
       'name' => 'Название',
       'visible' => 'Видимость',
       'sitemapMenuItem' => 'Ссылки',

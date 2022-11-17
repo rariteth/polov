@@ -71,6 +71,12 @@
 
     </div>
 
+    <div class="catalogue-page__filter-under-banner not-small-handheld">
+      <a href="#">
+        <img src="/f/filter-banner.jpg" alt="">
+      </a>
+    </div>
+
     <script>
       document.addEventListener('DOMContentLoaded', function() {
 

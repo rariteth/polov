@@ -38,6 +38,11 @@
     </div>
   <?php } ?>
 
+  <div class="catalogue-page__filter-under-banner only-small-handheld">
+    <a href="#">
+      <img src="/f/filter-banner.jpg" alt="">
+    </a>
+  </div>
 
   <?php $this->renderPartial('_tag_list', array_merge($_data_, ['menu' => $this->getMenuBuilder()->getBottomMenuFromCurrentUrl(), 'cssClass' => 'catalogue-page__tags--bottom']));?>
 

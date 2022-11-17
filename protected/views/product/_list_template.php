@@ -38,13 +38,20 @@
     </div>
   <?php } ?>
 
-    <?php if(!empty(($contentList = $this->getAssignmentContentList('catalogLeft', $models )))){?>
-      <div class="catalogue-page__filter-under-banner only-small-handheld">
-        <?php foreach($contentList as $content){?>
-          <?php  echo $content->content ?>
-        <?php }?>
-      </div>
-    <?php }?>
+
+  <?php if( $bannerList = Arr::get($this->getVarProxy(), 'productListFilterBanner') ) {?>
+    <div class="catalogue-page__filter-under-banner only-small-handheld">
+      <?php foreach($bannerList as $banner){?>
+        <a <?php echo $banner->url ? 'href="'.$banner->url.'"' : ''?> <?php echo $banner->new_window ? ' target="__blank"' : ""?> >
+          <?php if($banner->code) {?>
+            <?php echo $banner->code?>
+          <?php } else if($banner->image) {?>
+            <img src="<?php echo $banner->mobileImage ? $banner->mobileImage : $banner->image ?>" alt="">
+          <?php }?>
+        </a>
+      <?php }?>
+    </div>
+  <?php }?>
 
   <?php $this->renderPartial('_tag_list', array_merge($_data_, ['menu' => $this->getMenuBuilder()->getBottomMenuFromCurrentUrl(), 'cssClass' => 'catalogue-page__tags--bottom']));?>
 

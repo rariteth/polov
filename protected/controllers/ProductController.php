@@ -540,6 +540,7 @@ class ProductController extends FController
       'filter' => $filter,
       'productListBanner' => Banner::model()->active()->getByCurrentUrl('catalog'),
       'topBanner' => Banner::model()->active()->getByCurrentUrl('catalog_top'),
+      'productListFilterBanner' => Banner::model()->active()->getByCurrentUrlAll('catalog_filter'),
       'menuAssignment' => $menuAssignment,
     ]);
     

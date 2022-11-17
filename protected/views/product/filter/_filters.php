@@ -70,11 +70,29 @@
       <?php echo $form->end()?>
 
     </div>
+  
+    <?php if( $bannerList = Arr::get($this->getVarProxy(), 'productListFilterBanner') ) {?>
 
-    <?php if(!empty(($contentList = $this->getAssignmentContentList('catalogLeft', $models )))){?>
+      <a class="vitrine-teaser vitrine-teaser--pos-2-1" <?php echo $banner->url ? 'href="'.$banner->url.'"' : ''?> <?php echo $banner->new_window ? ' target="__blank"' : ""?>>
+        <?php if($banner->code) {?>
+          <?php echo $banner->code?>
+        <?php } else if($banner->image) {?>
+          <img src="<?php echo $banner->image;?>" alt="">
+        <?php }?>
+      </a>
+    <?php }?>
+  
+  
+    <?php if( $bannerList = Arr::get($this->getVarProxy(), 'productListFilterBanner') ) {?>
       <div class="catalogue-page__filter-under-banner not-small-handheld">
-        <?php foreach($contentList as $content){?>
-           <?php  echo $content->content ?>
+        <?php foreach($bannerList as $banner){?>
+          <a <?php echo $banner->url ? 'href="'.$banner->url.'"' : ''?> <?php echo $banner->new_window ? ' target="__blank"' : ""?> >
+            <?php if($banner->code) {?>
+              <?php echo $banner->code?>
+            <?php } else if($banner->image) {?>
+              <img src="<?php echo $banner->image;?>" alt="">
+            <?php }?>
+          </a>
         <?php }?>
       </div>
     <?php }?>

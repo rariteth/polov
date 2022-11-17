@@ -38,11 +38,13 @@
     </div>
   <?php } ?>
 
-  <div class="catalogue-page__filter-under-banner only-small-handheld">
-    <a href="#">
-      <img src="/f/filter-banner.jpg" alt="">
-    </a>
-  </div>
+    <?php if(!empty(($contentList = $this->getAssignmentContentList('catalogLeft', $models )))){?>
+      <div class="catalogue-page__filter-under-banner only-small-handheld">
+        <?php foreach($contentList as $content){?>
+          <?php  echo $content->content ?>
+        <?php }?>
+      </div>
+    <?php }?>
 
   <?php $this->renderPartial('_tag_list', array_merge($_data_, ['menu' => $this->getMenuBuilder()->getBottomMenuFromCurrentUrl(), 'cssClass' => 'catalogue-page__tags--bottom']));?>
 

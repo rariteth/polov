@@ -71,11 +71,13 @@
 
     </div>
 
-    <div class="catalogue-page__filter-under-banner not-small-handheld">
-      <a href="#">
-        <img src="/f/filter-banner.jpg" alt="">
-      </a>
-    </div>
+    <?php if(!empty(($contentList = $this->getAssignmentContentList('catalogLeft', $models )))){?>
+      <div class="catalogue-page__filter-under-banner not-small-handheld">
+        <?php foreach($contentList as $content){?>
+           <?php  echo $content->content ?>
+        <?php }?>
+      </div>
+    <?php }?>
 
     <script>
       document.addEventListener('DOMContentLoaded', function() {

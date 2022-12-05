@@ -16,5 +16,6 @@ class AssignmentContentModule extends ProductModule
   public static $locations = array(
     'catalogLeft' => 'Развонные (слева)',
     'card' => 'Карточка товара',
+    'card-packing' => 'Карточка товара (Укладка)',
   );
 }

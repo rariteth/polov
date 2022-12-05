@@ -22,7 +22,7 @@ echo $form->renderRequire();
     <tbody>
     <?php echo $form->dropDownListDefaultRow($model, 'section_id', Arr::mergeAssoc([BAssignmentContent::ALL => 'Все'], BProductSection::model()->listData()))?>
 
-    <?php echo $form->dropDownListDefaultRow($model, 'type_id', Arr::mergeAssoc([BAssignmentContent::ALL => 'Все'], BProductType::model()->listData()))?>
+    <?php //echo $form->dropDownListDefaultRow($model, 'type_id', Arr::mergeAssoc([BAssignmentContent::ALL => 'Все'], BProductType::model()->listData()))?>
 
     <?php //echo $form->dropDownListDefaultRow($model, 'category_id', BProductCategory::model()->listData())?>
 

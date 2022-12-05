@@ -134,7 +134,11 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
         <?php }?>
         <li><a href="#delivery">Доставка</a></li>
         <li><a href="#payment">Оплата</a></li>
-        <li><a href="#laying">Укладка</a></li>
+        
+        <?php if($assignmentContent = $this->getAssignmentContent('card-packing', [$model->section, $model->type])){?>
+          <li><a href="#laying">Укладка</a></li>
+        <?php }?>
+        
         <li><a href="#warranty">Гарантии</a></li>
         <?php if( $reviewsDataProvider->totalItemCount) {?>
           <li><a href="#reviews">Отзывы <span>(<?php echo $reviewsDataProvider->totalItemCount;?>)</span></a></li>
@@ -203,14 +207,16 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
           </div>
         </div>
 
-        <div class="tabs-panel laying-tab mobile-spoiler js-spoiler" id="laying">
-          <div class="mobile-spoiler__header js-toggle-spoiler">Укладка<i class="icon"></i></div>
-          <div class="mobile-spoiler__body js-spoiler-body">
-            <div class="text-container small-text">
-              <?php echo $this->textTemplateRegister('card-laying', '//default/product/card/laying', []);?>
+         <?php if($assignmentContent){?>
+          <div class="tabs-panel laying-tab mobile-spoiler js-spoiler" id="laying">
+            <div class="mobile-spoiler__header js-toggle-spoiler">Укладка<i class="icon"></i></div>
+            <div class="mobile-spoiler__body js-spoiler-body">
+              <div class="text-container small-text">
+                <?php echo $assignmentContent ?>
+              </div>
             </div>
           </div>
-        </div>
+        <?php }?>
 
         <div class="tabs-panel warranty-tab mobile-spoiler js-spoiler" id="warranty">
           <div class="mobile-spoiler__header js-toggle-spoiler">Гарантии<i class="icon"></i></div>

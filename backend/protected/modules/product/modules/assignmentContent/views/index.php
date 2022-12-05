@@ -18,7 +18,7 @@ $this->widget('BGridView', array(
   'columns' => array(
     array('name' => 'id', 'class' => 'BPkColumn', 'filter' => false, 'htmlOptions' => array('class' => 'span1')),
     array('name' => 'section_id', 'value' => '$data->getAssignmentModelName("section")', 'filter' => BProductSection::model()->listData()),
-    array('name' => 'type_id', 'value' => '$data->getAssignmentModelName("type")', 'filter' => BProductType::model()->listData()),
+    //array('name' => 'type_id', 'value' => '$data->getAssignmentModelName("type")', 'filter' => BProductType::model()->listData()),
     //array('name' => 'collection_id', 'value' => '$data->getAssignmentModelName("collection")', 'filter' => BProductCollection::model()->listData()),
     array('name' => 'location', 'value' => 'AssignmentContentModule::$locations[$data->location]', 'filter' => AssignmentContentModule::$locations),
     array('class' => 'JToggleColumn', 'name' => 'visible', 'filter' => CHtml::listData($model->yesNoList(), 'id', 'name')),

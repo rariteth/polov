@@ -5,6 +5,8 @@ use argilla\modules\news\models\News;
 
 class SearchController extends FController
 {
+  private $varProxy = [];
+  
   public function behaviors()
   {
     return CMap::mergeArray(parent::behaviors(), array(
@@ -313,4 +315,10 @@ class SearchController extends FController
       return $item;
     }, $result));
   }
+  
+  public function getVarProxy()
+  {
+    return $this->varProxy;
+  }
+  
 }

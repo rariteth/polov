@@ -324,8 +324,6 @@ class ProductController extends FController
       // 'relatedGroupList' => $productModel->getGroupedRelatedProducts(),
     );
     
-    $this->registerSocialShare($productModel->getHeader(), $productModel->getImage(), $productModel->notice);
-    
     if( Yii::app()->request->isAjaxRequest )
     {
       $this->renderPartial('one/details', array('model' => $productModel));

@@ -12,6 +12,9 @@
  * @var CDataProvider $reviewsDataProvider
  * @var string $reviewsFormUrl
  */
+
+$H1 = Yii::app()->meta->setHeader($model->getHeader());
+$this->registerSocialShare($model->getHeader() , $model->getImage(), Yii::app()->meta->getDescription(), 600);
 ?>
 
 <?php
@@ -98,7 +101,9 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
             </a>
           <?php }?>
         </div>
-        <?php ViewHelper::header($model->getHeader(), 'h1', array('class' => 'product-card__caption subcaption'))?>
+        
+        <h1  class="product-card__caption subcaption"><?php echo $H1 ?></h1>
+        
         <?php Yii::app()->meta->registerVar('цена', $model->getPrice().' руб.');?>
         <div class="product-card__article">Артикул: <?php echo ($model->getSomeOffer() ? $model->getSomeOffer()->getArticul() : $model->getArticul()); ?></div>
         <?php $this->renderPartial('one/_commerce', $_data_);?>

@@ -69,13 +69,7 @@
   </section>
 <?php }?>
 
-<?php if( $aboutCompany = $this->textBlockRegister('Текст О компании на главной') ) {?>
-  <section class="about-company">
-    <div class="wrapper">
-      <?php echo $aboutCompany?>
-    </div>
-  </section>
-<?php }?>
+<?php $this->renderOverride('_subscribe', $_data_);?>
 
 <?php $this->renderPartial('_rotator_solutions', ['bannerList' => $bannerSolutionsList])?>
 
@@ -104,7 +98,13 @@
   </section>
 <?php }?>
 
-<?php $this->renderOverride('_subscribe', $_data_);?>
+<?php if( $aboutCompany = $this->textBlockRegister('Текст О компании на главной') ) {?>
+  <section class="about-company">
+    <div class="wrapper">
+      <?php echo $aboutCompany?>
+    </div>
+  </section>
+<?php }?>
 
 <?php // Критические стили для текущей страницы ?>
 <?php Yii::app()->css->head('homepage-critical.css')?>

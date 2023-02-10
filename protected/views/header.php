@@ -14,7 +14,7 @@
           ПоловЪ
         </a>
         <div class="header__tagline">
-          салон<br> напольных покрытий
+          Профессиональный салон<br>напольных покрытий <br>с 2012г.
         </div>
       </div>
       <a class="header__address" href="<?php echo $this->createUrl('contact/index') ?>">Адреса салонов</a>

@@ -21,7 +21,7 @@ class BannerModule extends BModule
     'catalog' => 'Каталог (Список продуктов)',
     'catalog_top' => 'Каталог (Под заголовком)',
     'catalog_filter' => 'Каталог (Под фильтром)',
-    'partition_rotator' => 'Ротатор в основных разделах',
+    //'partition_rotator' => 'Ротатор в основных разделах',
   );
 
   public static $bannerGroups = array(

@@ -19,7 +19,7 @@ use argilla\modules\news\models\NewsSection;
         <?php echo Yii::app()->meta->setHeader($model->name)?>
       </h1>
       <div class="article-content-page__info">
-          <time class="article-content-page__date" datetime="<?php echo $model->getFormatDate('Y-m-d')?>"><?php echo $model->getFormatDate()?></time>
+          <?php /* <time class="article-content-page__date" datetime="<?php echo $model->getFormatDate('Y-m-d')?>"><?php echo $model->getFormatDate()?></time> */?>
       <div class="article-content-page__views"><?php echo \argilla\modules\viewCounter\ViewCounter::getInstance($model)->increaseAndGetAmount();?></div>
 
       </div>

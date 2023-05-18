@@ -34,7 +34,7 @@
       <div class="text-spoiler__body js-spoiler-body">
         <?php echo $text?>
       </div>
-      <button class="text-spoiler__trigger js-toggle-spoiler js-scroll-to-closed-spoiler"><span class="collapsed-text">Читать далее</span><span class="expanded-text">Свернуть</span></button>
+      <?php /* <button class="text-spoiler__trigger js-toggle-spoiler js-scroll-to-closed-spoiler"><span class="collapsed-text">Читать далее</span><span class="expanded-text">Свернуть</span></button>*/?>
     </div>
   <?php } ?>
 

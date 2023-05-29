@@ -12,7 +12,7 @@
  */
 
 /**
- * @type {{props: {price: {type: NumberConstructor}, oldPrice: {type: NumberConstructor, default: number}, currencySuffix: {type: StringConstructor, default: string}, emptyPriceText: {type: StringConstructor, default: string}}, computed: {economyPercent(): (number|*), priceFormatted(): *, oldPriceFormatted(): *, economyPercentFormatted(): string}}}
+ * @type {{props: {price: {type: NumberConstructor}, oldPrice: {type: NumberConstructor, default: number}, currencySuffix: {type: StringConstructor, default: string}, emptyPriceText: {type: StringConstructor, default: string}, priceAmountText: {type: StringConstructor, default: string}}, computed: {economyPercent(): (number|*), priceFormatted(): *, oldPriceFormatted(): *, economyPercentFormatted(): string}}}
  */
 let PriceComponent = {
   props: {
@@ -38,6 +38,10 @@ let PriceComponent = {
     minAmount: { // Минимальное число допустимых для заказа единиц
       type: Number,
       default: 1
+    },
+    priceAmountText: { // колличество в единице продаже
+      type: String,
+      default: ''
     }
   },
   data() {

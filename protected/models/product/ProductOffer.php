@@ -155,6 +155,7 @@ class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\In
       'oldPrice' => $this->getPriceOld(),
       'disabled' => $this->isNotAvailable(),
       'minValue' => !empty(($minOrder = $this->getMinimalOrder())) ? $minOrder : 1,
+      'unitAmount' => !empty(($unitAmount = $this->getUnitAmount())) ? $unitAmount : 1,
     ];
   }
   
@@ -170,6 +171,6 @@ class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\In
   
   public function getUnitAmount()
   {
-    return floatval($this->product->value_in_pack);
+    return !empty($this->value_in_pack) ? floatval($this->value_in_pack) : $this->product->getUnitAmount();
   }
 }

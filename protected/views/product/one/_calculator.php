@@ -19,7 +19,7 @@
 <price-component
     :price-base="this.offer.price"
     :old-price-base="this.offer.oldPrice"
-    :rate="<?php echo $inPack ? $inPack : 1;?>"
+    :rate="this.offer.unitAmount"
     currency-suffix=" руб."
     :min-amount="this.offer.minValue"
     inline-template>
@@ -35,12 +35,10 @@
             </div>
           </td>
         </tr>
-        <?php if( $calc ) {?>
-          <tr class="mobile-column">
+        <tr class="mobile-column" style="<?php  echo (!$calc  ? 'display: none' :'')?>">
             <th><?php echo $calcLabel;?>:</th>
             <td><input type="number" step="0.01" min="0" class="inp" v-model.number="rateCalc"> <span class="unit"><?php echo $mainUnit;?></span></td>
-          </tr>
-        <?php }?>
+        </tr>
         <tr class="mobile-column">
           <th><?php echo $amountLabel?>:</th>
           <td>

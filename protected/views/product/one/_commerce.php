@@ -18,12 +18,13 @@ $mainUnit = $unitInPack ? $unitInPack : $unit; // подставляется е�
 $otherUnit = $unitInPack;
 $calc = $unitInPack && $showInPack;
 $reserve = $model->unit_in_pack == 1 && $model->unit == 4;// 1 - м2; 4 - уп
-$amountLabel = $calc ? 'Нужно использовать' : 'Количество';
+//$amountLabel = $calc ? 'Нужно использовать' : 'Количество';
+$amountLabel = 'Количество';
 $calcLabel = $model->unit_in_pack == 1 ? 'Для Вашего метража' : 'Сколько вам нужно';
 if( $unitInPack != $unit )
 {
   $amountSuffix = $unit;
-  if($showInPack)
+  //if($showInPack)
     $amountSuffix .= ' (<span v-html="needUse">'.$inPack.'</span>) '.$unitInPack;
 }
 else

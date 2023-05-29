@@ -71,14 +71,14 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
   <?php }?>
 
   <?php $unitList = BUnit::listData()?>
-
-  <?php echo $form->dropDownListDefaultRow($model, 'unit_in_pack', $unitList, array('class' => 'span2')); ?>
-
-  <?php echo $form->textFieldRow($model, 'value_in_pack', array('class' => 'span2')); ?>
+  
+  <?php echo $form->textFieldRow($model, 'min_order_count'); ?>
 
   <?php echo $form->dropDownListDefaultRow($model, 'unit', $unitList, array('class' => 'span2')); ?>
 
-  <?php echo $form->textFieldRow($model, 'min_order_count'); ?>
+  <?php echo $form->textFieldRow($model, 'value_in_pack', array('class' => 'span2')); ?>
+
+  <?php echo $form->dropDownListDefaultRow($model, 'unit_in_pack', $unitList, array('class' => 'span2')); ?>
 
   <?php echo $form->textFieldRow($model, 'expense_on_unit'); ?>
 

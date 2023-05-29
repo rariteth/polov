@@ -28,7 +28,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
     <?php echo $form->textFieldRow($model, 'articul'); ?>
 
     <?php if( $model->asa('currencyBehavior') ) {?>
-      <?php echo $form->textFieldRow($model, 'price_raw', ['class' => 'span4', 'label' => 'Цена в валюте "'.$model->getCurrencyName().'"<br/>(без скидки)']); ?>
+      <?php echo $form->textFieldRow($model, 'price_raw', ['class' => 'span4', 'label' => 'Цена в валюте']); ?>
       <?php echo $form->contentRow($model, 'currencyName',  $model->getCurrencyName()); ?>
     <?php }?>
 
@@ -47,6 +47,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
     <?php }?>
 
     <?php echo $form->textFieldRow($model, 'min_order_count'); ?>
+    <?php echo $form->textFieldRow($model, 'value_in_pack'); ?>
+    <?php //echo $form->dropDownListDefaultRow($model, 'unit', BUnit::listData(), array('class' => 'span2')); ?>
     
     <?php //echo $form->uploadRow($model, 'img', false); ?>
 

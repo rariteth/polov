@@ -51,9 +51,9 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
             <?php $this->renderPartial('components/hint', ['hint' => $this->textBlock('hint-available')]);?>
           </div>
         <?php }?>
-  
+
         <?php echo $this->basket->ui->getDumpOrderUI()->button(['product_id' => $model->id], 'Узнать о наличии', ['class' => 'product-card__availability-btn btn orange-bordered-btn only-small-handheld'])?>
-        
+
         <div class="product-card__main-header">
           <?php /* if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
             <div class="product-card__availability product-card__availability--not-avail not-small-handheld">
@@ -71,9 +71,9 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
               <?php $this->renderPartial('components/hint', ['hint' => $this->textBlock('hint-available')]);?>
             </div>
           <?php } */?>
-  
+
           <?php echo $this->basket->ui->getDumpOrderUI()->button(['product_id' => $model->id], 'Узнать о наличии', ['class' => 'product-card__availability-btn btn orange-bordered-btn not-small-handheld'])?>
-          
+
           <div class="product-card__actions">
             <?php echo $this->favorite->ui->buttonAdd(
                 $model,
@@ -101,9 +101,9 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
             </a>
           <?php }?>
         </div>
-        
+
         <h1  class="product-card__caption subcaption"><?php echo $H1 ?></h1>
-        
+
         <?php Yii::app()->meta->registerVar('цена', $model->getPrice().' руб.');?>
         <div class="product-card__article">Артикул: <?php echo ($model->getSomeOffer() ? $model->getSomeOffer()->getArticul() : $model->getArticul()); ?></div>
         <?php $this->renderPartial('one/_commerce', $_data_);?>
@@ -125,7 +125,7 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
           ?>
         </div>
       </div>
-      
+
     </section>
 
     <section class="tabs tabs--default tabs--mobile-spoilers card-tabs js-tabs">
@@ -139,11 +139,11 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
         <?php }?>
         <li><a href="#delivery">Доставка</a></li>
         <li><a href="#payment">Оплата</a></li>
-        
+
         <?php if($assignmentContent = $this->getAssignmentContent('card-packing', [$model->section, $model->type])){?>
           <li><a href="#laying">Укладка</a></li>
         <?php }?>
-        
+
         <li><a href="#warranty">Гарантии</a></li>
         <?php if( $reviewsDataProvider->totalItemCount) {?>
           <li><a href="#reviews">Отзывы <span>(<?php echo $reviewsDataProvider->totalItemCount;?>)</span></a></li>
@@ -167,7 +167,7 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
             <?php }?>
             <?php echo $description;?>
           </div>
-          <button class="text-spoiler__trigger js-toggle-spoiler js-scroll-to-closed-spoiler not-small-mobile"><span class="collapsed-text">Читать далее</span><span class="expanded-text">Свернуть</span></button>
+          <?php /* <button class="text-spoiler__trigger js-toggle-spoiler js-scroll-to-closed-spoiler not-small-mobile"><span class="collapsed-text">Читать далее</span><span class="expanded-text">Свернуть</span></button> */?>
         </div>
         <?php }?>
 
@@ -255,10 +255,10 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
                     });
                   });
                 </script>
-                
+
                 <?php //форма для отзыва AJAX подгрузка ?>
                 <div id="js-ajax-data-review"></div>
-                
+
               </div>
 
               <?php if(  $reviewsDataProvider->totalItemCount ) {?>

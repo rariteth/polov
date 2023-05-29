@@ -27,7 +27,7 @@
           <div class="text-spoiler__body js-spoiler-body">
               <?php echo $category->content;?>
           </div>
-          <button class="text-spoiler__trigger js-toggle-spoiler"><span class="collapsed-text">Показать ещё</span><span class="expanded-text">Свернуть</span></button>
+          <?php /* <button class="text-spoiler__trigger js-toggle-spoiler"><span class="collapsed-text">Показать ещё</span><span class="expanded-text">Свернуть</span></button>*/?>
         <?php }?>
       </div>
       <?php if( $category->image ) {?>

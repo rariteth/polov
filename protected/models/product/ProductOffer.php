@@ -171,6 +171,8 @@ class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\In
   
   public function getUnitAmount()
   {
-    return !empty($this->value_in_pack) ? floatval($this->value_in_pack) : $this->product->getUnitAmount();
+    $valueInPack = floatval($this->value_in_pack);
+    
+    return !empty($valueInPack) ? floatval($valueInPack) : $this->product->getUnitAmount();
   }
 }

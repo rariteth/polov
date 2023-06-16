@@ -57,9 +57,9 @@ class OfferBehavior extends SActiveRecordBehavior
       });
     });
 
-    array_walk($grouped, function (&$list) {
+/*    array_walk($grouped, function (&$list) {
       ksort($list);
-    });
+    });*/
 
     return $grouped;
   }
@@ -122,7 +122,7 @@ class OfferBehavior extends SActiveRecordBehavior
       return $this->presetOffer;
 
     $offers = $this->getOffers(false);
-    uasort($offers, SortingHelper::sortBy(['dump' => SortingHelper::DESC, 'price' => SortingHelper::ASC]));
+    uasort($offers, SortingHelper::sortBy(['dump' => SortingHelper::DESC, 'position' => SortingHelper::ASC, 'price' => SortingHelper::ASC]));
 
     if( !empty($offers) )
       return Arr::reset($offers);

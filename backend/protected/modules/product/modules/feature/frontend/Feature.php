@@ -10,6 +10,8 @@
  */
 class Feature extends SActiveRecord
 {
+  const GIFT_ID = 1;
+  
   public function tableName()
   {
     return '{{product_feature}}';

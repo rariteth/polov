@@ -71,7 +71,11 @@ class FeatureService
         $featuresIdList[$datum['dst_id']] = $datum['dst_id'];
       }
     }
-
+  
+    //костыляь с подарками (связать иконки); - подарки выбираем  всегда,  потом чистим, если нужны #74795
+    $featuresIdList[] = Feature::GIFT_ID;
+    //костыляь с подарками (связать иконки); - подарки выбираем  всегда,  потом чистим, если нужны #74795
+    
     $features = Arr::indexBy(Feature::model()->findAllByPk($featuresIdList), 'id');
 
     foreach($dataProvider->getData() as $product)
@@ -90,7 +94,10 @@ class FeatureService
           $productFeaturesIdList = array_merge($productFeaturesIdList, Arr::get($featuresIdGroupedByCollectionId, $collectionId, []));
         }
       }
-
+      //костыляь с подарками (связать иконки); - подарки выбираем  всегда,  потом чистим, если нужны #74795
+      $productFeaturesIdList[] = Feature::GIFT_ID;
+      //костыляь с подарками (связать иконки); - подарки выбираем  всегда,  потом чистим, если нужны #74795
+      
       $product->setFeatures(Arr::extract($features, $productFeaturesIdList));
     }
   }

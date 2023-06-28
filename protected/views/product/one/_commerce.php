@@ -23,7 +23,7 @@ $calcLabel = $model->unit_in_pack == 1 ? 'Для Вашего метража' : 
 if( $unitInPack != $unit )
 {
   $amountSuffix = $unit;
-  if($showInPack)
+  //if($showInPack)
     $amountSuffix .= ' (<span v-html="needUse">'.$inPack.'</span>) '.$unitInPack;
 }
 else

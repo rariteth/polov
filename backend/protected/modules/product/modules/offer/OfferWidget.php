@@ -76,7 +76,7 @@ class OfferWidget extends CWidget
         'name' => 'price_raw',
         'class' => 'OnFlyEditField',
         'htmlOptions' => array('class' => 'span3', 'style' => 'width: 120px'),
-        'header' => 'Цена в валюте (без скидки)',
+        'header' => 'Цена в валюте',
         'ajaxUrl' => Yii::app()->controller->createUrl('offer/offer/onflyedit'),
         'gridUpdate' => true,
       ),

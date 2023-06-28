@@ -23,6 +23,19 @@ import './modules/quiz.js';
 // import InstagramWidget from './modules/widgets/instagram.js';
 // import ClosableTeaser from './modules/widgets/closable-teaser.js';
 
+// $(()=> {
+//   const position = 28;
+//   const productPerRow = 3;
+
+//   let posX = Math.ceil(position / productPerRow);
+//   let posY = position - Math.floor(position / productPerRow) * productPerRow;
+
+//   if(position % productPerRow == 0) {
+//     posY = posY + productPerRow;
+//   }
+
+//   console.log(`.position-${posX}-${posY}`);
+// })
 
 // Init instagram widget
 // ---------------------

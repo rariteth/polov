@@ -673,6 +673,14 @@
 
     .has-dropdown.is-hovered > .dropdown--second-level {
       display: flex;
+      min-width: 75%;
+      height: 100%;
+
+      @media $desktop {
+        @media $notebook-and-less {
+          min-width: 70%;
+        }
+      }
     }
 
     .dropdown__column + .dropdown__column {

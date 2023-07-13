@@ -197,11 +197,7 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
         <div class="tabs-panel delivery-tab mobile-spoiler js-spoiler" id="delivery">
           <div class="mobile-spoiler__header js-toggle-spoiler">Доставка<i class="icon"></i></div>
           <div class="mobile-spoiler__body js-spoiler-body">
-            <div class="text-container small-text">
-
-              <?php $deliveryText = !empty($model->section) && !empty($model->section->delivery) ? $model->section->delivery : $this->textTemplateRegister('card-delivery', '//default/product/card/delivery', [])?>
-              <?php echo $deliveryText;?>
-            </div>
+            <?php $this->renderPartial('one/_delivery', $_data_);?>
           </div>
         </div>
 

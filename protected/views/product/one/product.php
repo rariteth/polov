@@ -52,7 +52,7 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
           </div>
         <?php }?>
 
-        <?php echo $this->basket->ui->getDumpOrderUI()->button(['product_id' => $model->id], 'Узнать о наличии', ['class' => 'product-card__availability-btn btn orange-bordered-btn only-small-handheld'])?>
+        <?php //echo $this->basket->ui->getDumpOrderUI()->button(['product_id' => $model->id], 'Узнать о наличии', ['class' => 'product-card__availability-btn btn orange-bordered-btn only-small-handheld'])?>
 
         <div class="product-card__main-header">
           <?php /* if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
@@ -72,7 +72,7 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
             </div>
           <?php } */?>
 
-          <?php echo $this->basket->ui->getDumpOrderUI()->button(['product_id' => $model->id], 'Узнать о наличии', ['class' => 'product-card__availability-btn btn orange-bordered-btn not-small-handheld'])?>
+          <?php //echo $this->basket->ui->getDumpOrderUI()->button(['product_id' => $model->id], 'Узнать о наличии', ['class' => 'product-card__availability-btn btn orange-bordered-btn not-small-handheld'])?>
 
           <div class="product-card__actions">
             <?php echo $this->favorite->ui->buttonAdd(

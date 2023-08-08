@@ -18,8 +18,7 @@
     var $cookieName = '__location_storage';
     var url = "https://suggestions.dadata.ru/suggestions/api/4_1/rs/iplocate/address?ip=";
     var token = "7a045e78f92e65c78ebc4a829437505693e7407f";
-    var query = "2.63.139.204";
-    //var query = "<?php  echo Yii::app()->request->userHostAddress ?>";
+    var query = "<?php  echo Yii::app()->request->userHostAddress ?>";
     
     var sityView = function (sityName){
       var viewEl =  $('.dadata-city-name');

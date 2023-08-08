@@ -147,7 +147,7 @@ $dataCalculator = ['unitInPack'=>$unitInPack, 'inPack'=>$inPack, 'minOrderCount'
   </div>
 
   <div class="product-card__order-disclaimer">
-    <?php $deliveryText = $this->textBlockRegister('card-delivery-small', null, [], ['{region}' => 'Другие регионы <span class="bb">Росии</span>'])?>
+    <?php $deliveryText = $this->textBlockRegister('card-delivery-small', null, [], ['{region}' => '<span class="dadata-city-name">Другие регионы <b>Росии</b></span>'])?>
     <?php echo $deliveryText;?>
   </div>
   
@@ -175,46 +175,5 @@ $dataCalculator = ['unitInPack'=>$unitInPack, 'inPack'=>$inPack, 'minOrderCount'
         $('.js-close-popup-related-list').trigger('click');
       });
     });
-  });
-</script>
-
-<script type="text/javascript">
-  document.addEventListener('DOMContentLoaded', function () {
-    var $cookieName = '__location_storage';
-    var url = "https://suggestions.dadata.ru/suggestions/api/4_1/rs/iplocate/address?ip=";
-    var token = "7a045e78f92e65c78ebc4a829437505693e7407f";
-    var query = "<?php  echo Yii::app()->request->userHostAddress ?>";
-
-    var sityView = function (sityName){
-      var viewEl = $('#city-name');
-      viewEl.html('Ваш регион <span class="bb">'+sityName+'</span>');
-    };
-    
-    if ($.cookie($cookieName) != null)
-      sityView($.cookie($cookieName));
-    else
-    {
-      var options = {
-        method: "GET",
-        mode: "cors",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json",
-          "Authorization": "Token " + token
-        }
-      }
-
-      fetch(url + query, options)
-        .then(response => response.json())
-        .then(function(result){ console.log(result);
-          if( result.location == undefined )
-            return;
-
-          $.cookie($cookieName, result.location.data.city, {path: '/'});
-
-          sityView($.cookie($cookieName));
-        )
-        .catch();
-    }
   });
 </script>

@@ -29,6 +29,8 @@ class ActiveImageBehavior extends SBehavior
   
   private $images;
   
+  private $allImages;
+  
   private $filter = [];
   
   /**
@@ -73,7 +75,7 @@ class ActiveImageBehavior extends SBehavior
     if( empty($this->filter) )
       return $this->images[$type];
     
-    $filtered = array_filter($this->images[$type], function (FActiveImage $image) {
+    $filtered = array_filter($this->allImages, function (FActiveImage $image) {
       $filter = !empty($image->filter) ? json_decode($image->filter, true) : null;
       if( !$filter )
         return false;
@@ -103,6 +105,8 @@ class ActiveImageBehavior extends SBehavior
     
     foreach($images as $image)
       $this->images[$image['type']][$image['name']] = $image;
+    
+    $this->allImages = $images;
   }
   
   public function setImageForDataProvider(BaseList $list)
@@ -119,6 +123,23 @@ class ActiveImageBehavior extends SBehavior
         foreach($modelImages as $image)
           $images[$image['parent']][] = $image;
         
+        if( !empty($list->filters) )
+        {
+          /** @var \argilla\filter\components\Filter $filter */
+          $filter = Arr::reset($list->filters);
+          foreach($filter->getSelectedItems(false) as $item)
+          {
+            try
+            {
+              $dataImageFilter[$item->getParent()->id][$item->id] = $item->id;
+            }
+            catch(\Throwable $exception)
+            {
+            
+            }
+          }
+        }
+        
         /**
          * @var $model ActiveImageBehavior
          */
@@ -132,22 +153,8 @@ class ActiveImageBehavior extends SBehavior
           {
             $model->setImages([]);
           }
-        }
-        
-        if( !empty($list->filters) )
-        {
-          /** @var \argilla\filter\components\Filter $filter */
-          $filter = Arr::reset($list->filters);
-          foreach($filter->getSelectedItems(false) as $item)
-          {
-            try
-            {
-              $model->setImageFilter($item->getParent()->id, $item->id);
-            }catch(\Throwable $exception){
- 
-            }
-
-          }
+  
+          $model->setImageFilter($dataImageFilter);
         }
       });
     }
@@ -156,9 +163,9 @@ class ActiveImageBehavior extends SBehavior
     }
   }
   
-  public function setImageFilter($elementId, $itemId)
+  public function setImageFilter($dataImageFilter)
   {
-    $this->filter[$elementId][$itemId] = $itemId;
+    $this->filter = $dataImageFilter;
   }
   
   private function findImages()

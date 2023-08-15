@@ -87,7 +87,7 @@ class ActiveImageBehavior extends SBehavior
       $paramNameId = key($filter['parameter']);
       $variantId = $filter['parameter'][$paramNameId];
       
-      return isset($this->filter[$paramNameId][$variantId]);
+      return count($this->filter[$paramNameId]) == 1 && isset($this->filter[$paramNameId][$variantId]);
     });
     
     return empty($filtered) ? $this->images[$type] : $filtered;

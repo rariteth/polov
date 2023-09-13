@@ -10,12 +10,7 @@
 $columns = array(
   array('name' => 'id', 'class' => 'BPkColumn'),
   array('name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false),
-  array('name' => 'articul'),
-  array('name' => 'name', 'hideColumn' => true),
-  array('name' => 'header', 'class' => 'BEditColumn', 'filter' => false),
-  array('name' => 'sync_id'),
-  array('name' => 'productSyncId'),
-  array('name' => 'product_id', 'hideColumn' => true),
+  
   array(
     'class' => 'CLinkColumn',
     'labelExpression' => '$data->product_id',
@@ -23,19 +18,16 @@ $columns = array(
     'urlExpression' => '"/backend/product/product/update/".$data->product_id',
     'linkHtmlOptions' => array('target' => '__blank')
   ),
+  
+  array('name' => 'articul'),
+  array('name' => 'name', 'hideColumn' => true),
+  array('name' => 'header', 'class' => 'BEditColumn', 'filter' => false),
+  //array('name' => 'sync_id'),
+  //array('name' => 'productSyncId'),
+  array('name' => 'product_id', 'hideColumn' => true),
+  array('name' => 'price_raw', 'class' => 'OnFlyEditField', 'gridUpdate' => true),
+  array('name' => 'price', 'header' => 'Цена (руб)'),
 
-  array(
-    'name' => 'price',
-    'header' => 'Цена (руб)',
-    'value' => 'PriceHelper::isNotEmpty($data->price) ? $data->price." (".$data->discount_percent."%)" : ""',
-    'htmlOptions' => array('class' => 'span3'),
-    'class' => 'BConditionDataColumn',
-    'columns' => array(
-      array('class' => 'BDataColumn'),
-      array('class' => 'OnFlyEditField', 'gridUpdate' => true),
-    ),
-    'condition' => '$data->hasDiscount() ? 0 : 1;'
-  ),
   array(
     'name' => 'price_old',
     'header' => 'Старая цена (руб)',

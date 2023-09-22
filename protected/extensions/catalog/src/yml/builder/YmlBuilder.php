@@ -119,6 +119,7 @@ class YmlBuilder extends \CComponent
       ->buildName()
       ->buildCompany()
       ->buildUrl()
+      ->buildPlatform()
       ->buildDeliveryOptions()
       ->buildCurrencies();
 
@@ -256,6 +257,14 @@ class YmlBuilder extends \CComponent
   {
     if (($url = $this->shopOptions['url'] ?? $this->urlManager->baseUrl)) {
       $this->xml->writeElement('url', $url);
+    }
+    return $this;
+  }
+  
+  protected function buildPlatform()
+  {
+    if (($platform = $this->shopOptions['platform'] )) {
+      $this->xml->writeElement('platform', $platform);
     }
     return $this;
   }

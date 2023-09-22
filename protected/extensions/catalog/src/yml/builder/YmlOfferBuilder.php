@@ -37,11 +37,11 @@ class YmlOfferBuilder extends \CComponent
     
     if( $offer->group_id )
     {
-      $this->xml->writeAttribute('group_id', $offer->group_id);
+      //$this->xml->writeAttribute('group_id', $offer->group_id);
     }
 
 
-    $dataFelds = ['url', 'price', 'oldprice', 'currencyId', 'categoryId', 'sales_notes', 'picture', 'name', 'vendor', 'country_of_origin', 'vendorCode', 'description'];
+    $dataFelds = ['group_id','url', 'price', 'oldprice', 'currencyId', 'categoryId', 'sales_notes', 'picture', 'name', 'vendor', 'country_of_origin', 'vendorCode', 'description'];
     
     foreach($dataFelds as $feld)
     {

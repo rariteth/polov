@@ -185,10 +185,11 @@ class YmlOffer extends \CComponent
   
   public function getName(): string
   {
-    if( !empty($this->offer) )
+    /*if( !empty($this->offer) )
       $name = !empty($this->offer->yandex_name) ? $this->offer->yandex_name : $this->offer->name;
     else
-      $name = !empty($this->product->yandex_name) ? $this->product->yandex_name : trim(strip_tags($this->product->name));
+      $name = !empty($this->product->yandex_name) ? $this->product->yandex_name : trim(strip_tags($this->product->name));*/
+    $name = trim(strip_tags($this->product->name));
     
     return trim(strip_tags($name));
   }
@@ -200,6 +201,8 @@ class YmlOffer extends \CComponent
   
   public function getVendorCode(): ?string
   {
+    if(!$this->getVendor()) return null;
+    
     $articul = $this->isOffer() ? $this->offer->articul : $this->product->articul;
   
     $articul = $articul ? $articul : $this->product->articul;

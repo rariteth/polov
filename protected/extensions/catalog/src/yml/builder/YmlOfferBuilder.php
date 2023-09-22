@@ -40,7 +40,6 @@ class YmlOfferBuilder extends \CComponent
       //$this->xml->writeAttribute('group_id', $offer->group_id);
     }
 
-
     $dataFelds = ['group_id','url', 'price', 'oldprice', 'currencyId', 'categoryId', 'sales_notes', 'picture', 'name', 'vendor', 'country_of_origin', 'vendorCode', 'description'];
     
     foreach($dataFelds as $feld)
@@ -49,7 +48,7 @@ class YmlOfferBuilder extends \CComponent
         continue;
 
       if( !empty($offer->{$feld}) )
-        $this->write($feld, $offer->{$feld});
+        $this->write( ($feld != 'group_id' ? $feld : 'groupId'), $offer->{$feld});
     }
     
     //$this->write('manufacturer_warranty', 'true');

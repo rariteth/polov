@@ -19,11 +19,11 @@
 
     <?php
     $this->widget(FListView::class, [
-       'beforeItemsBlock' => '<div class="grid-sizer"></div>',
+      //  'beforeItemsBlock' => '<div class="grid-sizer"></div>',
       'dataProvider' => $reviewsDataProvider,
       'itemView' => '_view',
       'template' => '{items}{pager}',
-      'itemsCssClass' => 'reviews-list js-mosaic-reviews',
+      'itemsCssClass' => 'reviews-list',
       'pager' => [
         'htmlOptions' => array('class' => 'pager pager--bottom'),
         'class' => 'IASPager',

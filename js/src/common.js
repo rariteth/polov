@@ -12,7 +12,6 @@ import './modules/sliders.js';
 import './modules/history.js';
 import './modules/compare.js';
 import './modules/order.js';
-import './modules/layout.js';
 import './modules/lazyload.js';
 import './modules/jivosite.js';
 

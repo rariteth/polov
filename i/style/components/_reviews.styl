@@ -1,6 +1,18 @@
 @critical reviews-critical.css {
   .reviews-page {
     padding-bottom: 100px;
+
+    .reviews-list {
+      display: block;
+      column-count: 3;
+      gap: 32px;
+
+      .item {
+        page-break-inside: avoid;
+        break-inside: avoid;
+        margin-bottom: 45px;
+      }
+    }
   }
 
   .reviews-list {
@@ -8,49 +20,6 @@
     grid-template-columns: repeat(3, 1fr);
     grid-column-gap: 32px;
     grid-row-gap: 45px;
-
-    &.js-mosaic-reviews {
-      display: block;
-
-      .item,
-      .grid-sizer {
-        width: calc(33.33% - 20px);
-        margin-bottom: 45px;
-
-        @media $handheld {
-          width: calc(50% - 15px);
-        }
-
-        @media $small-mobile {
-          width: 100%;
-        }
-      }
-
-      @media $small-handheld {
-        .item__name {
-          font-size: 1.8rem;
-        }
-
-        .item__date {
-          font-size: 1.5rem;
-        }
-
-        .item__body {
-          font-size: 1.3rem;
-        }
-
-        .item__header,
-        .item__body {
-          padding-left: 18px;
-          padding-right: 18px;
-        }
-
-        .item__header {
-          padding-top: 20px;
-          padding-bottom: 20px;
-        }
-      }
-    }
 
     @media $small-notebook-and-less {
       grid-column-gap: 22px;

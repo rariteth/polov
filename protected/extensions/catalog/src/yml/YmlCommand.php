@@ -214,9 +214,10 @@ class YmlCommand extends CConsoleCommand
   private function getShopOptions()
   {
     $data = [
-      'name' => 'Интернет магазин напольных покрытий',
-      'company' => 'Polov.Ru',
-      'url' => 'https://polov.ru/'
+      'name' => 'ПоловЪ',
+      'company' => 'ООО «АйТи Олимп»',
+      'url' => 'https://polov.ru/',
+      'platform' => 'Argilla'
     ];
     
     return $data;

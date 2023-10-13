@@ -5,6 +5,7 @@
  */
 ?>
 <div class="catalogue-page__sorting">
+  <?php  if(!$this->pageArchive){?>
   <div class="catalogue-page__sorting-group">
     <span class="catalogue-page__sorting-label">Сортировать по:</span>
     <span class="select-container">
@@ -24,7 +25,7 @@
         return true;
       }, ARRAY_FILTER_USE_BOTH);
       ?>
-
+      
     <?php $this->widget('FListViewSorting', array(
       'containerClass' => null,
       'dropDownContainerClass' => null,
@@ -35,6 +36,7 @@
     )); ?>
    </span>
   </div>
+  <?php }?>
 
   <?php /*
   <div class="catalogue-page__sorting-group not-small-handheld">

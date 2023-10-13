@@ -278,6 +278,7 @@ class BProduct extends BActiveRecord
       'price_raw' => 'Цена в валюте',
       'visible' => 'Видимость',
       'weight' => 'Вес с упаковкой (кг.)',
+      'archive' => 'Архив',
       'dimensions' => 'Габариты с упаковкой <br/>(дл./шир./выс.) (см.)',
     ));
   }

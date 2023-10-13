@@ -107,6 +107,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
   <?php $this->widget('offer.OfferWidget', array('model' => $model, 'header' => 'Торговые предложения'))?>
 
   <?php echo $form->checkBoxRow($model, 'visible');?>
+  
+  <?php echo $form->checkBoxRow($model, 'archive');?>
 
   <?php //*************************************************** ?>
 

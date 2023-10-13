@@ -28,6 +28,8 @@
 class FController extends CController
 {
   public $breadcrumbs = array();
+  
+  public $pageArchive = false;
 
   /**
    * @var array $activeUrl

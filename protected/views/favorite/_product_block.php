@@ -20,17 +20,21 @@
     <?php } else { ?>
       <div class="product--availability">в наличии</div>
     <?php }?>
-    <div class="product--icons">
-      <?php if( $data->discount ) { ?>
-        <div class="icon icon_discount"></div>
-      <?php } ?>
-      <?php if( $data->spec ) { ?>
-        <div class="icon icon_leader"></div>
-      <?php } ?>
-      <?php if( $data->novelty ) { ?>
-        <div class="icon icon_new"></div>
-      <?php } ?>
-    </div>
+  
+    <?php if(empty($data->archive)){?>
+      <div class="product--icons">
+        <?php if( $data->discount ) { ?>
+          <div class="icon icon_discount"></div>
+        <?php } ?>
+        <?php if( $data->spec ) { ?>
+          <div class="icon icon_leader"></div>
+        <?php } ?>
+        <?php if( $data->novelty ) { ?>
+          <div class="icon icon_new"></div>
+        <?php } ?>
+      </div>
+    <?php } ?>
+    
     <div class="product--name">
       <a href="<?php echo $data->getUrl()?>"><?php echo $data->getName();?></a>
     </div>

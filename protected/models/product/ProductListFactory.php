@@ -110,6 +110,7 @@ class ProductListFactory
   {
     $criteria = new CDbCriteria();
     $criteria->addInCondition('t.id', $idList);
+    $criteria->compare('t.archive', 0);
 
     $productList = new ProductList($criteria, false, false);
 

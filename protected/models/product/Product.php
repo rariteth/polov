@@ -116,6 +116,7 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
     $alias = $this->getTableAlias(false, false);
     
     return array(
+      'condition' => "{$alias}.visible=1 AND {$alias}.archive=0",
       'order' => $alias.'.position',
     );
   }
@@ -126,8 +127,18 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
     
     return array(
       'visible' => array(
-        'condition' => $alias.'.visible=1 AND a.visible=1',
+        'condition' => "{$alias}.visible=1 AND a.visible=1 AND {$alias}.archive=0",
         'order' => $alias.'.position',
+        'with' => array('assignment')
+      ),
+      'archive' => array(
+        'condition' => "{$alias}.visible=1 AND {$alias}.archive=1",
+        'order' => "{$alias}.position",
+        'with' => array('assignment')
+      ),
+      'allProducts' => array(
+        'condition' => "{$alias}.visible=1 AND a.visible=1",
+        'order' => "{$alias}.position",
         'with' => array('assignment')
       ),
       'main' => array(

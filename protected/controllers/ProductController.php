@@ -54,6 +54,7 @@ class ProductController extends FController
     $this->breadcrumbs = array('Бренды');
     
     $criteria = new CDbCriteria();
+    $criteria->compare('p.archive', 0);
     $categories = ProductAssignment::model()->getModels('ProductCategory', $criteria);
     
     $popularCriteria = new CDbCriteria();
@@ -274,26 +275,34 @@ class ProductController extends FController
     /**
      * @var Product $productModel
      */
-    $productModel = Product::model()->visible()->findByUrl($url);
+    $productModel = Product::model()->resetScope()->allProducts()->findByUrl($url);
     
     if( ($offerId = Yii::app()->request->getParam('offer')) )
       $productModel->setPresetOfferById($offerId);
     else
       $productModel->setPresetOffer($productModel->getSomeOffer());
-    
-    $this->breadcrumbs = [
-      $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url]
-    ];
-    
-    if( !empty($productModel->section) )
+  
+    // для архивных моделей
+    if( !empty($productModel->archive) )
     {
-      $this->breadcrumbs[$productModel->section->name] = ['product/section', 'section' => $productModel->section->url];
+      $this->pageArchive = true;
+      $this->breadcrumbs['Архив'] = $this->createUrl('product/archive');
+      $this->breadcrumbs[] = $productModel->name;
+    }else{
+      $this->breadcrumbs = [
+        $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url]
+      ];
+  
+      if( !empty($productModel->section) )
+      {
+        $this->breadcrumbs[$productModel->section->name] = ['product/section', 'section' => $productModel->section->url];
+      }
+  
+      if( isset($productModel->type) )
+        $this->breadcrumbs[$productModel->type->name] = ['product/type', 'type' => $productModel->type->url];
+  
+      $this->breadcrumbs[] = $productModel->name;
     }
-    
-    if( isset($productModel->type) )
-      $this->breadcrumbs[$productModel->type->name] = ['product/type', 'type' => $productModel->type->url];
-    
-    $this->breadcrumbs[] = $productModel->name;
     
     if( isset($productModel->type) )
       $this->breadcrumbs[$productModel->type->name] = ['product/type', 'type' => $productModel->type->url];
@@ -346,9 +355,35 @@ class ProductController extends FController
               ->setSeller(env('JSON_LD_SELLER', 'ПоловЪ'))
           )
       );
-      
-      $this->render('one/product', $data);
+  
+      if( $this->pageArchive )
+        $this->render('one/productArchive', $data);
+      else
+        $this->render('one/product', $data);
     }
+  }
+  
+  public function actionArchive()
+  {
+    $model = new stdClass();
+    $model->name = 'Архив';
+    $this->pageArchive = true;
+    
+    $this->breadcrumbs = array(
+      $model->name,
+    );
+    
+    $this->activeUrl = array(
+      array('product/archive'),
+    );
+    
+    Product::model()->resetScope()->archive();
+    
+    $criteria = new CDbCriteria();
+    Yii::app()->filter->changeStorageType('session');
+    $filter = Yii::app()->filter->createByGroups(['archive']);
+    
+    $this->renderPage([$model], $criteria, [], $filter);
   }
   
   public function isFirstPage()
@@ -473,6 +508,12 @@ class ProductController extends FController
       $filter = Yii::app()->filter->createCommon();
     
     $this->setCurrentSection($models);
+  
+    // для архивных страниц
+    if( $this->pageArchive )
+      $criteria->compare('t.archive', 1);
+    else
+      $criteria->compare('t.archive', 0);
     
     //$filter->setSelectedModels($models);
     

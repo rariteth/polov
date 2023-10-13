@@ -45,7 +45,9 @@
         <?php } ?>
       </div>
       <div class="product-card__icons action-icons">
-        <?php $this->renderPartial('components/icons', ['data' => $model, 'index' => 0]);?>
+        <?php  if(!$model->archive){?>
+          <?php $this->renderPartial('components/icons', ['data' => $model, 'index' => 0]);?>
+        <?php } ?>
       </div>
     </div>
   <?php } ?>

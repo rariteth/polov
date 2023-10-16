@@ -9,7 +9,7 @@ return [
         return;
 
       $dao = new DaoAssignment();
-      $data = $dao->getAssignmentByStructure(['category', 'collection'], false);
+      $data = $dao->getAssignmentByStructure(['category', 'collection'], null, false);
       $groupedData = [];
       array_walk($data, function ($item) use(&$groupedData) {
         if(!empty($item['collection_id']) && !empty($item['category_id']))

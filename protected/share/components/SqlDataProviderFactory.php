@@ -25,9 +25,9 @@ class SqlDataProviderFactory
    *
    * @return CSqlDataProvider
    */
-  public function create($table, CDbCriteria $criteria, $config = [])
+  public function create($table, CDbCriteria $criteria, $config = [], $count = null)
   {
-    $count = $this->getCount($table, $criteria);
+    $count = $count ? $count : $this->getCount($table, $criteria);
     $command = $this->dbConnection->commandBuilder->createFindCommand($table, $criteria);
 
     return new CSqlDataProvider($command, CMap::mergeArray($config, [

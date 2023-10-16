@@ -15,11 +15,11 @@ class SqlIterator extends CDataProviderIterator
 
   private $keys = array();
 
-  public function __construct(CDbCriteria $criteria, $table, $chunkSize, CDbConnection $dbConnection = null)
+  public function __construct(CDbCriteria $criteria, $table, $chunkSize, CDbConnection $dbConnection = null, $count = null)
   {
     $dataProviderFactory = new SqlDataProviderFactory($dbConnection);
 
-    parent::__construct($dataProviderFactory->create($table, $criteria), $chunkSize);
+    parent::__construct($dataProviderFactory->create($table, $criteria, [], $count), $chunkSize);
   }
 
   public function onFetchData($event = null)

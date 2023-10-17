@@ -109,7 +109,7 @@ $mainUnit = $unitInPack ? $unitInPack : $unit;
 
 <?php
 // Подключаем шаблона полсе последниго элемента
-if( !empty($widget->skin['showBanner'])
+if(empty($data->archive) && !empty($widget->skin['showBanner'])
   && $widget->dataProvider->getItemCount() == $index + 1
   && $widget->dataProvider->getPagination()->getCurrentPage() == 0
 )

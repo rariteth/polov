@@ -301,7 +301,7 @@ class BActiveForm extends TbActiveForm
     return implode('', $html);
   }
 
-  public function treeAssignmentsRow($model, $chain, $label = 'Рарзделы')
+  public function treeAssignmentsRow($model, $chain, $label = 'Разделы')
   {
     $assignmentTree = new StructureTree($chain);
     $assignmentTree->setSelected($model->id);

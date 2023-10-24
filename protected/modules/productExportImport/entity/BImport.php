@@ -17,10 +17,4 @@ class BImport extends CFormModel
 
   public $file;
 
-/*  public function rules()
-  {
-    return [
-      ['file', 'file', 'types' => 'csv', 'allowEmpty' => false],
-    ];
-  }*/
 }

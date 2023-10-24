@@ -12,7 +12,13 @@ use Yii;
 
 class ColumnConfig
 {
+  public $only_products=false;
+    
+  public $only_sections=false;
+    
   protected $schema;
+    
+  protected $columnCriteria;
 
   protected $moduleConfig;
 
@@ -32,6 +38,15 @@ class ColumnConfig
     $this->parameterRepository = new ParameterRepository();
     $this->setEventsHandlers();
   }
+    
+  public function setColumnCriteria($fieldList)
+  {
+      
+    if(!empty($fieldList)&& !$this->only_products && !isset($fieldList['product_id'])) $fieldList['product_id']='product_id';
+      
+    return $this->columnCriteria=$fieldList;
+  }
+    
 
   public function getFullHeaderItems()
   {
@@ -40,13 +55,18 @@ class ColumnConfig
     if(!isset($mergedFields))
     {
       $productFields = $this->getProductsFields();
+      $offerFields=[];
+      if(!$this->only_products) $offerFields = $this->getOffersFields();
+        
       $assignmentFields = $this->getAssignmentsFields();
       $parameterFields = $this->getParametersFields();
 
       /** @var HeaderItem[] $mergedFields */
       $mergedFields = [Arr::cut($productFields, 0)];
-      $mergedFields = array_merge($mergedFields, $assignmentFields, $productFields, $parameterFields);
-
+        
+      $mergedFields = array_merge($mergedFields,$offerFields,$assignmentFields,$productFields,$parameterFields);
+      //var_dump($mergedFields);
+        
       foreach($mergedFields as $columnIndex => $field)
       {
         $field->initHeader($columnIndex, $field->getFieldName());
@@ -58,8 +78,14 @@ class ColumnConfig
 
   public function getProductsHeaderItems()
   {
-    return $this->filterHeaderItemsByTable('product');
+    return $this->filterHeaderItemsByTable('product')+($this->only_products?[]:$this->filterHeaderItemsByTable('product_offer'));
   }
+    
+  public function getOffersHeaderItems()
+  {
+    return $this->filterHeaderItemsByTable('product_offer');
+  }
+    
 
   public function getAssignmentsHeaderItems()
   {
@@ -74,17 +100,16 @@ class ColumnConfig
   public function validateUniqueFields()
   {
     $usedFields = [];
-
+    
     array_walk($this->getFullHeaderItems(), function (HeaderItem $headerItem) use (&$usedFields) {
       $usedFields[$headerItem->getLabel()] = !isset($usedFields[$headerItem->getLabel()]) ? 1 : $usedFields[$headerItem->getLabel()] + 1;
     });
-
+    
     $notUnique = array_filter($usedFields, function ($value){
       return $value > 1;
     });
 
-    if( $notUnique )
-      throw new RuntimeException('Ошибка работы экспорта/импорта, в системе найдены не уникальные поля: '.implode(', ', array_keys($notUnique)));
+    if( $notUnique ) throw new RuntimeException('Ошибка работы экспорта/импорта, в системе найдены не уникальные поля: '.implode(', ', array_keys($notUnique)));
   }
 
   protected function filterHeaderItemsByTable($table)
@@ -102,6 +127,21 @@ class ColumnConfig
 
     Yii::import('backend.modules.product.models.BProduct');
     $this->setLabelByActiveRecordModel(\BProduct::class, $columns);
+
+    if($this->sectionsConfig[$table]['enabled'])
+      return $columns;
+    else
+      return [reset($columns)];
+  }
+    
+  protected function getOffersFields()
+  {
+    $table = 'product_offer';
+
+    $columns = $this->getTableFields($table, $this->sectionsConfig[$table]);
+      
+    Yii::import('backend.modules.product.modules.offer.models.BOffer');
+    $this->setLabelByActiveRecordModel(\BOffer::class, $columns);
 
     if($this->sectionsConfig[$table]['enabled'])
       return $columns;
@@ -139,6 +179,7 @@ class ColumnConfig
 
   protected function getTableFields($tableName, $config)
   {
+    $includeList = Arr::get($config, 'include_fields', []);
     $excludeList = Arr::get($config, 'exclude_fields', []);
     $relatedFields = Arr::get($config, 'related_fields', []);
     $formattersList = Arr::get($config, 'formatters', []);
@@ -147,7 +188,24 @@ class ColumnConfig
     $filteredFields = array_filter($this->schema->getTable('{{'.$tableName.'}}')->getColumnNames(), function ($item) use ($excludeList) {
       return !in_array($item, $excludeList);
     });
+      
+    if(!empty($includeList)) {
+        
+        $filteredFields = array_filter($this->schema->getTable('{{'.$tableName.'}}')->getColumnNames(), function ($item) use ($includeList) {
+          return in_array($item, $includeList);
+        });
+    }
+      
+    $columnCriteria=$this->columnCriteria;
+      
+    if($columnCriteria)
 
+      $filteredFields = array_filter($filteredFields, function ($item) use ($columnCriteria) {
+         if($item=='id' || $item=='product_id') return true;
+
+         return isset($columnCriteria[$item]);
+      });
+      
     return array_map(function ($item) use($tableName, $relatedFields, $formattersList, $fieldsOptions) {
       $headerItem = new HeaderItem($item, $tableName, '');
       $headerItem->setOptions(Arr::get($fieldsOptions, $item, []));
@@ -170,12 +228,24 @@ class ColumnConfig
     $excludeParametersIdList = Arr::get($config, 'exclude_parameters', []);
     $fieldsOptions = Arr::get($config, 'fields_options', []);
     $defaultVariantsDelimiter = Arr::get($config, 'default_variants_delimiter', ";");
-
+    /*  
     $filteredFields = array_filter($parameterNamesList, function ($item) use ($excludeParametersIdList) {
       return !in_array($item, $excludeParametersIdList);
     });
+    */
+    $filteredFields = array_filter($parameterNamesList, function ($item) use ($excludeParametersIdList) {
+      return !in_array($item['id'], $excludeParametersIdList);
+    });
 
+    $columnCriteria=$this->columnCriteria;
+      
+    if($columnCriteria)
 
+      $filteredFields = array_filter($filteredFields, function ($item) use ($columnCriteria) {
+          
+         return isset($columnCriteria[$item]);
+      });
+      
     return array_map(function ($item) use($tableName, $defaultVariantsDelimiter, $fieldsOptions) {
       $options = Arr::get($fieldsOptions, $item, []);
       $delimiter = Arr::get($options, "variants_delimiter", $defaultVariantsDelimiter);

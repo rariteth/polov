@@ -22,7 +22,7 @@ class AssignmentTreeWidget extends CWidget
   
   protected function renderHtml()
   {
-    $html = CHtml::tag('h4', [], 'Раздел&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[раздел по умолчанию]');
+    $html = CHtml::tag('h4', [], 'Раздел&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(#Id раздела)&nbsp;&nbsp;&nbsp;&nbsp;[раздел по умолчанию]');
     $html .= CHtml::openTag('div', ['class' => 'checkboxes-tree']);
     $html .= $this->renderNodeList($this->data);
     $html .= CHtml::closeTag('div');
@@ -71,8 +71,10 @@ class AssignmentTreeWidget extends CWidget
       .' '
       .$item['text'],
       null);
-    
+    $html .= '&nbsp;';
+    if(empty($item['children'])) $html .= '(#'.$item['id'].')';
     $html .= '&nbsp;&nbsp;&nbsp;';
+      
     $html .= CHtml::tag('span', [], CHtml::radioButton($item['nameDefault'], !empty($item['selectedDefault']), ['value' => $item['name']]));
     
     

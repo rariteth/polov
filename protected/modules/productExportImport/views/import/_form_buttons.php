@@ -8,11 +8,13 @@
 
   <?php if( $fileUploaded ) {?>
     <?php $this->widget('BButton', array(
-      'label' => 'Начать импорт',
+      'label' => 'Запустить импорт',
       'buttonType' => BButton::BUTTON_LINK,
       'url' => $this->createUrl('importRun'),
       'popupDepended' => true,
     )); ?>
+    
+    
   <?php }?>
 
 </div>

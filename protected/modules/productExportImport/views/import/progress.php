@@ -31,7 +31,7 @@
         </div>
       <div>
         <div class="box-footer" style="display: none">
-          <div style="display: inline-block; width: 150px;"><a href="<?php echo $this->createUrl('/productExportImport/productImport/import');?>"><button type="button" class="btn btn-block btn-primary" >Назад</button></a><div>
+          <div style="display: inline-block; width: 150px;"><a href="<?php echo parse_url($_SERVER['HTTP_REFERER'], PHP_URL_PATH);?>"><button type="button" class="btn btn-block btn-primary" >Назад</button></a><div>
         </div>
 
     </div>

@@ -11,6 +11,14 @@ $tabs = [
     'label' => 'Импорт',
     'url' => $this->createUrl('productImport/import'),
   ],
+  'importSections' => [
+    'label' => 'Импорт (массовая привязка разделов)',
+    'url' => $this->createUrl('productImportSections/import'),
+  ],
+  'importGSheets' => [
+    'label' => 'Импорт из Google Таблицы',
+    'url' => $this->createUrl('productImportGSheets/import'),
+  ],
   'importImages' => [
     'label' => 'Импорт изображений',
     'url' => $this->createUrl('productImportImages/import'),

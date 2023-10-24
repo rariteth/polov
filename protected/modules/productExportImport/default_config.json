@@ -38,23 +38,51 @@
         "sale",
         "hit",
         "action",
-        "price",
         "price_without_discount",
         "price_old_without_discount",
         "discount_id",
         "discount_percent"
       ],
       "reset_fields" : [
-
+      ],
+      "filter_fields": [
+        "articul",
+        "name",
+        "dump",
+        "price_raw",
+        "price_old",
+        "visible"
       ]
     },
+    "product_offer": {
+      "enabled": true,
+      "exclude_fields": [
+      ],
+      "include_fields": [
+        "product_id",
+        "name_suffix",
+        "availability_count"
+      ],
+      "reset_fields" : [
+      ],
+      "filter_fields": [
+        "product_id",
+        "articul",
+        "name_suffix",
+        "name",
+        "dump",
+        "price_raw",
+        "price_old",
+        "visible"
+      ]
+    },
+      
     "product_assignment": {
       "enabled": true,
       "formatters": [
         "argilla\\modules\\productExportImport\\formatters\\AssignmentRowFormatter"
       ],
       "repositories": [
-
       ],
       "exclude_fields": [
         "id",
@@ -62,6 +90,12 @@
         "type_id",
         "product_id",
         "default_select"
+      ],
+      "filter_fields": [
+        "partition_id",
+        "section_id",
+        "category_id",
+        "collection_id"
       ],
       "fields_options": {
         "partition_id" : {
@@ -81,7 +115,6 @@
         }
       },
       "exclude_parameters": [
-
       ]
     }
   },

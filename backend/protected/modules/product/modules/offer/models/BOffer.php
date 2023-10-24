@@ -21,7 +21,7 @@ Yii::import('backend.modules.product.models.behaviors.BProductCurrencyBehavior')
 class BOffer extends BActiveRecord
 {
   protected $productSyncId;
-
+    
   /**
    * @var
    */
@@ -58,6 +58,11 @@ class BOffer extends BActiveRecord
   {
     return array(
       'product' => array(self::BELONGS_TO, 'BProduct', 'product_id'),
+      'assignment' => array(self::BELONGS_TO, 'BProductAssignment', array('product_id' => 'product_id')),
+      'section' => array(self::HAS_MANY, 'BProductSection', 'section_id', 'through' => 'assignment'),
+      'category' => array(self::HAS_ONE, 'BProductCategory', 'category_id', 'through' => 'assignment'),
+      'collection' => array(self::HAS_ONE, 'BProductCollection', 'collection_id', 'through' => 'assignment'),
+      'action' => array(self::HAS_MANY, 'BProductParam', array('product_id' => 'product_id')),
     );
   }
 
@@ -65,15 +70,18 @@ class BOffer extends BActiveRecord
   {
     return CMap::mergeArray(parent::attributeLabels(), [
       'productSyncId' => 'XML ID продукта',
-      'sync_id' => 'XML ID',
+      'sync_id' => 'Код',
       'product_id' => 'ID продукта',
-      'header' => 'Заголовок',
+      'header' => 'Название',
       'currencyName' => 'Валюта',
       'price_raw' => 'Цена в валюте',
+      'dump' => 'Наличие',
       'availability_count' => 'В наличии (кол-во)',
       'min_order_count' => 'Мин. кол-во для продажи',
       'value_in_pack' => 'Кол-во единиц в упак.',
       'unit' => 'Единица продажи',
+      'name_suffix'=>'Суффикс заголовка предложения',
+      'visible' => 'Видимость'
     ]);
   }
 
@@ -124,6 +132,16 @@ class BOffer extends BActiveRecord
   {
     return isset($this->discount_id) && $this->discount_id;
   }
+    
+  public function getList($data)
+  {
+    $data = CHtml::listData($data, 'id', 'name');
+    
+    foreach($data as $value => $name)
+      $options[$value]= $name;
+    
+    return $options;
+  }
 
   /**
    * @return array of search params
@@ -146,12 +164,33 @@ class BOffer extends BActiveRecord
 
   protected function getSearchCriteria(CDbCriteria $criteria)
   {
-    $criteria->with = array('product');
+      
+    $criteria->together = true;
+    $criteria->distinct = true; // если выключить будет быстрей, но нежно для фильтрации дублей множественных привязок
+    $criteria->with = array('product','assignment' => [
+      'select' => false,
+    ]);
 
-    $criteria = parent::getSearchCriteria($criteria);
 
+    if($section = Arr::get(Yii::app()->request->getQuery(__CLASS__, []), 'section'))
+      $criteria->compare('assignment.section_id', $section);
+
+    if($category = Arr::get(Yii::app()->request->getQuery(__CLASS__, []), 'category'))
+      $criteria->compare('assignment.category_id', $category);
+      
+    if($collection = Arr::get(Yii::app()->request->getQuery(__CLASS__, []), 'collection'))
+      $criteria->compare('assignment.collection_id', $collection);
+      
+    if($action = Arr::get(Yii::app()->request->getQuery(__CLASS__, []), 'action')){
+        $criteria->with[] = 'action';
+        $criteria->compare('action.variant_id', $action);
+    }
+      
     if( $productSyncId = Arr::get(Yii::app()->request->getQuery(__CLASS__, []), 'productSyncId') )
       $criteria->compare('product.sync_id', $productSyncId);
+      
+    $criteria = parent::getSearchCriteria($criteria);
+
 
     return $criteria;
   }

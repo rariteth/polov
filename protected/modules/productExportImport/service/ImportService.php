@@ -12,8 +12,11 @@ use argilla\modules\productExportImport\components\data\SectionHandler;
 use argilla\modules\productExportImport\components\DataManager;
 use argilla\modules\productExportImport\repositories\AssignmentRepository;
 use argilla\modules\productExportImport\repositories\ParameterRepository;
+use argilla\modules\productExportImport\repositories\ParameterOfferRepository;
 use argilla\modules\productExportImport\repositories\ProductRepository;
+use argilla\modules\productExportImport\repositories\OfferRepository;
 use argilla\modules\productExportImport\repositories\StructureRepository;
+use argilla\modules\productExportImport\repositories\SectionRepository;
 use Yii;
 
 
@@ -24,18 +27,30 @@ class ImportService extends AbstractService
     //$this->runImport();
 
     $this->importWithDependency();
+      
   }
 
   public function importWithDependency(Process $process = null)
   {
+      
     $logger = new Logger('import_from_csv.log');
-
+      
     $logger->log('Старт');
     $logger->flush();
 
     try
     {
-      $this->runImport($logger);
+        $process->setTextStatus('Обработка продуктов');
+        $logger->log('Обработка продуктов');
+        $logger->flush();
+
+        $this->runImportProduct($process,$logger);
+        
+        $process->setTextStatus('Обработка предложений');
+        $logger->log('Обработка предложений');
+        $logger->flush();
+
+        $this->runImportOffer($process,$logger);
     }
     catch(\Throwable $throwable)
     {
@@ -49,10 +64,12 @@ class ImportService extends AbstractService
     $logger->log('Импорт завершен');
     $logger->flush();
 
+    //return;
+      
     if($process)
-      $process->setTextStatus('Гененация торговых предложений');
-
-    $logger->log('Гененация торговых предложений');
+      $process->setTextStatus('Генерация торговых предложений');
+    
+    $logger->log('Генерация торговых предложений');
     $logger->flush();
     Yii::app()->getCommandRunner()->run(['bin/yiic', 'generateOffers', 'generateForAllProducts']);
 
@@ -67,20 +84,31 @@ class ImportService extends AbstractService
 
     $logger->log('Обновление цен');
     $logger->flush();
+
     Yii::app()->getCommandRunner()->run(['bin/yiic', 'updatecurrency']);
+
     $logger->log('Обновление цен завершено');
     $logger->flush();
 
     //Yii::app()->getCommandRunner()->run(['bin/yiic', 'product', 'updateProducts']); уже вызывается по событию в updatecurrency
   }
-
-  protected function runImport(ILogger $logger=null)
+    
+    
+  protected function runImportProduct(Process $process,ILogger $logger=null)
   {
     $this->columnConfig->validateUniqueFields();
     $iterator = new CsvStreamIterator($this->getCsvConfig());
+      
     $dataManager = new DataManager($this->columnConfig);
+    $count=$dataManager->getCountByCriteria(new CsvStreamIterator($this->getCsvConfig()),'product');
+    if(!$count){
+        $process->setTextStatus('Продуктов не найдено');
+        $logger->log('Продуктов не найдено');
+        $logger->flush();
+        return;
+    }
     $dataManager->setFlushSize(300);
-    $dataManager->addHandler(new ProgressHandler($this->getCsvConfig()->countLineNotEmpty()));
+    $dataManager->addHandler(new ProgressHandler($count));
     $dataManager->addHandler(new SectionHandler(StructureRepository::getInstance()));
     $dataManager->addHandler(new SectionHandler(new ProductRepository()));
     $dataManager->addHandler(new SectionHandler(new AssignmentRepository));
@@ -88,15 +116,90 @@ class ImportService extends AbstractService
     $transaction = new Transaction();
     try
     {
-      $dataManager->process($iterator);
+      $dataManager->process($iterator,'product');
       $transaction->commitTransaction();
     }
     catch(\Throwable $throwable)
     {
+      //var_dump($throwable);
       $transaction->rollbackTransaction();
       if($logger)
         $logger->error($throwable->getMessage());
       throw $throwable;
     }
   }
+    
+    
+  protected function runImportOffer(Process $process,ILogger $logger=null)
+  {
+    $this->columnConfigOffer->validateUniqueFields();
+    $iterator = new CsvStreamIterator($this->getCsvConfig());
+    $dataManager = new DataManager($this->columnConfigOffer);
+    $count=$dataManager->getCountByCriteria(new CsvStreamIterator($this->getCsvConfig()),'offer');
+    if(!$count){
+        $process->setTextStatus('Предложений продуктов не найдено');
+        $logger->log('Предложений продуктов не найдено');
+        $logger->flush();
+        return;
+    }
+    $dataManager->setFlushSize(300);
+    $dataManager->addHandler(new ProgressHandler($count));
+    //$dataManager->addHandler(new SectionHandler(StructureRepository::getInstance()));
+    $dataManager->addHandler(new SectionHandler(new OfferRepository()));
+    $dataManager->addHandler(new SectionHandler(new ParameterOfferRepository));
+    $transaction = new Transaction();
+    try
+    {
+      $dataManager->process($iterator,'offer');
+      $transaction->commitTransaction();
+    }
+    catch(\Throwable $throwable)
+    {
+      //var_dump($throwable);
+      $transaction->rollbackTransaction();
+      if($logger)
+        $logger->error($throwable->getMessage());
+      throw $throwable;
+    }
+  }
+    
+  public function runImportSections(Process $process)
+  {
+    $logger = new Logger('import_from_csv.log');
+      
+    $this->columnConfigOffer->validateUniqueFields();
+    $iterator = new CsvStreamIterator($this->getCsvConfig());
+    $dataManager = new DataManager($this->columnConfig);
+    $count=$dataManager->getCountByCriteria(new CsvStreamIterator($this->getCsvConfig()),'product');
+    if(!$count){
+        $process->setTextStatus('Продуктов не найдено');
+        $logger->log('Продуктов не найдено');
+        $logger->flush();
+        return;
+    }
+    $dataManager->setFlushSize(300);
+    $dataManager->addHandler(new ProgressHandler($count,'import_sections_from_csv_progress'));
+    $dataManager->addHandler(new SectionHandler(SectionRepository::getInstance()));
+    $transaction = new Transaction();
+    try
+    {
+      $logger->log('Старт (пере)привязки разделов');
+      $logger->flush();
+        
+      $dataManager->process($iterator,'product');
+      $transaction->commitTransaction();
+        
+      $logger->log('(Пере)Привязка разделов завершена');
+      $logger->flush();
+    }
+    catch(\Throwable $throwable)
+    {
+      //var_dump($throwable);
+      $transaction->rollbackTransaction();
+      if($logger)
+        $logger->error($throwable->getMessage());
+      throw $throwable;
+    }
+  }
+    
 }

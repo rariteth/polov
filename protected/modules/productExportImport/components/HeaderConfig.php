@@ -32,25 +32,43 @@ class HeaderConfig
     return $this->gropedByTable[$table];
   }
 
-  public function getHeaderItem($columnIndex): HeaderItem
+  public function getHeaderItem($columnIndex)/*: HeaderItem*/
   {
     return $this->headerItems[$columnIndex];
   }
+    
+  public function getHeaderItems()
+  {
+    return $this->headerItems;
+  }
+
+    public function getHeaderItemByName($fieldName)/*: HeaderItem*/
+  {
+      
+    $headerItem=NULL;
+    array_walk($this->headerItems, function ($item) use($fieldName,&$headerItem) {
+        
+      if($item->getFieldName()==$fieldName) {
+        $headerItem=$item; 
+        return;
+      }
+    });
+      
+    return  $headerItem; 
+  }
+    
 
   protected function configure($csvHeader)
   {
     $this->validate($csvHeader);
 
     $columns = $this->columnConfig->getFullHeaderItems();
-
-    array_walk($csvHeader, function ($headerLabel, $columnIndex) use($columns) {
+      
+      array_walk($csvHeader, function ($headerLabel, $columnIndex) use($columns) {
       if(array_search($headerLabel, $columns)!==false)
         return;
-
-      $this->columnConfig->addNewParameterHeaderItem($headerLabel);
+        $this->columnConfig->addNewParameterHeaderItem($headerLabel);
     });
-
-    $columns = $this->columnConfig->getFullHeaderItems();
 
     foreach($csvHeader as $columnIndex => $item)
     {
@@ -60,9 +78,9 @@ class HeaderConfig
       {
         $this->headerItems[$columnIndex] = $columns[$index];
         $this->headerItems[$columnIndex]->initHeader($columnIndex, $item);
-      }
 
       $this->gropedByTable[$this->headerItems[$columnIndex]->getTable()][$columnIndex] = $columnIndex;
+      }
     }
   }
 

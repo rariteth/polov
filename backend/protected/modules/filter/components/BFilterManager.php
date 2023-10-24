@@ -121,6 +121,7 @@ class BFilterManager
 
     if( $filterList = $this->getFilterList($sourceModelName, $sourceId, 'BProduct') )
     {
+        
       return $this->getIdListByFilterList($filterList);
     }
 
@@ -205,4 +206,31 @@ class BFilterManager
         unset($list[$value]);
     }
   }
+    
+    
+  public function getListByFilterList($filterList)
+  {
+    $idList = [];
+
+    //собираем все 
+    foreach($filterList as $filter)
+    {
+      if( !empty($filter->exclude) )
+        continue;
+
+      $this->mergeId($idList, $filter->getFilterAttributes());
+    }
+
+    // удаляем исключения
+    foreach($filterList as $filter)
+    {
+      if( empty($filter->exclude) )
+        continue;
+
+      $this->mergeId($idList, $filter->getFilterAttributes(), true);
+    }
+
+    return $idList;
+  }
+    
 }

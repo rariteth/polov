@@ -137,9 +137,14 @@ class ConsoleFileLogger extends CFileLogRoute
     return sprintf("%d мин. %d с.", $time / 60, $time % 60);
   }
 
+  public function issetTimer($timerId)
+  {
+    return isset($this->timers[$timerId]);
+  }
+    
   public function startTimer($timerId)
   {
-    if( isset($this->timers[$timerId]) )
+    if( isset($this->timers[$timerId]) ) 
       throw new Exception("Таймер в с ".$timerId." уже создан");
 
     $this->timers[$timerId] = microtime(true);

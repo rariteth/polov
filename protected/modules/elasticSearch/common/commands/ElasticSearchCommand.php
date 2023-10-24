@@ -27,10 +27,13 @@ class ElasticSearchCommand extends LoggingCommand
    */
   public function actionIndexFacet()
   {
+    $index='index';
+    if($this->logger->issetTimer($index)) $index='index2';
+  
     $indexer = ElasticFactory::createIndexer(ElasticFactory::FACET_INDEXER);
-    $this->logger->startTimer('index');
+    $this->logger->startTimer($index);
     $indexer->reindex();
-    $this->logger->log('Индексаци фасетов завершена '. $this->logger->finishTimer('index'));
+    $this->logger->log('Индексаци фасетов завершена '. $this->logger->finishTimer($index));
   }
 
   /**

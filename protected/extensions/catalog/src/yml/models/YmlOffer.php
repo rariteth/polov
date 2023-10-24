@@ -88,13 +88,15 @@ class YmlOffer extends \CComponent
   {
     $urlParameters = [
       'url' => $this->product->url,
-      'ref' => 'yml'
+      //'ref' => 'yml'
     ];
     
-    if( $this->isOffer() )
-      $urlParameters['offer'] = $this->offer->id;
+    $url = $this->urlManager->createUrl('product/one', $urlParameters);
     
-    return $this->urlManager->createUrl('product/one', $urlParameters);
+    if( $this->isOffer() && $this->getCountOffers() > 1 )
+      return  $url.'offer-'.$this->offer->id.'/';   //$urlParameters['offer'] = $this->offer->id;
+    
+    return  $url;    // $this->urlManager->createUrl('product/one', $urlParameters);
   }
   
   public function getPrice(): ?float
@@ -230,6 +232,12 @@ class YmlOffer extends \CComponent
   public function isOffer()
   {
     return !empty($this->offer->id);
+  }
+  
+  public function getCountOffers(){
+    
+    return count($this->product->offers);
+    
   }
   
   public function getImages()

@@ -236,7 +236,7 @@ class YmlOffer extends \CComponent
   
   public function getCountOffers(){
     
-    return count($this->product->offers);
+    return !empty($this->product->offers) ? count($this->product->offers): 0;
     
   }
   

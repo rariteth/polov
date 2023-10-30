@@ -42,6 +42,10 @@ let PriceComponent = {
     priceAmountText: { // колличество в единице продаже
       type: String,
       default: ''
+    },
+    resetAmount: { // колличество в единице продаже
+      type: Boolean,
+      default: true
     }
   },
   data() {
@@ -76,7 +80,7 @@ let PriceComponent = {
     },
     rateCalc: {
       get() {
-        return isNaN(this.rateInner) ? "" : this.rateInner;
+        return isNaN(this.needUse) ? "" : this.needUse;
       },
       set(newValue) {
         this.setRate(newValue)
@@ -119,6 +123,10 @@ let PriceComponent = {
     },
   },
   methods: {
+    resetAmountByMinAmount() {
+     if(this.resetAmount)
+       this.amount = this.minAmount;
+    },
     smartRound(val) {
       if(String(val).indexOf('.') !== -1) {
          val = val.toFixed(2);

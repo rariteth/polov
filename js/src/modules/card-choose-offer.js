@@ -57,6 +57,9 @@ window.initPriceApp = function(selector = '#js-card-price-app') {
     watch: {
       //Обнавляем данные на кнопке купить
       offer: function(val, oldVal) {
+
+        this.$refs.priceComponent.resetAmountByMinAmount();
+
         let data = $(this.targetButton).data();
         $.extend(data, val.basketData);
         $(this.targetButton).data(data);

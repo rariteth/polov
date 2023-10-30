@@ -20,7 +20,7 @@ class BProductAssignment extends BActiveRecord
     
     return $fields;
   }
-  
+    
   /**
    * Получаем данные зависимого атрибута
    *
@@ -59,7 +59,7 @@ class BProductAssignment extends BActiveRecord
     
     return $options;
   }
-  
+    
   public function getCheckBoxListOptions($model, $attribute, $data)
   {
     $data = CHtml::listData($data, 'id', 'name');
@@ -135,6 +135,16 @@ class BProductAssignment extends BActiveRecord
   public function getSections($criteria = null)
   {
     return BProductSection::model()->findAll($criteria);
+  }
+    
+  public function getCategory($criteria = null)
+  {
+    return BProductCategory::model()->findAll($criteria);
+  }
+    
+  public function getCollection($criteria = null)
+  {
+    return BProductCollection::model()->findAll($criteria);
   }
   
   public function getTypes($criteria = null)

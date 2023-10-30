@@ -99,4 +99,10 @@ class DaoOffer extends AbstractDao
   {
     return new ManyRecordInserter(self::OFFER_TABLE, $chunk, $mode);
   }
+    
+    
+  public function createOfferIterator($criteria = null, $chunkSize = 1000): SqlIterator
+  {
+    return parent::createTemplateIterator(self::OFFER_TABLE, $criteria, $chunkSize);
+  }
 }

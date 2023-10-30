@@ -39,29 +39,96 @@ class DataManager
   {
     $this->handlers[] = $handler;
   }
+    
+  public function getCountByCriteria($iterator,$only='product')
+  {
 
-  public function process($iterator)
+    $count=0;
+    $productIdIndex=NULL;
+      
+    foreach($iterator as $index => $row)
+    {
+        
+      if(!is_array($row))
+        continue;
+
+       if($index == 0) {
+          
+         $headerConfig=new HeaderConfig($this->columnConfig, $row);
+
+         $productIdCol=$headerConfig->getHeaderItemByName('product_id');
+
+         if($productIdCol && $productIdCol->getTable()=='product_offer') $productIdIndex=$productIdCol->getColumnIndex();
+          
+         continue;
+      }
+        
+      //структура вар 1  
+      if(is_null($productIdIndex)) {
+          
+          if($only=='product') $count++;
+          
+          else continue;
+          
+      //структура вар 2  
+      } else {
+          if($only=='product' && empty($row[$productIdIndex])) $count++;
+          if($only!='product' && !empty($row[$productIdIndex])) $count++;
+      }
+        
+    }
+    return $count;
+  }
+    
+    
+    
+
+  public function process($iterator,$only='product')
   {
     $this->setStart();
+      
+    $productIdIndex=NULL;
 
     foreach($iterator as $index => $row)
     {
-      if( !is_array($row) )
-        break;
-
-      if( $index == 0 )
-      {
-        $this->rowsList->setHeaderConfig(new HeaderConfig($this->columnConfig, $row));
+        
+      if(!is_array($row))
         continue;
+
+      if($index == 0) {
+          
+         $headerConfig=new HeaderConfig($this->columnConfig, $row);
+          
+         $this->rowsList->setHeaderConfig($headerConfig);
+          
+         $productIdCol=$headerConfig->getHeaderItemByName('product_id');
+
+         if($productIdCol && $productIdCol->getTable()=='product_offer') $productIdIndex=$productIdCol->getColumnIndex();
+          
+         continue;
+      }
+        
+      //структура вар 1  
+      if(is_null($productIdIndex)) {
+          
+          if($only=='product') $count++;
+          
+          else continue;
+          
+      //структура вар 2  
+      } else {
+          //кроме предложений 
+          if($only=='product' && !empty($row[$productIdIndex])) continue;
+          //кроме продуктов 
+          if($only!='product' && empty($row[$productIdIndex])) continue;
       }
 
       $this->setDataRow($row, $index);
       $this->setFlush();
     }
-
     $this->setEnd();
   }
-
+   
   protected function setStart()
   {
     $this->rowsList = new RowsList();
@@ -80,11 +147,11 @@ class DataManager
     {
       $row->createCell($cellValue, $columnIndex);
     }
-
     foreach($this->handlers as $handler)
     {
       $handler->handle($row);
     }
+
     $this->rowsList->add($row);
   }
 

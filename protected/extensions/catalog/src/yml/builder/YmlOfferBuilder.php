@@ -48,6 +48,13 @@ class YmlOfferBuilder extends \CComponent
         continue;
 
       if( !empty($offer->{$feld}) )
+        if($feld == 'picture'){
+          $images = $offer->images;
+          foreach($images as $image){
+            $this->write($feld , $image);
+          }
+        }
+      else
         $this->write($feld , $offer->{$feld});
     }
     
@@ -62,7 +69,7 @@ class YmlOfferBuilder extends \CComponent
       $this->xml->endElement();
     }
     */
-/*    array_map(function ($parameter) {
+    array_map(function ($parameter) {
       // @var ProductParam|OfferParam $parameter
 
       if( !empty($parameter->variant_id) )
@@ -82,7 +89,7 @@ class YmlOfferBuilder extends \CComponent
         $this->xml->writeAttribute('unit', $parameter->variant->yml_unit);
       $this->xml->text($value);
       $this->xml->endElement();
-    }, $offer->getParameters());*/
+    }, $offer->getParameters());
     
     $this->xml->endElement();
   }

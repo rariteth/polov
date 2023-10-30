@@ -7,7 +7,9 @@ use argilla\core\csv\CsvBuilder;
 
 use argilla\modules\productExportImport\entity\HeaderItem;
 use argilla\modules\productExportImport\repositories\ParameterRepository;
+use argilla\modules\productExportImport\repositories\ParameterOfferRepository;
 use argilla\modules\productExportImport\repositories\ProductRepository;
+use argilla\modules\productExportImport\repositories\OfferRepository;
 use Arr;
 use CDbCriteria;
 use DaoProduct;
@@ -17,15 +19,18 @@ class ExportService extends AbstractService
   protected $parameterRepository;
 
   protected $productRepository;
+    
+  protected $offerRepository;
 
   protected $exportCriteria;
-
+    
   public function __construct()
   {
     parent::__construct();
-
     $this->parameterRepository = new ParameterRepository();
+    $this->parameterOfferRepository = new ParameterOfferRepository();
     $this->productRepository = new ProductRepository();
+    $this->offerRepository = new OfferRepository();
     $this->exportCriteria = new CDbCriteria();
   }
 
@@ -40,15 +45,32 @@ class ExportService extends AbstractService
 
     return $this;
   }
+    
+  public function setColumnConfigVar($name,$value)
+  {
+    $this->columnConfig->$name = $value;
+
+    return $this;
+  }
+
+    
+  public function setExportFields($fieldList)
+  {
+      
+   $this->columnConfig->setColumnCriteria($fieldList);  
+
+    return $this;
+  }
 
   public function export()
   {
     $this->columnConfig->validateUniqueFields();
     $iterator = $this->createIterator();
-    $this->createCsv($iterator);
+    $this->createCsv($iterator,$this->columnConfig->only_products);
+        
   }
 
-  protected function createCsv($iterator)
+  protected function createCsv($iterator,$only_products)
   {
     $csvBuilder = new CsvBuilder($this->getCsvConfig());
     $csvBuilder->setFilePermission(0777);
@@ -60,12 +82,19 @@ class ExportService extends AbstractService
     });
 
     $rowDataBuffer->add($this->columnConfig->getFullHeaderItems());
-
+      
     foreach($iterator as $item)
     {
-      $rowDataBuffer->add($item);
-    }
+       $rowDataBuffer->add($item);
+        
+       if(!$only_products) {
+           
+           $iterator2 = $this->createIteratorOffer([$item[0]]);
 
+           foreach($iterator2 as $item2) $rowDataBuffer->add($item2);
+       }
+    }
+      
     $rowDataBuffer->raiseEventOnFull();
   }
 
@@ -73,9 +102,10 @@ class ExportService extends AbstractService
   {
     $criteria = $this->exportCriteria;
     $headerItems = $this->columnConfig->getProductsHeaderItems();
-    $criteria->select = array_map(function (HeaderItem $headerItem) {
+      
+    /*$criteria->select = array_map(function (HeaderItem $headerItem) {
       return $headerItem->getFieldName();
-    }, $headerItems);
+    }, $headerItems);*/
 
     $iterator = $this->productRepository->createIterator($criteria, 500);
 
@@ -83,47 +113,72 @@ class ExportService extends AbstractService
       /** @var \SqlIterator $sqlIterator */
       $sqlIterator = $event->sender;
       $productsData = $sqlIterator->getDataProvider()->getData();
+        
       $rowsList = [];
       $this->createRows($rowsList, $headerItems, $productsData);
+    
       $productIdList = array_keys(Arr::indexBy($productsData, 'id'));
-      $this->setAssignmentsData($productIdList, $rowsList);
+        
+      if($this->columnConfig->only_sections) $this->setSectionsData($productIdList, $rowsList);
+        else $this->setAssignmentsData($productIdList, $rowsList);
       $this->satParametersData($productIdList, $rowsList);
-
+        
      foreach($rowsList as $key => $row)
       {
         $this->normalizeRow($rowsList[$key]);
         $this->setRelatedValue($rowsList[$key]);
       }
 
-      $sqlIterator->customData = $rowsList;
+      $sqlIterator->customData=$rowsList; 
     });
-
+      
 
     foreach($iterator as $item)
     {
      yield $iterator->customData[$item['id']];
     }
-    //$iterator->walk();
-
-/*    $rowsList = [];
-
-    $productIdList = $this->setProductsData($rowsList);
-    $this->setAssignmentsData($productIdList, $rowsList);
-    $this->satParametersData($productIdList, $rowsList);
-
-    foreach($rowsList as $row)
-    {
-      $this->normalizeRew($row);
-      $this->setRelatedValue($row);
-      yield $row;
-    }
-
-    return $iterator;*/
   }
 
+    
+  protected function createIteratorOffer($productIdList)
+  {
+     
+    $criteria = new \CDbCriteria();
+    $criteria->addInCondition('product_id', $productIdList);
+    $iterator = $this->offerRepository->createIterator($criteria, 500);
+
+    $headerItems = $this->columnConfig->getProductsHeaderItems();
+
+    $iterator->attachEventHandler('onFetchData', function (\CEvent $event) use($headerItems) {
+      /** @var \SqlIterator $sqlIterator */
+      $sqlIterator = $event->sender;
+      $offersData = $sqlIterator->getDataProvider()->getData();
+      $rowsList = [];
+      $this->createRows($rowsList, $headerItems, $offersData);
+
+      $offerIdList = array_keys(Arr::indexBy($offersData, 'id'));
+      $this->satParametersDataOffer($offerIdList, $rowsList);
+
+     foreach($rowsList as $key => $row)
+      {
+        $this->normalizeRow($rowsList[$key]);
+      }
+     $sqlIterator->customData=$rowsList; 
+    });
+      
+      
+    foreach($iterator as $item)
+    {
+     yield $iterator->customData[$item['id']];
+    }
+      
+  }
+    
+    
   protected function normalizeRow(&$row)
   {
     $maxColumnIndex = max(array_keys($row));
+      
     for($i = 0; $i < $maxColumnIndex; $i++)
     {
       if( !isset($row[$i]) )
@@ -131,7 +186,8 @@ class ExportService extends AbstractService
     }
     ksort($row);
   }
-
+    
+/*
   protected function setProductsData(&$rowsList)
   {
     $daoProduct = new DaoProduct();
@@ -147,7 +203,7 @@ class ExportService extends AbstractService
     $this->createRows($rowsList, $headerItems, $productsData);
     return array_keys(Arr::indexBy($productsData, 'id'));
   }
-
+*/
 
   /**
    * @param $rowsList
@@ -208,6 +264,48 @@ class ExportService extends AbstractService
 
     $this->createRows($rowsList, $headerItems, $assignmentsData, 'product_id');
   }
+    
+    
+  protected function setSectionsData($productIdList, &$rowsList)
+  {
+    if( !($headerItems = $this->columnConfig->getAssignmentsHeaderItems()) )
+      return [];
+      
+    $daoStructure = new \DaoAssignment();
+    $criteria = new CDbCriteria();
+    $criteria->select = ['product_id','default_select','section_id'];
+    $criteria->addInCondition('product_id', $productIdList);
+    //$criteria->compare('default_select', 1);
+
+    $assignmentsData = $daoStructure->getAssignmentsRaw($criteria);
+    //var_dump($assignmentsData);   
+      
+    foreach($assignmentsData as $item)
+    {
+        $groupAassignmentsData[$item['product_id']][] = $item;
+    }
+    //var_dump($groupAassignmentsData);  
+      
+    foreach($groupAassignmentsData as $productId => $sections)
+    {
+      $index=0; 
+      $sectionsId=[];
+      foreach($sections as $item)
+      {
+        $index++;
+        if($item['section_id']>0) $sectionsId[$item['default_select']==1?0:$index] = $item['section_id'];
+      }
+        
+      ksort($sectionsId); 
+      $sectionsId =join(',',$sectionsId); 
+      $newAssignmentsData[]= ['product_id'=>$productId,'section_id'=>$sectionsId];
+    }
+    //var_dump($newAssignmentsData);  
+      
+    $this->createRows($rowsList, $headerItems, $newAssignmentsData, 'product_id');
+  }
+    
+    
 
   protected function satParametersData($productIdList, &$rowsList)
   {
@@ -217,8 +315,35 @@ class ExportService extends AbstractService
     $parameterNameIdList = array_map(function (HeaderItem $headerItem) {
       return $headerItem->getFieldName();
     }, $headerItems);
-
+      
     $gropedParametersList = $this->parameterRepository->getParametersForExport($parameterNameIdList, $productIdList);
+
+    array_walk($rowsList, function (&$row, $productId) use ($headerItems, $gropedParametersList) {
+      if(!($productParams = Arr::get($gropedParametersList, $productId)))
+        return;
+
+      array_walk($headerItems, function (HeaderItem $headerItem) use(&$row, $productParams) {
+
+        //проеверить есть ли символ разделителя в значениях исли есть, выдать ошибку или предупрежление в лог
+        if($valueList = Arr::get($productParams, $headerItem->getFieldName()))
+          $row[$headerItem->getColumnIndex()] = implode($headerItem->getDelimiter(), $valueList);
+
+      });
+    });
+  }
+    
+    
+  protected function satParametersDataOffer($productIdList, &$rowsList)
+  {
+    if( !($headerItems = $this->columnConfig->getParametersHeaderItems()) )
+      return [];
+
+    $parameterNameIdList = array_map(function (HeaderItem $headerItem) {
+      return $headerItem->getFieldName();
+    }, $headerItems);
+      
+    $gropedParametersList = $this->parameterOfferRepository->getParametersForExport($parameterNameIdList, $productIdList);
+  
 
     array_walk($rowsList, function (&$row, $productId) use ($headerItems, $gropedParametersList) {
       if(!($productParams = Arr::get($gropedParametersList, $productId)))

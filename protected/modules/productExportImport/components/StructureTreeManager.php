@@ -5,11 +5,13 @@ namespace argilla\modules\productExportImport\components;
 use argilla\core\traits\Singleton;
 use argilla\modules\productExportImport\entity\Cell;
 use Arr;
-use StructureTree, ProductModuleConfig;
+use StructureTree, StructureList, ProductModuleConfig;
 use Yii;
 
 Yii::import('backend.modules.product.ProductModuleConfig');
 Yii::import('backend.components.StructureTree');
+Yii::import('backend.components.StructureList');
+
 
 /**
  * Class StructureTreeManager
@@ -24,23 +26,55 @@ class StructureTreeManager
    */
   public function formatCellArray(array $cellArray)
   {
+      
     $structureChains = $this->getStructureChains();
+    
     $structureTreeDataList = $this->getStructureTreeData();
+      
+    $structureListDataList = $this->getStructureListData(); 
 
     foreach($structureChains as $chainName => $structureList)
     {
-      $structureTreeData = $structureTreeDataList[$chainName];
+        $badStructure=false;  
+        $structureTreeData = $structureTreeDataList[$chainName];
+        $structureListData = $structureListDataList[$chainName];
+        
+        //var_dump($structureListData);  
 
       $arrayForIndex = [];
       foreach($structureList as $structureElement)
       {
+          
         $fieldName = \AssignmentHelper::typeToField($structureElement);
-        $arrayForIndex[] = mb_strtolower(trim($cellArray[$fieldName]->getValueRaw())); // getFormattedValue() использовать нельзя, потому что он заменяется на id, а в индекс идет текст
+          
+          
+        if(!isset($cellArray[$fieldName])) { 
+            
+            $badStructure=true;
+            continue;
+        } 
+            
+        if(!$badStructure) {
 
-        if( !($element = Arr::get($structureTreeData, $this->createIndex($arrayForIndex))) )
-          break;
+            $arrayForIndex[] = mb_strtolower(trim($cellArray[$fieldName]->getValueRaw())); // getFormattedValue() использовать нельзя, потому что он заменяется на id, а в индекс идет текст
 
-        $cellArray[$fieldName]->setFormattedValue($element['id']);
+            if( !($element = Arr::get($structureTreeData, $this->createIndex($arrayForIndex))) )
+              break;
+
+            $cellArray[$fieldName]->setFormattedValue($element['id']);
+
+        } else {
+            if(!$cellArray[$fieldName]->getValueRaw()) continue;
+
+            $cellArray[$fieldName]->setFormattedValue('/bad_structure/');
+
+            $element=array_values(array_filter($structureListData[$structureElement], function($item) use($cellArray,$fieldName) {
+
+                return $item['name']==$cellArray[$fieldName]->getValueRaw();
+            }))[0];
+
+            if(!empty($element['id'])) $cellArray[$fieldName]->setFormattedValue($element['id']);
+        }
       }
     }
   }
@@ -105,6 +139,42 @@ class StructureTreeManager
     return $structureTreeDataList;
   }
 
+  public function getSectionsListData()
+  {
+    static $sectionsIdListData;
+
+    if(!isset($sectionsListData))
+    {
+       $sectionsIdListData=[]; 
+        
+       $sectionsListData = array_shift($this->getStructureListData())['section'];
+        
+       foreach($sectionsListData as $list) $sectionsIdListData[]=$list['id'];
+    }
+
+    return $sectionsIdListData;
+  }
+        
+    
+  /**
+   * @param Cell[] $data
+   * @param bool $refresh
+   *
+   * @return array|mixed
+   */
+  protected function getStructureListData($refresh = false)
+  {
+    static $structureListData;
+
+    if(!isset($structureListData)||$refresh)
+    {
+      $structureListData = $this->getStructureList();
+    }
+
+    return $structureListData;
+  }
+    
+    
   /**
    * @param Cell[] $data
    * @param bool $refresh
@@ -118,7 +188,6 @@ class StructureTreeManager
     if(!isset($structureTreeData)||$refresh)
     {
       $treeList = $this->getStructureTreeList();
-
       $indexedByNameList = [];
       foreach($treeList as $treeName => $tree)
       {
@@ -162,6 +231,20 @@ class StructureTreeManager
     return $structureTreeList;
   }
 
+    
+  protected function getStructureList()
+  {
+    $structureChains = $this->getStructureChains();
+
+    $structureList = [];
+    foreach($structureChains as $chainName => $chain)
+    {
+      $assignment = new StructureList($chain);
+      $structureList[$chainName] = $assignment->getList();
+    }
+
+    return $structureList;
+  }
 
   protected function createIndex($list)
   {

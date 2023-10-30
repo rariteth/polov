@@ -1,4 +1,6 @@
+deny from 77.238.133.183
 RewriteEngine on
 RewriteRule ^index\.php - [L]
 RewriteCond %{REQUEST_URI} !backend/
+RewriteCond %{REQUEST_URI} !test/
 RewriteRule !\.(sql|gif|css|jpg|jpeg|png|ico|txt|js|xls|pdf|dtd|fck|csv|doc|rtf|swf|flv|cur|zip|rar|GIF|JPG|JPEG|PNG|XLS|PDF|DOC|xml|ttf|otf|eot|woff|svg|sql|jar|map|scss|woff2)$ /index.php

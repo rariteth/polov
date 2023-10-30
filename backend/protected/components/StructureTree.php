@@ -11,14 +11,16 @@ Yii::import('backend.components.AssignmentTreeElement');
 
 class StructureTree implements JsonSerializable
 {
+    
   /**
    * @var DaoAssignment
    */
-  private $dao;
   
   private $tree;
+    
+  private $dao;
   
-  private $chain;
+  protected $chain;
   
   private $selected;
   
@@ -76,6 +78,7 @@ class StructureTree implements JsonSerializable
     
     return $this->tree;
   }
+    
   
   /**
    * Массив выбранных значений

@@ -21,8 +21,11 @@ class Row
 
   public function createCell($value, $columnIndex)
   {
+      
+    if(!$this->rowListLink->getHeaderConfig()->getHeaderItem($columnIndex)) return;
     $cell = new Cell($value, $this->rowListLink->getHeaderConfig()->getHeaderItem($columnIndex), $this);
     $this->cells[$columnIndex] = $cell;
+    
   }
 
   /**

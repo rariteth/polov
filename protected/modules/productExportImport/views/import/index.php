@@ -24,6 +24,7 @@ $form = $this->beginWidget(BActiveForm::class, [
 
     <?php echo $form->fileFieldRow($model, 'file', ['label' => 'Загрузить файл']); ?>
 
+        <tr><td colspan="2"><p><?php if($fileUploaded) echo 'Файл загружен и готов к работе'?></p></td></tr>
     </tbody>
   </table>
 

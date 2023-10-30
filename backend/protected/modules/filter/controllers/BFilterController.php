@@ -5,6 +5,9 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
+use argilla\modules\productExportImport\components\FieldConfig;
+
 class BFilterController extends BController
 {
   public $name = 'Фильтер';
@@ -27,6 +30,17 @@ class BFilterController extends BController
     $model->attributes = Yii::app()->request->getParam(get_class($model));
     $this->actionSave($model);
   }
+    
+  public function actionExportParams()
+  {
+      
+    $data = [
+      'model' => new FieldConfig(),
+    ];
+
+    $this->render('export/index', $data);
+  }
+    
 
   public function actionSave($model)
   {

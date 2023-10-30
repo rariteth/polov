@@ -7,10 +7,55 @@
 ?>
 
 <?php Yii::app()->breadcrumbs->show();
-$columns = array(
+
+$sectionList=BOffer::getList(BProductAssignment::getSections());
+$categoryList=BOffer::getList(BProductAssignment::getCategory());
+$collectionList=BOffer::getList(BProductAssignment::getCollection());
+$actionList=Arr::get(BProductGridView::getParameterFilterData(), '142');
+
+asort($sectionList);
+asort($categoryList);
+asort($collectionList);
+asort($actionList);
+
+    
+$columns =array(
+  array(
+    'name' => 'section',
+    'header' => 'Раздел',
+    'value' => 'Arr::get(BProductAssignment::getSections(), $data->product_id, "")',
+    'filter' => $sectionList,
+    'hideColumn' => true
+  ), 
+  array(
+    'name' => 'category',
+    'header' => 'Производитель',
+    'value' => 'Arr::get(BProductAssignment::getCategory(["order"=>"name"]), $data->product_id, "")',
+    'filter' => $categoryList,
+    'hideColumn' => true
+  ),
+  array(
+    'name' => 'collection',
+    'header' => 'Коллекция',
+    'value' => 'Arr::get(BProductAssignment::getCollection(), $data->product_id, "")',
+    'filter' => $collectionList,
+    'hideColumn' => true
+  ),
+  array(
+    'name' => 'action',
+    'header' => 'Акции',
+    'value' => 'Arr::get(Arr::get(BProductGridView::getParameterFilterData(), 142), $data->product_id, "")',
+    'filter' => $actionList,
+    'hideColumn' => true
+  ),    
   array('name' => 'id', 'class' => 'BPkColumn'),
   array('name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false),
-  
+  array('name' => 'articul'),
+  array('name' => 'name', 'hideColumn' => true),
+  array('name' => 'header', 'class' => 'BEditColumn', 'filter' => false),
+  //array('name' => 'sync_id'),
+  //array('name' => 'productSyncId'),
+  array('name' => 'product_id', 'hideColumn' => true),
   array(
     'class' => 'CLinkColumn',
     'labelExpression' => '$data->product_id',
@@ -18,16 +63,9 @@ $columns = array(
     'urlExpression' => '"/backend/product/product/update/".$data->product_id',
     'linkHtmlOptions' => array('target' => '__blank')
   ),
-  
-  array('name' => 'articul'),
-  array('name' => 'name', 'hideColumn' => true),
-  array('name' => 'header', 'class' => 'BEditColumn', 'filter' => false),
-  //array('name' => 'sync_id'),
-  //array('name' => 'productSyncId'),
-  array('name' => 'product_id', 'hideColumn' => true),
+
   array('name' => 'price_raw', 'class' => 'OnFlyEditField', 'gridUpdate' => true),
   array('name' => 'price', 'header' => 'Цена (руб)'),
-
   array(
     'name' => 'price_old',
     'header' => 'Старая цена (руб)',

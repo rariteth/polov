@@ -48,9 +48,7 @@ class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\In
   {
     foreach($this->getParameters() as $parameter)
     {
-      $dataImageFilter[$parameter->parameterNameId][$parameter->variant['id']] = $parameter->variant['id'];
-      
-      $this->product->setImageFilter($dataImageFilter);
+      $this->product->setImageFilter($parameter->parameterNameId, $parameter->variant['id']);
     }
     
     return $this->product->getImage();
@@ -185,7 +183,7 @@ class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\In
     $inPack = $this->getUnitAmount();
     $unitInPack = ViewHelper::unit($this->product->unit_in_pack);
     $mainUnit = $unitInPack ? $unitInPack : $unit;
-    
+  
     return "В 1 {$unit} = <span> {$inPack} {$mainUnit}</span>";
   }
   

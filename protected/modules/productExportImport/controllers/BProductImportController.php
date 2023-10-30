@@ -43,12 +43,17 @@ class BProductImportController extends AbstractProductExportImportController
     $this->redirect('/backend/productExportImport/productImport/import');
   }
 
+    
+    
   public function actionImportRun()
   {
     $this->activeMenu();
-
-    $processName = 'import_product_form_csv';
+      
+    $processName = 'import_from_csv';
     $processProgressName = 'import_from_csv_progress';
+      
+    unlink(\GlobalConfig::instance()->rootPath.'/protected/runtime/process/'.$processName.'.process');
+    unlink(\GlobalConfig::instance()->rootPath.'/protected/runtime/process/'.$processProgressName.'.process');
 
     if(file_exists($this->getImportFilePath().'/import.csv'))
     {
@@ -61,7 +66,7 @@ class BProductImportController extends AbstractProductExportImportController
           Utils::finishRequest();
           $path = '/f/csv/backup/'.date('YmdHis');
           $fullPath = \GlobalConfig::instance()->rootPath.$path;
-          $process->start('Импорт запущен, может занять несколько минт');
+          $process->start('Импорт запущен, может занять несколько минут');
           $this->createDirIfNotExists($fullPath);
           $exportService = new ExportService();
           $exportService->setFile('export_backup.csv');
@@ -73,13 +78,14 @@ class BProductImportController extends AbstractProductExportImportController
           $importService->setFile('import.csv');
           $importService->importWithDependency($process);
 
+          $process->finish('Импорт завершен');
+            
           rename($this->getImportFilePath().'/import.csv', $fullPath.'/import.csv');
-
+            
           $success = ImportHelper::zip($fullPath.'.zip', $fullPath.'/*');
           if($success)
             ImportHelper::removeDir($fullPath);
-
-          $process->finish('Импорт завершен');
+            
         });
       }
     }

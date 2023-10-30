@@ -10,9 +10,9 @@ class ProgressHandler
 {
   protected $process;
 
-  public function __construct($countLines)
+  public function __construct($countLines,$name='import_from_csv_progress')
   {
-    $this->process = ProgressProcess::getInstance('import_from_csv_progress');
+    $this->process = ProgressProcess::getInstance($name);
     $this->process->setProgressMaxValue($countLines);
     $this->process->setFlushSize(100);
   }
@@ -23,6 +23,11 @@ class ProgressHandler
   }
 
   public function handle(Row $row)
+  {
+    $this->increaseProgress();
+  }
+    
+  public function increaseProgress()
   {
     $this->process->increaseProgress();
   }

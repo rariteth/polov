@@ -3,7 +3,10 @@
 namespace argilla\modules\productExportImport\controllers;
 
 use argilla\modules\productExportImport\entity\BExport;
+use argilla\modules\productExportImport\entity\BExportField;
 use argilla\modules\productExportImport\service\ExportService;
+use argilla\modules\productExportImport\service\ExportGSheetsService;
+use Yii;
 
 class BProductExportController extends AbstractProductExportImportController
 {
@@ -21,6 +24,7 @@ class BProductExportController extends AbstractProductExportImportController
   {
     $data = [
       'model' => new BExport(),
+      'modelF' => new BExportField(),
     ];
 
     $fullPath = \GlobalConfig::instance()->rootPath.'/'.trim($this->exportPath,'/').'/'.$this->exportFile;
@@ -33,10 +37,22 @@ class BProductExportController extends AbstractProductExportImportController
     $this->render('export/index', $data);
   }
 
+    
   public function actionExportRun()
   {
+    echo '<pre>'; 
+    extract($_GET);
+    $only_products=((bool)$only_products)??false;  
+    $only_sections=((bool)$only_sections)??false; 
+    $gsheet=((bool)$gsheet)??false;  
+      
+    if($only_sections) $only_products=true;
+
     $exportModel = new BExport();
     $productIdList = $exportModel->getRelatedProductIdList();
+      
+    $exportFieldModel = new BExportField();
+    $fieldList = $exportFieldModel->getFieldMameList($only_sections?['section_id'=>'section_id']:[]);
 
     $path = \GlobalConfig::instance()->rootPath.'/'.$this->exportPath;
     $this->createDirIfNotExists($path);
@@ -51,11 +67,26 @@ class BProductExportController extends AbstractProductExportImportController
       $criteria->addInCondition('id', $productIdList);
       $export->setExportCriteria($criteria);
     }
-
+      
+    $export->setColumnConfigVar('only_products',$only_products); 
+    $export->setColumnConfigVar('only_sections',$only_sections); 
+    $export->setExportFields($fieldList);
     $export->export();
+      
+    if($gsheet){
+        $file = \GlobalConfig::instance()->rootPath.'/'.trim($this->exportPath,'/').'/'.$this->exportFile;
+
+        if(file_exists($file)){
+            $exportGoogle = new ExportGSheetsService();
+            $exportGoogle->setFile($this->exportFile);
+            $exportGoogle->setPath($this->exportPath);
+            $exportGoogle->export();
+        }
+    }
 
     $this->redirect('/backend/productExportImport/productExport/export');
   }
+    
 
   public function actionDownload()
   {

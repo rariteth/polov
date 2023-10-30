@@ -270,14 +270,14 @@ class ProductController extends FController
    * @throws CException
    * @throws CHttpException
    */
-  public function actionOne($url)
+  public function actionOne($url, $offerId = null)
   {
     /**
      * @var Product $productModel
      */
     $productModel = Product::model()->resetScope()->allProducts()->findByUrl($url);
     
-    if( ($offerId = Yii::app()->request->getParam('offer')) )
+    if($offerId = Yii::app()->request->getParam('offer', $offerId))
       $productModel->setPresetOfferById($offerId);
     else
       $productModel->setPresetOffer($productModel->getSomeOffer());

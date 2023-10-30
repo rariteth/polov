@@ -30,7 +30,10 @@ class ParameterRepository implements RepositoryInterface
 
   public function saveList(RowsList $rowsList)
   {
+      
     $rowsArray = $rowsList->getFilteredRowsList($this->table, [0]);
+      
+    if(empty($rowsArray[0])) return;  
 
     $this->format($rowsArray);
 

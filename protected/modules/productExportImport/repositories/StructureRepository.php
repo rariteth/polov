@@ -10,6 +10,9 @@ use argilla\modules\productExportImport\entity\Row;
 use argilla\modules\productExportImport\entity\RowsList;
 use argilla\modules\productExportImport\components\StructureTreeManager;
 use argilla\modules\productExportImport\formatters\AssignmentRowFormatter;
+use argilla\core\logger\ILogger;
+use argilla\core\logger\Logger;
+
 use DaoAssignment;
 use Yii;
 
@@ -40,25 +43,28 @@ class StructureRepository implements RepositoryInterface
 
   public function saveList(RowsList $rowsList)
   {
+ 
     $this->format($rowsList);
-
+      
     $dataList = $rowsList->getFilteredRowsList($this->table);
-
+    //var_dump($dataList);
+    if(empty($dataList[0])) return;  
+      
     if( $insertData = $this->filterInsertOnly($dataList) )
     {
-      $this->insert($insertData);
+        $this->insert($insertData);
     }
   }
 
   protected function insert(array $insertData)
   {
     $firstRowIndex = key($insertData);
+      
     array_walk($insertData, function (array $cellsArray, $rowIndex) use ($firstRowIndex) {
-
       if( $rowIndex !== $firstRowIndex )
         StructureTreeManager::getInstance()->formatCellArray($cellsArray);
 
-      $this->write($cellsArray);
+        $this->write($cellsArray);
     });
   }
 
@@ -68,7 +74,7 @@ class StructureRepository implements RepositoryInterface
   protected function write($cellsArray)
   {
     $groupedDataByChains = StructureTreeManager::getInstance()->groupCellArrayByChains($cellsArray);
-
+      
     array_walk($groupedDataByChains, function (array $chain) {
       $this->checkAndSaveStructureByChain($chain);
       $this->saveTreeAssignment($chain);
@@ -79,13 +85,24 @@ class StructureRepository implements RepositoryInterface
 
   protected function checkAndSaveStructureByChain($chain)
   {
-    array_walk($chain, function (Cell $cell) {
+     
+    $logger = new Logger('import_from_csv.log');
+      
+    array_walk($chain, function (Cell $cell) use ($logger) {
       if($this->isNeedWrite($cell))
       {
-        if( $cell->getHeaderItem()->options()->isAllowAddNew() )
+        if($cell->getFormattedValue()=='/bad_structure/'){
+            
+            $cell->error(ErrorsFactory::getInstance()->disallowCreatNew());
+            $logger->warning('Новые значения структуры '.$cell->getHeaderItem()->getLabel().'=>'.$cell->getValueRaw().' при неправильной структуре. Пропуск обработки строки.');
+        }
+        else if( $cell->getHeaderItem()->options()->isAllowAddNew() )
           $this->saveStructureElement($cell);
         else
-          $cell->error(ErrorsFactory::getInstance()->disallowCreatNew());
+        {
+            $cell->error(ErrorsFactory::getInstance()->disallowCreatNew());
+            $logger->warning('Новые значения структуры '.$cell->getHeaderItem()->getLabel().'=>'.$cell->getValueRaw().' при отключенной опции добавления новых значений. Пропуск обработки строки.');
+        }
       }
     });
   }
@@ -98,6 +115,7 @@ class StructureRepository implements RepositoryInterface
   protected function saveTreeAssignment($cellsArray)
   {
     $treeAssignmentDataList = StructureTreeManager::getInstance()->extractTreeAssignmentDataList($cellsArray);
+      
     foreach($treeAssignmentDataList as $data)
     {
       try

@@ -63,6 +63,7 @@ class SectionHandler
 
   public function flush(RowsList $dataList)
   {
+      
     $this->repository->saveList($dataList);
   }
 

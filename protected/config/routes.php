@@ -106,7 +106,8 @@ return array(
   //'productSelection' => array('product/selection', 'pattern' => 'bikes/catalog/<page:\d+>', 'defaultParams' => array('page' => 1)),
 
   // db routing
-  'productOne' => array('product/one', 'pattern' => 'p-<url:[\w\-.]+>', 'models' => array('url' => 'Product'), 'class' => 'DBRule'),
+  'productOneOffer' => array('product/one', 'pattern' => 'p-<url:[\w\-.]+>/offer-<offerId:\d+>', 'models' => array('url' => 'Product', 'id'=>'ProductOffer'), 'class' => 'DBRule'),
+  'productOne' => array('product/one', 'pattern' => 'p-<url:[\w\-.]+>/', 'models' => array('url' => 'Product'), 'class' => 'DBRule'),
   'productPartition' => array('product/partition', 'class' => 'DBRule', 'pattern' => '<partition:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition')),
   'productSection' => array('product/section', 'class' => 'DBRule', 'pattern' => '<section:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('section' => 'ProductSection')),
   //'productSectionCategory' => array('product/sectionCategory', 'class' => 'DBRule', 'pattern' => 'catalog/<section:\w+>/<category:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('section' => 'ProductSection', 'category' => 'ProductCategory')),

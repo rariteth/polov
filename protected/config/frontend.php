@@ -54,6 +54,8 @@ $config = [
     'frontend.components.common.*',
     'frontend.components.event.listeners.*',
     'frontend.components.validators.*',
+    'frontend.components.validators.gcaptcha.*',
+    'frontend.components.validators.gcaptcha.widgets.*',
     'frontend.components.redirect.*',
     'frontend.components.image.*',
     'frontend.components.form.*',

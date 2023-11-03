@@ -14,6 +14,10 @@ return array(
     'question' => array(
       'type' => 'textarea',
     ),
+    'verifyCode' => array(
+      'type' => 'GCaptcha',
+      'layout' => '<div class="form-row" style="text-align: center; order: 1; "><div class="form-field">{input}{error}</div></div>',
+    ),
   ),
 
   'buttons' => array(

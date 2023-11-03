@@ -17,6 +17,7 @@ class Callback extends SActiveRecord
   public function rules()
   {
     return array(
+      array('verifyCode', 'GCaptchaValidator'),
       array('phone', 'required'),
       array('phone', 'match', 'pattern' => '/^[+\d()\-\s]+$/'),
       array('phone', 'length', 'min' => 18, 'max' => 18,

@@ -647,18 +647,19 @@ class FForm extends CForm
       'dataType' => 'json',
       'contentType' => false,
       'processData' => false,
-      'beforeSend' => 'function() {
-        // отправляем Url источника формы
-        //var params = typeof(this.data) === "string" ? $.deparam.querystring(this.data) : this.data;
-        //params["sourceUrl"] = window.location.href;
-        //this.data = $.param(params);
+      'beforeSend' => 'function(jqXHR, options) {
         var $form = $("#'.$this->getActiveFormWidget()->id.'");
         var $formData = new FormData($form[0]);
         $formData.append("sourceUrl", window.location.href);
         this.data = $formData;
-        //$("#'.$this->getActiveFormWidget()->id.'").data("settings").submitting = true;
         argilla.event();
         $.mouseLoader(true);
+        
+        if( typeof window.setGrecaptcha !== "undefined" && $form.find(".'.GCaptchaWidget::$classRecaptchaDiv.'").length > 0) {
+           window.setGrecaptcha(this.data).then(()=>{ $.ajax($.extend(options, {beforeSend: $.noop}));});
+          return false;
+        }else
+         return true;
       }',
       'url' => $this->action,
       'success' => 'function(resp){argilla.checkResponse(resp, $("#'.$this->getActiveFormWidget()->id.'"))}',

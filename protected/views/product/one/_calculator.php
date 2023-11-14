@@ -17,7 +17,6 @@
  */
 ?>
 <price-component
-    ref="priceComponent"
     :reset-amount="true"
     :price-base="this.offer.price"
     :old-price-base="this.offer.oldPrice"

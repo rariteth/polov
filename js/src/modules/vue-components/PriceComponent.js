@@ -80,7 +80,7 @@ let PriceComponent = {
     },
     rateCalc: {
       get() {
-        return isNaN(this.needUse) ? "" : this.needUse;
+        return isNaN(this.rateInner) ? "" : this.rateInner;
       },
       set(newValue) {
         this.setRate(newValue)
@@ -121,11 +121,19 @@ let PriceComponent = {
         this.setRate(result);
       }
     },
+    minAmount() {
+      this.resetAmountByMinAmount();
+    },
+    rate() {
+      this.resetAmountByMinAmount();
+    },
   },
   methods: {
     resetAmountByMinAmount() {
-     if(this.resetAmount)
+     if(this.resetAmount){
        this.amount = this.minAmount;
+       this.rateCalc = this.smartRound(this.rate * this.minAmount);
+     }
     },
     smartRound(val) {
       if(String(val).indexOf('.') !== -1) {
@@ -151,7 +159,7 @@ let PriceComponent = {
       this.amount =  val < this.minAmount ? parseFloat(this.minAmount) : val;
 
       setTimeout(function(){
-        $('.amount-basket').change();
+        $('.amount-basket').data('min-value', parseFloat(this.minAmount)).change();
       }, 150);
 
     },

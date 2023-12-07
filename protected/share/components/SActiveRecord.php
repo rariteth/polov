@@ -14,7 +14,11 @@ class SActiveRecord extends CActiveRecord
 {
   /** @var string validation class implements \argilla\core\db\activeRecord\validation\ValidationInterface*/
   public $validation;
-
+  
+  public $check_politika;
+  
+  public $verifyCode;
+  
   public function rules()
   {
     if( $this->validation )

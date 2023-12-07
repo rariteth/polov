@@ -29,6 +29,7 @@ class Question extends SActiveRecord
   public function rules()
   {
     return array(
+      array('verifyCode', 'GCaptchaValidator'),
       array('name, phone, email', 'required'),
       array('viewed', 'numerical', 'integerOnly' => true),
       array('name, phone, email, url', 'length', 'max' => 255),

@@ -17,6 +17,7 @@
  */
 ?>
 <price-component
+    :reset-amount="true"
     :price-base="this.offer.price"
     :old-price-base="this.offer.oldPrice"
     :rate="this.offer.unitAmount"

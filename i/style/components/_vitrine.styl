@@ -395,6 +395,85 @@
     }
   }
 
+  .article--vitrine {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 75%;
+    grid-column-gap: 28px;
+    margin-left: 0;
+
+    @media $handheld {
+      max-width: 100%;
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 30px;
+      overflow: auto;
+      -ms-overflow-style: none;  // IE and Edge
+      scrollbar-width: none;  // Firefox
+      padding: 20px 41px;
+      margin-left: -41px;
+      margin-right: -41px;
+      scroll-snap-type: x mandatory;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    @media $small-handheld {
+      padding: 20px 13px;
+      margin-left: -13px;
+      margin-right: -13px;
+    }
+
+    .product {
+      @media $handheld {
+        min-width: 330px;
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
+      }
+
+      @media $small-mobile {
+        min-width: 80%;
+      }
+
+      & + .product {
+        margin-top: 0;
+      }
+    }
+
+    .hint-anchor {
+      margin-top: 0;
+    }
+
+    .product__name {
+      margin-top: 0;
+    }
+
+    .product__name a {
+      border-bottom: none;
+      color: $black;
+    }
+
+    .product__image img {
+      margin-top: 0;
+
+      @media $small-mobile {
+        margin-left: 0;
+        margin-right: 0;
+      }
+    }
+
+    .price {
+      margin-top: 0;
+    }
+
+    .product__actions {
+      @media $notebook-and-less {
+        top: 0;
+      }
+    }
+  }
+
   .vitrine--catalogue {
     grid-template-columns: repeat(3, 1fr);
     grid-column-gap: 27px;

@@ -20,6 +20,10 @@ return array(
     '<div class="form-hint">
       <span class="required">*</span> Нажимая на кнопку "Заказать звонок", я подтверждаю, что ознакомлен и&nbsp;согласен с <a href="/politika_konfidencialnosti/" target="_blank">Политикой конфиденциальности</a> и <a href="/publichnaya_oferta/" target="_blank">Публичной офертой</a> и даю письменное согласие на&nbsp;обработку своих персональных данных.
     </div>',
+    'verifyCode' => array(
+      'type' => 'GCaptcha',
+      'layout' => '<div class="form-row" style="text-align: center; order: 1; "><div class="form-field">&nbsp;{input}{error}</div></div>',
+    ),
   ),
 
   'buttons' => array(

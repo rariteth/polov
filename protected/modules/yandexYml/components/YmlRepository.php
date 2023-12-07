@@ -27,7 +27,7 @@ class YmlRepository implements YmlRepositoryOffersInterface
 
   public $productCondition = [
     'condition' => "t.xml = 1 AND t.archive = 0 and t.visible = 1 and t.dump in(".\ProductDump::AVAILABLE.")  and t.price > 0",
-//    'condition' => "t.id IN (16291, 16290, 16289) AND t.xml = 1 AND t.archive = 0 and t.visible = 1 and t.dump in(".\ProductDump::AVAILABLE.")  and t.price > 0",
+    //'condition' => "t.xml = 1 AND t.archive = 0 and t.visible = 1 and t.dump in(".\ProductDump::AVAILABLE.")  and t.price > 0 AND  t.id IN (15010, 17801, 17829)",
 
   ];
 
@@ -78,9 +78,10 @@ class YmlRepository implements YmlRepositoryOffersInterface
         continue;
 
       /** @var Offer[] $offerList */
-      $offerList = \Arr::get($this->offerListGroupedByProductId, $productId, []);
+      /*$offerList = \Arr::get($this->offerListGroupedByProductId, $productId, []);
       foreach($offerList as $offer)
         $offer->addRelatedRecord('product', $this->productList[$productId], false);
+      */
 
       if( empty($offerList) )
         yield $this->productList[$productId];

@@ -62,12 +62,14 @@ class NewsController extends FController
     $criteria->limit = '8';
     $criteria->addInCondition('t.id', $model->getAssociationForMe('Product')->getKeys());
     $productList =  \ProductListFactory::getInstance()->createProductListLite($criteria, 'default', false, true, false);
-    $dataProvider = $productList->getDataProvider();
-
+    $dataProvider = $productList->getRandomDataProvider();
+  
+    $this->replaseContent($model);
+    
     $this->render('news', array(
       'model' => $model,
       'relatedItems' => $this->getRelatedItems($model),
-      'relatedProductDataProvider' => $dataProvider
+      'relatedProductDataProvider' => $dataProvider,
     ));
   }
 
@@ -112,7 +114,19 @@ class NewsController extends FController
       $this->render('section', $data);
     }
   }
-
+  
+  public function replaseContent(&$model)
+  {
+    $criteria = new CDbCriteria();
+    $criteria->limit = '3';
+    $criteria->addInCondition('t.id', $model->getAssociationForMe('Product')->getKeys());
+    $productList =  \ProductListFactory::getInstance()->createProductListLite($criteria, 'default', false, true, false);
+    $dataProvider = $productList->getRandomDataProvider();
+    
+    $contentProducts = $this->renderPartial('_related_content_products', ['relatedContentProductDataProvider' => $dataProvider], true);
+    $model->content = str_replace('{{products}}', $contentProducts, $model->content);
+  }
+  
   public function getRelatedItems(News $news)
   {
     $nextCriteria = new CDbCriteria();

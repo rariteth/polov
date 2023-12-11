@@ -71,8 +71,8 @@
         Юридический адрес:142701, Московская область, г.о. Ленинский, г. Видное, ул. Завидная, д. 3, Кв. 277
       </div>
       <div class="footer__copyright-item footer__copyright-item--requisites nowrap">
-        ОГРН 1125032007847<br>
-        ИНН/КПП 5032256149/503201001
+        ОГРН 1235000133895<br>
+        ИНН/КПП 5003159542/500301001
       </div>
       <div class="footer__copyright-item footer__copyright-item--dev">
         <?php echo $this->getCopyright('shogo');?>

@@ -72,7 +72,6 @@ class YadvertBuilder extends YmlBuilder
       ],
       'locations' => [
         ['address' => 'Россия, Москва, Дорогобужская улица, дом 14, корпус 1, подъезд 7'],
-        ['address' => 'Россия, Одинцово, Маковского улица, дом 20']
       ],
     ];
     

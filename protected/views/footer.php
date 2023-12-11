@@ -13,9 +13,6 @@
           <p>
             <a href="/contacts/">Москва, Дорогобужская&nbsp;14, корпус&nbsp;1, подъезд&nbsp;7, проходная Мосточлегмаш.</a>
           </p>
-          <p>
-            <a href="/contacts/?address">МО, Одинцово, Маковского&nbsp;20</a>
-          </p>
           <?php // echo ViewHelper::contact()->address;?>
         </div>
         <div class="footer__phones">
@@ -70,8 +67,8 @@
         <?php echo $this->getCopyright('copyright');?>
       </div>
       <div class="footer__copyright-item footer__copyright-item--requisites">
-        ООО &laquo;АйТи Олимп&raquo;<br>
-        Юридический адрес: 143006, МО, Одинцово, Маковского&nbsp;20
+        ООО "Салон ПОЛОВЪ"<br>
+        Юридический адрес:142701, Московская область, г.о. Ленинский, г. Видное, ул. Завидная, д. 3, Кв. 277
       </div>
       <div class="footer__copyright-item footer__copyright-item--requisites nowrap">
         ОГРН 1125032007847<br>

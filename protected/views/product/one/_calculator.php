@@ -28,7 +28,7 @@
   <div class="product-card__price-block">
 
       <table class="product-card__price-layout">
-        <tr>
+        <tr class="product-card__price-squaremeter">
             <th>Цена за 1 <?php echo $mainUnit?>:</th>
           <td>
             <div class="product-card__old-price" v-if="oldPriceBase"><span v-html="format(oldPriceBase)"><?php echo PriceHelper::price($model->getPriceOld(), ' руб.');?></span></div>

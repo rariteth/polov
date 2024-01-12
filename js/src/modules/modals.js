@@ -243,3 +243,18 @@ $(function () {
   //   }
   // });
 });
+
+// Попап с отзывами
+
+$DOCUMENT.on('click.overlay-open', '.js-reviews-list__read-more', function clickHandler(e) {
+  e.preventDefault();
+
+  const $popup = $(this).attr('href');
+  const $reviewName = $(this).closest('.item').find('.js-name').text();
+  const $reviewDate = $(this).closest('.item').find('.js-date').text();
+  const $reviewText = $(this).closest('.item').find('.js-text').text();
+
+  $($popup).find('.js-name').text($reviewName);
+  $($popup).find('.js-date').text($reviewDate);
+  $($popup).find('.js-text').text($reviewText);
+});

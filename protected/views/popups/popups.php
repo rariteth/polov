@@ -19,3 +19,4 @@
 <?php //if( $this->id != 'order' ) $this->renderPartial('/panel/panel', $_data_)?>
 
 <?php $this->renderPartial('/product/_quick_view', $_data_)?>
+<?php $this->renderPartial('/popups/_reviews', $_data_)?>

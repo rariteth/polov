@@ -329,6 +329,8 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
         ?>
       </section>
     <?php }?>
+  
+    <?php $this->renderPartial('/review/_view_items', ['data' => $_data_]);?>
 
   </div>
 </div>

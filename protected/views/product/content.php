@@ -128,6 +128,8 @@
 
 
     </div>
+  
+    <?php $this->renderPartial('/review/_view_items', ['data' => $_data_]);?>
 
   </div>
 

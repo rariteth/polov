@@ -2,6 +2,7 @@ import {
   TABLET_WIDTH,
   PORTRAIT_TABLET_WIDTH,
   SMALL_MOBILE_WIDTH,
+  MOBILE_WIDTH,
 } from './globals.js';
 
 
@@ -72,6 +73,34 @@ $('.js-slideshow').each(function() {
     appendArrows: $controls,
     appendDots: $controls,
     pauseOnHover: false,
+  });
+});
+
+$('.js-reviews-slider').each(function() {
+  const $this = $(this);
+
+  $this.slick({
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    infinite: false,
+    dots: false,
+    arrows: true,
+    responsive: [
+      {
+        breakpoint: TABLET_WIDTH + 1,
+        settings: {
+          slidesToShow: 2,
+        },
+      },
+      {
+        breakpoint: MOBILE_WIDTH + 1,
+        settings: {
+          slidesToShow: 1,
+          dots: true,
+          arrows: false,
+        },
+      },
+    ],
   });
 });
 

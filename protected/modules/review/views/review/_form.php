@@ -43,7 +43,11 @@ echo $form->renderRequire();
     <?php echo $form->textFieldRow($model, 'like'); ?>
 
     <?php echo $form->textFieldRow($model, 'dislike'); ?>
-
+    
+    <?php echo $form->textFieldRow($model, 'regular_url'); ?>
+    
+    <?php echo $form->checkBoxRow($model, 'regular_expression'); ?>
+    
     <?php echo $form->checkBoxRow($model, 'visible'); ?>
 
     </tbody>

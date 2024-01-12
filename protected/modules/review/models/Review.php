@@ -34,6 +34,8 @@ class Review extends \SActiveRecord
       'text' => 'Отзыв',
       'text_positive' => 'Достоинства',
       'text_negative' => 'Недостатки',
+      'regular_url' => 'Url размещения',
+      'regular_expression' => 'Регулярное выражение',
     ]);
   }
 

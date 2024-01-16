@@ -5,7 +5,6 @@ use argilla\core\jsonLd\Jsonld;
 use argilla\filter\components\FilterAfterApplyEvent;
 use argilla\filter\components\FilterApplyEvent;
 use argilla\modules\review\components\ReviewService;
-use argilla\modules\review\components\ReviewBehavior;
 
 Yii::import('frontend.models.product.components.HeaderManager');
 
@@ -30,7 +29,6 @@ class ProductController extends FController
   {
     return CMap::mergeArray(parent::behaviors(), array(
       'productTextBehavior' => array('class' => 'backend.modules.product.modules.text.frontend.ProductTextBehavior'),
-      'reviewBehavior' => array('class' => 'frontend.modules.review.components.ReviewBehavior'),
       'productSortingBehavior' => array(
         'class' => 'ProductSortingBehavior',
         'defaultSorting' => 'default',

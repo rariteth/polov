@@ -19,6 +19,11 @@
   <div class="wrapper">
     <?php $this->renderPartial('_form_collaboration', $_data_);?>
   </div>
+  
+  <div class="wrapper">
+    <?php $this->renderPartial('/review/_view_items', ['data' => $_data_]);?>
+  </div>
+  
 </div>
 
 <?php // Критические стили для текущей страницы ?>

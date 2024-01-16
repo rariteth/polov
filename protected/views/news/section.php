@@ -56,7 +56,9 @@ use argilla\modules\news\models\NewsSection;
     </div>
 
   </div>
-
+  <div class="wrapper">
+    <?php $this->renderPartial('/review/_view_items', ['data' => $_data_]);?>
+  </div>
 </div>
 
 <?php $this->renderOverride('_subscribe', $_data_);?>

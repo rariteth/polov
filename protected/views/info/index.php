@@ -15,6 +15,9 @@
     <div class="text-container">
       <?php echo $model->content?>
     </div>
+  
+    <?php $this->renderPartial('/review/_view_items', ['data' => $_data_]);?>
+    
   </div>
 </div>
 

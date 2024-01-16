@@ -25,6 +25,8 @@
  * @mixin CommonBehavior
  * @mixin UserRegistrationBehavior
  */
+use argilla\modules\review\components\ReviewBehavior;
+
 class FController extends CController
 {
   public $breadcrumbs = array();
@@ -58,6 +60,7 @@ class FController extends CController
       'textBlock' => array('class' => 'TextBlockBehavior'),
       'common' => array('class' => 'CommonBehavior'),
       'userRegistration' => array('class' => UserRegistrationBehavior::class),
+      'reviewBehavior' => array('class' => 'frontend.modules.review.components.ReviewBehavior'),
     );
   }
 

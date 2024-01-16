@@ -82,6 +82,9 @@
     </div>
   </section>
   <?php }?>
+  <div class="wrapper">
+    <?php $this->renderPartial('/review/_view_items', ['data' => $_data_]);?>
+  </div>
 </div>
 
 <?php $this->renderPartialFirst(['/_subscribe']);?>

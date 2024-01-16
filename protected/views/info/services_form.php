@@ -21,6 +21,8 @@
     <p>&nbsp;</p>
 
     <?php $this->renderPartial('_form_services', $_data_);?>
+    
+    <?php $this->renderPartial('/review/_view_items', ['data' => $_data_]);?>
 
   </div>
 </div>

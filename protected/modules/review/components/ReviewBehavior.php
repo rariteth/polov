@@ -9,6 +9,8 @@ class ReviewBehavior extends SBehavior
 {
   const UPPER = 'regular_url';
   
+  const countReview = 6;
+  
   private $listReviews;
   
   /**
@@ -31,12 +33,12 @@ class ReviewBehavior extends SBehavior
   private function findReviewsUrl($url)
   {
     $reviews = array();
-    if( is_null($this->listReviews) )
+    if( is_null($this->listReviews))
     {
       $criteria = new \CDbCriteria();
       $criteria->condition = "regular_url != '' AND visible = 1";
       $criteria->order = 'date_time DESC';
-      $criteria->limit = 6;
+      //$criteria->limit = 6;
       
       $this->listReviews = \argilla\modules\review\models\Review::model()->findAll($criteria);
     }
@@ -49,7 +51,7 @@ class ReviewBehavior extends SBehavior
       }
     }
     
-    return $reviews;
+    return !empty($reviews) ? array_slice( $reviews, 0, self::countReview): $reviews;
   }
 }
 

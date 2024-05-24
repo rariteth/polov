@@ -59,6 +59,10 @@ class FControllerBehavior extends SBehavior
    */
   private $menuBuilder;
 
+  private $citys;
+
+  private $curcity;
+
   public function init()
   {
     if( Yii::app()->request->getQuery('debug') )
@@ -166,6 +170,39 @@ class FControllerBehavior extends SBehavior
     }
 
     return $this->callbackForm;
+  }
+
+  public function getCitys()
+  {
+    $model = Contact::model()->findByAttributes(['sysname' => 'base']);
+    $items = Contact::model()->findAllByAttributes(['parent' => $model->id]);
+
+    $this->citys = $items;
+
+    return $this->citys;
+  }
+
+  public function getCurCity()
+  {
+    $this->curcity['url'] = '';
+    $this->curcity['name'] = 'Москва';
+    $this->curcity['id'] = 2;
+
+    if( $location = Yii::app()->location->getCurrentLocation() )
+    {
+      $this->curcity['real'] = $location->getCity();
+      $cityname = Contact::model()->findByAttributes(['name' => $location->getCity()]);
+      if($cityname){
+        if($cityname->name != 'Москва'){
+          $this->curcity['url'] = '/'.$cityname->url;
+          $this->curcity['name'] = $cityname->name;
+          $this->curcity['id'] = $cityname->id;
+        }
+        $this->curcity['map'] = $cityname->map;
+      }
+    }
+
+    return $this->curcity;
   }
 
   /**

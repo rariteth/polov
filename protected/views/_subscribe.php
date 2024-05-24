@@ -1,4 +1,4 @@
-<?php
+ <?php
 /**
  * @var FController $this
  */

@@ -147,7 +147,7 @@ $dataCalculator = ['unitInPack'=>$unitInPack, 'inPack'=>$inPack, 'minOrderCount'
   </div>
 
   <div class="product-card__order-disclaimer">
-    <?php $deliveryText = $this->textBlockRegister('card-delivery-small', null, [], ['{region}' => '<span class="dadata-city-name">Другие регионы <b>Росии</b></span>'])?>
+    <?php $deliveryText = $this->textBlockRegister('card-delivery-small'.str_replace('/', '_', $this->curcity['url']), null, [], ['{region}' => '<span class="dadata-city-name">Другие регионы <b>Росии</b></span>'])?>
     <?php echo $deliveryText;?>
   </div>
   

@@ -165,7 +165,13 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
                   <?php }?>
               <?php }?>
             <?php }?>
-            <?php echo $description;?>
+            <?php
+            $find_city = array('в Москве'); 
+            foreach($this->citys as $city) {
+              $find_city[] = 'в г.'.$city->name;
+            }
+            ?>
+            <?=str_replace($find_city, 'в г.'.$this->curcity['name'], $description);?>
           </div>
           <?php /* <button class="text-spoiler__trigger js-toggle-spoiler js-scroll-to-closed-spoiler not-small-mobile"><span class="collapsed-text">Читать далее</span><span class="expanded-text">Свернуть</span></button> */?>
         </div>

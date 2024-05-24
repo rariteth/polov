@@ -60,6 +60,7 @@ return array(
   'callback' => array('callback/index', 'pattern' => 'callback'),
   'response' => array('response/add', 'pattern' => 'add_response'),
   'dumpForm' => array('dumpForm/index', 'pattern' => 'get_dump'),
+  'choice' => array('form/city', 'pattern' => 'choice'),
   //'partner' => ['form/formPartner', 'pattern' => 'form-partner'],
   //'provider' => ['form/formProvider', 'pattern' => 'form-provider'],
 
@@ -102,13 +103,16 @@ return array(
   'productRelatedProductsNews' => array('product/relatedProductsNews', 'pattern' => '<url:[\w\-]+>/related_products/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('url' => 'News')),
   'productCategories' => array('product/categories', 'pattern' => 'brands'),
   'productCategory' => array('product/category', 'pattern' => 'brands/<category:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  'productTagRegions' => array('product/tagregions', 'pattern' => '<city>/tag/<url:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'productTag' => array('product/tag', 'pattern' => 'tag/<url:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   //'productSelection' => array('product/selection', 'pattern' => 'bikes/catalog/<page:\d+>', 'defaultParams' => array('page' => 1)),
 
   // db routing
   'productOneOffer' => array('product/one', 'pattern' => 'p-<url:[\w\-.]+>/offer-<offerId:\d+>', 'models' => array('url' => 'Product', 'id'=>'ProductOffer'), 'class' => 'DBRule'),
   'productOne' => array('product/one', 'pattern' => 'p-<url:[\w\-.]+>/', 'models' => array('url' => 'Product'), 'class' => 'DBRule'),
+  'productPartitionRegions' => array('product/partitionregions', 'pattern' => '<city:\w+>/<partition:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition')),
   'productPartition' => array('product/partition', 'class' => 'DBRule', 'pattern' => '<partition:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition')),
+  'productSectionRegions' => array('product/sectionregions', 'class' => 'DBRule', 'pattern' => '<city>/<section:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('section' => 'ProductSection')),
   'productSection' => array('product/section', 'class' => 'DBRule', 'pattern' => '<section:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('section' => 'ProductSection')),
   //'productSectionCategory' => array('product/sectionCategory', 'class' => 'DBRule', 'pattern' => 'catalog/<section:\w+>/<category:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('section' => 'ProductSection', 'category' => 'ProductCategory')),
   //'productSectionCategoryYear' => array('product/sectionCategoryYear', 'class' => 'DBRule', 'pattern' => 'catalog/<section:\w+>/<category:\w+>/year/<year:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('section' => 'ProductSection', 'category' => 'ProductCategory', 'year' => 'ProductYear')),
@@ -117,6 +121,7 @@ return array(
   //'productType' => array('product/type', 'class' => 'DBRule', 'pattern' => '<type:[\w\-]+>/<page:\d+>', 'models' => array('type' => 'ProductType'), 'defaultParams' => array('page' => 1)),
   //'productNovelty' => array('product/novelty', 'class' => 'DBRule', 'pattern' => 'novelty/<page:\d+>', 'defaultParams' => array('page' => 1)),
   //'productSale' => array('product/sale', 'class' => 'DBRule', 'pattern' => 'sale/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  'productIconRegions' => array('product/iconregions',  'pattern' => '<city>/<icon:(novelties|discounts|leaders|recommend)>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'productIcon' => array('product/icon',  'pattern' => '<icon:(novelties|discounts|leaders|recommend)>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   //'productTypeCategory' => array('product/typeCategory', 'class' => 'DBRule', 'pattern' => 'brands/<category:\w+>/<type:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('category' => 'ProductCategory', 'type' => 'ProductType')),
   //'productCollection' => array('product/collection', 'class' => 'DBRule', 'pattern' => 'catalog/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection'), 'defaultParams' => array('page' => 1)),

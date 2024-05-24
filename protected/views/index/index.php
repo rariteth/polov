@@ -27,7 +27,13 @@
 <section class="catalogue-groups">
   <div class="wrapper">
     <div class="catalogue-groups__caption caption">Каталог товаров</div>
-    <?php echo $catalog;?>
+    <?php
+      $find_city = array(); 
+      foreach($this->citys as $city) {
+        $find_city[] = 'href="'.$city->url;
+      }
+    ?>
+    <?php echo str_replace($find_city, 'href="'.$this->curcity['url'], $catalog);?>
   </div>
 </section>
 <?php }?>

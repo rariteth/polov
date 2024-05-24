@@ -20,3 +20,5 @@
 
 <?php $this->renderPartial('/product/_quick_view', $_data_)?>
 <?php $this->renderPartial('/popups/_reviews', $_data_)?>
+
+<?php $this->renderPartial('/popups/_city', $_data_)?>

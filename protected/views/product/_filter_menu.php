@@ -5,7 +5,7 @@
   <div class="filter__group-body js-spoiler-body">
     <ul class="">
       <?php foreach($menu as $item) {?>
-        <li><label class=""><a href="<?php echo CHtml::normalizeUrl($item['url'])?>"><?php echo $item['label'];?></a></label></li>
+        <li><label class=""><a href="<?=$this->curcity['url']?><?php echo CHtml::normalizeUrl($item['url'])?>"><?php echo $item['label'];?></a></label></li>
       <?php }?>
     </ul>
   </div>

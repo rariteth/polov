@@ -103,8 +103,10 @@
       <div class="contact-page__panel">
         <div class="tabs contact-tabs tabs--default tabs--small js-tabs">
           <ul class="tabs-nav">
-            <?php foreach($items as $item) {?>
+            <?php foreach($items as $item) {
+              if($this->curcity['name'] == $item->name){?>
               <li><a class="js-show-on-map" data-id="shop-id-<?php echo $item->id;?>" href="#<?php echo $item->id;?>-tab"><?php echo $item->name?></a></li>
+              <?php }?>
             <?php }?>
           </ul>
 
@@ -216,15 +218,15 @@
 <?php // Критические стили для текущей страницы ?>
 <?php Yii::app()->css->head('contact-critical.css')?>
 
-<?php if (isset($_GET['address'])) { ?>
+<?php if (!empty($this->curcity['id'])) { ?>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       $(function() {
-        $('[data-id="shop-id-3"]').click();
+        $('[data-id="shop-id-<?=$this->curcity['id']?>"]').click();
 
         setTimeout(() => {
-          $('[data-id="shop-id-3"]').click();
-        }, 3000);
+          $('[data-id="shop-id-<?=$this->curcity['id']?>"]').click();
+        }, 500);
       });
     });
   </script>

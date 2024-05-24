@@ -29,7 +29,7 @@
 
   <?php $this->renderOverride('header');?>
 
-  <div class="site-content">
+  <div class="site-content" data-action="<?=$this->action->id?>">
     <?php echo $content; ?>
   </div>
 
@@ -41,7 +41,11 @@
 
 <?php echo Yii::app()->css->link('st.css')?>
 
+<?php echo Yii::app()->css->link('custom.css')?>
+
 <?php echo CHtml::script(file_get_contents(dirname(__DIR__, 3) . '/js/cssrelpreload.js')); ?>
+
+<?php Yii::app()->clientScript->registerScriptFile('/js/custom.js?'.time())?>
 
 <?php echo (new argilla\modules\jsBuilder\components\JsListRender())->getJsListHtml();?>
 

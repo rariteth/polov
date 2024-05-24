@@ -73,4 +73,11 @@ class FormController extends FController
   {
     Yii::app()->notification->send(get_class($model).'Backend', array_merge($vars, ['model' => $model]));
   }
+
+  public function actionCity()
+  {
+    if(!empty(Yii::app()->request->getPost('city')) && !empty(Yii::app()->request->getPost('cityid'))){
+      Yii::app()->location->setLocationByAddress(Yii::app()->request->getPost('city'));
+    }
+  }
 }

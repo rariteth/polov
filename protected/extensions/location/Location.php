@@ -131,7 +131,7 @@ class Location extends CApplicationComponent
   private function resolve()
   {
     $currentLocation = null;
-    $currentLocation = $this->getResolverLocation()->resolveByIp(\Yii::app()->request->userHostAddress);
+    $currentLocation = $this->getResolverLocation()->resolveByIp(/*\Yii::app()->request->userHostAddress*/!empty($_SERVER['HTTP_X_FORWARDED_FOR']) ? $_SERVER['HTTP_X_FORWARDED_FOR'] : $_SERVER['REMOTE_ADDR']);
     if( is_null($currentLocation) )
       $currentLocation = $this->getResolverLocation()->getById($this->defaultLocationId);
 

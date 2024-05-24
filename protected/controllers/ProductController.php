@@ -89,6 +89,9 @@ class ProductController extends FController
     /**
      * @var ProductPartition $partitionModel
      */
+
+    if(!empty($this->curcity['url'])) return $this->redirect($this->curcity['url'].Yii::app()->request->url);
+
     $partitionModel = ProductPartition::model()->findByUrl($partition);
     
     $this->breadcrumbs = array(
@@ -111,12 +114,86 @@ class ProductController extends FController
     ];
     $this->renderPage([$partitionModel], $criteria, $data, $filter);
   }
+
+  public function actionPartitionRegions($city, $partition)
+  {
+    /**
+     * @var ProductPartition $partitionModel
+     */
+
+    if(trim($this->curcity['url'], '/') != $city){
+      $cityname = Contact::model()->findByAttributes(['url' => $city]);
+      if($cityname) Yii::app()->location->setLocationByAddress($cityname->name);
+      else throw new CHttpException(404, 'Страница не найдена');
+    }
+
+    $partitionModel = ProductPartition::model()->findByUrl($partition);
+
+    $this->breadcrumbs = array(
+      $partitionModel->name
+    );
+    
+    $this->activeUrl = array(
+      array('product/partitionregions', 'partition' => $partitionModel->url),
+    );
+    
+    //Yii::app()->filter->changeStorageType('session');
+    $filter = Yii::app()->filter->createByGroups(['partition']);
+    
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.partition_id', $partitionModel->id);
+    
+    $data = [
+      'filterMenu' => Arr::get($this->getMenuBuilder()->getCatalogMenu()[$partitionModel->id], 'items', []),
+      'linckOnlineHelper' => $partitionModel->id == ProductPartition::FLOOR_ID,
+    ];
+    $this->renderPage([$partitionModel], $criteria, $data, $filter);
+  }
   
   public function actionSection($section)
   {
     /**
      * @var ProductSection $sectionModel
      */
+    //if(!empty($this->curcity['url'])) return $this->redirect($this->curcity['url'].Yii::app()->request->url);
+
+    $sectionModel = ProductSection::model()->findByUrl($section);
+    
+    $this->breadcrumbs = [];
+    if( $sectionModel->partition )
+      $this->breadcrumbs[$sectionModel->partition->name] = ['product/partition', 'partition' => $sectionModel->partition->url];
+    
+    $this->breadcrumbs[] = $sectionModel->name;
+    
+    $filter = Yii::app()->filter->createCommon();
+    $this->breadcrumbsExtend($filter);
+    
+    $this->activeUrl = array(
+      array('product/section', 'section' => $sectionModel->url),
+    );
+    
+    //Yii::app()->filter->changeStorageType('session');
+    
+    $data = [
+      'linckOnlineHelper' => $sectionModel->partition->id == ProductPartition::FLOOR_ID,
+    ];
+    
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.section_id', $sectionModel->id);
+    $this->renderPage([$sectionModel], $criteria, $data, $filter);
+  }
+
+  public function actionSectionRegions($city, $section)
+  {
+    /**
+     * @var ProductSection $sectionModel
+     */
+    if(trim($this->curcity['url'], '/') != $city){
+      $cityname = Contact::model()->findByAttributes(['url' => $city]);
+      if($cityname) Yii::app()->location->setLocationByAddress($cityname->name);
+      else throw new CHttpException(404, 'Страница не найдена');
+    }
+    
     $sectionModel = ProductSection::model()->findByUrl($section);
     
     $this->breadcrumbs = [];
@@ -198,6 +275,41 @@ class ProductController extends FController
   
   public function actionTag($url)
   {
+    if(!empty($this->curcity['url'])) return $this->redirect($this->curcity['url'].Yii::app()->request->url);
+    
+    Yii::import('backend.modules.tag.models.Tag');
+    $model = Tag::model()->findByAttributes(['url' => $url]);
+    
+    if( !$model )
+      throw new CHttpException(404, 'Страница не найдена');
+    
+    $this->breadcrumbs = [$model->header ? $model->header : $model->name];
+    
+    $productIds = Product::model()->getTagProductIds($model->id);
+    $criteria = new CDbCriteria();
+    $criteria->addInCondition('t.id', $productIds);
+    
+    $this->activeUrl = [$this->getCurrentUrl()];
+    
+    Yii::app()->filter->changeStorageType('session');
+    $filter = $model->isSmallFilter() ? Yii::app()->filter->createByGroups(['tag']) : Yii::app()->filter->createCommon();
+    
+    /*    if( !$filter->getState()->isEmpty() )
+        {
+          Yii::app()->meta->noindex();
+        }*/
+    
+    $this->renderPage([$model], $criteria, [], $filter);
+  }
+
+  public function actionTagRegions($city, $url)
+  {
+    if(trim($this->curcity['url'], '/') != $city){
+      $cityname = Contact::model()->findByAttributes(['url' => $city]);
+      if($cityname) Yii::app()->location->setLocationByAddress($cityname->name);
+      else throw new CHttpException(404, 'Страница не найдена');
+    }
+
     Yii::import('backend.modules.tag.models.Tag');
     $model = Tag::model()->findByAttributes(['url' => $url]);
     
@@ -224,6 +336,47 @@ class ProductController extends FController
   }
   
   public function actionIcon($icon)
+  {
+    $icons = [
+      'novelties' => [
+        'breadcrumbs' => 'Новинки',
+        'condition' => 't.novelty = 1',
+        'header' => 'Новинки'
+      ],
+      'discounts' => [
+        'breadcrumbs' => 'Скидки',
+        'condition' => 't.discounts = 1',
+        'header' => 'Скидки'
+      ],
+      'leaders' => [
+        'breadcrumbs' => 'Лидеры продаж',
+        'condition' => 't.spec = 1',
+        'header' => 'Лидеры продаж'
+      ],
+      'recommend' => [
+        'breadcrumbs' => 'Рекомендуемое',
+        'condition' => 't.recommendable = 1',
+        'header' => 'Рекомендуемое'
+      ],
+    ];
+    
+    if( !($data = Arr::get($icons, $icon)) )
+      throw new Http404Exception();
+    
+    $this->breadcrumbs = [$data['breadcrumbs']];
+    
+    $criteria = new CDbCriteria();
+    $criteria->addCondition($data['condition']);
+    
+    $filter = Yii::app()->filter->createByGroups(['simple']);
+    
+    $headerManager = new HeaderManager();
+    $headerManager->setTemplate($data['header']);
+    
+    $this->renderPage([], $criteria, [], $filter, $headerManager);
+  }
+
+  public function actionIconRegions($city, $icon)
   {
     $icons = [
       'novelties' => [

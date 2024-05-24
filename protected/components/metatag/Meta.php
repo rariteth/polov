@@ -204,6 +204,32 @@ class Meta extends CApplicationComponent
       if( $metaMask && trim($metaMask->$property) !== '' )
         $this->$property = $metaMask->$property;
     }
+
+    if(in_array($metaRoute->attributes['route'], array('product/partitionregions','product/sectionregions','product/tagregions'))){
+      $model = Contact::model()->findByAttributes(['sysname' => 'base']);
+      $items = Contact::model()->findAllByAttributes(['parent' => $model->id]);
+      $find_city = array('Москве'); 
+      foreach($items as $city) {
+        $find_city[] = 'г. '.$city->name;
+      }
+      if( $location = Yii::app()->location->getCurrentLocation() )
+      {
+        $cityname = Contact::model()->findByAttributes(['name' => $location->getCity()]);
+        if($cityname){
+          $this->title = str_replace('{curcity}', 'г. '.$cityname['name'], $this->title);
+          $this->title = str_replace($find_city, 'г. '.$cityname['name'], $this->title);
+          $this->description = str_replace('{curcity}', 'г. '.$cityname['name'], $this->description);
+          $this->description = str_replace($find_city, 'г. '.$cityname['name'], $this->description);
+          $this->header = str_replace('{curcity}', 'г. '.$cityname['name'], $this->header);
+          $this->header = str_replace($find_city, 'г. '.$cityname['name'], $this->header);
+        }
+        else{
+          $this->title = str_replace('{curcity}', 'Москве', $this->title);
+          $this->description = str_replace('{curcity}', 'Москве', $this->description);
+          $this->header = str_replace('{curcity}', 'Москве', $this->header);
+        }
+      }
+    }
     
     if( empty($this->title) )
     {

@@ -11,7 +11,7 @@
         <div class="footer__address">
           <div class="footer__address-caption">Магазин-салон и пункт самовывоза:</div>
           <p>
-            <a href="/contacts/">Москва, Дорогобужская&nbsp;14, корпус&nbsp;1, подъезд&nbsp;7, проходная Мосточлегмаш.</a>
+            <a href="/contacts/"><?=(!empty($this->curcity['map']) ? $this->curcity['map'] : 'Москва, Дорогобужская&nbsp;14, корпус&nbsp;1, подъезд&nbsp;7, проходная Мосточлегмаш.')?></a>
           </p>
           <?php // echo ViewHelper::contact()->address;?>
         </div>
@@ -64,15 +64,15 @@
 
     <div class="footer__copyright">
       <div class="footer__copyright-item footer__copyright-item--company">
-        <?php echo $this->getCopyright('copyright');?>
+        <?php echo str_replace('{curcity}', 'г.'.$this->curcity['name'], $this->getCopyright('copyright'));?>
       </div>
       <div class="footer__copyright-item footer__copyright-item--requisites">
-        ООО "Салон ПОЛОВЪ"<br>
-        Юридический адрес:142701, Московская область, г.о. Ленинский, г. Видное, ул. Завидная, д. 3, Кв. 277
+        Салон ПОЛОВЪ<br>
+        Юридический адрес:192281, Санкт-Петербург г., Купчинская ул., дом 19, корпус К. 2 ЛИТЕРА А
       </div>
       <div class="footer__copyright-item footer__copyright-item--requisites nowrap">
-        ОГРН 1235000133895<br>
-        ИНН/КПП 5003159542/500301001
+        ОГРН 1177847267443<br>
+        ИНН/КПП 7810702603/781601001
       </div>
       <div class="footer__copyright-item footer__copyright-item--dev">
         <?php echo $this->getCopyright('shogo');?>

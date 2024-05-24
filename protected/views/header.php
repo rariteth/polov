@@ -17,7 +17,7 @@
           Профессиональный салон<br>напольных покрытий <br>с 2012г.
         </div>
       </div>
-      <a class="header__address" href="<?php echo $this->createUrl('contact/index') ?>">Адреса салонов</a>
+      <a class="header__address js-overlay" href="#city-popup" data-event="click" data-event-name="cityopen">Ваш регион: <span><?=$this->curcity['real']?></span></a>
       <?php if( ViewHelper::contact() ) {?>
         <div class="header__phones" id="header-phones">
           <?php foreach(ViewHelper::phones() as $phone) {?>

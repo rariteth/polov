@@ -15,7 +15,7 @@ class YandexYmlController extends FController
   protected function beforeAction($action)
   {
     Utils::yiiLogDisabled();
-    
+
     return parent::beforeAction($action);
   }
   
@@ -24,11 +24,26 @@ class YandexYmlController extends FController
     $fileName = Yii::getPathOfAlias('frontend')."/../f/xml/yandex.xml";
 
     if( Yii::app()->request->getParam('force') === 'force' )
-      $this->buildXml($fileName);
+      $this->buildXml('index');
     
     header('Content-Type: application/xml; charset=utf-8');
     header('Content-Length: '.filesize(realpath($fileName)));
     readfile($fileName);
+  }
+
+  public function actionWebYml()
+  {
+    $fileName = Yii::getPathOfAlias('frontend')."/../f/xml/yandex_web.xml";
+
+    if( Yii::app()->request->getParam('force') === 'force' )
+      $this->buildXml('yandexWeb');
+    
+    ob_end_clean();
+    
+    header('Content-Type: application/xml; charset=utf-8');
+    /*header('Content-Length: '.filesize(realpath($fileName)));
+    readfile($fileName);*/
+    echo file_get_contents("https://".$_SERVER['HTTP_HOST']."/f/xml/yandex_web.xml");
   }
   
   public function actionYadvert()
@@ -51,10 +66,12 @@ class YandexYmlController extends FController
     readfile($fileName);*/
   }
   
-  private function buildXml($xmlPath)
+  private function buildXml($action)
   {
-    $action = 'index';
+    if( !$action)
+      $action = 'index';
     $runner = new CConsoleCommandRunner();
+
     $runner->commands = [
       'yml' => [
         'class' => \argilla\catalog\yml\YmlCommand::class,

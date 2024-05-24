@@ -13,8 +13,12 @@
     <ul>
       <?php foreach($menu as $item) {?>
         <?php  $url = (FMenu::isActiveItem($item)) ? null : CHtml::normalizeUrl($item['url']);?>
+        <?
+        $prefix = true;
+        if(in_array($url, array('/services/', '/discounts/'))) $prefix = false;
+        ?>
         <?php if( true || empty($item['items']) ) {?>
-          <li class="<?php echo !empty($item['cssclass']) ? $item['cssclass'] : '';?>"><a <?php echo $url ? 'href="'.$url.'"' : '' ?> ><?php echo $item['label'];?></a></li>
+          <li class="<?php echo !empty($item['cssclass']) ? $item['cssclass'] : '';?>"><a <?php echo $url ? 'href="'.($prefix ? $this->curcity['url'] : '').$url.'"' : '' ?> ><?php echo $item['label'];?></a></li>
         <?php /*} else {?>
           <li class="has-dropdown">
             <a  <?php echo $url ? 'href="'.$url.'"' : '' ?> ><?php echo $item['label'];?></a>
@@ -63,7 +67,7 @@
   </div>
   <div class="mobile-menu__info js-menu">
     <?php ViewHelper::menu($this->getMenuBuilder()->getTopMenu()) ?>
-    <a class="mobile-menu__address" href="<?php echo $this->createUrl('contact/index') ?>">Адреса салонов</a>
+    <a class="mobile-menu__address">Ваш регион: <span><?=$this->curcity['real']?></span></a>
   </div>
   <?php if( ViewHelper::contact() ) {?>
     <div class="mobile-menu__phones">

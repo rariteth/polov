@@ -1,10 +1,5 @@
 <?php
 
-/*if(!empty($_REQUEST['realip'])){
-  require __DIR__.'/sxgeo/getgeo.php';
-  die();
-}*/
-
 require __DIR__.'/protected/config/bootstrap.php';
 
 if( YII_DEBUG )

@@ -3,7 +3,7 @@
     "require": {
         "league/event": "^2.1",
         "retailcrm/api-client-php": "~5.0",
-        "codemix/YiiElasticSearch": "^1.0",
+        "codemix/yiielasticsearch": "^1.0",
         "wsdltophp/wssecurity": "^1.0",
         "samdark/hydrator": "^1.0",
         "nicmart/tree": "^0.2.7",

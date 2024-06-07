@@ -26,6 +26,33 @@ class ImageCommand extends CConsoleCommand
     $this->createMissingResize($productModule, $resizeConfigArray);
   }
 
+    /**
+     * Товарам без главной картинки назначаем оную.
+     * @return void
+     * @throws CDbException
+     * @throws CException
+     */
+  public function actionFixMissingMainImage()
+  {
+      // находим картинки товар без main
+      $sql = "select t1.id, t1.parent, t1.position from product_img t1
+            left join (select t2.id, t2.parent from product_img t2 where t2.type='main') as ij on ij.parent=t1.parent
+            where ij.id is null order by position, id";
+
+      $connection = Yii::app()->db;
+      $command = $connection->createCommand($sql);
+      $rows = $command->queryAll();
+
+      if(!empty($rows)) {
+          foreach (Arr::map($rows, 'id', 'id', 'parent') as $parent => $items) {
+              // первая будет main
+              $items = array_values($items);
+
+              $connection->createCommand("update product_img set type='main', xml=1 where id=".$items[0])->execute();
+          }
+      }
+  }
+
   private function createNewResize($productModule, $resizeConfigArray)
   {
     $resizeManager = new \argilla\core\image\ResizeManager();

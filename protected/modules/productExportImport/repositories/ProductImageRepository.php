@@ -61,10 +61,14 @@ class ProductImageRepository implements RepositoryInterface
 
         $oldData = $this->getOldData($productIdList);
 
-        $oldGrouped = Arr::map($oldData, 'id', 'name', 'parent');
+        $oldGrouped = Arr::map($oldData, 'id', function($v) {
+            return [
+                'name' => $v['name'],
+                'type' => $v['type'],
+            ];
+        }, 'parent');
 
         $newData = [];
-        $firstIsMain = true;
 
         $mimes = [
             'bmp' => 'image/x-ms-bmp',
@@ -89,12 +93,12 @@ class ProductImageRepository implements RepositoryInterface
 
             $oldProductImages = $oldGrouped[$productId] ?? [];
             $oldProductImages = array_map(function ($v) use ($uploadUrl) {
-                return $uploadUrl . $v;
+                return $uploadUrl . $v['name'];
             }, $oldProductImages);
 
-            if (!empty($oldProductImages)) {
-                $firstIsMain = false;
-            }
+            $firstIsMain = empty($oldProductImages) || empty(array_filter($oldGrouped[$productId], function ($v) {
+                return $v['type'] == 'main';
+            }));
 
             $imageLinks = explode('|', trim($item['images']->getFormattedValue()));
             $imageLinks = array_filter($imageLinks, function ($v) use ($uploadUrl, $oldProductImages) {

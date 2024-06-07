@@ -57,7 +57,7 @@ class ImportService extends AbstractService
     {
       $message = $throwable->getMessage().PHP_EOL;
       $message .= 'Файл: '.$throwable->getFile().PHP_EOL;
-      $message .= 'Сторока: '.$throwable->getLine();
+      $message .= 'Строка: '.$throwable->getLine();
 
       $logger->error($message);
     }
@@ -66,6 +66,14 @@ class ImportService extends AbstractService
     $logger->flush();
 
     //return;
+
+    if($process)
+      $process->setTextStatus('Назначаем товарам главую картинку, если её нет');
+
+      $logger->log('Назначение товарам главой картинки, если её нет');
+      $logger->flush();
+
+      Yii::app()->getCommandRunner()->run(['bin/yiic', 'image', 'fixMissingMainImage']);
 
     if($process)
       $process->setTextStatus('Создание превью новых изображений');

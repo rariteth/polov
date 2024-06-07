@@ -2,7 +2,7 @@ $(function() {
 
   jQuery('body').on('click','#city-popup ul li',function(){
       var ar = jQuery(this);
-      var items = Array('partitionregions', 'sectionregions', 'tagregions');
+      var items = Array('partitionregions', 'sectionregions', 'tagregions', 'section');
       jQuery.ajax({
         url: '/choice/',
         method: 'post',
@@ -30,8 +30,8 @@ $(function() {
                str = '/'+curent+str;               
              }
              
-           
-             window.location.href = str;
+             if(items.indexOf(jQuery('.site-content').data('action')) > -1) window.location.href = str;
+             else location.reload();
           
           
           

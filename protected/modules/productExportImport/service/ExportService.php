@@ -243,18 +243,18 @@ class ExportService extends AbstractService
 
      $img = array_search( 'images', $filedList);
 
-    if($img) {
+    if($img !== false) {
         Arr::cut($filedList, $img);
     }
 
     $img = array_search( 'images', $structure);
 
-    if($img) {
+    if($img !== false) {
         Arr::cut($structure, $img);
     }
 
 
-      $daoStructure = new \DaoAssignment();
+    $daoStructure = new \DaoAssignment();
     $criteria = new CDbCriteria();
     $criteria->select = array_merge(['product_id'], $filedList);
     $criteria->addInCondition('product_id', $productIdList);
@@ -348,7 +348,7 @@ class ExportService extends AbstractService
 
 //    $img = array_search( 'images', $parameterNameIdList);
 //
-//    if($img) {
+//    if($img !== false) {
 //        Arr::cut($parameterNameIdList, $img);
 //    }
 

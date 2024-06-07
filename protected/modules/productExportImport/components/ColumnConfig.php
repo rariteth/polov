@@ -128,7 +128,9 @@ class ColumnConfig
     Yii::import('backend.modules.product.models.BProduct');
     $this->setLabelByActiveRecordModel(\BProduct::class, $columns);
 
-    $columns[] = new HeaderItem('images', 'product_img', 'Изображения');
+    if(!$this->columnCriteria || in_array('images',$this->columnCriteria)) {
+        $columns[] = new HeaderItem('images', 'product_img', 'Изображения');
+    }
 
     if($this->sectionsConfig[$table]['enabled'])
       return $columns;

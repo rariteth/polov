@@ -42,8 +42,7 @@ class ProductImageRepository implements RepositoryInterface
 
     public function saveList(RowsList $rowsList)
     {
-        $dataList = $rowsList->getFilteredRowsList($this->table, [0, 10]); // 0 - колонка id продукта, 10 - url
-
+        $dataList = $rowsList->getFilteredRowsList($this->table, [0]); // 0 - колонка id продукта
 
         $productIdList = array_map(function (array $cellArray) {
             return $cellArray['id']->getFormattedValue();

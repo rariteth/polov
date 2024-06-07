@@ -63,6 +63,14 @@ class ResizeManager
     }
   }
 
+    /**
+     * @return Resize[]
+     */
+  public function getTemplate()
+  {
+      return $this->template;
+  }
+
   /**
    * Создет список команд ресайзов для $images по заранее установленному шаблону
    *

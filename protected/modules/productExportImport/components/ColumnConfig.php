@@ -115,7 +115,7 @@ class ColumnConfig
   protected function filterHeaderItemsByTable($table)
   {
     return array_filter($this->getFullHeaderItems(), function (HeaderItem $headerItem) use($table) {
-      return $headerItem->getTable() == $table;
+      return $headerItem->getTable() == $table || $headerItem->getFieldName() == 'images'/* && $headerItem->getTable() == 'product_img'*/;
     });
   }
 
@@ -127,6 +127,8 @@ class ColumnConfig
 
     Yii::import('backend.modules.product.models.BProduct');
     $this->setLabelByActiveRecordModel(\BProduct::class, $columns);
+
+    $columns[] = new HeaderItem('images', 'product_img', 'Изображения');
 
     if($this->sectionsConfig[$table]['enabled'])
       return $columns;

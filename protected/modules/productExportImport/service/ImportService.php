@@ -13,6 +13,7 @@ use argilla\modules\productExportImport\components\DataManager;
 use argilla\modules\productExportImport\repositories\AssignmentRepository;
 use argilla\modules\productExportImport\repositories\ParameterRepository;
 use argilla\modules\productExportImport\repositories\ParameterOfferRepository;
+use argilla\modules\productExportImport\repositories\ProductImageRepository;
 use argilla\modules\productExportImport\repositories\ProductRepository;
 use argilla\modules\productExportImport\repositories\OfferRepository;
 use argilla\modules\productExportImport\repositories\StructureRepository;
@@ -65,6 +66,15 @@ class ImportService extends AbstractService
     $logger->flush();
 
     //return;
+
+    if($process)
+      $process->setTextStatus('Создание превью новых изображений');
+
+      $logger->log('Создание превью новых изображений');
+      $logger->flush();
+
+      Yii::app()->getCommandRunner()->run(['bin/yiic', 'image', 'resizeMissingProductImages']);
+
       
     if($process)
       $process->setTextStatus('Генерация торговых предложений');
@@ -73,12 +83,15 @@ class ImportService extends AbstractService
     $logger->flush();
     Yii::app()->getCommandRunner()->run(['bin/yiic', 'generateOffers', 'generateForAllProducts']);
 
+
     if($process)
         $process->setTextStatus('Обновление скидок');
     $logger->log('Обновление скидок');
     $logger->flush();
 
     Yii::app()->getCommandRunner()->run(['bin/yiic', 'discount']);
+
+
     if($process)
         $process->setTextStatus('Обновление цен');
 
@@ -113,6 +126,7 @@ class ImportService extends AbstractService
     $dataManager->addHandler(new SectionHandler(new ProductRepository()));
     $dataManager->addHandler(new SectionHandler(new AssignmentRepository));
     $dataManager->addHandler(new SectionHandler(new ParameterRepository));
+    $dataManager->addHandler(new SectionHandler(new ProductImageRepository()));
     $transaction = new Transaction();
     try
     {

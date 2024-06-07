@@ -115,8 +115,8 @@ class DaoProductImage extends AbstractDao
    *
    * @return ManyRecordInserter
    */
-  public function createInsertor($chunkSize = 1000)
+  public function createInsertor($chunkSize = 1000, $mode = ManyRecordInserter::INSET_INTO_MODE)
   {
-    return new ManyRecordInserter(self::PRODUCT_IMAGE_TABLE, $chunkSize);
+    return new ManyRecordInserter(self::PRODUCT_IMAGE_TABLE, $chunkSize, $mode);
   }
 }

@@ -11,6 +11,21 @@ class ImageCommand extends CConsoleCommand
     $this->createNewResize($productModule, $resizeConfigArray);
   }
 
+    /**
+     * Нарезка отсутствующих тубм.
+     * @return void
+     * @throws CException
+     */
+  public function actionResizeMissingProductImages()
+  {
+    Yii::import('backend.modules.product.ProductModuleConfig');
+    $productModuleConfig = ProductModuleConfig::getInstance();
+    $productModule = $productModuleConfig->getModule();
+    $resizeConfigArray = $productModule->getThumbsSettings()['product'];
+
+    $this->createMissingResize($productModule, $resizeConfigArray);
+  }
+
   private function createNewResize($productModule, $resizeConfigArray)
   {
     $resizeManager = new \argilla\core\image\ResizeManager();
@@ -71,4 +86,34 @@ class ImageCommand extends CConsoleCommand
       yield $item['name'];
     }
   }
+
+    private function createMissingResize(ProductModule $productModule, $resizeConfigArray)
+    {
+        $resizeManager = new \argilla\core\image\ResizeManager();
+        $resizeManager->createTemplateFromArray($resizeConfigArray);
+//    $resizeManager->setOutputPath($productModule->getUploadPath()); // неверная папка
+        $resizeManager->setOutputPath(GlobalConfig::instance()->rootPath.'/f/product/');
+
+        foreach ($this->getIterator() as $item) {
+            try {
+                $needResize = false;
+
+                foreach ($resizeManager->getTemplate() as $template) {
+                    if(($prefix = $template->getPrefix()) && !file_exists($this->getImagePath($item, $prefix))) {
+                        $needResize = true;
+                        break;
+                    }
+                }
+
+                if ($needResize) {
+                    $fileName = $this->getImagePath($item);
+                    $resizeManager->createCommandList([$fileName]);
+                }
+
+                $resizeManager->make();
+            } catch (Exception $e) {
+
+            }
+        }
+    }
 }

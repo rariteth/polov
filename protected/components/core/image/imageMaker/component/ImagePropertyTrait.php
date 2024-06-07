@@ -50,6 +50,11 @@ trait ImagePropertyTrait
     return implode('.', $fileNameArray);
   }
 
+  public function getPrefix()
+  {
+    return $this->prefix;
+  }
+
   public function setPrefix($prefix)
   {
     $this->prefix = $prefix;

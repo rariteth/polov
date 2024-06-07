@@ -43,7 +43,24 @@ class Resize extends AbstractCommand implements ICommand, IImageProperty
       $height = $baseHeight > $this->getHeight() ? $this->getHeight() : $baseHeight;
     }
 
-    $image = $this->imageManager->make($this->getSourceFilePath())->resize($width, $height, function ($constraint) {
+    $image = $this->imageManager->make($this->getSourceFilePath());
+
+    $isWebp = false;
+    $ext = pathinfo($this->getSourceFilePath(), PATHINFO_EXTENSION);
+
+    if(strtolower($ext) == 'webp') {
+      $isWebp = true;
+    }elseif (!$ext && function_exists('mime_content_type')) {
+        $mime = mime_content_type($this->getSourceFilePath());
+
+        $isWebp = $mime == 'image/webp';
+    }
+
+    if($isWebp) {
+        $image->encode('webp', 100);
+    }
+
+    $image = $image->resize($width, $height, function ($constraint) {
       $constraint->aspectRatio();
     });
 

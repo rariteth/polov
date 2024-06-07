@@ -33,6 +33,10 @@ class AssignmentRepository implements RepositoryInterface
   public function saveList(RowsList $rowsList)
   {
     $dataList = $rowsList->getFilteredRowsList($this->table, [0]); // 0 - колонка id продукта
+
+    $dataList = array_filter($dataList, function ($v) {
+        return !empty($v);
+    });
     
     $productIdList = array_map(function (array $cellArray) {
       return $cellArray['id']->getFormattedValue();

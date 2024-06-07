@@ -13,11 +13,11 @@
 
 /protected/config/.env
 
-
-/sitemap*.xml
-
-
 /vendor
 /robots.txt
 /sitemap*.xml
+/google*.html
+/yandex*.html
+/*.sql
+/composer.phar
 /webp

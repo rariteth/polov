@@ -81,15 +81,35 @@
   </div>
 </footer>
 
-<!-- jivosite -->
-<section class="jivo_widget" id="jivo_custom_widget">
-  <div class="jivo_widget-img">
-    <img src="/i/jivo_widget.svg" alt="маскот" >
+<div class="footer_panel_widget">
+  <div class="footer_panel_widget_wrap">
+    <?php foreach(ViewHelper::phones() as $phone) {?>
+      <div class="phone_call" data-url="tel:<?php echo $phone->getClearPhone();?>">
+        <img src="/i/phone-call.png" />
+        Позвонить
+      </div>
+    <?php break;}?>
+    <div class="link_wa" data-url="<?php echo $this->getCopyright('wa');?>">
+      <img src="/i/whatsapp.png" />
+      Написать
+    </div>
+    <div class="link_callback">
+      <img src="/i/callback.png" />
+      Заказать звонок
+    </div>
+    <div class="link_search">
+      <img src="/i/loupe.png" />
+      Поиск
+    </div>
+    <div class="link-mobile-menu" href="#mobile-menu">
+      <img src="/i/menu_catalog.png" />
+      Каталог
+    </div>
+    <div class="link_contacts" data-url="/contacts/">
+      <img src="/i/contacts.png" />
+      Контакты
+    </div>
   </div>
-  <div class="jivo_widget-text">
-   <span>Пол Полыч</span>
-  </div>
-</section>
-<!-------------->
+</div>
 
 <?php $this->renderPartial('/popups/popups'); ?>

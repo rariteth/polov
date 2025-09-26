@@ -29,6 +29,8 @@ class ElasticProductList extends ProductList
 
       $filteredCriteria = clone $this->criteria;
       $filteredCriteria->condition .= ' AND t.visible = 1 AND a.visible = 1';
+      /*$filteredCriteria->join .= 'JOIN `product_city` ON t.id = `product_city`.`product` ';
+		$filteredCriteria->condition .= ' AND `city` = 5';*/
 
       if( $this->filters )
       {

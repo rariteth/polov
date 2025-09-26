@@ -97,46 +97,7 @@ $dataCalculator = ['unitInPack'=>$unitInPack, 'inPack'=>$inPack, 'minOrderCount'
 
   <?php }*/?>
 
-
   <?php $this->renderPartial('one/_calculator', Arr::mergeAssoc($_data_, $dataCalculator) );?>
-
-  <div class="product-card__controls">
-    
-    <?php
-    if( count($model->getOffersWithParameter(false)) > 1 )
-      echo $this->basket->ui->buttonAdd($model,
-        'Добавить в корзину',
-        array(
-          'class' => 'js-cart-basket-button product-card__buy-btn product-card__buy-btn--no-active-state',
-          'href' => $this->createUrl('order/firstStep'),
-        ),
-        \argilla\collection\ui\BasketUI::BT_ADD_ALWAYS
-      );
-    else
-      echo $this->basket->ui->buttonAdd($model,
-        array('Добавить в корзину', 'Перейти в корзину'),
-        array(
-          'class' => 'js-cart-basket-button product-card__buy-btn',
-          'href' => $this->createUrl('order/firstStep'),
-        ),
-        \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION
-      );
-    ?>
-
-    <?php echo $this->basket->ui->getFastOrderUI()->button($model, 'Купить в один клик', [
-          'class' => 'product-card__fast-order-link js-cart-fast-button',
-        ],
-        [
-          'amountSuffix' => $amountSuffix,
-          'amount' => $minOrderCount,
-          'sum' => PriceHelper::price($model->getPrice() * $inPack , ' руб.'),
-          'name' => $model->getName(),
-          'url' => $model->getUrl(),
-          'img' => $model->image->pre,
-          'price' => PriceHelper::price($model->getPrice(), ' руб.'),
-          'articul' => $model->getArticul() ? '<div class="fast-order-popup__product-article">Арт. '.$model->getArticul().'</div>' : ''
-        ])?>
-  </div>
 
   <?php $this->renderPartial('one/_buy_with_popup', $_data_);?>
 
@@ -148,7 +109,31 @@ $dataCalculator = ['unitInPack'=>$unitInPack, 'inPack'=>$inPack, 'minOrderCount'
 
   <div class="product-card__order-disclaimer">
     <?php $deliveryText = $this->textBlockRegister('card-delivery-small'.str_replace('/', '_', $this->curcity['url']), null, [], ['{region}' => '<span class="dadata-city-name">Другие регионы <b>Росии</b></span>'])?>
-    <?php echo $deliveryText;?>
+    <div class="product-card__order-soc">
+      <div>Напишите нам в мессенджеры:</div>
+      <div>
+        <a href="<?php echo $this->getCopyright('wa');?>" target="_blank"><img src="/i/whatsapp.svg" alt="whatsapp" title="whatsapp"></a>
+        <a href="<?php echo $this->getCopyright('tg');?>" target="_blank"><img src="/i/Telegram.svg" alt="telegram" title="telegram"></a>
+      </div>
+    </div>
+    <div class="product-card__order-info">
+      <div>
+        <div class="product-card__order-info_icon"><a class="js-overlay" href="#installment-popup" data-event="click" data-event-name="callopen"><img src="/i/calendar.png" /></a></div>
+        <div class="product-card__order-info_text"><a class="js-overlay" href="#installment-popup" data-event="click" data-event-name="callopen">Рассрочка без %</a></div>
+      </div>
+      <div>
+        <div class="product-card__order-info_icon"><a class="js-overlay" href="#montaj-popup" data-event="click" data-event-name="callopen"><img src="/i/support.png" /></a></div>
+        <div class="product-card__order-info_text"><a class="js-overlay" href="#montaj-popup" data-event="click" data-event-name="callopen">Монтаж под ключ</a></div>
+      </div>
+      <div>
+        <div class="product-card__order-info_icon"><a class="js-overlay" href="#samples-popup" data-event="click" data-event-name="callopen"><img src="/i/home.png" /></a></div>
+        <div class="product-card__order-info_text"><a class="js-overlay" href="#samples-popup" data-event="click" data-event-name="callopen">Образцы на дом</a></div>
+      </div>
+      <div>
+        <div class="product-card__order-info_icon"><img src="/i/cargo-truck.png" /></div>
+        <div class="product-card__order-info_text"><?php echo $deliveryText;?></div>
+      </div>
+    </div>
   </div>
   
 </div>

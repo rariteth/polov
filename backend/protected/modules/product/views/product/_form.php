@@ -53,6 +53,9 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->dependedInputsChainRow($model, ['category_id', 'collection_id']); ?>
 
+  <?php echo $form->dropDownListRow($model, 'cities', BContact::model()->listData('id', 'name', new CDbCriteria(array
+  ('condition' => 'visible = 1'))), ['multiple' => 'true', 'empty' => 'Не выбрано']); ?>
+
   <?php //echo $form->dropDownListDefaultRow($model, 'category_id', BProductCategory::listData()); ?>
 
   <?php echo $form->dropDownListRow($model, 'currency_id', BProductCurrency::listData()); ?>
@@ -107,8 +110,6 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
   <?php $this->widget('offer.OfferWidget', array('model' => $model, 'header' => 'Торговые предложения'))?>
 
   <?php echo $form->checkBoxRow($model, 'visible');?>
-  
-  <?php echo $form->checkBoxRow($model, 'archive');?>
 
   <?php //*************************************************** ?>
 

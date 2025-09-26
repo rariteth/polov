@@ -380,4 +380,38 @@ class ViewHelper
 
     return isset(self::$unitLIst[$unitId]) ? self::$unitLIst[$unitId] : '';
   }
+
+  public static function isSectionActiveByCurrentCity(int $sectionId, int $cityId)
+  {
+	  $sections = Yii::app()->db->commandBuilder->createSqlCommand("SELECT `product_category_city`.`section`, `product_category_city`.`city` FROM `product_category_city` WHERE `section` = {$sectionId};")->queryAll();
+	  if(empty($sections))
+		{
+			return true;
+		}
+		foreach ($sections as $section)
+		{
+			if($section['city'] == $cityId)
+			{
+				return true;
+			}
+		}
+	  return false;
+  }
+
+	public static function isProductActiveByCurrentCity(int $productId, int $cityId)
+	{
+		$products = Yii::app()->db->commandBuilder->createSqlCommand("SELECT `product_city`.`product`, `product_city`.`city` FROM `product_city` WHERE `product` = {$productId};")->queryAll();
+		if(empty($products))
+		{
+			return true;
+		}
+		foreach ($products as $product)
+		{
+			if($product['city'] == $cityId)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
 }

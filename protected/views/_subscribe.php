@@ -3,7 +3,7 @@
  * @var FController $this
  */
 ?>
-<section class="email-section">
+<!--<section class="email-section">
   <div class="wrapper">
     <div class="email-section__caption hero-caption">Будь первым</div>
     <div class="email-section__text">
@@ -28,4 +28,4 @@
       </a>
     </div>
   </div>
-</section>
+</section>-->

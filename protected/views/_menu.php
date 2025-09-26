@@ -19,6 +19,10 @@
           <a <?php echo $url ? 'href="'.($prefix ? $this->curcity['url'] : '').$url.'"' : '' ?> ><?php echo $item['label'];?></a>
           <ul class="dropdown dropdown--first-level">
             <?php foreach($item['items'] as $level2) {?>
+				<?if(isset($level2['section_id']) && !ViewHelper::isSectionActiveByCurrentCity($level2['section_id'], $this->curcity['id'])) {
+                  continue;
+			  }
+              ?>
               <?php  $url = (FMenu::isActiveItem($level2)) ? null : CHtml::normalizeUrl($level2['url']);?>
               <?php if( empty($level2['items']) ) {?>
                 <li><a <?php echo $url ? 'href="'.($prefix ? $this->curcity['url'] : '').$url.'"' : '' ?> ><?php echo $level2['label'];?></a></li>
@@ -34,7 +38,6 @@
                         <ul>
                           <?php foreach($level3['items'] as $level4) {?>
                             <?php  $url = (FMenu::isActiveItem($level4)) ? null : CHtml::normalizeUrl($level4['url']);?>
-                            <?php if(strpos($url, '/articles/') > -1 || strpos($url, '/voprosy_i_otvety/') > -1) $prefix = false; else $prefix = true;?>
                             <li><a <?php echo $url ? 'href="'.($prefix ? $this->curcity['url'] : '').$url.'"' : '' ?> ><?php echo $level4['label'];?></a></li>
                           <?php }?>
                         </ul>

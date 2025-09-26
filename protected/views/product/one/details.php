@@ -66,7 +66,7 @@
       <?php Yii::app()->meta->registerVar('цена', $model->getPrice().' руб.');?>
       <div class="product-card__article">Артикул: <?php echo $model->getArticul(); ?></div>
       <?php $this->renderPartial('one/_commerce', $_data_);?>
-      <a class="quick-view-popup__more-link" href="<?php echo $model->getUrl(); ?>">Подробнее <i class="icon"></i></a>
+      <a class="quick-view-popup__more-link" href="<?php echo $this->curcity['url']?><?php echo $model->getUrl(); ?>">Подробнее <i class="icon"></i></a>
     </div>
   </section>
 </div>

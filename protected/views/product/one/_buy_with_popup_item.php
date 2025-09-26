@@ -7,7 +7,7 @@
 ?>
 <div class="product">
   <?php if( $image = $data->getImage() ) { ?>
-    <a class="product__image" href="<?php echo $data->getUrl()?>">
+    <a class="product__image" href="<?php echo $this->curcity['url']?><?php echo $data->getUrl()?>">
       <img src="<?php echo $image->pre?>" alt="<?php echo CHtml::encode($data->getHeader());?>">
     </a>
   <?php }?>
@@ -16,7 +16,7 @@
   </div>
   <div class="product__content">
     <div class="product__name">
-      <a href="<?php echo $data->getUrl()?>"><?php echo $data->getHeader();?></a>
+      <a href="<?php echo $this->curcity['url']?><?php echo $data->getUrl()?>"><?php echo $data->getHeader();?></a>
     </div>
     <div class="product__controls">
       <div class="product__actions">
@@ -29,7 +29,7 @@
         <?php if( $image = $data->getImage() ) { ?>
           <a class="item item--zoom js-ajax-overlay"
              href="#quick-view-popup"
-             data-ajax-url="<?php echo $data->getUrl() ?>"
+             data-ajax-url="<?php echo $this->curcity['url']?><?php echo $data->getUrl() ?>"
              data-replase="quick-view-data"
              data-all-update="0"
              data-event="click"

@@ -342,6 +342,7 @@ class MenuBuilder extends BaseMenuBuilder
       'label' => $item['section_name'],
       'position' => $item['section_position'],
       'url' => array('product/section', 'section' => $item['section_url']),
+      'section_id' => $item['section_id'],
       'image' => $this->buildImage($item['section_img']),
       'items' => array(),
     );

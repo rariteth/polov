@@ -154,11 +154,27 @@ class Email extends CApplicationComponent
     switch($this->delivery)
     {
       case 'php':
-        $message = wordwrap($message, $this->lineLength);
-        mb_language($this->language);
-        mb_internal_encoding($this->contentType);
+		  require_once '/var/www/polov.ru/data/www/polov.ru/protected/extensions/YiiMailer/PHPMailer/PHPMailerAutoload.php';
 
-        return mb_send_mail($to, $subject, $message, implode("\r\n", $this->createHeaders()));
+		  $mail = new PHPMailer;
+
+		  $mail->isSMTP();
+		  $mail->Host = getenv('SMTP_HOST');
+		  $mail->SMTPAuth = true;
+		  $mail->Username = getenv('SMTP_LOGIN');
+		  $mail->Password = getenv('SMTP_PASSWORD');
+		  $mail->SMTPSecure = 'ssl';
+		  $mail->Port = getenv('SMTP_PORT');
+
+		  $mail->setFrom('info@polov.ru', 'Интернет-магазин ПОЛОВ');
+		  $mail->addAddress($to);
+
+		  $mail->set('Subject', $subject);
+		  $mail->msgHTML($message);
+		  $mail->CharSet = "utf-8";
+
+		  $mail->send();
+		  break;
       case 'debug':
         $debug = $this->getController()->renderPartial('email.debug',
           array_merge(compact('to', 'subject', 'message'), array('headers' => $this->createHeaders())),

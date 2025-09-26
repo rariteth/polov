@@ -13,7 +13,7 @@ $mainUnit = $unitInPack ? $unitInPack : $unit;
 
 <div class="product">
   <?php if( $image = $data->getImage() ) { ?>
-    <a class="product__image" href="<?php echo $data->getUrl()?>">
+    <a class="product__image" href="<?php echo $this->curcity['url']?><?php echo $data->getUrl()?>">
       <img src="<?php echo $image->pre?>" alt="<?php echo CHtml::encode($data->getHeader());?>">
     </a>
   <?php }?>
@@ -26,7 +26,7 @@ $mainUnit = $unitInPack ? $unitInPack : $unit;
   
   <div class="product__content">
     <div class="product__name">
-      <a href="<?php echo $data->getUrl()?>"><?php echo $data->getHeader();?></a>
+      <a href="<?php echo $this->curcity['url']?><?php echo $data->getUrl()?>"><?php echo $data->getHeader();?></a>
     </div>
     <?php if( $articul = $data->getArticul() ) {?>
       <div class="product__article">
@@ -82,7 +82,7 @@ $mainUnit = $unitInPack ? $unitInPack : $unit;
       
    <?php }else{?>
       <div class="product-price-caption m50">В архиве</div>
-      <a class="product__buy-button" href="<?php  echo $data->getUrl() ?>">Подробнее</a>
+      <a class="product__buy-button" href="<?php echo $this->curcity['url']?><?php  echo $data->getUrl() ?>">Подробнее</a>
     <?php }?>
   </div>
 </div>

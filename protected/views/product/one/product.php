@@ -12,6 +12,13 @@
  * @var CDataProvider $reviewsDataProvider
  * @var string $reviewsFormUrl
  */
+$productId = $model->getAttribute('id');
+$cityId = $this->curcity['id'];
+$isActive = ViewHelper::isProductActiveByCurrentCity($productId, $cityId);
+if(!$isActive)
+{
+	throw new CHttpException(404, 'Некорректный запрос.');
+}
 
 $H1 = Yii::app()->meta->setHeader($model->getHeader());
 $this->registerSocialShare($model->getHeader() , $model->getImage(), Yii::app()->meta->getDescription(), 600);
@@ -29,32 +36,9 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
 <div class="product-card">
   <div class="wrapper">
 
-    <section class="product-card__layout">
-      <?php $this->renderPartial('one/_gallery', $_data_)?>
-
-      <?php $this->renderPartial('gift/_gifts', ['dataProvider' => $giftsDataProvider])?>
-
-      <div class="product-card__main">
-        <?php if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
-          <div class="product-card__availability product-card__availability--not-avail only-small-handheld">
-            Нет в наличии
-            <?php $this->renderPartial('components/hint', ['hint' => $this->textBlock('hint-not-available')]);?>
-          </div>
-        <?php } else if ( $model->dump == ProductDump::AVAILABLE_ORDER ) { ?>
-          <div class="product-card__availability product-card__availability--not-avail only-small-handheld">
-            Под заказ
-            <?php $this->renderPartial('components/hint', ['hint' => $this->renderPartial('/default/product/default_card_hint', null, true)]);?>
-          </div>
-        <?php } else { ?>
-          <div class="product-card__availability product-card__availability--avail only-small-handheld">
-            В наличии
-            <?php $this->renderPartial('components/hint', ['hint' => $this->textBlock('hint-available')]);?>
-          </div>
-        <?php }?>
-
-        <?php //echo $this->basket->ui->getDumpOrderUI()->button(['product_id' => $model->id], 'Узнать о наличии', ['class' => 'product-card__availability-btn btn orange-bordered-btn only-small-handheld'])?>
-
-        <div class="product-card__main-header">
+    <div class="product-card_before_header">
+      <h1  class="product-card__caption subcaption"><?php echo $H1 ?></h1>
+      <div class="product-card__main-header">
           <?php /* if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
             <div class="product-card__availability product-card__availability--not-avail not-small-handheld">
               Нет в наличии
@@ -101,8 +85,32 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
             </a>
           <?php }?>
         </div>
+    </div>
 
-        <h1  class="product-card__caption subcaption"><?php echo $H1 ?></h1>
+    <section class="product-card__layout">
+      <?php $this->renderPartial('one/_gallery', $_data_)?>
+
+      <?php $this->renderPartial('gift/_gifts', ['dataProvider' => $giftsDataProvider])?>
+
+      <div class="product-card__main">
+        <?php if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
+          <div class="product-card__availability product-card__availability--not-avail only-small-handheld">
+            Нет в наличии
+            <?php $this->renderPartial('components/hint', ['hint' => $this->textBlock('hint-not-available')]);?>
+          </div>
+        <?php } else if ( $model->dump == ProductDump::AVAILABLE_ORDER ) { ?>
+          <div class="product-card__availability product-card__availability--not-avail only-small-handheld">
+            Под заказ
+            <?php $this->renderPartial('components/hint', ['hint' => $this->renderPartial('/default/product/default_card_hint', null, true)]);?>
+          </div>
+        <?php } else { ?>
+          <div class="product-card__availability product-card__availability--avail only-small-handheld">
+            В наличии
+            <?php $this->renderPartial('components/hint', ['hint' => $this->textBlock('hint-available')]);?>
+          </div>
+        <?php }?>
+
+        <?php //echo $this->basket->ui->getDumpOrderUI()->button(['product_id' => $model->id], 'Узнать о наличии', ['class' => 'product-card__availability-btn btn orange-bordered-btn only-small-handheld'])?>
 
         <?php Yii::app()->meta->registerVar('цена', $model->getPrice().' руб.');?>
         <div class="product-card__article">Артикул: <?php echo ($model->getSomeOffer() ? $model->getSomeOffer()->getArticul() : $model->getArticul()); ?></div>
@@ -145,7 +153,7 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
         <?php }?>
 
         <li><a href="#warranty">Гарантии</a></li>
-        <?php if( $reviewsDataProvider->totalItemCount) {?>
+        <?php if( /*$reviewsDataProvider->totalItemCount*/false) {?>
           <li><a href="#reviews">Отзывы <span>(<?php echo $reviewsDataProvider->totalItemCount;?>)</span></a></li>
         <?php } else {?>
           <li><a href="#reviews">Отзывы</a></li>
@@ -166,12 +174,23 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
               <?php }?>
             <?php }?>
             <?php
-            $find_city = array('в Москве'); 
+            $find_city = array('в Москве');
+            $search_city_tag = 'msk';
             foreach($this->citys as $city) {
               $find_city[] = 'в г.'.$city->name;
+              $search_city_tag .= $city->url . '|';
+            }
+            preg_match_all('~##('.trim($search_city_tag, '|').')##~sim', $description, $region_text);
+            ?>
+            <?php if(empty($region_text[0])) echo str_replace($find_city, 'в г.'.$this->curcity['name'], $description);
+            else{
+              if(!empty($this->curcity['url']))
+                $c_search = array_search(trim($this->curcity['url'],'/'), $region_text[1]);
+              $current_text = preg_split('~##('.trim($search_city_tag, '|').')##~sim', $description);
+              if(empty($this->curcity['url'])) echo $current_text[1];
+              else if(!empty($c_search) && $c_search > 0) echo $current_text[$c_search + 1];
             }
             ?>
-            <?=str_replace($find_city, 'в г.'.$this->curcity['name'], $description);?>
           </div>
           <?php /* <button class="text-spoiler__trigger js-toggle-spoiler js-scroll-to-closed-spoiler not-small-mobile"><span class="collapsed-text">Читать далее</span><span class="expanded-text">Свернуть</span></button> */?>
         </div>
@@ -235,7 +254,7 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
         </div>
 
         <div class="tabs-panel mobile-spoiler js-spoiler" id="reviews">
-          <?php if( $reviewsDataProvider->totalItemCount) {?>
+          <?php if( /*$reviewsDataProvider->totalItemCount*/ false) {?>
             <div class="mobile-spoiler__header js-toggle-spoiler">Отзывы <span><?php echo $reviewsDataProvider->totalItemCount;?></span><i class="icon"></i></div>
           <?php } else {?>
             <div class="mobile-spoiler__header js-toggle-spoiler">Отзывы<i class="icon"></i></div>
@@ -263,8 +282,8 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
 
               </div>
 
-              <?php if(  $reviewsDataProvider->totalItemCount ) {?>
               <div class="product-reviews-content">
+              <?php if(  /*$reviewsDataProvider->totalItemCount*/false ) {?>
                 <div class="product-reviews-caption h3 big">Все отзывы</div>
                 <?php $listView = $this->widget(FListView::class, [
                     'id' => 'review_list',
@@ -280,8 +299,10 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
                   //  'ajaxUpdate' => 'review_list',
                     ]); ?>
 <?php /*                <button class="product-reviews-more-link">Показать ещё 10 отзывов</button>*/ ?>
-              </div>
               <?php }?>
+              <div class="sw-app" data-app="8f4255fb2c4035d555ec82d3631fff98"></div>
+              </div>
+            
             </div>
           </div>
         </div>
@@ -340,6 +361,31 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
 
   </div>
 </div>
+<div class="product_fixed_panel">
+  <div class="product_fixed_panel_wrap wrapper">
+    <div class="prod_panel_body">
+      <div class="prod_panel_img">
+        <?php if( $image = $model->getImage() ) { ?>
+            <img src="<?php echo $image->pre?>" alt="<?php echo CHtml::encode($model->getHeader());?>">
+        <?php }?>
+      </div>
+      <div class="prod_panel_info">
+        <div class="prod_panel_name"><?php echo CHtml::encode($model->getHeader());?></div>
+        <div class="prod_panel_icons">
+          <div class="product-card__actions"></div>
+          <div class="prod_panel_soc">
+            <a href="<?php echo $this->getCopyright('wa');?>" target="_blank"><img src="/i/whatsapp.svg" alt="whatsapp" title="whatsapp" width="28px"></a>
+            <a href="<?php echo $this->getCopyright('tg');?>" target="_blank"><img src="/i/Telegram.svg" alt="telegram" title="telegram" width="28px"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="prod_panel_btns">
+
+    </div>
+  </div>
+</div>
+<div class="product_fixed_btn"><span>Заказать в один клик</span></div>
 
 <?php // Критические стили для текущей страницы ?>
 <?php Yii::app()->css->head('card-critical.css')?>
@@ -347,3 +393,4 @@ Yii::app()->clientScript->registerLinkTag('preload', null, $image->big, null, ['
 <?php // Критические стили для общих блоков, используемые на текущей странице как некритические ?>
 <?php echo Yii::app()->css->link('vitrine-critical.css')?>
 <?php echo Yii::app()->css->link('news-critical.css')?>
+<script src="https://res.smartwidgets.ru/app.js" defer></script>

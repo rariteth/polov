@@ -45,6 +45,20 @@ class SearchController extends FController
 
       $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, null, $filter, true);
       $productList->sortingRange = [];
+	  $products = $productList->getDataProvider()->getData();
+		$arProducts = [];
+		/**
+		 * @var $productItem Product
+		 */
+	  foreach($products as $productItem)
+	  {
+		  $productId = $productItem->getAttribute('id');
+		  if(ViewHelper::isProductActiveByCurrentCity($productId, $this->curcity['id']))
+		  {
+			  $arProducts[] = $productItem;
+		  }
+	  }
+		$productList->getDataProvider()->setData($arProducts);
       $dataProvider = $productList->getDataProvider();
 
     }

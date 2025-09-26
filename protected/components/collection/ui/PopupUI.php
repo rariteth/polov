@@ -152,12 +152,15 @@ class PopupUI
       var templates = ".CJSON::encode($this->templates).";
       var element = $(this).clone().data($(this).data());
       var data = element.data();
+      var formdt = JSON.parse($(this).attr('data-form-data'));
 
       if( data != undefined && data['formData'] != undefined )
       {
         data['formData']['amount'] = data['amount'];
-        data['formData']['amountSuffix'] = $('.js-card-price-app .spinner__units').html();
-        data['formData']['sum'] = $('.js-card-price-app .price-sum').html();
+        if($(this).closest('.js-card-price-app').find('.spinner__units').length) data['formData']['amountSuffix'] = $('.js-card-price-app .spinner__units').html();
+        else data['formData']['amountSuffix'] = formdt.amountSuffix;
+        if($(this).closest('.js-card-price-app').find('.price-sum').length) data['formData']['sum'] = $('.js-card-price-app .price-sum').html();
+        else data['formData']['sum'] = formdt.sum;
       
         for(templateId in templates)
         {

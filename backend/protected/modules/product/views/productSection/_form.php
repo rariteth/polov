@@ -26,7 +26,9 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
   <?php if( !$model->isNewRecord ) echo $form->textFieldRow($model, 'seoTemplate', ['label' => 'шаблон h1']); ?>
 
   <?php echo $form->textFieldRow($model, 'name_xml_advert'); ?>
-  
+  <?php echo $form->dropDownListRow($model, 'cities', BContact::model()->listData('id', 'name', new CDbCriteria(array
+  ('condition' => 'visible = 1'))), ['multiple' => 'true', 'empty' => 'Не выбрано']); ?>
+
   <?php echo $form->urlRow($model, 'url'); ?>
 
   <?php echo $form->structureListRow($model)?>

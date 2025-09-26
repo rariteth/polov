@@ -30,7 +30,10 @@ class CommonBehavior extends SBehavior
   {
     if( !isset($this->headerContacts) )
     {
-      $this->headerContacts = Contact::model()->findByAttributes(array('sysname' => 'base'));
+      if( $location = Yii::app()->location->getCurrentLocation() ){
+        $this->headerContacts = Contact::model()->findByAttributes(['name' => $location->getCity()]);
+        if(!$this->headerContacts) $this->headerContacts = Contact::model()->findByAttributes(array('sysname' => 'base'));
+      }
     }
 
     return $this->headerContacts;

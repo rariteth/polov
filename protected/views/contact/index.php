@@ -103,10 +103,8 @@
       <div class="contact-page__panel">
         <div class="tabs contact-tabs tabs--default tabs--small js-tabs">
           <ul class="tabs-nav">
-            <?php foreach($items as $item) {
-              if($this->curcity['name'] == $item->name){?>
+            <?php foreach($items as $item) {?>
               <li><a class="js-show-on-map" data-id="shop-id-<?php echo $item->id;?>" href="#<?php echo $item->id;?>-tab"><?php echo $item->name?></a></li>
-              <?php }?>
             <?php }?>
           </ul>
 
@@ -122,7 +120,7 @@
                 </div>
                 <p>&nbsp;</p>
                 <p>&nbsp;</p>
-                <?php if( $phones = $model->getFields('phones') ) { ?>
+                <?php if( $phones = ViewHelper::phones() ) { ?>
                   <div class="contact-group">
                     <?php foreach($phones as $phone) { ?>
                       <p><a href="tel:<?php echo $phone->getClearPhone(); ?>" data-event="click" data-event-name="clicktel"><?php echo $phone->value?> <?php echo $phone->description?></a></p>
@@ -173,7 +171,7 @@
   <div class="contact-page__content">
     <div class="wrapper">
       <div class="contact-page__content-container">
-        <?php if( $phones = $model->getFields('phones') ) { ?>
+        <?php if( $phones = ViewHelper::phones() ) { ?>
           <div class="contact-page__content-group">
             <div class="contact-page__content-label">Наши телефоны:</div>
             <?php foreach($phones as $phone) { ?>
@@ -202,8 +200,8 @@
       <?php }?>
 
       <div class="contact-page__form">
-        <div class="contact-page__form-caption">Поделитесь своим мнением о нашем магазине:</div>
-        <?php echo $this->getContactForm()->render();?>
+        <div class="contact-page__form-caption">Свяжитесь с нами:</div>
+        <?php echo $this->getContactForm('frontend.forms.info.FeedbackForm')->render();?>
       </div>
       <div class="contact-page__requisites">
         <div class="contact-page__requisites-caption">Наши реквизиты:</div>

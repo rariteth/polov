@@ -46,7 +46,7 @@
 
 </div>
 
-<section class="email-section">
+<!--<section class="email-section">
   <div class="wrapper">
     <div class="email-section__caption hero-caption">Будь первым</div>
     <div class="email-section__text">
@@ -59,7 +59,7 @@
       <button class="btn" type="submit"><i class="icon"></i></button>
     </form>
   </div>
-</section>
+</section>-->
 
 <?php // Критические стили для текущей страницы ?>
 <?php Yii::app()->css->head('brands-critical.css')?>

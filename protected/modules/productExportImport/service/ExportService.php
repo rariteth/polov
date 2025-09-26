@@ -84,10 +84,26 @@ class ExportService extends AbstractService
     });
 
     $rowDataBuffer->add($this->columnConfig->getFullHeaderItems());
-
     foreach($iterator as $item)
     {
-       $rowDataBuffer->add($item);
+		$citiyIds = \Yii::app()->db->commandBuilder->createSqlCommand("SELECT `product_city`.`city` FROM `product_city` WHERE `product` = {$item['0']};")->queryAll();
+		$str = "";
+		foreach ($citiyIds as $index => $citiyId)
+		{
+			$str .= "'{$citiyId['city']}'";
+			$array = array_keys($citiyIds);
+			if(array_pop($array) != $index)
+			{
+				$str .= ", ";
+			}
+		}
+		if($str)
+		{
+			$citiesNames = \Yii::app()->db->commandBuilder->createSqlCommand("SELECT `contact`.`name` FROM `contact` WHERE `id` IN ({$str});")->queryAll();
+			$item[175] = implode("|", array_column($citiesNames, 'name'));
+		}
+
+		$rowDataBuffer->add($item);
 
        if(!$only_products) {
 
@@ -243,18 +259,18 @@ class ExportService extends AbstractService
 
      $img = array_search( 'images', $filedList);
 
-    if($img !== false) {
+    if($img) {
         Arr::cut($filedList, $img);
     }
 
     $img = array_search( 'images', $structure);
 
-    if($img !== false) {
+    if($img) {
         Arr::cut($structure, $img);
     }
 
 
-    $daoStructure = new \DaoAssignment();
+      $daoStructure = new \DaoAssignment();
     $criteria = new CDbCriteria();
     $criteria->select = array_merge(['product_id'], $filedList);
     $criteria->addInCondition('product_id', $productIdList);
@@ -348,7 +364,7 @@ class ExportService extends AbstractService
 
 //    $img = array_search( 'images', $parameterNameIdList);
 //
-//    if($img !== false) {
+//    if($img) {
 //        Arr::cut($parameterNameIdList, $img);
 //    }
 

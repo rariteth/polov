@@ -6,6 +6,12 @@
 
 <?php $this->renderPartial('/popups/_callback', $_data_)?>
 
+<?php $this->renderPartial('/popups/_installment', $_data_)?>
+
+<?php $this->renderPartial('/popups/_montaj', $_data_)?>
+
+<?php $this->renderPartial('/popups/_samples', $_data_)?>
+
 <?php $this->renderPartial('/popups/_dump_form', $_data_)?>
 
 <?php // $this->renderPartial('/user/_login_popup', $_data_)?>

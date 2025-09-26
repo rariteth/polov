@@ -108,6 +108,7 @@ return array(
   //'productSelection' => array('product/selection', 'pattern' => 'bikes/catalog/<page:\d+>', 'defaultParams' => array('page' => 1)),
 
   // db routing
+  'productOneRegions' => array('product/oneregions', 'pattern' => '<city>/p-<url:[\w\-.]+>/', 'models' => array('url' => 'Product'), 'class' => 'DBRule'),
   'productOneOffer' => array('product/one', 'pattern' => 'p-<url:[\w\-.]+>/offer-<offerId:\d+>', 'models' => array('url' => 'Product', 'id'=>'ProductOffer'), 'class' => 'DBRule'),
   'productOne' => array('product/one', 'pattern' => 'p-<url:[\w\-.]+>/', 'models' => array('url' => 'Product'), 'class' => 'DBRule'),
   'productPartitionRegions' => array('product/partitionregions', 'pattern' => '<city:\w+>/<partition:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition')),

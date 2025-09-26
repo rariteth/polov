@@ -180,6 +180,7 @@ class ProductController extends FController
     
     $criteria = new CDbCriteria();
     $criteria->compare('a.section_id', $sectionModel->id);
+	  $criteria->join = " JOIN `product_city` ON t.id = `product_city`.`product` ";
     $this->renderPage([$sectionModel], $criteria, $data, $filter);
   }
 
@@ -515,6 +516,106 @@ class ProductController extends FController
         $this->render('one/product', $data);
     }
   }
+
+
+  public function actionOneRegions($city, $url, $offerId = null)
+  {
+    /**
+     * @var Product $productModel
+     */
+    if(trim($this->curcity['url'], '/') != $city){
+      $cityname = Contact::model()->findByAttributes(['url' => $city]);
+      if($cityname) Yii::app()->location->setLocationByAddress($cityname->name);
+      else throw new CHttpException(404, 'Страница не найдена');
+    }
+    
+    $productModel = Product::model()->resetScope()->allProducts()->findByUrl($url);
+    
+    if($offerId = Yii::app()->request->getParam('offer', $offerId))
+      $productModel->setPresetOfferById($offerId);
+    else
+      $productModel->setPresetOffer($productModel->getSomeOffer());
+  
+    // для архивных моделей
+    if( !empty($productModel->archive) )
+    {
+      $this->pageArchive = true;
+      $this->breadcrumbs['Архив'] = $this->createUrl('product/archive');
+      $this->breadcrumbs[] = $productModel->name;
+    }else{
+      $this->breadcrumbs = [
+        $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url]
+      ];
+  
+      if( !empty($productModel->section) )
+      {
+        $this->breadcrumbs[$productModel->section->name] = ['product/section', 'section' => $productModel->section->url];
+      }
+  
+      if( isset($productModel->type) )
+        $this->breadcrumbs[$productModel->type->name] = ['product/type', 'type' => $productModel->type->url];
+  
+      $this->breadcrumbs[] = $productModel->name;
+    }
+    
+    if( isset($productModel->type) )
+      $this->breadcrumbs[$productModel->type->name] = ['product/type', 'type' => $productModel->type->url];
+    
+    $publicationCriteria = new CDbCriteria();
+    $publicationCriteria->compare('visible', '1');
+    $publicationCriteria->order = 'date DESC';
+    $publicationsDataProvider = new FArrayDataProvider($productModel->getAssociationWithMe(\argilla\modules\news\models\News::class)->getModels($publicationCriteria), ['pagination' => false]);
+    
+    $viewedIdList = \argilla\modules\viewCounter\ViewedPage::getInstance()->rememberAndGet($productModel, 12, 'products');
+    $viewedProductsDataProvider = ProductListFactory::getInstance()->createOrderedProductListByIdList($viewedIdList)->getDataProvider();
+    
+    $productModel->setFeatureForMy();
+    
+    $relatedByExpense = new \site\components\RelatedByExpense();
+    $reviewService = new ReviewService();
+    $data = array(
+      'model' => $productModel,
+      'publicationsDataProvider' => $publicationsDataProvider,
+      'similarDataProvider' => $productModel->getSimilarProducts(12, 't.dump DESC'),
+      'relatedDataProvider' => $productModel->getRelatedProducts(12),
+      'viewedProductsDataProvider' => $viewedProductsDataProvider,
+      'giftsDataProvider' => \argilla\modules\gift\components\GiftManager::getInstance()->getGiftsDataProviderByProductId($productModel->id),
+      'showRelatedByExpose' => $relatedByExpense->hasRelatedInBasket($productModel),
+      //'reviewsForm' => $reviewService->createForm($productModel),
+      'reviewsFormUrl' => $reviewService->createFromPostUrl(),
+      'reviewsDataProvider' => $reviewService->getDataProvider($productModel)
+      // 'relatedGroupList' => $productModel->getGroupedRelatedProducts(),
+    );
+    
+    if( Yii::app()->request->isAjaxRequest )
+    {
+      $this->renderPartial('one/details', array('model' => $productModel));
+    }
+    else
+    {
+      Jsonld::register(
+        (new argilla\core\jsonLd\Product())
+          ->setName($productModel->getHeader())
+          ->addImage(Yii::app()->request->hostInfo.$productModel->getImage()->big)
+          ->setDescription($productModel->content ? $productModel->content : $productModel->notice)
+          ->setBrand(!empty($productModel->category) ? $productModel->category->name : null)
+          ->addOffer(
+            (new argilla\core\jsonLd\Offer())
+              ->setUrl($this->getCurrentAbsoluteUrl())
+              ->setPrice($productModel->getPrice())
+              ->setAvailability($productModel->isAvailable() ? \argilla\core\jsonLd\Offer::AVAILABLE : \argilla\core\jsonLd\Offer::NOT_AVAILABLE)
+              ->setPriceValidUntil((new DateTime())->add(new DateInterval('P60D'))) // текущая дата + 60 дней
+              ->setItemCondition(\argilla\core\jsonLd\Offer::ITEM_CONDITION)
+              ->setSeller(env('JSON_LD_SELLER', 'ПоловЪ'))
+          )
+      );
+  
+      if( $this->pageArchive )
+        $this->render('one/productArchive', $data);
+      else
+        $this->render('one/product', $data);
+    }
+  }
   
   public function actionArchive()
   {
@@ -717,9 +818,74 @@ class ProductController extends FController
         );
       });
     }
-    
+
     $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, $this->getSorting(), $filter, $this->isTable());
-    $dataProvider = $productList->getDataProvider();
+	  $products = $productList->getDataProvider()->getData();
+	  $arProducts = [];
+	  /**
+	   * @var $productItem Product
+	   */
+	  foreach($products as $productItem)
+	  {
+		  $productId = $productItem->getAttribute('id');
+		  if(ViewHelper::isProductActiveByCurrentCity($productId, $this->curcity['id']))
+		  {
+			  $arProducts[] = $productItem;
+		  }
+	  }
+	  $productList->getDataProvider()->setData($arProducts);
+	  /*$productIds = Yii::app()->db->commandBuilder->createSqlCommand("SELECT `product_assignment`.`product_id` FROM `product_assignment` WHERE `section_id` = {$this->currentSection->getAttribute('id')};")->queryAll();
+		$productIds = array_column($productIds, 'product_id');
+		$ids = '';
+		foreach ($productIds as $index => $id)
+		{
+			$ids .= "{$id}";
+			$array = array_keys($productIds);
+			if(array_pop($array) != $index)
+			{
+				$ids .= ', ';
+			}
+		}
+	  $productIds = Yii::app()->db->commandBuilder->createSqlCommand("SELECT `product`.`id` FROM `product` WHERE `id` IN({$ids}) AND `visible` = 1;")->queryAll();
+	  $productIds = array_column($productIds, 'id');
+	  $ids = '';
+	  foreach ($productIds as $index => $id)
+	  {
+		  $ids .= "{$id}";
+		  $array = array_keys($productIds);
+		  if(array_pop($array) != $index)
+		  {
+			  $ids .= ', ';
+		  }
+	  }
+	  $productsWithCities = Yii::app()->db->commandBuilder->createSqlCommand("SELECT `product_city`.`city`, `product_city`.`product` FROM `product_city` WHERE `product` IN({$ids});")->queryAll();
+	  $newProductIds = [];
+	  foreach ($productIds as $index => $id)
+	  {
+		  foreach ($productsWithCities as $city)
+		  {
+			  if($city['product'] == $id)
+			  {
+				  $newProductIds[$id]['cities'][] = $city['city'];
+			  }
+		  }
+	  }
+		$count = 0;
+	foreach ($productIds as $id)
+	  {
+			if(isset($newProductIds[$id]))
+			{
+				if(in_array($this->curcity['id'], $newProductIds[$id]['cities']))
+				{
+					$count++;
+				}
+			}else
+			{
+				$count++;
+			}
+	  }
+	  $productList->getDataProvider()->getPagination()->setItemCount($count);*/
+	$dataProvider = $productList->getDataProvider();
     
     if( $dataProvider->totalItemCount <= 3 )
       Yii::app()->meta->setNoindex(true);

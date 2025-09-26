@@ -205,7 +205,7 @@ class Meta extends CApplicationComponent
         $this->$property = $metaMask->$property;
     }
 
-    if(in_array($metaRoute->attributes['route'], array('product/partitionregions','product/sectionregions','product/tagregions'))){
+    if(in_array($metaRoute->attributes['route'], array('product/partitionregions','product/sectionregions','product/tagregions','product/oneregions'))){
       $model = Contact::model()->findByAttributes(['sysname' => 'base']);
       $items = Contact::model()->findAllByAttributes(['parent' => $model->id]);
       $find_city = array('Москве'); 

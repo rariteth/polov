@@ -41,6 +41,40 @@ class ParameterRepository implements RepositoryInterface
     $this->checkParameterName($rowsArray);
     $this->checkParameterVariants($rowsArray, $headerItems);
     $this->checkParameter($rowsArray);
+	$cityRowId = \Yii::app()->db->commandBuilder->createSqlCommand("SELECT `product_param_name`.`id` FROM `product_param_name` WHERE `key` = 'privyazka_k_gorodam';")->queryAll()[0];
+	foreach ($rowsArray as $row) {
+		if($productId = $row['id']->getFormattedValue())
+		{
+			if(isset($row[$cityRowId['id']]))
+			{
+				$cities = $row[$cityRowId['id']]->getFormattedValue();
+				\Yii::app()->db->commandBuilder->createSqlCommand("DELETE FROM `product_city` WHERE `product` = {$productId}")->execute();
+				if($cities)
+				{
+					$cityNames = explode("|", $cities);
+					try {
+						$str = '';
+						foreach ($cityNames as $key => $cityName)
+						{
+							$str .= "'" . trim($cityName) . "'";
+							$array = array_keys($cityNames);
+							if(array_pop($array) != $key)
+							{
+								$str .= ", ";
+							}
+						}
+						$cities = \Yii::app()->db->commandBuilder->createSqlCommand("SELECT `contact`.`id`, `contact`.`name` FROM `contact` WHERE `name` IN(" . $str . ");")->queryAll();
+						foreach ($cities as $city)
+						{
+							\Yii::app()->db->commandBuilder->createSqlCommand("INSERT INTO `product_city` (`product`, `city`) VALUES (" . $productId . ", " . $city['id'] . ");")->execute();
+						}
+					}catch (\Throwable $exception)
+					{
+					}
+				}
+			}
+		}
+	}
   }
 
   protected function format($rowsArray)

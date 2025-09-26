@@ -29,7 +29,7 @@ $mainUnit = $unitInPack ? $unitInPack : $unit;
   <?php }?>
 
   <?php if( $image = $data->getImage() ) { ?>
-    <a class="product__image" href="<?php echo $data->getUrl()?>">
+    <a class="product__image" href="<?php echo $this->curcity['url']?><?php echo $data->getUrl()?>">
       <img class="js-lazy-pic" src="/i/sp.gif" data-src="<?php echo $image->pre?>" alt="<?php echo CHtml::encode($data->getHeader());?>">
     </a>
   <?php }?>
@@ -41,7 +41,7 @@ $mainUnit = $unitInPack ? $unitInPack : $unit;
   <?php }?>
   
   <div class="product__name">
-    <a href="<?php echo $data->getUrl()?>"><?php echo $data->getHeader();?></a>
+    <a href="<?php echo $this->curcity['url']?><?php echo $data->getUrl()?>"><?php echo $data->getHeader();?></a>
   </div>
   <?php if( $parameters = $data->getParametersTablet() ) {?>
     <div class="product__description">
@@ -63,29 +63,42 @@ $mainUnit = $unitInPack ? $unitInPack : $unit;
       </div>
       <?php echo $this->basket->ui->buttonAdd(
         $data,
-        ['Купить', 'В корзину'],
+        ['В корзину', 'В корзину'],
         array(
           'class' => 'product__buy-button',
           'data-articul' => CHtml::encode($data->articul),
         ),
         \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION
       );?>
-    
     <?php }else{?>
       <div class="product-price-caption">В архиве</div>
-      <a  class="product__buy-button"  href="<?php  echo $data->getUrl() ?>">Подробнее</a>
+      <a  class="product__buy-button"  href="<?php echo $this->curcity['url']?><?php  echo $data->getUrl() ?>">Подробнее</a>
     <?php }?>
   </div>
   
   <?php if(empty($data->archive)){?>
-    <?php if( $unit != $mainUnit ) {?>
+    <div class="product__basket_btn">
       <div class="product__item-price">
-        <span class="nowrap">
+      <?php if( $unit != $mainUnit ) {?>
+        <span>
            <?php echo PriceHelper::price($data->getPrice() * $inPack , ' руб.');?>/<?php echo $unit;?> - <?php echo $inPack?> <?php echo $mainUnit?>
         </span>
+      <?php }?>
       </div>
-    <?php }?>
-    
+    <?php echo $this->basket->ui->getFastOrderUI()->button($data, 'Заказать в 1 клик', [
+          'class' => 'product-card__fast-order-link js-cart-fast-button',
+        ],
+        [
+          'amountSuffix' => ($unitInPack != $unit ? $unit . ' (<span v-html="needUse">'.$inPack.'</span>) ' . $unitInPack : $unit),
+          'amount' => (!empty(($minOrderCount = $data->getMinimalOrder())) ? $minOrderCount : 1),
+          'sum' => PriceHelper::price($data->getPrice() * $inPack , ' руб.'),
+          'name' => $data->getName(),
+          'url' => $this->curcity['url'].$data->getUrl(),
+          'img' => $data->image->pre,
+          'price' => PriceHelper::price($data->getPrice(), ' руб.'),
+          'articul' => $data->articul ? '<div class="fast-order-popup__product-article">Арт. '.$data->articul.'</div>' : ''
+        ])?>
+    </div>
     <div class="product__actions">
       <?php if( empty($widget->skin['isFavorite']) ) {?>
         <?php echo $this->favorite->ui->buttonAdd($data, '', array('class' => 'item item--favorite'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
@@ -96,7 +109,7 @@ $mainUnit = $unitInPack ? $unitInPack : $unit;
       <?php if( $image = $data->getImage() ) { ?>
         <a class="item item--zoom js-ajax-overlay"
            href="#quick-view-popup"
-           data-ajax-url="<?php echo $data->getUrl() ?>"
+           data-ajax-url="<?php echo $this->curcity['url']?><?php echo $data->getUrl() ?>"
            data-replase="quick-view-data"
            data-all-update="1"
            data-event="click"

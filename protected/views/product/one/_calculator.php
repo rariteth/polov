@@ -26,7 +26,7 @@
     :price-amount-text="this.offer.priceAmountText"
     inline-template>
   <div class="product-card__price-block">
-
+    <div>
       <table class="product-card__price-layout">
         <tr class="product-card__price-squaremeter">
             <th>Цена за 1 <?php echo $mainUnit?>:</th>
@@ -96,6 +96,8 @@
       <div class="product-card__economy" v-if="economySum" v-cloak>
         Вы экономите: <span v-html="format(economySum)"><?php echo PriceHelper::price(PriceHelper::getEconomy($model->getPriceOld(), $model->getPrice()), ' руб.');?></span>
       </div>
+    </div>
+    <div>
     <div class="product-card__total-price-label">Ваша цена:</div>
     <div class="product-card__total-price">
       <span v-html="format(priceSum)" class="price-sum" :class="{ 'has-old-price': oldPriceBase }"><?php echo PriceHelper::price($model->getPrice() * $inPack , ' руб.');?></span>
@@ -119,7 +121,45 @@
         </div>
       </i>
       */?>
+        <div class="product-card__total-text">Цена для юридических лиц не меняется</div>
+    </div>
+    <div class="product-card__controls">
+    
+    <?php
+    if( count($model->getOffersWithParameter(false)) > 1 )
+      echo $this->basket->ui->buttonAdd($model,
+        'Добавить в корзину',
+        array(
+          'class' => 'js-cart-basket-button product-card__buy-btn product-card__buy-btn--no-active-state',
+          'href' => $this->createUrl('order/firstStep'),
+        ),
+        \argilla\collection\ui\BasketUI::BT_ADD_ALWAYS
+      );
+    else
+      echo $this->basket->ui->buttonAdd($model,
+        array('Добавить в корзину', 'Перейти в корзину'),
+        array(
+          'class' => 'js-cart-basket-button product-card__buy-btn',
+          'href' => $this->createUrl('order/firstStep'),
+        ),
+        \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION
+      );
+    ?>
 
+    <?php echo $this->basket->ui->getFastOrderUI()->button($model, 'Заказать в один клик', [
+          'class' => 'js-cart-basket-button product-card__buy-btn fast-button',
+        ],
+        [
+          'amountSuffix' => $amountSuffix,
+          'amount' => $minOrderCount,
+          'sum' => PriceHelper::price($model->getPrice() * $inPack , ' руб.'),
+          'name' => $model->getName(),
+          'url' => $this->curcity['url'].$model->getUrl(),
+          'img' => $model->image->pre,
+          'price' => PriceHelper::price($model->getPrice(), ' руб.'),
+          'articul' => $model->getArticul() ? '<div class="fast-order-popup__product-article">Арт. '.$model->getArticul().'</div>' : ''
+        ])?>
+  </div>
     </div>
   </div>
 </price-component>

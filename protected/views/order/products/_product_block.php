@@ -9,14 +9,14 @@
 <tr class="product">
   <td class="product__image">
     <?php if( $data->getImage() ) {?>
-      <a href="<?php echo $data->getUrl()?>">
+      <a href="<?php echo $this->curcity['url']?><?php echo $data->getUrl()?>">
         <img src="<?php echo $data->getImage()->pre;?>" alt="<?php echo CHtml::encode($data->name)?>">
       </a>
     <?php }?>
   </td>
   <td class="product__description">
     <div class="product__name">
-      <a href="<?php echo $data->getUrl()?>">
+      <a href="<?php echo $this->curcity['url']?><?php echo $data->getUrl()?>">
         <?php echo $data->getHeader()?>
       </a>
     </div>

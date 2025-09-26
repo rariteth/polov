@@ -24,7 +24,7 @@ class ContactForm extends Question
   public function rules()
   {
     return array(
-      array('name, question', 'required'),
+      array('name, phone, question', 'required'),
       array('viewed', 'numerical', 'integerOnly' => true),
       array('name, phone, email, url', 'length', 'max' => 255),
       array('email', 'email'),

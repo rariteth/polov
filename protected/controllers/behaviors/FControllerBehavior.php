@@ -24,6 +24,12 @@ class FControllerBehavior extends SBehavior
    */
   private $callbackForm;
 
+  private $installmentForm;
+
+  private $montajForm;
+
+  private $samplesForm;
+
   /**
    * @var FForm
    */
@@ -170,6 +176,39 @@ class FControllerBehavior extends SBehavior
     }
 
     return $this->callbackForm;
+  }
+
+  public function getInstallmentForm()
+  {
+    if( !isset($this->installmentForm) )
+    {
+      $this->installmentForm = new FForm('InstallmentForm', new Callback());
+      $this->installmentForm->action = Yii::app()->createUrl('callback/index');
+    }
+
+    return $this->installmentForm;
+  }
+
+  public function getMontajForm()
+  {
+    if( !isset($this->montajForm) )
+    {
+      $this->montajForm = new FForm('MontajForm', new Callback());
+      $this->montajForm->action = Yii::app()->createUrl('callback/index');
+    }
+
+    return $this->montajForm;
+  }
+
+  public function getSamplesForm()
+  {
+    if( !isset($this->samplesForm) )
+    {
+      $this->samplesForm = new FForm('SamplesForm', new Callback());
+      $this->samplesForm->action = Yii::app()->createUrl('callback/index');
+    }
+
+    return $this->samplesForm;
   }
 
   public function getCitys()

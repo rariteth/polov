@@ -1,6 +1,22 @@
-deny from 77.238.133.183
+
+
+#Order Deny,Allow
+Deny from 77.238.133.183
+Deny from 95.216.34.185
+Deny from 92.42.14.164
+Deny from 92.42.14.174
+Deny from 92.42.14.
+
 RewriteEngine on
 RewriteRule ^index\.php - [L]
 RewriteCond %{REQUEST_URI} !backend/
 RewriteCond %{REQUEST_URI} !test/
 RewriteRule !\.(sql|gif|css|jpg|jpeg|png|ico|txt|js|xls|pdf|dtd|fck|csv|doc|rtf|swf|flv|cur|zip|rar|GIF|JPG|JPEG|PNG|XLS|PDF|DOC|xml|ttf|otf|eot|woff|svg|sql|jar|map|scss|woff2)$ /index.php
+
+
+SetEnvIfNoCase User-Agent "meta-externalagent/1.1" bad_bot
+<Limit GET POST HEAD> 
+Order Allow,Deny 
+Allow from all
+Deny from env=bad_bot
+</Limit>

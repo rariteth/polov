@@ -42,6 +42,7 @@ Yii::import('backend.components.db.BActiveRecord');
  * @property integer $collection_id
  * @property string $sync_id
  * @property integer $recommendable
+ * @property array $cities
  * @property integer $unit_in_pack
  * @property float $value_in_pack
  * @property integer $min_order_count
@@ -55,6 +56,7 @@ Yii::import('backend.components.db.BActiveRecord');
  */
 class BProduct extends BActiveRecord
 {
+	private $cityBool = false;
   const PARAM_ID_PREFIX = 'p';
   /**
    * @var array список параметров для выода в grid
@@ -138,7 +140,7 @@ class BProduct extends BActiveRecord
       array('url', 'unique'),
       array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, xml_advert, xml_google, sale, recommendable, free_delivery', 'numerical', 'integerOnly' => true),
       array('sync_id, url, name, articul, alt_name', 'length', 'max' => 255),
-      array('notice, content, video, weight, dimensions', 'safe'),
+      array('notice, content, video, weight, dimensions, cities', 'safe'),
       array('price, price_old, currency_id', 'numerical'),
 
       array('price_old', 'filter', 'filter' => function ($value) {
@@ -214,6 +216,7 @@ class BProduct extends BActiveRecord
       'category' => array(self::HAS_ONE, 'BProductCategory', 'category_id', 'through' => 'assignment'),
       'collection' => array(self::HAS_ONE, 'BProductCollection', 'collection_id', 'through' => 'assignment'),
       'type' => array(self::HAS_MANY, 'BProductType', 'type_id', 'through' => 'assignment'),
+      'cities' => array(self::HAS_MANY, 'BProductCity', 'product'),
     );
   }
 
@@ -224,6 +227,16 @@ class BProduct extends BActiveRecord
       if( empty($this->articul) )
         $this->articul = null;
 
+		$productCityModel = new BProductCity();
+		$productCityModel->deleteAllByAttributes(['product' => $this->getAttribute('id')]);
+		foreach ($this->cities as $city) {
+			if(!$city)
+				continue;
+			$test = new BProductCity();
+			$test->product = $this->getAttribute('id');
+			$test->city = $city;
+			$test->save();
+		}
       return true;
     }
 
@@ -246,6 +259,16 @@ class BProduct extends BActiveRecord
 
   public function attributeLabels()
   {
+	  if(!$this->cityBool)
+	  {
+		  $cities = [];
+
+		  foreach ($this->cities as $city) {
+			  $cities[] = $city->city;
+		  }
+		  $this->cities = $cities;
+		  $this->cityBool = true;
+	  }
     return CMap::mergeArray(parent::attributeLabels(), array(
       'partition_id' => 'Основной раздел',
       'product_img' => 'Изображения',
@@ -278,8 +301,8 @@ class BProduct extends BActiveRecord
       'price_raw' => 'Цена в валюте',
       'visible' => 'Видимость',
       'weight' => 'Вес с упаковкой (кг.)',
-      'archive' => 'Архив',
       'dimensions' => 'Габариты с упаковкой <br/>(дл./шир./выс.) (см.)',
+		'cities' => 'Привязка к городам',
     ));
   }
 

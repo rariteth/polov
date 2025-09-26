@@ -30,7 +30,7 @@ class Question extends SActiveRecord
   {
     return array(
       array('verifyCode', 'GCaptchaValidator'),
-      array('name, phone, email', 'required'),
+      array('name, phone', 'required'),
       array('viewed', 'numerical', 'integerOnly' => true),
       array('name, phone, email, url', 'length', 'max' => 255),
       array('email', 'email'),

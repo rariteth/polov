@@ -10,6 +10,7 @@ return array(
     ),
     'email' => array(
       'type' => 'text',
+      'required' => false,
     ),
     'question' => array(
       'layout' => '<div class="form-row">

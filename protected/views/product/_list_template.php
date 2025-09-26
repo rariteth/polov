@@ -6,6 +6,16 @@
  * @var string $vitrineTextTop
  * @var string $vitrineTextBottom
  */
+if($_SERVER['REQUEST_URI'] != '/discounts/' && $_SERVER['REQUEST_URI'] != '/novelties/' && $_SERVER['REQUEST_URI'] != '/leaders/')
+{
+	$categoryId = $model->getAttribute('id');
+	$cityId = $this->curcity['id'];
+	$isActive = ViewHelper::isSectionActiveByCurrentCity($categoryId, $cityId);
+	if(!$isActive)
+	{
+		throw new CHttpException(404, 'Некорректный запрос.');
+	}
+}
 ?>
 
 <?php $this->renderPartial('_tag_list', array_merge($_data_, ['menu' => $this->getMenuBuilder()->getTopMenuFromCurrentUrl()]));?>

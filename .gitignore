@@ -11,7 +11,8 @@
 /js/media-queries-config.json.js
 /protected/tests/report/*
 
-/protected/config/.env
+/protected/config/.env*
+!/protected/config/.env.example
 
 /vendor
 /robots.txt

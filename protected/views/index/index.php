@@ -75,7 +75,7 @@
   </section>
 <?php }?>
 
-<?php $this->renderOverride('_subscribe', $_data_);?>
+<?php // $this->renderOverride('_subscribe', $_data_);?>
 
 <?php $this->renderPartial('_rotator_solutions', ['bannerList' => $bannerSolutionsList])?>
 
